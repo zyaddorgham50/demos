@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة أسنان | قالب موقع جاهز</title>
+<meta name="description" content="قالب موقع لعيادة أسنان: خدمات، فريق، خطوات حجز، آراء وأسئلة شائعة. تصميم عربي RTL سريع وموبايل أولاً.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f5ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f5ef; --paper-2:#f1ece2; --ink:#0e2a28; --ink-soft:#3c5551; --muted:#6b7f7b;
+  --line:rgba(14,42,40,.12); --teal:#1d6a5e; --teal-deep:#124b43; --mint:#d7ece2;
+  --mint-soft:#eaf5ee; --gold:#c2a15e; --white:#fff;
+  --radius:22px; --shadow:0 28px 64px -34px rgba(11,48,43,.45); --maxw:1180px;
+  --head:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@media(max-width:999px){body{padding-bottom:78px}}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600;line-height:1.28;letter-spacing:-.012em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+@media(min-width:768px){.wrap{padding-inline:32px}}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:200;background:var(--teal-deep);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{inset-inline-start:8px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+
+/* ---------- progress ---------- */
+.progress{position:fixed;top:0;inset-inline:0;height:2px;z-index:90;background:linear-gradient(270deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:right center;transition:transform .1s linear;pointer-events:none}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(248,245,239,.8);backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.site-header.is-stuck{border-bottom-color:var(--line);box-shadow:0 14px 34px -28px rgba(10,45,40,.7)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:var(--maxw);margin-inline:auto;padding:12px 20px}
+@media(min-width:768px){.nav{padding:16px 32px}}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#227a6c,#0e3f38);box-shadow:0 10px 22px -12px rgba(18,75,67,.95)}
+.brand-text b{display:block;font-family:var(--head);font-size:16.5px;font-weight:600;line-height:1.25}
+.brand-text small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);direction:ltr;text-align:right}
+.pill{display:none;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid rgba(29,106,94,.22);background:rgba(215,236,226,.55);color:var(--teal-deep);font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:block}
+@media(min-width:560px){.pill{display:inline-flex}}
+.nav-links{display:none}
+@media(min-width:1020px){.nav-links{display:flex;align-items:center;gap:2px}}
+.nav-links a{padding:8px 11px;border-radius:999px;font-size:14.5px;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--mint-soft);color:var(--teal-deep)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-actions .btn{display:none}
+@media(min-width:640px){.nav-actions .btn{display:inline-flex}}
+.menu-btn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.menu-btn:hover{background:#fff;border-color:rgba(29,106,94,.3)}
+@media(min-width:1020px){.menu-btn{display:none}}
+.menu-btn span{display:block;width:18px;height:1.8px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.menu-btn span+span{margin-top:4.5px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.3px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.3px) rotate(-45deg)}
+.mobile-nav{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;overflow:hidden;border-top:1px solid transparent}
+.mobile-nav.open{grid-template-rows:1fr;border-top-color:var(--line)}
+.mobile-nav>div{overflow:hidden}
+.mobile-nav ul{padding:10px 20px 20px;display:grid;gap:2px}
+.mobile-nav a{display:block;padding:11px 12px;border-radius:12px;font-size:15px;color:var(--ink-soft)}
+.mobile-nav a:hover{background:var(--mint-soft);color:var(--teal-deep)}
+.mobile-nav .btn{margin:4px 12px 0}
+@media(min-width:1020px){.mobile-nav{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid transparent;font-family:var(--head);font-size:15px;font-weight:600;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s,color .22s,border-color .22s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,#20776a,#0d3f38);color:#fff;box-shadow:0 20px 34px -20px rgba(13,63,56,.9)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 26px 44px -20px rgba(13,63,56,.8)}
+.btn-ghost{background:rgba(255,255,255,.72);border-color:rgba(14,42,40,.16);color:var(--ink)}
+.btn-ghost:hover{background:#fff;transform:translateY(-2px);border-color:rgba(29,106,94,.34)}
+.btn-sm{padding:10px 17px;font-size:13.8px}
+.btn .arw{transition:transform .22s}
+.btn:hover .arw{transform:translateX(-3px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-block:34px 8px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-start:-18%;top:-26%;width:min(78vw,780px);aspect-ratio:1;background:radial-gradient(circle at 45% 45%,rgba(29,106,94,.17),transparent 63%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset-inline-end:-24%;top:34%;width:min(64vw,620px);aspect-ratio:1;background:radial-gradient(circle at 50% 50%,rgba(194,161,94,.16),transparent 66%);pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:32px;align-items:center}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.04fr .96fr;gap:44px;padding-block:26px 10px}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--teal);margin-bottom:16px}
+.eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.55}
+h1{font-size:clamp(34px,7.4vw,62px);line-height:1.16;font-weight:600}
+h1 em{font-style:normal;color:var(--teal-deep);background:linear-gradient(180deg,rgba(215,236,226,.55),rgba(215,236,226,.95));border-radius:14px;padding:0 12px;margin-inline:-4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-lead{margin-top:18px;max-width:46ch;font-size:clamp(15.5px,2.4vw,18px);color:var(--ink-soft);line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:30px;padding-top:18px;border-top:1px dashed rgba(14,42,40,.18);font-size:13.5px;color:var(--muted)}
+.hero-trust li{display:flex;align-items:center;gap:7px}
+.hero-trust svg{width:15px;height:15px;flex:0 0 auto;color:var(--teal)}
+.hero-art{position:relative}
+.stage{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:1/1.04;border:1px solid rgba(18,75,67,.13);background:linear-gradient(155deg,#eff8f2,#dcece2 52%,#cbe1d5);box-shadow:var(--shadow)}
+.stage svg{width:100%;height:100%}
+.stage-note{position:absolute;inset-inline-start:16px;bottom:14px;font-size:11px;color:rgba(14,42,40,.55);background:rgba(255,255,255,.72);padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:13px;background:rgba(255,255,255,.94);border:1px solid rgba(18,75,67,.11);box-shadow:0 16px 28px -20px rgba(10,45,40,.85);font-family:var(--head);font-size:12.5px;font-weight:600;color:var(--teal-deep);animation:float 7s ease-in-out infinite}
+.chip svg{width:14px;height:14px;color:var(--teal)}
+.chip-a{top:7%;inset-inline-start:4%}
+.chip-b{top:44%;inset-inline-end:-6px;animation-delay:-2.4s}
+.chip-c{bottom:16%;inset-inline-start:6%;animation-delay:-4.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:560px){.chip-b{inset-inline-end:6px;top:42%}.chip{font-size:11.5px;padding:7px 11px}.chip-a{inset-inline-start:6%}.chip-c{inset-inline-start:8%}}
+@media(prefers-reduced-motion:reduce){.chip{animation:none}}
+
+/* ---------- marquee ---------- */
+.marquee{margin-top:34px;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(215,236,226,.55),rgba(248,245,239,.25));overflow:hidden;padding-block:13px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee-track ul{display:flex;gap:30px;padding-inline:15px;white-space:nowrap;font-family:var(--head);font-size:13.5px;color:var(--teal-deep)}
+.marquee-track li{display:flex;align-items:center;gap:30px}
+.marquee-track li::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(194,161,94,.85)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ---------- sections ---------- */
+.section{position:relative;padding-block:58px}
+@media(min-width:900px){.section{padding-block:92px}}
+.section-head{max-width:760px;margin-bottom:32px}
+h2{font-size:clamp(26px,4.6vw,42px)}
+.section-head p{margin-top:13px;color:var(--ink-soft);font-size:16px;max-width:62ch}
+.section-alt{background:linear-gradient(180deg,rgba(234,245,238,.75),rgba(248,245,239,0))}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- services ---------- */
+.services-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:600px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.services-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.service{position:relative;padding:22px 20px 20px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s,background .3s}
+.service:hover{transform:translateY(-4px);background:#fff;border-color:rgba(29,106,94,.3);box-shadow:0 30px 54px -36px rgba(10,45,40,.6)}
+.service .num{position:absolute;top:16px;inset-inline-end:18px;font-family:var(--head);font-size:12.5px;letter-spacing:.06em;color:rgba(14,42,40,.34)}
+.service .icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px;color:var(--teal-deep);background:linear-gradient(150deg,#f2faf5,var(--mint-soft));border:1px solid rgba(29,106,94,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 16px -14px rgba(18,75,67,.9)}
+.service h3{font-size:18.5px;margin-bottom:7px}
+.service p{font-size:14.3px;line-height:1.8;color:var(--ink-soft)}
+.service .tag{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:600;color:var(--teal);letter-spacing:.02em}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:960px){.about-grid{grid-template-columns:.94fr 1.06fr;gap:52px}}
+.about-art{border-radius:26px;overflow:hidden;border:1px solid rgba(18,75,67,.14);background:linear-gradient(150deg,#f2f8f3,#e1eee7);box-shadow:var(--shadow)}
+.about-copy p{color:var(--ink-soft);margin-top:12px}
+.about-list{display:grid;gap:15px;margin-top:24px}
+.about-list li{display:flex;gap:11px;align-items:flex-start}
+.about-list .tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--teal-deep);display:grid;place-items:center;margin-top:4px}
+.about-list b{font-family:var(--head);font-size:15px;display:block}
+.about-list span{font-size:14px;color:var(--muted);line-height:1.75}
+.art-note{margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ---------- team ---------- */
+.docs-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.docs-grid{grid-template-columns:repeat(3,1fr)}}
+.doc{padding:22px 18px;border-radius:22px;background:#fff;border:1px solid var(--line);text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s}
+.doc:hover{transform:translateY(-4px);border-color:rgba(29,106,94,.28);box-shadow:0 28px 50px -36px rgba(10,45,40,.55)}
+.doc .avatar{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;overflow:hidden;background:var(--mint-soft);border:1px solid rgba(29,106,94,.16)}
+.doc h3{font-size:16.5px}
+.doc .role{font-family:var(--head);font-size:12.5px;font-weight:600;color:var(--teal);margin-top:5px}
+.doc p{font-size:13.5px;line-height:1.8;color:var(--muted);margin-top:10px}
+.doc .ph{margin-top:12px;font-size:11px;letter-spacing:.04em;color:rgba(14,42,40,.35);border-top:1px dashed var(--line);padding-top:10px}
+
+/* ---------- booking ---------- */
+.book-grid{display:grid;gap:26px}
+@media(min-width:980px){.book-grid{grid-template-columns:.9fr 1.1fr;gap:46px;align-items:start}}
+.steps{counter-reset:s;display:grid;gap:6px}
+.steps li{counter-increment:s;position:relative;padding:16px 60px 16px 4px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:0;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-size:15px;font-weight:600;color:var(--teal-deep);background:var(--mint);border:1px solid rgba(29,106,94,.18)}
+.steps{padding-inline-start:0}
+.steps li{padding-inline-start:54px;padding-inline-end:0}
+.steps h3{font-size:16.5px;margin-bottom:4px}
+.steps p{font-size:14px;color:var(--muted);line-height:1.75}
+.book-card{position:relative;padding:22px 20px;border-radius:24px;background:#fff;border:1px solid rgba(18,75,67,.16);box-shadow:var(--shadow)}
+@media(min-width:640px){.book-card{padding:30px 28px}}
+.book-card h3{font-size:20px}
+.book-card .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+.book-form{display:grid;gap:13px;margin-top:20px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(14,42,40,.18);background:#fcfaf6;font-family:var(--body);font-size:15px;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(29,106,94,.12)}
+.field textarea{resize:vertical;min-height:84px}
+.field-row{display:grid;gap:13px}
+@media(min-width:560px){.field-row{grid-template-columns:1fr 1fr}}
+.form-note{font-size:11.8px;line-height:1.7;color:var(--muted);margin-top:2px}
+.form-ok{margin-top:2px;padding:11px 14px;border-radius:12px;background:var(--mint-soft);border:1px solid rgba(29,106,94,.2);color:var(--teal-deep);font-size:13.5px;font-weight:500}
+
+/* ---------- reviews ---------- */
+.rev-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+.rev{position:relative;padding:24px 20px 20px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.rev:hover{transform:translateY(-3px);box-shadow:0 26px 46px -36px rgba(10,45,40,.5)}
+.rev .q{position:absolute;top:6px;inset-inline-start:18px;font-family:Georgia,serif;font-size:46px;line-height:1;color:rgba(29,106,94,.13)}
+.stars{display:flex;gap:3px;color:var(--gold);margin-bottom:12px}
+.stars svg{width:14px;height:14px}
+.rev p{font-size:14.5px;line-height:1.85;color:var(--ink-soft)}
+.rev .who{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.rev .who i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(215,236,226,.6)}
+.rev-note{font-size:11.8px;color:var(--muted);margin-top:14px}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;font-family:var(--head);font-size:15.5px;font-weight:500;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--teal)}
+.faq summary .pm{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid rgba(14,42,40,.16);display:grid;place-items:center;position:relative;transition:background .25s,border-color .25s,transform .25s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;background:currentColor;border-radius:2px}
+.faq summary .pm::before{width:10px;height:1.6px}
+.faq summary .pm::after{width:1.6px;height:10px;transition:opacity .25s}
+.faq details[open] summary .pm{background:var(--mint);border-color:rgba(29,106,94,.3);color:var(--teal-deep);transform:rotate(180deg)}
+.faq details[open] summary .pm::after{opacity:0}
+.faq .ans{padding:0 0 18px;color:var(--ink-soft);font-size:14.6px;line-height:1.9;max-width:70ch}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;gap:22px}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}}
+.info-card{display:grid;gap:14px;margin-top:22px}
+.info-row{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid var(--line)}
+.info-row .ico{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--mint-soft);color:var(--teal-deep);border:1px solid rgba(29,106,94,.14)}
+.info-row b{display:block;font-family:var(--head);font-size:13.5px;font-weight:600}
+.info-row span{font-size:13.5px;color:var(--muted);line-height:1.7}
+.map{border-radius:24px;overflow:hidden;border:1px solid rgba(18,75,67,.15);box-shadow:var(--shadow);background:#e9f2ec}
+
+/* ---------- footer ---------- */
+.site-footer{position:relative;margin-top:40px;background:linear-gradient(180deg,#10322d,#08201d);color:#cfe3da;padding-block:46px 26px;overflow:hidden}
+.site-footer::before{content:"";position:absolute;inset-inline-end:-10%;top:-40%;width:min(60vw,520px);aspect-ratio:1;background:radial-gradient(circle,rgba(194,161,94,.16),transparent 65%)}
+.foot-grid{position:relative;display:grid;gap:26px}
+@media(min-width:820px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr;gap:34px}}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-brand .brand-mark{background:linear-gradient(150deg,#2a8a7a,#12554c)}
+.foot-brand b{font-family:var(--head);font-size:16px;color:#fff;display:block;line-height:1.3}
+.foot-brand small{font-size:10px;letter-spacing:.2em;color:#7fa79b;direction:ltr;text-align:right;display:block}
+.site-footer p{font-size:13.5px;line-height:1.85;color:#a9c6bb;max-width:44ch}
+.foot-links h4{font-size:13px;letter-spacing:.06em;color:#8fb3a7;font-weight:600;margin-bottom:10px}
+.foot-links a{display:block;padding:4px 0;font-size:13.8px;color:#d6e8e0;transition:color .2s}
+.foot-links a:hover{color:#fff}
+.credit{margin-top:30px;padding-top:18px;border-top:1px solid rgba(207,227,218,.16);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:13px;color:#9dbcb0}
+.credit a{color:#fff;font-weight:600;border-bottom:1px solid rgba(194,161,94,.55);padding-bottom:1px}
+.credit a:hover{color:var(--gold)}
+.credit .note{font-size:11.5px;color:#7fa79b;max-width:62ch}
+
+/* ---------- mobile cta ---------- */
+.mobile-cta{position:fixed;inset-inline:12px;bottom:12px;z-index:70;display:flex;gap:9px;padding:9px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 22px 44px -24px rgba(10,45,40,.85);transform:translateY(150%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mobile-cta.show{transform:none}
+.mobile-cta .btn{flex:1;padding:12px 14px;font-size:14px}
+.mobile-cta .btn-ghost{flex:0 0 auto;padding-inline:16px}
+@media(max-width:999px){.site-footer{padding-bottom:104px}}
+@media(min-width:1000px){.mobile-cta{display:none}}
+@media(prefers-reduced-motion:reduce){.mobile-cta{transition:none}}
+
+/* ---------- micro motion ---------- */
+@media(hover:hover){
+  .service:hover .icon{transform:translateY(-2px) rotate(-5deg)}
+  .service .icon{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .doc:hover .avatar{transform:scale(1.04)}
+  .doc .avatar{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .rev:hover .stars{transform:translateX(-3px)}
+  .rev .stars{transition:transform .3s}
+}
+.services-grid .service:nth-child(2),.docs-grid .doc:nth-child(2),.rev-grid .rev:nth-child(2){transition-delay:.07s}
+.services-grid .service:nth-child(3),.docs-grid .doc:nth-child(3),.rev-grid .rev:nth-child(3){transition-delay:.14s}
+.services-grid .service:nth-child(4){transition-delay:.05s}
+.services-grid .service:nth-child(5){transition-delay:.12s}
+.services-grid .service:nth-child(6){transition-delay:.19s}
+
+/* ---------- anchor offset ---------- */
+[id]{scroll-margin-top:86px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a class="brand" href="#top" aria-label="عيادة أسنان — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.2c-1.4-1.5-3.6-2-5.3-.9C4.9 5.4 4.4 8 5 10.2c.4 1.5.2 3 .7 4.4.5 1.5 1.6 2.1 2.2.8.6-1.3.4-3.2 1.2-3.2s.6 1.9 1.2 3.2c.6 1.3 1.7.7 2.2-.8.5-1.4.3-2.9.7-4.4.6-2.2.1-4.8-1.7-5.9-1.7-1.1-3.9-.6-5.3.9Z"/></svg>
+      </span>
+      <span class="brand-text"><b>عيادة أسنان</b><small>DENTAL CLINIC</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">الخدمات</a>
+      <a href="#about">عن العيادة</a>
+      <a href="#team">الفريق</a>
+      <a href="#reviews">آراء</a>
+      <a href="#faq">أسئلة شائعة</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <div class="nav-actions">
+      <span class="pill"><i aria-hidden="true"></i> قالب تجريبي</span>
+      <a class="btn btn-primary btn-sm" href="#booking">احجز موعد <span class="arw" aria-hidden="true">←</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <ul>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#about">عن العيادة</a></li>
+        <li><a href="#team">الفريق</a></li>
+        <li><a href="#booking">الحجز</a></li>
+        <li><a href="#reviews">آراء</a></li>
+        <li><a href="#faq">أسئلة شائعة</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#booking" style="display:flex">احجز موعد <span class="arw" aria-hidden="true">←</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">قالب موقع لعيادة أسنان</p>
+        <h1>ابتسامة <em>مرتاحة</em> تبدأ من أول زيارة</h1>
+        <p class="hero-lead">خدمات أسنان متكاملة، فريق في تخصصات مختلفة، وخطوات حجز واضحة من غير حيرة. كل اللي محتاج تعرفه قبل زيارتك في مكان واحد.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">احجز موعد <span class="arw" aria-hidden="true">←</span></a>
+          <a class="btn btn-ghost" href="#services">شوف الخدمات</a>
+        </div>
+        <ul class="hero-trust">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> تعقيم على أعلى مستوى</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> مواعيد طول الأسبوع</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> خطة علاج واضحة</li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="stage">
+          <svg viewBox="0 0 600 624" role="img" aria-labelledby="heroArtTitle">
+            <title id="heroArtTitle">رسم توضيحي لضرس داخل دوائر زخرفية</title>
+            <defs>
+              <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="1.6" cy="1.6" r="1.5" fill="#124b43" opacity=".18"/>
+              </pattern>
+              <linearGradient id="toothFill" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#eef8f2"/>
+              </linearGradient>
+              <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c2a15e"/>
+                <stop offset="1" stop-color="#e8d3a3"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="600" height="624" fill="url(#dots)" opacity=".55"/>
+            <circle cx="300" cy="292" r="214" fill="url(#glow)"/>
+
+            <g fill="none" stroke="#124b43" opacity=".26">
+              <circle cx="300" cy="292" r="196" stroke-width="1"/>
+              <circle cx="300" cy="292" r="232" stroke-width="1" stroke-dasharray="2 10"/>
+              <circle cx="300" cy="292" r="158" stroke-width="1" stroke-dasharray="1 8" opacity=".7"/>
+            </g>
+            <circle cx="300" cy="292" r="262" fill="none" stroke="url(#arcGold)" stroke-width="2" stroke-dasharray="150 900" stroke-linecap="round" transform="rotate(-38 300 292)"/>
+
+            <g opacity=".5" stroke="#124b43" stroke-width="1.4" stroke-linecap="round">
+              <path d="M84 96v22M73 107h22"/>
+              <path d="M516 470v16M508 478h16"/>
+            </g>
+            <g fill="#124b43" opacity=".28">
+              <circle cx="118" cy="418" r="3"/>
+              <circle cx="486" cy="150" r="2.5"/>
+              <circle cx="470" cy="248" r="2"/>
+              <circle cx="132" cy="250" r="2"/>
+            </g>
+
+            <g transform="translate(300 292)">
+              <ellipse cx="0" cy="132" rx="118" ry="16" fill="#124b43" opacity=".1"/>
+              <g transform="scale(1.42)">
+                <path d="M-90-58C-90-96-50-112 0-112C50-112 90-96 90-58C90-34 78-16 70 6C62 30 60 60 52 82C44 104 26 106 22 82C18 56 16 30 0 30C-16 30-18 56-22 82C-26 106-44 104-52 82C-60 60-62 30-70 6C-78-16-90-34-90-58Z"
+                      fill="url(#toothFill)" stroke="#0f4a42" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M-66-78c8-12 21-18 33-17" fill="none" stroke="#a7d3c5" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+              </g>
+              <g fill="#c2a15e">
+                <path d="M-150-66l7 16 17 5-17 5-7 16-5-16-16-5 16-5z" opacity=".9"/>
+                <path d="M146 44l5 12 13 4-13 4-5 12-4-12-12-4 12-4z" opacity=".75"/>
+              </g>
+              <g fill="none" stroke="#124b43" stroke-width="1.6" opacity=".45" stroke-linecap="round">
+                <path d="M-196 24c-14 10-22 24-24 40"/>
+                <path d="M196-14c14-10 22-24 24-40"/>
+              </g>
+            </g>
+          </svg>
+          <span class="stage-note">رسم توضيحي · مفيش صور حقيقية</span>
+        </div>
+        <span class="chip chip-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg> تشخيص واضح</span>
+        <span class="chip chip-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></svg> تبييض لطيف</span>
+        <span class="chip chip-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg> قريب منك</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <ul>
+        <li>تقويم الأسنان</li><li>زراعة</li><li>تبييض</li><li>حشو وعلاج عصب</li><li>أسنان أطفال</li><li>تنظيف وجير</li><li>كشف وتشخيص</li><li>تركيبات</li>
+      </ul>
+      <ul>
+        <li>تقويم الأسنان</li><li>زراعة</li><li>تبييض</li><li>حشو وعلاج عصب</li><li>أسنان أطفال</li><li>تنظيف وجير</li><li>كشف وتشخيص</li><li>تركيبات</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">الخدمات</p>
+      <h2>كل علاج يبدأ بتشخيص واضح وخطة تعرفها قبل ما تبدأ</h2>
+      <p>ستة أقسام تغطي أغلب اللي المريض بيدور عليه، وكل قسم ليه خطوات محددة من أول الكشف لحد المتابعة.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">٠١</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="6.6" width="17.2" height="10.8" rx="5.4"/><path d="M9 6.9v10.2M15 6.9v10.2"/></svg></div>
+        <h3>تقويم الأسنان</h3>
+        <p>تقويم معدني أو شفاف، بخطة واضحة ومراجعات منتظمة تتابع تقدم الحالة خطوة بخطوة.</p>
+        <span class="tag">يبدأ بفحص وأشعة</span>
+      </article>
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">٠٢</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v2.6H9z"/><path d="M9.6 6.6h4.8L13 11h-2z"/><path d="M12 11v9"/><path d="M10.2 14.2h3.6M10.2 17.2h3.6"/></svg></div>
+        <h3>زراعة الأسنان</h3>
+        <p>تعويض السن المفقود بغرسة ثابتة، بعد تقييم عظام الفك والتأكد إن الحالة مناسبة.</p>
+        <span class="tag">تقييم قبل أي قرار</span>
+      </article>
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">٠٣</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.6l1.7 4.7 4.7 1.7-4.7 1.7L10 16.4 8.3 11.7 3.6 10l4.7-1.7z"/><path d="M17.4 14.6l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
+        <h3>تبييض وتجميل</h3>
+        <p>تبييض في العيادة أو قوالب منزلية، مع تجميل بسيط للابتسامة لو محتاجة تشطيب.</p>
+        <span class="tag">نتيجة تدريجية وواقعية</span>
+      </article>
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">٠٤</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8c-4.1 0-6.1 2.5-6.1 5 0 1.8.8 2.6 1 4 .2 1.3 0 2.9 1 3.9.7.7 1.4.1 1.6-.8.2-1 .2-2 .7-2s.5 1 .7 2c.2.9.9 1.5 1.6.8 1-1 .8-2.6 1-3.9.2-1.4 1-2.2 1-4 0-2.5-2-5-6.2-5Z"/></svg></div>
+        <h3>حشو وعلاج جذور</h3>
+        <p>حشو تجميلي بلون السن، وعلاج عصب بخطوات مريحة للحالات اللي محتاجة إنقاذ الضرس.</p>
+        <span class="tag">تخدير مريح</span>
+      </article>
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">٠٥</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.6 14c1.9 1.7 4.9 1.7 6.8 0"/><circle cx="9.4" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10" r=".9" fill="currentColor" stroke="none"/></svg></div>
+        <h3>أسنان الأطفال</h3>
+        <p>زيارة هادية من غير خوف، مع تعليم الطفل طريقة العناية وتلميع وحماية للضروس اللبنية.</p>
+        <span class="tag">تعامل مخصص للأطفال</span>
+      </article>
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">٠٦</span>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8s5.2 5.9 5.2 9.4a5.2 5.2 0 11-10.4 0C6.8 9.7 12 3.8 12 3.8z"/><path d="M9.6 13.6c0 1.4 1 2.4 2.4 2.6"/></svg></div>
+        <h3>تنظيف وجير</h3>
+        <p>إزالة الجير والتكلسات، وتلميع، وتعليم طريقة تفريش صح، كل ٦ شهور غالباً.</p>
+        <span class="tag">وقاية قبل العلاج</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-art">
+          <svg viewBox="0 0 560 460" role="img" aria-labelledby="aboutArtTitle">
+            <title id="aboutArtTitle">رسم توضيحي لمكان هادي فيه كرسي أسنان ونبات وإضاءة طبيعية</title>
+            <rect width="560" height="460" fill="#eef7f1"/>
+            <path d="M120 400V214a160 160 0 0 1 320 0v186Z" fill="#dcece2"/>
+            <path d="M120 400V214a160 160 0 0 1 320 0v186" fill="none" stroke="#124b43" stroke-width="2" opacity=".35"/>
+            <circle cx="280" cy="232" r="41" fill="#f0dcae" opacity=".72"/>
+            <path d="M120 400V214a160 160 0 0 1 320 0v186" fill="none" stroke="#124b43" stroke-width="1" stroke-dasharray="3 9" opacity=".35"/>
+            <g stroke="#124b43" stroke-width="1.4" opacity=".22" fill="none">
+              <path d="M40 150h60M40 182h42M470 150h50M488 182h32"/>
+              <path d="M40 400h480"/>
+            </g>
+            <g>
+              <rect x="252" y="352" width="96" height="13" rx="6.5" fill="#c7ded2" stroke="#124b43" stroke-width="1.6" opacity=".9"/>
+              <rect x="294" y="312" width="10" height="44" rx="5" fill="#c7ded2" stroke="#124b43" stroke-width="1.6"/>
+              <rect x="222" y="286" width="146" height="28" rx="14" fill="#f7fbf8" stroke="#124b43" stroke-width="2"/>
+              <rect x="334" y="214" width="34" height="84" rx="17" fill="#f7fbf8" stroke="#124b43" stroke-width="2" transform="rotate(9 351 256)"/>
+              <rect x="342" y="194" width="38" height="24" rx="12" fill="#dcece2" stroke="#124b43" stroke-width="1.8" transform="rotate(9 361 206)"/>
+              <path d="M222 292c-14 0-22 7-24 16" fill="none" stroke="#124b43" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+              <path d="M366 296h26a11 11 0 010 22h-26" fill="none" stroke="#124b43" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+              <path d="M364 300h44" stroke="#124b43" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+            </g>
+            <g>
+              <path d="M78 400v-46h44v46" fill="#dcece2" stroke="#124b43" stroke-width="2"/>
+              <path d="M100 354c0-24-12-36-26-42 6 18 12 30 26 42Z" fill="#9fc9b8" stroke="#124b43" stroke-width="1.6"/>
+              <path d="M100 354c0-26 12-40 28-46-6 20-14 34-28 46Z" fill="#b9d9ca" stroke="#124b43" stroke-width="1.6"/>
+              <path d="M100 354v-34" stroke="#124b43" stroke-width="1.6"/>
+            </g>
+            <g opacity=".5"><rect x="452" y="206" width="46" height="60" rx="4" fill="#f7fbf8" stroke="#124b43" stroke-width="1.6"/><path d="M459 252l11-15 9 11 7-6 8 10" fill="none" stroke="#124b43" stroke-width="1.4" stroke-linejoin="round"/></g>
+            <g fill="#c2a15e" opacity=".85">
+              <path d="M492 268l4 9 9 3-9 3-4 9-3-9-9-3 9-3z"/>
+              <circle cx="140" cy="270" r="4"/>
+            </g>
+            <rect x="40" y="400" width="480" height="1.6" fill="#124b43" opacity=".25"/>
+          </svg>
+        </div>
+        <p class="art-note">رسم توضيحي للتصميم، مكان صور العيادة الحقيقية</p>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow">عن العيادة</p>
+        <h2>مكان هادي، تفاصيل محسوبة، ووقت كافي لكل حالة</h2>
+        <p>الزيارة عند دكتور الأسنان مش لازم تكون تجربة متعبة. من أول ما تدخل، بتعرف خطوتك الجاية: فحص، أشعة لو محتاجة، وبعدها خطة مكتوبة بالعلاج والوقت والتكلفة قبل ما تبدأ أي حاجة.</p>
+        <p>المواعيد بتتظبط بحيث كل حالة تاخد وقتها، ومفيش استعجال على حساب التفاصيل.</p>
+        <ul class="about-list">
+          <li>
+            <span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span>
+            <div><b>خطة علاج مكتوبة</b><span>تعرف عدد الجلسات والخطوات والتكلفة قبل البدء، من غير مفاجآت في النص.</span></div>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span>
+            <div><b>تعقيم وأدوات لكل مريض</b><span>أدوات معقمة ومغلّفة، وفصل كامل بين حالات المرضى.</span></div>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span>
+            <div><b>متابعة بعد الجلسة</b><span>تعليمات واضحة بعد كل جلسة، ورقم للتواصل لو حصل أي طارئ.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">الفريق</p>
+      <h2>تخصصات مختلفة تحت سقف واحد</h2>
+      <p>كل حالة بتتحول للتخصص المناسب ليها، وده بيوفر على المريض لف ودوران بين عيادات.</p>
+    </div>
+    <div class="docs-grid">
+      <article class="doc reveal">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eaf5ee"/><circle cx="50" cy="39" r="16.5" fill="#cfe4d9"/><path d="M17 100c0-18.5 14.8-31 33-31s33 12.5 33 31Z" fill="#cfe4d9"/><path d="M50 69l7 12-7 9-7-9z" fill="#1d6a5e" opacity=".75"/><circle cx="50" cy="39" r="16.5" fill="none" stroke="#124b43" stroke-width="1.6" opacity=".35"/></svg>
+        </div>
+        <h3>استشاري تقويم الأسنان</h3>
+        <p class="role">تقويم · حالات معقدة</p>
+        <p>خطط تقويم للمراهقين والبالغين، ومتابعة دورية لتقدّم الحالة.</p>
+        <p class="ph">مكان الاسم</p>
+      </article>
+      <article class="doc reveal">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eef4e6"/><circle cx="50" cy="39" r="16.5" fill="#dfe7c9"/><path d="M17 100c0-18.5 14.8-31 33-31s33 12.5 33 31Z" fill="#dfe7c9"/><path d="M50 69l7 12-7 9-7-9z" fill="#9a8442" opacity=".8"/><circle cx="50" cy="39" r="16.5" fill="none" stroke="#5f5527" stroke-width="1.6" opacity=".3"/></svg>
+        </div>
+        <h3>أخصائي زراعة وتجميل</h3>
+        <p class="role">زراعة · تركيبات</p>
+        <p>تقييم العظام والغرسات، وتجميل الابتسامة بخطوات محسوبة.</p>
+        <p class="ph">مكان الاسم</p>
+      </article>
+      <article class="doc reveal">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#eaf2f5"/><circle cx="50" cy="39" r="16.5" fill="#d2e2e8"/><path d="M17 100c0-18.5 14.8-31 33-31s33 12.5 33 31Z" fill="#d2e2e8"/><path d="M50 69l7 12-7 9-7-9z" fill="#3d6f80" opacity=".75"/><circle cx="50" cy="39" r="16.5" fill="none" stroke="#2a5566" stroke-width="1.6" opacity=".3"/></svg>
+        </div>
+        <h3>طبيبة أسنان أطفال</h3>
+        <p class="role">أطفال · وقاية</p>
+        <p>زيارات هادية للأطفال، وحماية للضروس، وتعليم العناية من صغر.</p>
+        <p class="ph">مكان الاسم</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="booking">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">الحجز</p>
+      <h2>احجز موعدك في ٤ خطوات</h2>
+      <p>من غير مكالمات طويلة: ابعت طلب الحجز، والعيادة تتواصل معاك لتأكيد الميعاد المناسب.</p>
+    </div>
+    <div class="book-grid">
+      <div class="reveal">
+        <ol class="steps">
+          <li>
+            <h3>اختار الخدمة</h3>
+            <p>كشف عام، تقويم، زراعة، تبييض، حشو، أسنان أطفال، أو تنظيف.</p>
+          </li>
+          <li>
+            <h3>ابعت طلب الحجز</h3>
+            <p>الاسم، رقم الموبايل، واليوم اللي يناسبك. مفيش داعي تكتب تفاصيل طبية في الفورم.</p>
+          </li>
+          <li>
+            <h3>نتأكد معاك</h3>
+            <p>العيادة بتراجع المواعيد المتاحة وبتبعتلك تأكيد بالميعاد النهائي.</p>
+          </li>
+          <li>
+            <h3>تعالى في معادك</h3>
+            <p>وصل قبل الميعاد ١٠ دقايق، ولو أول زيارة خد معاك أي تقارير أو أشعة قديمة.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="book-card reveal">
+        <h3>طلب حجز موعد</h3>
+        <p class="hint">الفورم ده نموذج للتصميم — في النسخة النهائية بيتبعت على واتساب العيادة أو إيميلها.</p>
+        <form class="book-form" id="bookForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">الاسم</label>
+              <input id="f-name" name="name" type="text" placeholder="اكتب اسمك" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">رقم الموبايل</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-service">الخدمة</label>
+              <select id="f-service" name="service">
+                <option>كشف وتشخيص</option>
+                <option>تقويم الأسنان</option>
+                <option>زراعة الأسنان</option>
+                <option>تبييض وتجميل</option>
+                <option>حشو وعلاج جذور</option>
+                <option>أسنان أطفال</option>
+                <option>تنظيف وجير</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-day">اليوم المناسب</label>
+              <input id="f-day" name="day" type="text" placeholder="مثال: السبت بعد العصر">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-notes">ملاحظات (اختياري)</label>
+            <textarea id="f-notes" name="notes" placeholder="أي حاجة تحب تقولها قبل الزيارة"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">ابعت طلب الحجز <span class="arw" aria-hidden="true">←</span></button>
+          <p class="form-note">ده فورم تجريبي للعرض، مش متوصل بأي نظام حجز أو رقم حقيقي. في النسخة النهائية بيتبعت للعيادة على واتساب أو إيميل.</p>
+          <p class="form-ok" id="formOk" hidden>تمام — ده عرض تجريبي، مفيش حجز حقيقي اتبعت ولا بيانات اتسجلت.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">آراء</p>
+      <h2>ناس زارت وطلعت مرتاحة</h2>
+      <p>النصوص دي أمثلة للتصميم، وبتتغيّر بآراء المرضى الحقيقية بعد الزيارة.</p>
+    </div>
+    <div class="rev-grid">
+      <article class="rev reveal">
+        <span class="q" aria-hidden="true">”</span>
+        <div class="stars" aria-label="خمس نجوم">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+        </div>
+        <p>أول مرة أدخل عيادة وأفهم كل خطوة قبل ما تتعمل. الشرح كان هادي، والمواعيد ماشية في وقتها.</p>
+        <p class="who"><i aria-hidden="true"></i> رأي تجريبي</p>
+      </article>
+      <article class="rev reveal">
+        <span class="q" aria-hidden="true">”</span>
+        <div class="stars" aria-label="خمس نجوم">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+        </div>
+        <p>جبت بنتي وكانت خايفة، التعامل كان لطيف وخلصت الزيارة وهي بتضحك. حاجة صغيرة بس فرقت كتير.</p>
+        <p class="who"><i aria-hidden="true"></i> رأي تجريبي</p>
+      </article>
+      <article class="rev reveal">
+        <span class="q" aria-hidden="true">”</span>
+        <div class="stars" aria-label="خمس نجوم">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+        </div>
+        <p>الحجز نفسه كان أسهل حاجة. بعت الطلب بالليل، وردوا عليّا الصبح بميعادين اختار منهم.</p>
+        <p class="who"><i aria-hidden="true"></i> رأي تجريبي</p>
+      </article>
+    </div>
+    <p class="rev-note">الآراء هنا نصوص تجريبية للتصميم، مفيش أسماء أو أرقام حقيقية.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">أسئلة شائعة</p>
+      <h2>أسئلة بتتكرر قبل أول زيارة</h2>
+      <p>لو سؤالك مش هنا، ابعته في الفورم أو اسأل في العيادة قبل ما تحجز.</p>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>لازم أحجز قبل ما أجي؟ <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">أفضل، عشان تاخد وقت كافي ومتستناش. لو عندك ألم مفاجئ، كلّم العيادة وهمّا بيظبطوا معاك أسرع ميعاد متاح.</div>
+      </details>
+      <details>
+        <summary>إيه الفرق بين التنظيف والتبييض؟ <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">التنظيف بيشيل الجير والتكلسات ويرجّع اللون الطبيعي للسن. التبييض بيغيّر درجة اللون نفسها. التنظيف غالباً الخطوة الأولى قبل أي تبييض.</div>
+      </details>
+      <details>
+        <summary>التقويم الشفاف مناسب لمين؟ <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">مناسب لحالات كتير من التراكب البسيط والمتوسط، لكن مش كل الحالات. القرار بيتحدد بعد فحص وأشعة، والدكتور بيشرح البدائل.</div>
+      </details>
+      <details>
+        <summary>زراعة الأسنان بتاخد وقت قد إيه؟ <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">الجلسة نفسها قصيرة، لكن المدة الكاملة بتعتمد على حالة العظم والالتئام. الخطة الزمنية بتتحدد بعد التقييم، وبتكتبلك قبل ما تبدأ.</div>
+      </details>
+      <details>
+        <summary>بتستقبلوا أطفال من سن كام؟ <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">من أول ما تظهر الأسنان اللبنية. الزيارة الأولى بتكون تعرّف وتعليم، وبعدها مواعيد وقاية كل ٦ شهور.</div>
+      </details>
+      <details>
+        <summary>هل العلاج بيوجع؟ <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">معظم الجلسات بتتعمل بتخدير موضعي وبتكون مريحة. لو عندك قلق من الأسنان، قول قبل الميعاد عشان يتم التعامل معاك على مهلك.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">تواصل</p>
+        <h2>تعالى زورنا</h2>
+        <p style="margin-top:12px;color:var(--ink-soft)">العنوان ومواعيد العمل هنا محتوى تجريبي، بيتغيّر ببيانات العيادة الحقيقية.</p>
+        <div class="info-card">
+          <div class="info-row">
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0114 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg></span>
+            <div><b>العنوان</b><span>العنوان هنا — اسم الشارع، المدينة</span></div>
+          </div>
+          <div class="info-row">
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <div><b>مواعيد العمل</b><span>السبت – الخميس: ١٠ ص – ١٠ م<br>الجمعة: مغلق</span></div>
+          </div>
+          <div class="info-row">
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16.5 16.5 0 014.5 5.7 2 2 0 016.5 3.5z"/></svg></span>
+            <div><b>التواصل</b><span>رقم الموبايل هنا · واتساب العيادة هنا</span></div>
+          </div>
+        </div>
+        <div class="hero-actions" style="margin-top:20px">
+          <a class="btn btn-primary" href="#booking">احجز موعد <span class="arw" aria-hidden="true">←</span></a>
+          <a class="btn btn-ghost" href="#services">شوف الخدمات</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="map">
+          <svg viewBox="0 0 560 420" role="img" aria-labelledby="mapTitle">
+            <title id="mapTitle">رسم توضيحي لخريطة عامة عليها علامة مكان</title>
+            <rect width="560" height="420" fill="#e9f2ec"/>
+            <g fill="#dcebe2">
+              <rect x="24" y="26" width="120" height="92" rx="8"/>
+              <rect x="176" y="26" width="150" height="60" rx="8"/>
+              <rect x="358" y="26" width="176" height="92" rx="8"/>
+              <rect x="24" y="150" width="96" height="120" rx="8"/>
+              <rect x="152" y="118" width="130" height="86" rx="8"/>
+              <rect x="316" y="150" width="90" height="120" rx="8"/>
+              <rect x="440" y="150" width="94" height="120" rx="8"/>
+              <rect x="24" y="302" width="140" height="92" rx="8"/>
+              <rect x="196" y="302" width="120" height="92" rx="8"/>
+              <rect x="348" y="302" width="186" height="92" rx="8"/>
+            </g>
+            <g stroke="#f7fbf8" stroke-width="16" stroke-linecap="round">
+              <path d="M0 136h560M0 288h560M166 0v420M336 0v420M430 0v420"/>
+            </g>
+            <g stroke="#c2a15e" stroke-width="2" stroke-dasharray="7 9" opacity=".8">
+              <path d="M60 400h90V288h186V136h120" fill="none"/>
+            </g>
+            <g stroke="#124b43" stroke-width="1.2" opacity=".14">
+              <path d="M0 136h560M0 288h560M166 0v420M336 0v420M430 0v420"/>
+            </g>
+            <circle cx="336" cy="136" r="34" fill="#1d6a5e" opacity=".12"/>
+            <circle cx="336" cy="136" r="20" fill="#1d6a5e" opacity=".18"/>
+            <path d="M336 112c-11 0-20 9-20 20 0 14 20 32 20 32s20-18 20-32c0-11-9-20-20-20z" fill="#124b43"/>
+            <circle cx="336" cy="132" r="7" fill="#f7fbf8"/>
+            <g font-family="Readex Pro, sans-serif" font-size="11" fill="#124b43" opacity=".45">
+              <text x="56" y="122">شارع رئيسي</text>
+              <text x="356" y="276">شارع فرعي</text>
+            </g>
+          </svg>
+        </div>
+        <p class="art-note">الخريطة رسم توضيحي، بتتبدل بخريطة جوجل الحقيقية</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.2c-1.4-1.5-3.6-2-5.3-.9C4.9 5.4 4.4 8 5 10.2c.4 1.5.2 3 .7 4.4.5 1.5 1.6 2.1 2.2.8.6-1.3.4-3.2 1.2-3.2s.6 1.9 1.2 3.2c.6 1.3 1.7.7 2.2-.8.5-1.4.3-2.9.7-4.4.6-2.2.1-4.8-1.7-5.9-1.7-1.1-3.9-.6-5.3.9Z"/></svg>
+          </span>
+          <span><b>عيادة أسنان</b><small>DENTAL CLINIC</small></span>
+        </div>
+        <p>قالب موقع كامل لعيادة أسنان: الخدمات، الفريق، خطوات الحجز، الآراء والأسئلة الشائعة. جاهز يتظبط باسم العيادة وبياناتها الحقيقية.</p>
+      </div>
+      <div class="foot-links">
+        <h4>الموقع</h4>
+        <a href="#services">الخدمات</a>
+        <a href="#about">عن العيادة</a>
+        <a href="#team">الفريق</a>
+        <a href="#booking">الحجز</a>
+      </div>
+      <div class="foot-links">
+        <h4>معلومات</h4>
+        <a href="#reviews">آراء</a>
+        <a href="#faq">أسئلة شائعة</a>
+        <a href="#contact">تواصل</a>
+        <a href="#top">أول الصفحة ↑</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>موقع تجريبي من زياد إبراهيم · <a href="tel:+201031733142" dir="ltr">01031733142</a></span>
+      <span class="note">كل الأسماء والأرقام والآراء والرسومات هنا محتوى تجريبي للتصميم، ومفيش أي بيانات نشاط حقيقي.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn btn-primary" href="#booking">احجز موعد <span class="arw" aria-hidden="true">←</span></a>
+  <a class="btn btn-ghost" href="#contact">تواصل</a>
+</div>
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var cta = document.getElementById('mobileCta');
+  var hero = document.getElementById('top');
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileNav = document.getElementById('mobileNav');
+
+  var bar = document.getElementById('progress');
+
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    header.classList.toggle('is-stuck', y > 8);
+    if(bar){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, y / max) : 0;
+      bar.style.transform = 'scaleX(' + p + ')';
+    }
+    if(cta){
+      var h = hero ? hero.offsetHeight * 0.55 : 400;
+      cta.classList.toggle('show', y > h);
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if(menuBtn && mobileNav){
+    menuBtn.addEventListener('click', function(){
+      var open = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+    mobileNav.addEventListener('click', function(e){
+      if(e.target.closest('a')){
+        mobileNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.setAttribute('aria-label','فتح القائمة');
+      }
+    });
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var form = document.getElementById('bookForm');
+  var ok = document.getElementById('formOk');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      if(ok) ok.hidden = false;
+      form.querySelector('button[type="submit"]').textContent = 'تم الإرسال (تجريبي)';
+    });
+  }
+})();
+</script>
+</body>
+</html>
