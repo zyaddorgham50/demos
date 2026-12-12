@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train Gym — جيم رجالي في ٦ أكتوبر | برامج وتدريب</title>
+<meta name="description" content="Train Gym جيم رجالي في ٦ أكتوبر — برامج تدريب، مدربين، أجهزة كاملة. احجز حصتك على واتساب.">
+<meta name="theme-color" content="#08090A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090A; --panel:#101214; --panel2:#16191C; --line:#23272B;
+  --ink:#F4F6F3; --dim:#8C949C; --lime:#C6F94E; --lime-dk:#9BCB2E;
+  --disp:'Alexandria',sans-serif; --body:'IBM Plex Sans Arabic',sans-serif; --mono:'Space Mono',monospace;
+  --pad:clamp(16px,4.4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;color:var(--dim)}
+.lime{color:var(--lime)}
+/* top */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);height:62px;background:rgba(8,9,10,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{font-family:var(--disp);font-weight:900;font-size:1.32rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:9px;height:9px;background:var(--lime);display:block;transform:rotate(45deg)}
+.logo small{font-family:var(--mono);font-size:.55rem;color:var(--dim);letter-spacing:.2em;font-weight:400}
+.nav{display:none;gap:24px;font-size:.84rem;color:var(--dim)}
+.nav a:hover{color:var(--lime)}
+.top a.join{background:var(--lime);color:#0A0B08;font-weight:700;font-size:.8rem;padding:9px 16px;font-family:var(--disp)}
+@media(min-width:920px){.nav{display:flex}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding-top:62px;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(.2) contrast(1.05) brightness(1.22)}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,10,.86),rgba(8,9,10,.28) 38%,rgba(8,9,10,.92) 82%,var(--bg))}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1200px;margin-inline:auto;padding:0 var(--pad) clamp(92px,14vh,120px);display:grid;gap:20px}
+.tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(16,18,20,.8);padding:6px 12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);width:max-content}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(2.9rem,13.5vw,6.4rem);line-height:.98;letter-spacing:-.035em}
+h1 span{display:block;color:var(--lime)}
+.hero p{max-width:40ch;color:#C9D0D6;font-size:clamp(.95rem,2.4vw,1.1rem)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;font-family:var(--disp);font-weight:700;font-size:.9rem;border:1px solid transparent;transition:.2s}
+.btn-solid{background:var(--lime);color:#0A0B08}
+.btn-solid:hover{background:#D6FF6E}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+/* ticker */
+.tick{background:var(--lime);color:#0A0B08;overflow:hidden;white-space:nowrap;border-block:1px solid #0A0B08}
+.tick div{display:inline-block;animation:mv 26s linear infinite;font-family:var(--disp);font-weight:900;font-size:.9rem;letter-spacing:.04em;padding:9px 0}
+.tick span{margin:0 18px}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* sections */
+.sec{padding:clamp(54px,9vh,100px) 0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.head h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.8rem,6.4vw,3.1rem);letter-spacing:-.03em;line-height:1.1}
+.head .num{font-family:var(--mono);font-size:.66rem;color:var(--lime);letter-spacing:.2em}
+/* programs */
+.prog{display:grid;gap:1px;background:var(--line)}
+.prog article{background:var(--bg);padding:22px var(--pad);display:grid;gap:8px;transition:.25s;border-right:2px solid transparent}
+@media(min-width:820px){.prog article{grid-template-columns:64px 1fr 1.1fr;align-items:center;gap:24px;padding-inline:0}}
+.prog article:hover{background:var(--panel);border-right-color:var(--lime)}
+.prog b.n{font-family:var(--mono);color:var(--lime);font-size:.9rem}
+.prog h3{font-family:var(--disp);font-weight:700;font-size:1.22rem;letter-spacing:-.01em}
+.prog p{font-size:.88rem;color:var(--dim)}
+/* coaches */
+.coaches{display:grid;gap:14px}
+@media(min-width:700px){.coaches{grid-template-columns:repeat(3,1fr)}}
+.coach{border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.coach img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(.2)}
+.coach div{padding:14px 16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coach h3{font-family:var(--disp);font-size:1rem;font-weight:700}
+.coach span{font-family:var(--mono);font-size:.6rem;color:var(--lime);letter-spacing:.16em}
+/* gallery grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:170px}
+ .grid .big{grid-column:span 2;grid-row:span 2}}
+.grid figure{position:relative;overflow:hidden;border:1px solid var(--line);margin:0;min-height:150px}
+.grid img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.grid figure:hover img{transform:scale(1.05)}
+.grid figcaption{position:absolute;inset:auto 0 0 0;padding:8px 10px;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;color:#E7ECE4;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);text-transform:uppercase}
+/* packages */
+.packs{display:grid;gap:12px}
+@media(min-width:760px){.packs{grid-template-columns:repeat(3,1fr)}}
+.pack{border:1px solid var(--line);background:var(--panel);padding:24px 20px;display:grid;gap:14px;align-content:start;position:relative}
+.pack.hot{border-color:var(--lime);background:linear-gradient(180deg,#151A10,#101214)}
+.pack.hot:before{content:"الأكثر طلباً";position:absolute;top:-1px;left:14px;background:var(--lime);color:#0A0B08;font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;padding:3px 8px}
+.pack h3{font-family:var(--disp);font-size:1.1rem;font-weight:700}
+.pack ul{list-style:none;display:grid;gap:9px;font-size:.85rem;color:#C4CBD1}
+.pack li:before{content:"—";color:var(--lime);margin-inline-end:8px}
+.pack .mono{margin-top:4px}
+/* videos */
+.vids{display:grid;gap:10px}
+@media(min-width:760px){.vids{grid-template-columns:repeat(3,1fr)}}
+.vid{position:relative;aspect-ratio:9/15;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:.4s}
+.vid:hover img{opacity:.55}
+.play{position:absolute;inset:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.play span{width:56px;height:56px;background:var(--lime);display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.play svg{width:18px;height:18px;fill:#0A0B08;margin-inline-start:2px}
+.vid b{position:absolute;inset:auto 0 0 0;padding:12px;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:#EAF0E6;background:linear-gradient(0deg,rgba(0,0,0,.86),transparent);text-transform:uppercase}
+/* info */
+.info{display:grid;gap:24px}
+@media(min-width:880px){.info{grid-template-columns:1fr 1fr;gap:40px;align-items:start}}
+.kv{display:grid;gap:0;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.kv dt{color:var(--dim)}
+.kv dd{color:var(--ink);text-align:left;font-weight:400}
+.map{border:1px solid var(--line);line-height:0}
+.map iframe{width:100%;height:300px;border:0;filter:grayscale(1) contrast(1.1) brightness(.8)}
+/* cta */
+.cta{background:var(--lime);color:#0A0B08;padding:clamp(44px,8vw,84px) var(--pad);text-align:center}
+.cta h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.9rem,7vw,3.2rem);letter-spacing:-.03em;line-height:1.05}
+.cta p{max-width:44ch;margin:12px auto 22px;font-size:.95rem;font-weight:400}
+.cta a{background:#0A0B08;color:var(--lime);padding:15px 30px;display:inline-flex;font-family:var(--disp);font-weight:700;gap:10px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 104px;font-size:.78rem;color:var(--dim)}
+@media(min-width:920px){footer{padding-bottom:40px}}
+footer .wrap{display:grid;gap:10px;justify-items:center;text-align:center}
+footer b{color:var(--ink);font-weight:400}
+/* bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:70;display:grid;grid-template-columns:1.2fr 1fr 1fr;background:#0B0D0E;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{padding:12px 4px;display:grid;place-items:center;gap:4px;font-size:.72rem;color:#C6CDD3;border-inline-start:1px solid var(--line)}
+.bar a:first-child{border:0}
+.bar a.wa{background:var(--lime);color:#0A0B08;font-weight:700}
+.bar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+@media(min-width:920px){.bar{display:none}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(4,5,6,.92);padding:20px}
+.modal.on{display:grid}
+.mbox{background:var(--panel);border:1px solid var(--lime);padding:26px;max-width:400px;text-align:center}
+.mbox h4{font-family:var(--disp);font-size:1.15rem;margin-bottom:8px}
+.mbox p{font-size:.86rem;color:var(--dim);margin-bottom:16px}
+.mbox button{background:var(--lime);color:#0A0B08;border:0;padding:10px 22px;font-family:var(--disp);font-weight:700;cursor:pointer}
+.rv{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#top" class="logo"><i></i>TRAIN<small>GYM · 6 OCTOBER</small></a>
+  <nav class="nav"><a href="#programs">البرامج</a><a href="#coaches">المدربين</a><a href="#place">الجيم</a><a href="#videos">فيديوهات</a><a href="#visit">الموقع</a></nav>
+  <a class="join" data-wa="السلام عليكم، عايز أعرف تفاصيل الاشتراك في Train Gym" href="#join">اشترك</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg"><img src="img/tr_rig.webp" alt="Train Gym — جيم رجالي في ٦ أكتوبر" fetchpriority="high"></div>
+  <div class="hero-in">
+    <span class="tag"><i style="width:7px;height:7px;background:var(--lime);display:block;transform:rotate(45deg)"></i>Men Only · 6 October</span>
+    <h1>تدرّب.<span>اتحمّل. اتغيّر.</span></h1>
+    <p>جيم رجالي في ٦ أكتوبر — برامج تدريب مكتوبة، مدربين واقفين معاك، وأجهزة كاملة لكل عضلة. مش مجرد مكان تدخل فيه وتطلع.</p>
+    <div class="acts">
+      <a class="btn btn-solid" data-wa="السلام عليكم، عايز أحجز حصة تجريبية في Train Gym" href="#join">احجز حصة تجريبية</a>
+      <a class="btn btn-ghost" href="#programs">شوف البرامج</a>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px">
+      <span class="mono" style="border:1px solid var(--line);padding:6px 11px;color:var(--ink)">★ 4.9 · 667 تقييم جوجل</span>
+      <span class="mono">930 أحمد حسن سعد — الحى الرابع</span>
+    </div>
+  </div>
+</section>
+
+<div class="tick"><div><span>STRENGTH</span><span>·</span><span>HYPERTROPHY</span><span>·</span><span>FAT LOSS</span><span>·</span><span>POWERLIFTING</span><span>·</span><span>STRENGTH</span><span>·</span><span>HYPERTROPHY</span><span>·</span><span>FAT LOSS</span><span>·</span><span>POWERLIFTING</span><span>·</span></div></div>
+
+<section class="sec" id="programs">
+  <div class="wrap">
+    <div class="head"><div><span class="num">/ 01</span><h2>البرامج</h2></div><p class="mono">4 Programs</p></div>
+    <div class="prog">
+      <article class="rv"><b class="n">01</b><h3>تضخيم وبناء عضل</h3><p>برنامج مقسّم على ٤ أيام، تمرين مكتوب أسبوع بأسبوع، ومتابعة وزن وأرقام كل أسبوعين.</p></article>
+      <article class="rv"><b class="n">02</b><h3>تنشيف وخسارة دهون</h3><p>تدريب مقاومة مع كارديو منظم، وخطة أكل بسيطة تقدر تكمل عليها بره الجيم.</p></article>
+      <article class="rv"><b class="n">03</b><h3>قوة وباورليفتنج</h3><p>سكوات، بنش، ديدليفت — دورات تدريبية على الأوزان الحرة مع تصحيح فورم لحظة بلحظة.</p></article>
+      <article class="rv"><b class="n">04</b><h3>تأسيس للمبتدئين</h3><p>أول شهر: تعليم الحركات الأساسية، أوزان مناسبة، وإيقاع تدريب تقدر تكمل عليه.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="coaches" style="background:var(--panel);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><div><span class="num">/ 02</span><h2>المدربين</h2></div><p class="mono">On The Floor</p></div>
+    <div class="coaches">
+      <article class="coach rv"><img src="img/tr_coach.webp" alt="مدرب قوة"><div><h3>مدرب قوة وأوزان</h3><span>STRENGTH</span></div></article>
+      <article class="coach rv"><img src="img/tr_baghit.webp" alt="مدرب لياقة"><div><h3>مدرب لياقة وكارديو</h3><span>CONDITIONING</span></div></article>
+      <article class="coach rv"><img src="img/tr_ropes.webp" alt="مدرب فانكشنال"><div><h3>مدرب فانكشنال</h3><span>FUNCTIONAL</span></div></article>
+    </div>
+    <p class="mono" style="margin-top:16px">المدرب بيقف معاك في التمرين — تصحيح حركة ومتابعة أرقام، مش بس عدّاد.</p>
+  </div>
+</section>
+
+<section class="sec" id="place">
+  <div class="wrap">
+    <div class="head"><div><span class="num">/ 03</span><h2>الجيم والأجهزة</h2></div><p class="mono">Inside</p></div>
+    <div class="grid">
+      <figure class="big rv"><img src="img/tr_floor.webp" alt="صالة الأوزان الحرة"><figcaption>Free Weights Area</figcaption></figure>
+      <figure class="rv"><img src="img/tr_db.webp" alt="دمبل"><figcaption>Dumbbells</figcaption></figure>
+      <figure class="rv"><img src="img/tr_rig.webp" alt="أجهزة"><figcaption>Racks</figcaption></figure>
+      <figure class="rv"><img src="img/tr_bagrow.webp" alt="أكياس ملاكمة"><figcaption>Boxing</figcaption></figure>
+      <figure class="rv"><img src="img/tr_cardio.webp" alt="كارديو"><figcaption>Cardio</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="packs" style="background:var(--panel);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><div><span class="num">/ 04</span><h2>الباقات</h2></div><p class="mono">Membership</p></div>
+    <div class="packs">
+      <article class="pack rv"><h3>شهري</h3><ul><li>دخول غير محدود طول الشهر</li><li>برنامج تدريب مبدئي</li><li>قياس ومتابعة وزن</li></ul><span class="mono">Monthly</span></article>
+      <article class="pack hot rv"><h3>٣ شهور</h3><ul><li>كل مميزات الشهري</li><li>متابعة أسبوعية مع مدرب</li><li>خطة أكل مناسبة لهدفك</li></ul><span class="mono">3 Months</span></article>
+      <article class="pack rv"><h3>تدريب شخصي</h3><ul><li>حصص فردية مع مدرب</li><li>برنامج مكتوب ليك لوحدك</li><li>متابعة يومية على واتساب</li></ul><span class="mono">Personal Training</span></article>
+    </div>
+    <p class="mono" style="margin-top:18px">الأسعار على واتساب — كل باقة بتتظبط على هدفك وعدد الأيام.</p>
+  </div>
+</section>
+
+<section class="sec" id="videos">
+  <div class="wrap">
+    <div class="head"><div><span class="num">/ 05</span><h2>فيديوهات</h2></div><p class="mono">Updated By The Gym</p></div>
+    <div class="vids">
+      <div class="vid"><img src="img/tr_floor.webp" alt="فيديو جولة في الجيم"><button class="play" data-video="جولة في الجيم"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><b>جولة في الجيم</b></div>
+      <div class="vid"><img src="img/tr_baghit.webp" alt="فيديو تمرين"><button class="play" data-video="تمرين ملاكمة"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><b>تمرين ملاكمة</b></div>
+      <div class="vid"><img src="img/tr_db.webp" alt="فيديو تمارين أوزان"><button class="play" data-video="تمارين الأوزان"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><b>تمارين الأوزان</b></div>
+    </div>
+    <p class="mono" style="margin-top:16px">الفيديوهات بتتحدث من المحل — كل فترة فيديو جديد من الجيم.</p>
+  </div>
+</section>
+
+<section class="sec" id="visit" style="background:var(--panel);border-block:1px solid var(--line)">
+  <div class="wrap info">
+    <div class="rv">
+      <div class="head" style="border:0;padding:0;margin-bottom:16px"><div><span class="num">/ 06</span><h2 style="font-size:clamp(1.6rem,5.6vw,2.3rem)">المواعيد والموقع</h2></div></div>
+      <dl class="kv">
+        <div><dt>السبت — الخميس</dt><dd>٦:٠٠ ص — ١٢:٠٠ م</dd></div>
+        <div><dt>الجمعة</dt><dd>١:٠٠ م — ١٢:٠٠ م</dd></div>
+        <div><dt>العنوان</dt><dd>٩٣٠ شارع أحمد حسن سعد، الحى الرابع، ٦ أكتوبر، الجيزة</dd></div>
+        <div><dt>واتساب</dt><dd>٠١٠٣٠١٠٣٠١٥</dd></div>
+        <div><dt>النوع</dt><dd>جيم رجالي</dd></div>
+      </dl>
+      <div class="acts" style="margin-top:20px"><a class="btn btn-solid" data-wa="السلام عليكم، عايز أعرف مواعيد Train Gym النهاردة" href="#join">اسأل على واتساب</a></div>
+    </div>
+    <div class="map rv"><iframe title="خريطة Train Gym" loading="lazy" src="https://www.google.com/maps?q=Train+Gym+930+Ahmed+Hassan+Saad+6th+of+October+Giza&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <h2>جاهز تبدأ؟</h2>
+  <p>ابعتلنا على واتساب هدفك وعدد أيام اللي تقدر تتمرن فيها، وهنرد عليك بالبرنامج والباقة المناسبة.</p>
+  <a data-wa="السلام عليكم، عايز أبدأ في Train Gym. هدفي: ____ — عدد الأيام: ____" href="#">احجز على واتساب</a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="font-family:var(--disp);font-weight:900;font-size:1.1rem">TRAIN GYM</div>
+    <div><b>٩٣٠ شارع أحمد حسن سعد، الحى الرابع، ٦ أكتوبر، الجيزة</b> · ٠١٠٣٠١٠٣٠١٥</div>
+    <div>الصور توضيحية.</div>
+    <div>موقع تجريبي من زياد إبراهيم · 01031733142</div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="wa" data-wa="السلام عليكم، عايز أعرف تفاصيل الاشتراك في Train Gym" href="#"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.3-.6L3 21l1.7-4.6A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>واتساب</a>
+  <a href="tel:01030103015"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a>
+  <a href="#visit"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>الموقع</a>
+</div>
+
+<div class="modal" id="m"><div class="mbox"><h4 id="mt">فيديو</h4><p>فيديوهات الجيم الحقيقية بتتضاف هنا من المحل — اسألنا على واتساب لو عايز تشوف أكتر.</p><button data-c>تمام</button></div></div>
+
+<script>
+const PHONE='201030103015';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const m=document.getElementById('m');
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{document.getElementById('mt').textContent=b.dataset.video;m.classList.add('on')});
+m.onclick=e=>{if(e.target===m||e.target.hasAttribute('data-c'))m.classList.remove('on')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

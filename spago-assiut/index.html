@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سباجو — كافيه ومطعم في أسيوط</title>
+<meta name="description" content="سباجو كافيه ومطعم على الترعة الإبراهيمية في أسيوط، أمام كلية البنات جامعة الأزهر. قهوة، فطار، برجر، باستا وحلويات. احجز ترابيزتك على واتساب.">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="سباجو — كافيه ومطعم في أسيوط">
+<meta property="og:description" content="قهوة على مزاجك وأكل بيشبع، على الترعة الإبراهيمية في أسيوط. الحجز على واتساب.">
+<meta property="og:image" content="./og.jpg">
+<meta name="theme-color" content="#140F0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#140F0C;--ink2:#1E1611;--card:#FBF4E8;--cream:#F3E9DA;--gold:#D8A13F;--gold2:#F2CB82;--sage:#9EAF8E;--txt:#F4EADB;--mut:#B5A594;--rad:20px}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:'Tajawal',system-ui,sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.brand,.mnum{font-family:'Lemonada',serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:10px;font-weight:500}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:inline-block}
+/* header */
+header{position:fixed;top:0;right:0;left:0;z-index:60;background:rgba(20,15,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,161,63,.16)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:baseline;gap:9px;font-size:23px;font-weight:700;color:#fff}
+.brand b{color:var(--gold)}
+.brand small{font-family:'Tajawal';font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.06em}
+.navlinks{display:none;gap:26px;font-size:14px;color:var(--mut)}
+.navlinks a:hover{color:var(--gold2)}
+.navcta{background:var(--gold);color:#20160B;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px}
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;padding:96px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url('./spg-hero.webp') center 30%/cover no-repeat;transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.72) 0%,rgba(20,15,12,.28) 32%,rgba(20,15,12,.86) 78%,#140F0C 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(30px,7.6vw,68px);line-height:1.18;font-weight:700;margin:16px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:520px;color:#E4D6C2;font-size:15px;font-weight:300}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:14px}
+.btn-wa{background:#25D366;color:#08240F}
+.btn-g{border:1px solid rgba(244,234,219,.4);color:var(--txt)}
+/* facts */
+.facts{background:var(--card);color:#241A15}
+.facts .wrap{display:grid;grid-template-columns:1fr;gap:0;padding:0}
+.fact{padding:18px 20px;border-bottom:1px solid rgba(36,26,21,.12)}
+.fact:last-child{border-bottom:0}
+.fact b{display:block;font-size:11px;letter-spacing:.16em;color:#8B7A63;font-weight:500;margin-bottom:3px}
+.fact span{font-size:14.5px;font-weight:500}
+.fact .stars{color:#B8860B;letter-spacing:2px}
+/* marquee */
+.mq{background:var(--ink2);border-top:1px solid rgba(216,161,63,.14);border-bottom:1px solid rgba(216,161,63,.14);overflow:hidden;padding:11px 0}
+.mq div{display:flex;white-space:nowrap;animation:mq 26s linear infinite;will-change:transform}
+.mq span{font-family:'Lemonada';font-size:13px;color:var(--gold);padding:0 22px;letter-spacing:.06em}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}}
+/* sections */
+section{padding:64px 0;scroll-margin-top:76px}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(26px,6vw,40px);line-height:1.3;margin-top:12px;font-weight:700}
+.sec-head p{color:var(--mut);font-size:14px;max-width:560px;margin-top:8px;font-weight:300}
+/* menu */
+.menu-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.mcard{background:var(--card);color:#241A15;border-radius:var(--rad);padding:20px 18px;box-shadow:0 18px 40px -30px #000}
+.mhead{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid #241A15}
+.mnum{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+.mhead h3{font-size:18px;font-weight:700}
+.row{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(36,26,21,.18)}
+.row:last-child{border-bottom:0}
+.it{font-size:15px}
+.lead{flex:1;border-bottom:1px dotted rgba(36,26,21,.25);transform:translateY(-4px)}
+.tag{font-size:10.5px;background:#241A15;color:var(--gold2);padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:500}
+.mnote{margin-top:14px;font-size:12.5px;color:var(--mut);font-weight:300}
+/* featured */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 8px;margin:0 -20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.fcard{position:relative;flex:0 0 68%;max-width:300px;scroll-snap-align:start;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#241A15}
+.fcard img{width:100%;height:100%;object-fit:cover;display:block}
+.fcard figcaption{position:absolute;inset:auto 0 0 0;padding:34px 14px 13px;background:linear-gradient(transparent,rgba(10,7,5,.9));font-size:14px;font-weight:500}
+/* place */
+.place{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+.place .ph{border-radius:var(--rad);overflow:hidden;aspect-ratio:4/3}
+.place .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.place h2{font-size:clamp(24px,5.4vw,36px);margin:12px 0 10px}
+.place p{color:#D9CBB8;font-size:14.5px;font-weight:300}
+.map{margin-top:22px;border-radius:var(--rad);overflow:hidden;border:1px solid rgba(216,161,63,.25);height:300px}
+.map{position:relative;display:block}
+.map img{width:100%;height:100%;object-fit:cover;display:block}
+.mapbtn{position:absolute;top:10px;left:10px;background:#fff;color:#1a73e8;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+/* hours */
+.maplink{margin-top:10px;font-size:13px}
+.maplink a{color:var(--gold2);border-bottom:1px solid rgba(216,161,63,.4)}
+.hours{background:var(--ink2);border-top:1px solid rgba(216,161,63,.14);border-bottom:1px solid rgba(216,161,63,.14)}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed rgba(244,234,219,.14)}
+.hrow:last-child{border-bottom:0}
+.hrow b{font-weight:500;font-size:15px}
+.hrow span{font-family:'Lemonada';color:var(--gold2);font-size:12.5px;text-align:left}
+.hnote{font-size:12px;color:var(--mut);margin-top:12px}
+/* videos */
+.vcard{position:relative;flex:0 0 62%;max-width:260px;scroll-snap-align:start;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#241A15}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:54px;height:54px;border-radius:50%;background:rgba(251,244,232,.92);display:grid;place-items:center;box-shadow:0 10px 30px -10px #000}
+.play i::before{content:"\25B6";direction:ltr;color:#241A15;font-size:19px;line-height:1;margin-right:-2px}
+.vcard figcaption{position:absolute;inset:auto 0 0 0;padding:30px 12px 11px;background:linear-gradient(transparent,rgba(10,7,5,.88));font-size:13px;font-weight:500}
+.vnote{font-size:12.5px;color:var(--mut);margin-top:14px;font-weight:300}
+/* cta band */
+.ctaband{text-align:center;background:radial-gradient(ellipse at 50% -10%,rgba(216,161,63,.10),transparent 55%)}
+.ctaband h2{font-size:clamp(24px,5.6vw,38px);margin-bottom:10px}
+.ctaband p{color:var(--mut);font-size:14px;margin-bottom:22px;font-weight:300}
+/* footer */
+footer{background:#0E0A08;padding:34px 0 96px;border-top:1px solid rgba(216,161,63,.14)}
+.fbrand{font-family:'Lemonada';font-size:20px;color:#fff;margin-bottom:6px}
+.fbrand b{color:var(--gold)}
+footer p{font-size:12.5px;color:#8E7F6E;line-height:1.9}
+footer a{color:#C9B69C}
+/* sticky bar */
+.sticky{position:fixed;bottom:0;right:0;left:0;z-index:70;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(20,15,12,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(216,161,63,.2)}
+.sticky a{flex:1;text-align:center;padding:13px 10px;border-radius:999px;font-weight:700;font-size:14px}
+.sticky .s1{background:#25D366;color:#08240F}
+.sticky .s2{border:1px solid rgba(244,234,219,.35);color:var(--txt)}
+@media(max-width:759px){.hero{padding-bottom:112px}}
+@media(min-width:760px){
+ .navlinks{display:flex}
+ .facts .wrap{grid-template-columns:repeat(3,1fr)}
+ .fact{border-bottom:0;border-left:1px solid rgba(36,26,21,.12);padding:22px 24px}
+ .fact:first-child{border-left:0}
+ .menu-grid{grid-template-columns:1fr 1fr}
+ .place{grid-template-columns:1.05fr .95fr}
+ .rail{padding:4px 0;margin:0}
+ .fcard{flex:0 0 32%;max-width:none}
+ .vcard{flex:0 0 31%;max-width:none}
+ section{padding:86px 0}
+ .sticky{display:none}
+ footer{padding-bottom:34px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top"><b>سباجو</b><small>كافيه ومطعم · أسيوط</small></a>
+  <nav class="navlinks"><a href="#menu">المنيو</a><a href="#place">المكان</a><a href="#hours">ساعات العمل</a><a href="#videos">فيديوهات</a></nav>
+  <a class="navcta" href="https://wa.me/201115550846?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B3%D8%A8%D8%A7%D8%AC%D9%88%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9.%0A%D8%A7%D9%84%D9%8A%D9%88%D9%85%3A%20...%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%20...%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%20..." target="_blank" rel="noopener">احجز على واتساب</a>
+ </div>
+</header>
+
+<div id="top" class="hero">
+ <div class="wrap">
+  <div class="eyebrow">أسيوط · الترعة الإبراهيمية</div>
+  <h1>قهوة على مزاجك،<br>وأكل <em>بيشبع</em>.</h1>
+  <p>سباجو كافيه ومطعم على الترعة الإبراهيمية، قدام كلية البنات جامعة الأزهر. من الفطار الصبح لآخر قعدة بالليل.</p>
+  <div class="hbtns">
+   <a class="btn btn-wa" href="https://wa.me/201115550846?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B3%D8%A8%D8%A7%D8%AC%D9%88%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9.%0A%D8%A7%D9%84%D9%8A%D9%88%D9%85%3A%20...%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%20...%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%20..." target="_blank" rel="noopener">احجز ترابيزة على واتساب</a>
+   <a class="btn btn-g" href="#menu">شوف المنيو</a>
+  </div>
+ </div>
+</div>
+
+<div class="facts">
+ <div class="wrap">
+  <div class="fact"><b>العنوان</b><span>الترعة الإبراهيمية، قدام كلية البنات جامعة الأزهر — أسيوط</span></div>
+  <div class="fact"><b>الحجز</b><span>واتساب <a href="tel:01115550846">01115550846</a></span></div>
+  <div class="fact"><b>تقييم جوجل</b><span><span class="stars">★★★★☆</span> 4.0 · 260 تقييم</span></div>
+ </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div><span>سباجو · كافيه ومطعم</span><span>قهوة مختصة</span><span>فطار</span><span>برجر وباستا</span><span>حلويات</span><span>قعدة على الترعة</span><span>أسيوط</span><span>سباجو · كافيه ومطعم</span><span>قهوة مختصة</span><span>فطار</span><span>برجر وباستا</span><span>حلويات</span><span>قعدة على الترعة</span><span>أسيوط</span></div></div>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="eyebrow">المنيو</div>
+   <h2>أقسام المنيو</h2>
+   <p>دي الأقسام الأساسية. الأصناف بتتغير مع الموسم، والتفاصيل والأسعار على واتساب قبل ما تحجز.</p>
+  </div>
+  <div class="menu-grid"><article class="mcard"><div class="mhead"><span class="mnum">01</span><h3>القهوة والمشروبات</h3></div><div class="row"><span class="it">إسبريسو</span><span class="lead"></span></div><div class="row"><span class="it">كابتشينو</span><span class="lead"></span><span class="tag">الأكثر طلبًا</span></div><div class="row"><span class="it">لاتيه</span><span class="lead"></span></div><div class="row"><span class="it">موكا</span><span class="lead"></span></div><div class="row"><span class="it">آيس لاتيه</span><span class="lead"></span></div><div class="row"><span class="it">شاي بالنعناع</span><span class="lead"></span></div><div class="row"><span class="it">ليمون بالنعناع</span><span class="lead"></span></div><div class="row"><span class="it">عصير برتقال فريش</span><span class="lead"></span></div><div class="row"><span class="it">سموذي مانجو</span><span class="lead"></span></div></article><article class="mcard"><div class="mhead"><span class="mnum">02</span><h3>الفطار</h3></div><div class="row"><span class="it">فول بالزيت الحار</span><span class="lead"></span><span class="tag">الأكثر طلبًا</span></div><div class="row"><span class="it">طعمية</span><span class="lead"></span></div><div class="row"><span class="it">شكشوكة</span><span class="lead"></span></div><div class="row"><span class="it">بيض بالبسطرمة</span><span class="lead"></span></div><div class="row"><span class="it">جبنة رومي بالطماطم</span><span class="lead"></span></div><div class="row"><span class="it">عيش بلدي</span><span class="lead"></span></div></article><article class="mcard"><div class="mhead"><span class="mnum">03</span><h3>الساندوتشات والبرجر</h3></div><div class="row"><span class="it">برجر لحم</span><span class="lead"></span><span class="tag">الأكثر طلبًا</span></div><div class="row"><span class="it">برجر فراخ</span><span class="lead"></span></div><div class="row"><span class="it">شاورما فراخ</span><span class="lead"></span></div><div class="row"><span class="it">ساندوتش حلوم مشوي</span><span class="lead"></span></div><div class="row"><span class="it">توست دجاج</span><span class="lead"></span></div></article><article class="mcard"><div class="mhead"><span class="mnum">04</span><h3>الأكلات الرئيسية</h3></div><div class="row"><span class="it">باستا أرابياتا</span><span class="lead"></span><span class="tag">الأكثر طلبًا</span></div><div class="row"><span class="it">باستا ألفريدو</span><span class="lead"></span></div><div class="row"><span class="it">بيتزا مارينارا</span><span class="lead"></span></div><div class="row"><span class="it">بيتزا خضار</span><span class="lead"></span></div><div class="row"><span class="it">فراخ مشوية مع رز</span><span class="lead"></span></div><div class="row"><span class="it">كفتة بالطماطم</span><span class="lead"></span></div><div class="row"><span class="it">حمص بالطحينة</span><span class="lead"></span><span class="tag">نباتي</span></div></article><article class="mcard"><div class="mhead"><span class="mnum">05</span><h3>الحلويات</h3></div><div class="row"><span class="it">تشيز كيك</span><span class="lead"></span></div><div class="row"><span class="it">براوني بالآيس كريم</span><span class="lead"></span><span class="tag">الأكثر طلبًا</span></div><div class="row"><span class="it">كيك شوكولاتة</span><span class="lead"></span></div><div class="row"><span class="it">وافل</span><span class="lead"></span></div><div class="row"><span class="it">بان كيك بالعسل</span><span class="lead"></span></div></article></div>
+  <p class="mnote">* الأصناف والأسعار على واتساب — بنأكد لك المتاح قبل الحجز.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="eyebrow">الأكثر طلبًا</div>
+   <h2>اللي الناس بترجع عشانه</h2>
+  </div>
+  <div class="rail">
+   <figure class="fcard"><img src="./spg-coffee.webp" alt="كابتشينو سباجو" loading="lazy"><figcaption>الكابتشينو</figcaption></figure>
+   <figure class="fcard"><img src="./spg-food.webp" alt="فراخ مشوية مع رز" loading="lazy"><figcaption>فراخ مشوية مع رز</figcaption></figure>
+   <figure class="fcard"><img src="./spg-dessert.webp" alt="كيك شوكولاتة" loading="lazy"><figcaption>كيك الشوكولاتة</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="place">
+ <div class="wrap place">
+  <div class="ph"><img src="./spg-in.webp" alt="قعدة سباجو من جوه" loading="lazy"></div>
+  <div>
+   <div class="eyebrow">المكان</div>
+   <h2>قعدة هادية على الترعة</h2>
+   <p>ترابيزات جوه وبرّه، واي فاي، وقعدة تسمح تقعد مع أصحابك أو تشتغل على لابتوب. قريب من كلية البنات جامعة الأزهر، وعلى بعد دقايق من كورنيش الترعة.</p>
+   <p style="margin-top:10px">مجموعات وأعياد ميلاد؟ كلّمنا على واتساب ونظبط لك الترابيزة.</p>
+   <a class="map" href="https://www.google.com/maps/search/?api=1&query=Spago+Cafe+Assiut" target="_blank" rel="noopener" aria-label="موقع سباجو على خرائط جوجل"><img src="./spago-map.webp" alt="خريطة موقع سباجو على الترعة الإبراهيمية بأسيوط" loading="lazy"></a>
+   <p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=Spago+Cafe+Assiut" target="_blank" rel="noopener">افتح الموقع في خرائط جوجل ↗</a></p>
+  </div>
+ </div>
+</section>
+
+<div class="hours" id="hours">
+ <div class="wrap" style="padding-top:52px;padding-bottom:52px">
+  <div class="sec-head" style="margin-bottom:18px">
+   <div class="eyebrow">ساعات العمل</div>
+   <h2>بنفتح كل يوم</h2>
+  </div>
+  <div class="hrow"><b>السبت — الجمعة</b><span>من ١٠ الصبح لـ ١ بعد منتصف الليل</span></div>
+  <div class="hrow"><b>الأحد</b><span>من ٤ العصر لـ ٢ بعد منتصف الليل</span></div>
+  <div class="hrow"><b>الحجز</b><span>واتساب 01115550846</span></div>
+  <p class="hnote">المواعيد ممكن تتغير في المناسبات والأعياد — أكد على واتساب قبل ما تيجي.</p>
+ </div>
+</div>
+
+<section id="videos">
+ <div class="wrap">
+  <div class="sec-head">
+   <div class="eyebrow">فيديوهات</div>
+   <h2>من جوه سباجو</h2>
+  </div>
+  <div class="rail">
+   <figure class="vcard"><img src="./spg-coffee.webp" alt="فيديو القهوة" loading="lazy"><div class="play"><i></i></div><figcaption>القهوة</figcaption></figure>
+   <figure class="vcard"><img src="./spg-dessert.webp" alt="فيديو الحلويات" loading="lazy"><div class="play"><i></i></div><figcaption>الحلويات</figcaption></figure>
+   <figure class="vcard"><img src="./spg-food.webp" alt="فيديو من المطبخ" loading="lazy"><div class="play"><i></i></div><figcaption>من المطبخ</figcaption></figure>
+  </div>
+  <p class="vnote">الفيديوهات دي بتتحدث من المكان — اسأل على أحدثها على واتساب.</p>
+ </div>
+</section>
+
+<section class="ctaband">
+ <div class="wrap">
+  <h2>مستنيينك في سباجو</h2>
+  <p>احجز ترابيزتك على واتساب، أو كلمنا لو عايز تعمل قعدة لمجموعة.</p>
+  <a class="btn btn-wa" href="https://wa.me/201115550846?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B3%D8%A8%D8%A7%D8%AC%D9%88%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9.%0A%D8%A7%D9%84%D9%8A%D9%88%D9%85%3A%20...%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%20...%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%20..." target="_blank" rel="noopener">احجز على واتساب</a>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fbrand"><b>سباجو</b> كافيه ومطعم</div>
+  <p>الترعة الإبراهيمية، قدام كلية البنات جامعة الأزهر — أسيوط<br>
+  واتساب وتليفون: <a href="tel:01115550846">01115550846</a></p>
+  <p style="margin-top:10px">الصور توضيحية · موقع تجريبي من زياد إبراهيم · 01031733142</p>
+ </div>
+</footer>
+
+<div class="sticky">
+ <a class="s1" href="https://wa.me/201115550846?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B3%D8%A8%D8%A7%D8%AC%D9%88%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A9.%0A%D8%A7%D9%84%D9%8A%D9%88%D9%85%3A%20...%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%20...%0A%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%20..." target="_blank" rel="noopener">احجز على واتساب</a>
+ <a class="s2" href="tel:01115550846">اتصال</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فافيلا لاونج — الشيخ زايد | قهوة وشيشة وجلسات</title>
+<meta name="description" content="فافيلا لاونج في الشيخ زايد، الجيزة — قهوة مختصة، مشروبات، شيشة، وأكل في جلسات داخلية وتراس. احجز ترابيزتك على واتساب.">
+<meta name="theme-color" content="#0E0B08">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Almarai:wght@300;400;700;800&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0B08; --bg2:#17110C; --bg3:#1E1610;
+  --cream:#F3E9DA; --muted:#B7A793; --brass:#C9A063; --brass-dim:#8C6E3F; --terra:#B4552F;
+  --serif:'Amiri',serif; --sans:'Almarai',sans-serif; --lat:'Cormorant Garamond',serif;
+  --pad:clamp(18px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.serif{font-family:var(--serif)}
+.lat{font-family:var(--lat);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--brass)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--brass-dim),transparent);margin:0 auto;width:min(1180px,90%)}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px var(--pad);background:linear-gradient(180deg,rgba(14,11,8,.94),rgba(14,11,8,.55) 70%,transparent);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;color:var(--brass)}
+.brand b{font-family:var(--serif);font-size:1.18rem;font-weight:700;letter-spacing:.02em}
+.brand span{display:block;font-size:.58rem;letter-spacing:.3em;color:var(--muted);font-family:var(--lat);text-transform:uppercase}
+.nav{display:none;gap:26px;font-size:.86rem;color:var(--muted)}
+.nav a:hover{color:var(--brass)}
+.top .cta{font-size:.82rem;padding:9px 16px;border:1px solid var(--brass);color:var(--brass);border-radius:2px;white-space:nowrap}
+@media(min-width:900px){.nav{display:flex}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.95)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,8,.72) 0%,rgba(14,11,8,.18) 32%,rgba(14,11,8,.72) 74%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(96px,16vh,150px);display:grid;gap:22px;max-width:1180px;margin-inline:auto}
+.hero .lat{opacity:.9}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(3.4rem,15vw,7.6rem);line-height:.95;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--brass);display:block;font-size:.42em;letter-spacing:.08em;margin-top:.35em;font-weight:400}
+.hero p.lead{max-width:44ch;color:#E6D9C7;font-size:clamp(.98rem,2.6vw,1.16rem);line-height:1.95}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;font-size:.95rem;font-weight:700;transition:.25s}
+.btn-gold{background:var(--brass);color:#191007}
+.btn-gold:hover{background:#DDB476}
+.btn-line{border:1px solid rgba(243,233,218,.34);color:var(--cream)}
+.btn-line:hover{border-color:var(--brass);color:var(--brass)}
+.scroll-cue{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.72rem;letter-spacing:.28em;font-family:var(--lat);text-transform:uppercase;margin-top:16px}
+.scroll-cue i{display:block;width:44px;height:1px;background:var(--brass-dim)}
+/* rating chip */
+.rate{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,160,99,.35);padding:7px 14px;border-radius:100px;font-size:.78rem;color:#E3D3BD;background:rgba(20,14,9,.55)}
+.rate b{color:var(--cream);font-weight:700}
+.rate s{color:var(--brass);text-decoration:none;letter-spacing:.08em}
+/* sections */
+section{position:relative}
+.sec{padding:clamp(64px,11vh,120px) 0}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.eyebrow i{width:34px;height:1px;background:var(--brass-dim)}
+.eyebrow span{font-family:var(--lat);letter-spacing:.32em;font-size:.7rem;color:var(--brass);text-transform:uppercase}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,7vw,3.4rem);line-height:1.15;margin-bottom:18px}
+h2 small{display:block;font-family:var(--sans);font-weight:300;font-size:.9rem;color:var(--muted);letter-spacing:.04em;margin-top:12px}
+.about-grid{display:grid;gap:34px}
+@media(min-width:880px){.about-grid{grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}}
+.about p{color:#D9CBB8;font-size:1rem;max-width:52ch;margin-bottom:16px}
+.about p b{color:var(--cream);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,160,99,.18);margin-top:26px}
+.stat{background:var(--bg);padding:18px 12px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--brass)}
+.stat span{font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+.frame{position:relative;overflow:hidden;border:1px solid rgba(201,160,99,.22)}
+.frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform 1.2s ease}
+.frame:hover img{transform:scale(1.04)}
+.frame figcaption{position:absolute;inset:auto 0 0 0;padding:14px 16px;font-size:.72rem;color:#E9DCCA;background:linear-gradient(0deg,rgba(14,11,8,.92),transparent)}
+/* menu rail */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 22px;margin-inline:0;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 74%;max-width:330px;scroll-snap-align:start;background:var(--bg2);border:1px solid rgba(201,160,99,.16)}
+@media(min-width:760px){.mcard{flex-basis:31%}}
+.mcard img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.mcard div{padding:16px 18px 20px}
+.mcard h3{font-family:var(--serif);font-size:1.28rem;font-weight:700;margin-bottom:6px}
+.mcard p{font-size:.82rem;color:var(--muted);line-height:1.7}
+.mcard em{display:inline-block;margin-top:12px;font-size:.68rem;letter-spacing:.2em;color:var(--brass);font-family:var(--lat);text-transform:uppercase}
+.hint{font-size:.78rem;color:var(--muted);margin-top:14px}
+/* feature band */
+.band{background:var(--bg2);border-block:1px solid rgba(201,160,99,.16)}
+.band-in{display:grid;gap:0}
+@media(min-width:880px){.band-in{grid-template-columns:1fr 1fr;align-items:stretch}}
+.band-txt{padding:clamp(40px,8vw,84px) var(--pad)}
+.band-txt ul{list-style:none;margin-top:22px;display:grid;gap:14px}
+.band-txt li{display:flex;gap:12px;font-size:.95rem;color:#DCCEBB}
+.band-txt li s{text-decoration:none;color:var(--brass);font-family:var(--lat);letter-spacing:.1em}
+.band-img{min-height:340px;position:relative}
+.band-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* videos */
+.vids{display:grid;gap:16px;margin-top:34px}
+@media(min-width:760px){.vids{grid-template-columns:repeat(3,1fr)}}
+.vid{position:relative;overflow:hidden;border:1px solid rgba(201,160,99,.18);background:#000;aspect-ratio:9/14}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:.5s}
+.vid:hover img{opacity:.6;transform:scale(1.03)}
+.play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}
+.play span{width:64px;height:64px;border-radius:50%;border:1px solid rgba(243,233,218,.7);display:grid;place-items:center;background:rgba(14,11,8,.35);backdrop-filter:blur(3px)}
+.play svg{width:20px;height:20px;fill:var(--cream);margin-inline-start:3px}
+.vid b{position:absolute;inset:auto 0 0 0;padding:14px;font-size:.8rem;font-weight:400;color:#EFE3D2;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+/* info split */
+.info{display:grid;gap:28px}
+@media(min-width:880px){.info{grid-template-columns:.9fr 1.1fr;gap:56px}}
+.hours{width:100%;border-collapse:collapse;margin-top:8px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(201,160,99,.14);font-size:.9rem;color:#D9CBB8}
+.hours td:last-child{text-align:left;color:var(--cream);font-weight:400}
+.hours tr.today td{color:var(--brass)}
+.addr{font-size:.95rem;color:#D9CBB8;line-height:2}
+.addr b{color:var(--cream)}
+.map{border:1px solid rgba(201,160,99,.2);overflow:hidden;line-height:0}
+.map iframe{width:100%;height:320px;border:0;filter:grayscale(.35) contrast(1.05) brightness(.85)}
+/* cta */
+.cta-band{background:linear-gradient(120deg,#1B130C,#0E0B08 65%);border-block:1px solid rgba(201,160,99,.2);text-align:center;padding:clamp(56px,10vw,104px) var(--pad)}
+.cta-band h2{font-size:clamp(1.9rem,7vw,3rem)}
+.cta-band p{color:var(--muted);max-width:46ch;margin:0 auto 26px;font-size:.95rem}
+.cta-band .btn{justify-content:center}
+/* footer */
+footer{padding:44px 0 120px;color:var(--muted);font-size:.8rem}
+@media(min-width:900px){footer{padding-bottom:52px}}
+.fgrid{display:grid;gap:20px;justify-items:center;text-align:center}
+.fgrid .mark{width:44px;height:44px}
+.fnote{font-size:.72rem;line-height:1.9;color:#8F8272}
+.fnote b{color:var(--muted);font-weight:400}
+/* bottom bar mobile */
+.bar{position:fixed;inset:auto 0 0 0;z-index:70;display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(14,11,8,.96);border-top:1px solid rgba(201,160,99,.22);backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{padding:13px 6px 12px;text-align:center;font-size:.76rem;color:#D8C9B5;display:grid;gap:5px;justify-items:center}
+.bar a svg{width:19px;height:19px;stroke:var(--brass);fill:none;stroke-width:1.4}
+.bar a.wa{color:#0E0B08;background:var(--brass);font-weight:700}
+.bar a.wa svg{stroke:#0E0B08}
+@media(min-width:900px){.bar{display:none}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(8,6,4,.9);padding:22px}
+.modal[open],.modal.on{display:grid}
+.modal-in{max-width:420px;background:var(--bg2);border:1px solid rgba(201,160,99,.3);padding:26px;text-align:center}
+.modal-in h4{font-family:var(--serif);font-size:1.3rem;margin-bottom:10px}
+.modal-in p{font-size:.88rem;color:var(--muted);margin-bottom:18px}
+.modal-in button{border:1px solid var(--brass);color:var(--brass);background:transparent;padding:10px 22px;font-family:var(--sans);cursor:pointer}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="فافيلا لاونج">
+    <span class="mark">F</span>
+    <span><b>فافيلا</b><span>Favilla Lounge</span></span>
+  </a>
+  <nav class="nav">
+    <a href="#about">المكان</a>
+    <a href="#menu">المنيو</a>
+    <a href="#videos">فيديوهات</a>
+    <a href="#visit">الموقع</a>
+  </nav>
+  <a class="cta" data-wa="أهلاً فافيلا، عايز أحجز ترابيزة 🙏" href="#book">احجز ترابيزة</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/fav_hero.webp" alt="جلسات فافيلا لاونج الداخلية في الشيخ زايد" fetchpriority="high">
+  <div class="hero-in">
+    <span class="lat">Sheikh Zayed · Giza</span>
+    <h1>فافيلا<em>لاونج</em></h1>
+    <p class="lead">قهوة، مشروبات، شيشة، وأكل في جلسات هادية داخلية وتراس مفتوح — في قلب شارع الشباب بالشيخ زايد.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" data-wa="أهلاً فافيلا، عايز أحجز ترابيزة 🙏" href="#book">احجز على واتساب</a>
+      <a class="btn btn-line" href="#menu">شوف المنيو</a>
+    </div>
+    <div class="rate"><s>★★★★</s> <span>تقييم جوجل <b>٤.٤</b> من ٢٬٦٣٥ تقييم</span></div>
+    <div class="scroll-cue"><i></i> Scroll</div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about rv">
+      <div class="eyebrow"><i></i><span>01 — المكان</span></div>
+      <h2>مكان تقعد فيه براحتك<small>من أول فنجان قهوة الصبح لحد آخر شيشة بالليل</small></h2>
+      <p>فافيلا لاونج في <b>شارع الشباب، الشيخ زايد</b>. جلسات داخلية على دورين، تراس مفتوح، ومكان مخصص لغير المدخنين — عشان كل واحد يلاقي ركنه.</p>
+      <p>القهوة بتتحضّر طازة، الشيشة بتتظبط على مزاجك، والمنيو فيه أكل خفيف وسندوتشات وحلو يناسب قعدة طويلة أو خروجة سريعة.</p>
+      <div class="stats">
+        <div class="stat"><b>٤.٤</b><span>تقييم جوجل</span></div>
+        <div class="stat"><b>٢٬٦٣٥</b><span>تقييم</span></div>
+        <div class="stat"><b>١٤ س</b><span>يومياً</span></div>
+      </div>
+    </div>
+    <figure class="frame rv">
+      <img src="img/fav_shisha_table.webp" alt="شيشة على ترابيزة داخل فافيلا">
+      <figcaption>جلسة داخلية — الدور الأرضي</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="menu" style="background:var(--bg2);border-block:1px solid rgba(201,160,99,.14)">
+  <div class="wrap">
+    <div class="eyebrow"><i></i><span>02 — المنيو</span></div>
+    <h2>أقسام المنيو<small>اسحب وشوف — القائمة كاملة على واتساب في أي وقت</small></h2>
+  </div>
+  <div class="rail" style="margin-top:26px">
+    <article class="mcard"><img src="img/fav_coffee.webp" alt="قهوة"><div><h3>القهوة</h3><p>إسبريسو، كابتشينو، فلات وايت، وقهوة مختصة بتحضير طازة.</p><em>Coffee</em></div></article>
+    <article class="mcard"><img src="img/fav_drink.webp" alt="مشروبات"><div><h3>مشروبات وعصائر</h3><p>موكتيلات، عصائر فريش، ومشروبات باردة على الطلب.</p><em>Drinks</em></div></article>
+    <article class="mcard"><img src="img/fav_shisha.webp" alt="شيشة"><div><h3>الشيشة</h3><p>نكهات متعددة، تحضير على أصوله، وتغيير رأس على الطلب.</p><em>Shisha</em></div></article>
+    <article class="mcard"><img src="img/fav_food.webp" alt="أكل"><div><h3>أكل خفيف</h3><p>سندوتشات، سناكس، وأطباق مشاركة تناسب القعدة.</p><em>Food</em></div></article>
+    <article class="mcard"><img src="img/fav_dessert.webp" alt="حلو"><div><h3>حلو</h3><p>تشيز كيك، براوني، وحلو الشوكولاتة مع القهوة.</p><em>Dessert</em></div></article>
+  </div>
+  <div class="wrap"><p class="hint">الأسعار مش منشورة هنا — تقدر تسأل عنها على واتساب قبل ما تيجي.</p></div>
+</section>
+
+<section class="band">
+  <div class="band-in">
+    <div class="band-txt">
+      <div class="eyebrow"><i></i><span>03 — الشيشة</span></div>
+      <h2 style="font-size:clamp(1.8rem,6vw,2.8rem)">شيشة بتتظبط على مزاجك</h2>
+      <ul>
+        <li><s>✦</s> نكهات فواكه، مكس، ونعناع — كل اللي تحبه.</li>
+        <li><s>✦</s> تحضير على الفحم طازة مع كل طلب.</li>
+        <li><s>✦</s> تغيير رأس وتنظيف على طول — من غير ما تطلب.</li>
+        <li><s>✦</s> تراس مفتوح وجلسات داخلية، وفي مكان لغير المدخنين.</li>
+      </ul>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="btn btn-line" data-wa="أهلاً فافيلا، عايز أعرف نكهات الشيشة المتاحة" href="#book">اسأل عن النكهات</a>
+      </div>
+    </div>
+    <div class="band-img"><img src="img/fav_shisha_row.webp" alt="شيش في فافيلا"></div>
+  </div>
+</section>
+
+<section class="sec" id="videos">
+  <div class="wrap">
+    <div class="eyebrow"><i></i><span>04 — فيديوهات</span></div>
+    <h2>شوف المكان قبل ما تيجي<small>فيديوهات المحل — بتتحدث من المحل نفسه كل فترة</small></h2>
+    <div class="vids">
+      <div class="vid"><img src="img/fav_bar.webp" alt="فيديو جولة في المكان"><button class="play" data-video="جولة في المكان"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><b>جولة في المكان</b></div>
+      <div class="vid"><img src="img/fav_terrace.webp" alt="فيديو التراس"><button class="play" data-video="التراس بالليل"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><b>التراس بالليل</b></div>
+      <div class="vid"><img src="img/fav_shisha_table.webp" alt="فيديو تحضير الشيشة"><button class="play" data-video="تحضير الشيشة"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><b>تحضير الشيشة</b></div>
+    </div>
+    <p class="hint">الفيديوهات دي بتتحدث من المحل — آخر فيديو بيتضاف هنا أول بأول.</p>
+  </div>
+</section>
+
+<section class="sec" id="visit" style="background:var(--bg2);border-block:1px solid rgba(201,160,99,.14)">
+  <div class="wrap info">
+    <div class="rv">
+      <div class="eyebrow"><i></i><span>05 — المواعيد والوصول</span></div>
+      <h2 style="font-size:clamp(1.8rem,6vw,2.6rem)">مواعيد العمل</h2>
+      <table class="hours">
+        <tr class="today"><td>السبت — الخميس</td><td>١٠:٠٠ ص — ١٢:٠٠ م</td></tr>
+        <tr><td>الجمعة</td><td>١٠:٠٠ ص — ١٢:٠٠ م</td></tr>
+      </table>
+      <p class="addr" style="margin-top:22px">
+        <b>العنوان:</b> شارع الشباب، الشيخ زايد، الجيزة<br>
+        <b>واتساب:</b> ٠١٠٠٣٢٣٣٦٤٦
+      </p>
+      <div class="hero-actions" style="margin-top:22px">
+        <a class="btn btn-gold" data-wa="أهلاً فافيلا، عايز أعرف عنوان المكان بالظبط" href="#book">اسأل عن العنوان</a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe title="خريطة فافيلا لاونج" loading="lazy" src="https://www.google.com/maps?q=Favilla+Lounge+Sheikh+Zayed+Giza&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="book">
+  <h2>احجز ترابيزتك على واتساب</h2>
+  <p>ابعتلنا اليوم والوقت وعدد الأفراد، وهنأكدلك الحجز في دقايق — من غير مكالمات ولا انتظار.</p>
+  <a class="btn btn-gold" data-wa="أهلاً فافيلا، عايز أحجز ترابيزة. اليوم: ____ — الوقت: ____ — عدد الأفراد: ____" href="#">افتح واتساب</a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <span class="mark">F</span>
+    <div class="fnote">
+      <b>فافيلا لاونج</b> — شارع الشباب، الشيخ زايد، الجيزة · ٠١٠٠٣٢٣٣٦٤٦<br>
+      الصور توضيحية.<br>
+      موقع تجريبي من زياد إبراهيم · 01031733142
+    </div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a data-wa="أهلاً فافيلا، عايز أحجز ترابيزة 🙏" href="#"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.3-.6L3 21l1.7-4.6A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>واتساب</a>
+  <a href="tel:01003233646"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>اتصال</a>
+  <a href="#visit"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>الموقع</a>
+</div>
+
+<div class="modal" id="vidModal" role="dialog" aria-modal="true">
+  <div class="modal-in">
+    <h4 id="vidTitle">فيديو</h4>
+    <p>فيديوهات المحل الحقيقية بتتضاف هنا من المحل نفسه — ابعتلنا على واتساب وهنشغلهولك.</p>
+    <button data-close>تمام</button>
+  </div>
+</div>
+
+<script>
+const PHONE='201003233646';
+document.querySelectorAll('[data-wa]').forEach(a=>{
+  a.setAttribute('href','https://wa.me/'+PHONE+'?text='+encodeURIComponent(a.dataset.wa));
+  a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+});
+const modal=document.getElementById('vidModal');
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('vidTitle').textContent=b.dataset.video;
+  modal.classList.add('on');
+}));
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.hasAttribute('data-close'))modal.classList.remove('on')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.16});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

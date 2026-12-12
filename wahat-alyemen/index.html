@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>واحة اليمن — مندي وحنيذ · فرع الشيخ زايد</title>
+<meta name="description" content="واحة اليمن، فرع الشيخ زايد — مندي وحنيذ وأطباق يمنية على الأصول. عدير بلازا، جولدن ووك، مدخل ٦. الحجز والطلبات على واتساب.">
+<meta name="theme-color" content="#120c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120c08'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23c9994f'%3E%D9%88%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#120c08;
+    --ink-2:#1c1410;
+    --ink-3:#2a1e16;
+    --gold:#c9994f;
+    --gold-2:#e8c894;
+    --sand:#f4e9d6;
+    --sand-dim:#c9b79b;
+    --clay:#a4552c;
+    --line:rgba(201,153,79,.22);
+    --max:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);
+    color:var(--sand);
+    font-family:'Tajawal',system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.75;
+    overflow-x:hidden;
+    padding-bottom:0;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:radial-gradient(circle at 20% 10%,rgba(201,153,79,.07),transparent 45%),radial-gradient(circle at 85% 70%,rgba(164,85,44,.09),transparent 50%);
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:22px}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:fixed;inset-inline:0;top:0;z-index:60;
+    padding:14px 0;
+    transition:background .45s var(--ease),padding .45s var(--ease),box-shadow .45s var(--ease);
+  }
+  .site-head.solid{
+    background:rgba(18,12,8,.86);
+    backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line);
+    padding:9px 0;
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:50% 50% 6px 6px;
+    border:1px solid var(--gold);
+    display:grid;place-items:center;
+    font-family:'Amiri',serif;font-size:19px;color:var(--gold-2);
+    flex:0 0 auto;
+  }
+  .brand-txt strong{display:block;font-family:'Amiri',serif;font-size:19px;line-height:1.1;letter-spacing:.2px}
+  .brand-txt span{display:block;font-size:11px;color:var(--sand-dim);letter-spacing:.5px;margin-top:2px}
+  .nav{display:flex;align-items:center;gap:26px;font-size:14.5px;color:var(--sand-dim)}
+  .nav a{position:relative;padding:4px 0;transition:color .3s}
+  .nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  .nav a:hover{color:var(--sand)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .head-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--gold);color:var(--gold-2);
+    padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:500;
+    transition:background .3s,color .3s;
+  }
+  .head-cta:hover{background:var(--gold);color:#1a1108}
+  .head-cta svg{width:15px;height:15px;fill:currentColor}
+  @media(max-width:900px){.nav{display:none}.head-cta span{display:none}.head-cta{padding:9px 11px}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;align-items:flex-end;
+    padding:120px 0 46px;
+    isolation:isolate;
+    overflow:hidden;
+  }
+  .hero-media{position:absolute;inset:-6% 0 0;z-index:-2}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.06)}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(to top,var(--ink) 2%,rgba(18,12,8,.86) 26%,rgba(18,12,8,.42) 58%,rgba(18,12,8,.62) 100%);
+  }
+  .hero-in{max-width:820px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:2.4px;color:var(--gold-2);
+    text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:block}
+  .hero h1{
+    font-family:'Amiri',serif;font-weight:700;
+    font-size:clamp(2.5rem,8.4vw,5rem);
+    line-height:1.14;letter-spacing:-.4px;
+    margin:16px 0 0;
+    text-wrap:balance;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold-2)}
+  .hero p.lede{
+    margin-top:16px;font-size:clamp(15px,3.9vw,18px);
+    color:#e3d5bf;max-width:46ch;font-weight:300;line-height:1.85;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:999px;font-size:15px;font-weight:700;
+    transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;
+  }
+  .btn svg{width:17px;height:17px;fill:currentColor}
+  .btn-gold{background:var(--gold);color:#150e07;box-shadow:0 12px 30px -14px rgba(201,153,79,.9)}
+  .btn-gold:hover{background:var(--gold-2);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(244,233,214,.36);color:var(--sand)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2);transform:translateY(-2px)}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;
+    padding-top:22px;border-top:1px solid rgba(244,233,214,.16);
+  }
+  .fact{
+    display:flex;align-items:center;gap:8px;font-size:12.5px;color:#d6c6ac;
+    background:rgba(18,12,8,.4);border:1px solid rgba(244,233,214,.14);
+    padding:7px 13px;border-radius:999px;
+  }
+  .fact b{color:var(--gold-2);font-weight:700}
+  .fact svg{width:13px;height:13px;fill:var(--gold)}
+  .scroll-hint{
+    position:absolute;inset-inline-end:22px;bottom:26px;
+    writing-mode:vertical-rl;font-size:11px;letter-spacing:3px;color:rgba(244,233,214,.5)
+  }
+  @media(max-width:900px){.scroll-hint{display:none}.hero{padding-bottom:34px}}
+
+  /* ---------- marquee ---------- */
+  .band{
+    border-block:1px solid var(--line);
+    background:linear-gradient(90deg,rgba(201,153,79,.08),rgba(164,85,44,.08));
+    overflow:hidden;padding:14px 0;position:relative;z-index:2;
+  }
+  .band-track{display:flex;gap:34px;width:max-content;animation:slide 34s linear infinite}
+  .band-track span{
+    font-family:'Amiri',serif;font-size:17px;color:var(--gold-2);
+    display:flex;align-items:center;gap:34px;white-space:nowrap;
+  }
+  .band-track span::after{content:"✦";color:var(--clay);font-size:13px}
+  @keyframes slide{to{transform:translateX(50%)}}
+
+  /* ---------- generic section ---------- */
+  section{position:relative;z-index:2}
+  .sec{padding:clamp(58px,9vw,104px) 0}
+  .sec-head{max-width:620px;margin-bottom:clamp(28px,5vw,52px)}
+  .sec-head h2{
+    font-family:'Amiri',serif;font-weight:700;
+    font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.25;margin-top:12px;letter-spacing:-.3px;
+  }
+  .sec-head p{margin-top:12px;color:#c9b79b;font-weight:300;font-size:15.5px;max-width:52ch}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin-top:22px}
+
+  /* ---------- story ---------- */
+  .story{display:grid;gap:clamp(26px,5vw,54px);grid-template-columns:1fr}
+  @media(min-width:900px){.story{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .arch-frame{
+    position:relative;border-radius:280px 280px 14px 14px;overflow:hidden;
+    border:1px solid var(--line);
+    aspect-ratio:4/5;
+  }
+  .arch-frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .arch-frame:hover img{transform:scale(1.04)}
+  .story-copy h2{font-family:'Amiri',serif;font-size:clamp(1.8rem,5.2vw,2.9rem);line-height:1.3;margin:12px 0 16px}
+  .story-copy p{color:#cfbfa4;font-weight:300;margin-bottom:14px}
+  .pull{
+    margin-top:24px;padding:18px 20px;border-inline-start:2px solid var(--gold);
+    background:linear-gradient(90deg,rgba(201,153,79,.09),transparent);
+    font-family:'Amiri',serif;font-size:19px;line-height:1.7;color:var(--sand);
+  }
+
+  /* ---------- menu ---------- */
+  .menu-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;scrollbar-width:none}
+  .menu-tabs::-webkit-scrollbar{display:none}
+  .tab{
+    white-space:nowrap;padding:9px 18px;border-radius:999px;font-size:13.5px;
+    border:1px solid rgba(244,233,214,.18);color:#c9b79b;transition:.3s;
+  }
+  .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#150e07;font-weight:700}
+  .menu-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .dish{
+    background:linear-gradient(180deg,var(--ink-2),rgba(28,20,16,.55));
+    border:1px solid rgba(244,233,214,.09);border-radius:16px;overflow:hidden;
+    transition:transform .5s var(--ease),border-color .4s;
+  }
+  .dish:hover{transform:translateY(-5px);border-color:var(--line)}
+  .dish-media{aspect-ratio:4/3;overflow:hidden}
+  .dish-media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .dish:hover .dish-media img{transform:scale(1.06)}
+  .dish-body{padding:16px 18px 20px}
+  .dish-body h3{font-family:'Amiri',serif;font-size:21px;line-height:1.4}
+  .dish-body p{font-size:13.5px;color:#b9a88d;font-weight:300;margin-top:6px;line-height:1.7}
+  .dish-tag{
+    display:inline-block;margin-top:12px;font-size:11px;letter-spacing:1.4px;
+    color:var(--gold-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  }
+  .menu-note{margin-top:22px;font-size:12.5px;color:#9b8b73}
+  .dish[hidden]{display:none}
+  .menu-list{margin-top:30px;border-top:1px solid rgba(244,233,214,.12)}
+  .menu-list-in{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:820px){.menu-list-in{grid-template-columns:1fr 1fr;column-gap:48px}}
+  .mitem{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(244,233,214,.08)}
+  .mitem[hidden]{display:none}
+  .mitem h3{font-family:'Amiri',serif;font-weight:700;font-size:19px;line-height:1.45}
+  .mitem p{font-size:13px;color:#b3a288;font-weight:300;margin-top:2px;max-width:46ch;line-height:1.65}
+  .mtag{flex:0 0 auto;font-size:10.5px;letter-spacing:1.2px;color:var(--gold-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-top:5px;white-space:nowrap}
+
+  /* ---------- videos ---------- */
+  .vid-grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:760px){.vid-grid{grid-template-columns:repeat(3,1fr)}}
+  .vid{
+    position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;
+    border:1px solid rgba(244,233,214,.1);text-align:start;
+  }
+  .vid img{width:100%;height:100%;object-fit:cover;filter:saturate(.95);transition:transform 1s var(--ease),filter .5s}
+  .vid:hover img{transform:scale(1.05);filter:saturate(1.05)}
+  .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,7,5,.9),rgba(10,7,5,.05) 62%)}
+  .vid-play{
+    position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;
+    border:1px solid rgba(244,233,214,.5);background:rgba(18,12,8,.42);
+    backdrop-filter:blur(3px);display:grid;place-items:center;z-index:2;
+    transition:background .3s,transform .3s;
+  }
+  .vid-play::before{content:"";width:0;height:0;border-block:7px solid transparent;border-inline-start:11px solid var(--sand);margin-inline-start:3px}
+  .vid:hover .vid-play{background:var(--gold);transform:scale(1.06)}
+  .vid:hover .vid-play::before{border-inline-start-color:#150e07}
+  .vid-cap{position:absolute;inset-inline:16px;bottom:14px;z-index:2}
+  .vid-cap strong{display:block;font-family:'Amiri',serif;font-size:18px}
+  .vid-cap span{font-size:11.5px;color:#c3b39a}
+  .vid-note{margin-top:16px;font-size:12.5px;color:#9b8b73;display:flex;gap:8px;align-items:center}
+  .vid-note::before{content:"●";color:var(--clay);font-size:8px}
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:820px){.gal{grid-template-columns:repeat(4,1fr)}}
+  .gal figure{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;border:1px solid rgba(244,233,214,.08)}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+  .gal figure:hover img{transform:scale(1.07)}
+
+  /* ---------- visit ---------- */
+  .visit{display:grid;gap:26px;grid-template-columns:1fr}
+  @media(min-width:900px){.visit{grid-template-columns:1fr 1.15fr;align-items:stretch}}
+  .info-card{
+    border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,32px);
+    background:linear-gradient(180deg,rgba(28,20,16,.9),rgba(18,12,8,.6));
+  }
+  .info-row{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(244,233,214,.08)}
+  .info-row:last-child{border-bottom:0;padding-bottom:0}
+  .info-ico{
+    width:36px;height:36px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+    border:1px solid var(--line);background:rgba(201,153,79,.09);
+  }
+  .info-ico svg{width:16px;height:16px;fill:var(--gold-2)}
+  .info-row h4{font-size:12px;letter-spacing:1.6px;color:#a5947a;font-weight:500;margin-bottom:3px}
+  .info-row p{font-size:15px;color:var(--sand);font-weight:400;line-height:1.6}
+  .info-row a{color:var(--gold-2)}
+  .map{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:var(--ink-3)}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.25) contrast(1.02)}
+  .map-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;padding:24px;color:#b9a88d;font-size:13px}
+  .map-fallback strong{font-family:'Amiri',serif;font-size:18px;color:var(--sand);font-weight:700}
+  .map-fallback a{color:var(--gold-2);border-bottom:1px solid var(--line);padding-bottom:1px;margin-top:8px;font-size:12.5px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0 26px;position:relative;z-index:2;background:#0d0805}
+  .foot-top{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+  .foot-brand .brand-mark{width:44px;height:44px;font-size:21px}
+  .foot-brand strong{font-family:'Amiri',serif;font-size:22px;display:block;margin-top:10px}
+  .foot-brand p{font-size:13px;color:#9b8b73;max-width:34ch;margin-top:6px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13.5px;color:#b9a88d}
+  .foot-links a:hover{color:var(--gold-2)}
+  .foot-bot{
+    margin-top:30px;padding-top:18px;border-top:1px solid rgba(244,233,214,.08);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+    font-size:12px;color:#8d7e68;
+  }
+  .foot-bot b{color:#c9b79b;font-weight:500}
+
+  /* ---------- mobile action bar ---------- */
+  .actionbar{
+    position:fixed;inset-inline:0;bottom:0;z-index:70;
+    display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(13,8,5,.94);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+  }
+  .actionbar a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 10px;border-radius:12px;font-size:14.5px;font-weight:700;
+  }
+  .actionbar svg{width:17px;height:17px;fill:currentColor}
+  .ab-wa{background:var(--gold);color:#150e07}
+  .ab-call{border:1px solid rgba(244,233,214,.3);color:var(--sand)}
+  @media(max-width:860px){
+    .actionbar{display:flex}
+    body{padding-bottom:74px}
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;inset-inline:0;bottom:96px;z-index:90;display:flex;justify-content:center;
+    pointer-events:none;opacity:0;transform:translateY(10px);transition:.4s var(--ease);
+  }
+  .toast.on{opacity:1;transform:translateY(0)}
+  .toast span{
+    background:rgba(28,20,16,.96);border:1px solid var(--line);color:var(--sand);
+    padding:11px 20px;border-radius:999px;font-size:13.5px;box-shadow:0 18px 40px -20px #000;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .band-track{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">و</span>
+      <span class="brand-txt"><strong>واحة اليمن</strong><span>فرع الشيخ زايد</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#story">المطعم</a>
+      <a href="#menu">المنيو</a>
+      <a href="#videos">فيديوهات</a>
+      <a href="#visit">الموقع</a>
+    </nav>
+    <a class="head-cta js-wa" href="#">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.2 4.74 1.2 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2m0 18.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.24-4.34c0-4.47 3.64-8.1 8.11-8.1s8.1 3.63 8.1 8.1-3.63 8.1-8.1 8.1m4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28"/></svg>
+      <span>احجز على واتساب</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media"><img src="assets/hero.jpg" alt="طبق مندي يمني بلحم الغنم على أرز الزعفران"></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow">مندي · حنيذ · أطباق يمنية</span>
+      <h1>ريحة اليمن<br>على مائدة <em>الشيخ زايد</em></h1>
+      <p class="lede">لحم بيتسلّق على البخار جوّا التنور، وأرز بسمتي بالزعفران، وسمن بلدي. طبق واحد يكفي بيت كامل.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold js-wa" href="#">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.2 4.74 1.2 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2m0 18.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.24-4.34c0-4.47 3.64-8.1 8.11-8.1s8.1 3.63 8.1 8.1-3.63 8.1-8.1 8.1m4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28"/></svg>
+          اطلب أو احجز طاولة
+        </a>
+        <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
+      </div>
+      <div class="hero-facts">
+        <span class="fact"><svg viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b>4.7</b> من 5 على جوجل</span>
+        <span class="fact"><b>3,951</b> تقييم</span>
+        <span class="fact"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>عدير بلازا · جولدن ووك</span>
+      </div>
+    </div>
+    <span class="scroll-hint">انزل للمنيو</span>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span>لحم مندي</span><span>حنيذ</span><span>فحسة</span><span>سلتة</span><span>بنت الصحن</span><span>عسل يمني</span><span>شاي بالحبهان</span>
+      <span>لحم مندي</span><span>حنيذ</span><span>فحسة</span><span>سلتة</span><span>بنت الصحن</span><span>عسل يمني</span><span>شاي بالحبهان</span>
+    </div>
+  </div>
+
+  <section class="sec" id="story">
+    <div class="wrap story">
+      <div class="arch-frame reveal"><img src="assets/interior.jpg" alt="جلسة المجلس اليمني في المطعم"></div>
+      <div class="story-copy reveal">
+        <span class="eyebrow">عن الواحة</span>
+        <h2>الطبخ اليمني محتاج صبر.<br>إحنا عندنا صبر.</h2>
+        <p>اللحم بيتتبّل ويستوى على نار هادية جوّا التنور لحد ما يبقى طري من غير ما يحتاج سكينة، والأرز بيتشوّح بالسمن البلدي والزعفران قبل ما يتسوّى في المرق.</p>
+        <p>بنقدّم في فرع الشيخ زايد مندي وحنيذ وفحسة وسلتة، مع المخبوزات اليمنية والعسل الجبلي. تقدر تقعد معانا في المجلس، أو تطلب وتستلم، أو تحجز طاولة لعدد كبير على واتساب قبل ما تجي.</p>
+        <div class="pull">«المندي مش أكلة سريعة. هو أكلة تتجمع عليها.»</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">المنيو</span>
+        <h2>اللي بيتحط على الطربيزة</h2>
+        <p>أقسام المنيو الأساسية. الأطباق بتتغير حسب المتوفر اليوم، والتفاصيل والكميات من المطعم على واتساب.</p>
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="أقسام المنيو">
+        <button class="tab" role="tab" aria-selected="true" data-cat="all">الكل</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="mandi">المندي والحنيذ</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="trad">أطباق تقليدية</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="bakery">مخبوزات وعسل</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="drinks">مشروبات</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish reveal" data-cat="mandi">
+          <div class="dish-media"><img src="assets/lamb.jpg" alt="لحم مندي"></div>
+          <div class="dish-body">
+            <h3>لحم مندي</h3>
+            <p>لحم غنم يستوى ببطء جوّا التنور، على أرز بسمتي بالزعفران، مع لوز محمّص وزبيب.</p>
+            <span class="dish-tag">طبق الواحة</span>
+          </div>
+        </article>
+        <article class="dish reveal" data-cat="mandi">
+          <div class="dish-media"><img src="assets/chicken.jpg" alt="دجاج مندي"></div>
+          <div class="dish-body">
+            <h3>دجاج مندي</h3>
+            <p>نص دجاجة متبّلة بالحبهان والكمون، جلدها محمّر على الجمر، وجنبها صوص حار وليمون.</p>
+            <span class="dish-tag">الأكثر طلباً</span>
+          </div>
+        </article>
+        <article class="dish reveal" data-cat="mandi">
+          <div class="dish-media"><img src="assets/hero.jpg" alt="حنيذ لحم"></div>
+          <div class="dish-body">
+            <h3>حنيذ لحم</h3>
+            <p>قطع لحم صغيرة بالعظم، متبهّرة باليمني، بتستوى على حجر سخن وتطلع طريّة من جوّه.</p>
+            <span class="dish-tag">تقليدي</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-list-in">
+          <div class="mitem reveal" data-cat="trad">
+            <div><h3>فحسة</h3><p>لحم بالمرق والحلبة والبهارات اليمنية، بيتقدّم في طاسة حجر سخنة مع خبز تنور.</p></div>
+            <span class="mtag">أكلة بيت</span>
+          </div>
+          <div class="mitem reveal" data-cat="trad">
+            <div><h3>سلتة يمنية</h3><p>مرق لحم بالخضار والحلبة، بيتقدّم مغلي في الطاسة، ومعاه أرز أو خبز.</p></div>
+            <span class="mtag">ساخنة</span>
+          </div>
+          <div class="mitem reveal" data-cat="bakery">
+            <div><h3>بنت الصحن</h3><p>طبقات رقيقة مقرمشة بالسمن والعسل، تتقدّم دافية ومعاها شاي يمني.</p></div>
+            <span class="mtag">حلو</span>
+          </div>
+          <div class="mitem reveal" data-cat="bakery">
+            <div><h3>ملوج وعسل جبلي</h3><p>خبز ملوج سخن مع عسل جبلي وقطعة زبدة، فطار أو جنب مع الشاي.</p></div>
+            <span class="mtag">فطار</span>
+          </div>
+          <div class="mitem reveal" data-cat="drinks">
+            <div><h3>شاي يمني بالحبهان</h3><p>شاي أسود مغلي بالحبهان والقرفة، بيتقدّم في كوباية صغيرة زي الأصول.</p></div>
+            <span class="mtag">بعد الأكل</span>
+          </div>
+          <div class="mitem reveal" data-cat="drinks">
+            <div><h3>قهوة يمنية</h3><p>بن يمني محمّص خفيف مع حبهان وزنجبيل، تقيل ومركّز على الطريقة اليمنية.</p></div>
+            <span class="mtag">بن يمني</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note" id="menu-note">* الأطباق والأسعار والكميات بتتأكد من المطعم على واتساب قبل الطلب.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="videos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">فيديوهات</span>
+        <h2>شوف الأكل قبل ما تطلب</h2>
+        <p>فيديوهات التنور والتقديم بتتحدث من المطعم أول بأول، وتلاقيها هنا على طول.</p>
+      </div>
+      <div class="vid-grid">
+        <button class="vid reveal" type="button" data-vid="من التنور">
+          <img src="assets/interior.jpg" alt="فيديو من جوّا المطعم">
+          <span class="vid-play" aria-hidden="true"></span>
+          <span class="vid-cap"><strong>جوّا الواحة</strong><span>جولة سريعة في المجلس</span></span>
+        </button>
+        <button class="vid reveal" type="button" data-vid="تقطيع اللحم">
+          <img src="assets/lamb.jpg" alt="فيديو تقطيع اللحم">
+          <span class="vid-play" aria-hidden="true"></span>
+          <span class="vid-cap"><strong>لحظة التقديم</strong><span>اللحم طالع من التنور</span></span>
+        </button>
+        <button class="vid reveal" type="button" data-vid="الشاي">
+          <img src="assets/tea.jpg" alt="فيديو الشاي اليمني">
+          <span class="vid-play" aria-hidden="true"></span>
+          <span class="vid-cap"><strong>شاي بعد الأكل</strong><span>على الطريقة اليمنية</span></span>
+        </button>
+      </div>
+      <p class="vid-note">الفيديوهات دي بتتحدّث من المحل نفسه.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="gal">
+        <figure class="reveal"><img src="assets/dessert.jpg" alt="حلو يمني"></figure>
+        <figure class="reveal"><img src="assets/hero.jpg" alt="طبق مندي"></figure>
+        <figure class="reveal"><img src="assets/interior.jpg" alt="جلسة المطعم"></figure>
+        <figure class="reveal"><img src="assets/chicken.jpg" alt="دجاج مندي"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">الموقع والمواعيد</span>
+        <h2>تعالى فين ومتى</h2>
+      </div>
+      <div class="visit">
+        <div class="info-card reveal">
+          <div class="info-row">
+            <span class="info-ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <div><h4>العنوان</h4><p>الجيزة، الشيخ زايد، عدير بلازا، جولدن ووك، مدخل ٦</p></div>
+          </div>
+          <div class="info-row">
+            <span class="info-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m1 5h-2v6l5 3 1-1.7-4-2.4z"/></svg></span>
+            <div><h4>المواعيد</h4><p>يومياً من ١٢ الظهر لحد ٢ بعد منتصف الليل</p></div>
+          </div>
+          <div class="info-row">
+            <span class="info-ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></span>
+            <div><h4>الحجز والطلبات</h4><p><a class="js-tel" href="tel:+201118883232">01118883232</a> — واتساب</p></div>
+          </div>
+          <div class="info-row">
+            <span class="info-ico"><svg viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+            <div><h4>التقييم</h4><p>4.7 من 5 على جوجل · 3,951 تقييم</p></div>
+          </div>
+          <a class="btn btn-gold js-wa" href="#" style="width:100%;margin-top:22px">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.2 4.74 1.2 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2m0 18.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.24-4.34c0-4.47 3.64-8.1 8.11-8.1s8.1 3.63 8.1 8.1-3.63 8.1-8.1 8.1m4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28"/></svg>
+            كلّمنا على واتساب
+          </a>
+        </div>
+        <div class="map reveal" data-q="واحة اليمن، عدير بلازا، جولدن ووك، الشيخ زايد، الجيزة"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark">و</span>
+        <strong>واحة اليمن</strong>
+        <p>مندي وحنيذ وأطباق يمنية على الأصول — فرع الشيخ زايد، الجيزة.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#story">المطعم</a>
+        <a href="#menu">المنيو</a>
+        <a href="#videos">فيديوهات</a>
+        <a href="#visit">الموقع</a>
+        <a class="js-tel" href="tel:+201118883232">01118883232</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>موقع تجريبي من <b>زياد إبراهيم</b> · 01031733142</span>
+      <span>الصور توضيحية</span>
+    </div>
+  </div>
+</footer>
+
+<div class="actionbar">
+  <a class="ab-wa js-wa" href="#">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.2 4.74 1.2 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2m0 18.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.24-4.34c0-4.47 3.64-8.1 8.11-8.1s8.1 3.63 8.1 8.1-3.63 8.1-8.1 8.1m4.44-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28"/></svg>
+    واتساب
+  </a>
+  <a class="ab-call js-tel" href="tel:+201118883232">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+    اتصل
+  </a>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script>
+(function(){
+  var WA_NUMBER = "201118883232";
+  var WA_TEXT = "السلام عليكم، عايز أحجز طاولة في واحة اليمن فرع الشيخ زايد";
+  var waHref = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_TEXT);
+
+  document.querySelectorAll(".js-wa").forEach(function(el){ el.setAttribute("href", waHref); el.setAttribute("target","_blank"); el.setAttribute("rel","noopener"); });
+
+  // header state
+  var head = document.getElementById("head");
+  var onScroll = function(){
+    if (window.scrollY > 40) head.classList.add("solid"); else head.classList.remove("solid");
+  };
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  // menu tabs
+  var tabs = document.querySelectorAll(".tab");
+  var dishes = document.querySelectorAll(".dish, .mitem");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      var cat = tab.dataset.cat;
+      dishes.forEach(function(d){
+        var show = (cat === "all" || d.dataset.cat === cat);
+        d.hidden = !show;
+        if (show) d.classList.add("in");
+      });
+      var note = document.getElementById("menu-note");
+      if (note) note.style.display = (cat === "all" || cat === "mandi") ? "" : "none";
+    });
+  });
+
+  // map
+  document.querySelectorAll(".map").forEach(function(m){
+    var q = m.dataset.q || "";
+    var fb = document.createElement("div");
+    fb.className = "map-fallback";
+    fb.innerHTML = '<strong>عدير بلازا، جولدن ووك، مدخل ٦</strong><span>الشيخ زايد، الجيزة</span><a target="_blank" rel="noopener" href="https://maps.google.com/?q=' + encodeURIComponent(q) + '">افتح الموقع على خرائط جوجل</a>';
+    m.appendChild(fb);
+    var f = document.createElement("iframe");
+    f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=15&hl=ar&output=embed";
+    f.loading = "lazy";
+    f.title = "خريطة الموقع";
+    f.setAttribute("referrerpolicy","no-referrer-when-downgrade");
+    m.appendChild(f);
+  });
+
+  // toast for video cards
+  var toast = document.getElementById("toast");
+  var toastTxt = toast.querySelector("span");
+  var toastTimer;
+  function showToast(msg){
+    toastTxt.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("on"); }, 2600);
+  }
+  document.querySelectorAll(".vid").forEach(function(v){
+    v.addEventListener("click", function(){ showToast("الفيديوهات بتتحدّث من المحل — ابعتلنا على واتساب لو عايز تشوف أكتر"); });
+  });
+
+  // reveal on scroll
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

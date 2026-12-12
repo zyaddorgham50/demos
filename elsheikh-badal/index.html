@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الشيخ للبدل الرجالي والأطفالي — المحلة الكبرى</title>
+<meta name="description" content="الشيخ للبدل الرجالي والأطفالي، المحلة الكبرى، شارع البحر. بدل وجلابيات رجالي وأطفالي. اطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d2620;
+  --ink2:#153a30;
+  --cream:#f7f2e8;
+  --sand:#e6d8c0;
+  --clay:#c0703f;
+  --sand-soft:#efe6d6;
+  --line:rgba(13,38,32,.16);
+  --line-d:rgba(230,216,192,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Tajawal","Segoe UI",sans-serif;font-weight:400;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Reem Kufi","Segoe UI",sans-serif;font-weight:600;line-height:1.3;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* patterns */
+.pat-stripe{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 4px,transparent 4px 21px)}
+.pat-check{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 9px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 4px,transparent 4px 27px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 4px,transparent 4px 27px)}
+.pat-diag{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 1px,transparent 1px 8px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 8px)}
+.pat-dot{background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.1px);background-size:9px 9px}
+
+/* top */
+.top{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mk{width:34px;height:34px;background:var(--ink);color:var(--sand);display:grid;place-items:center;font-family:"Reem Kufi",sans-serif;font-size:15px}
+.logo b{font-family:"Reem Kufi",sans-serif;font-size:17px;font-weight:600}
+.logo span{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--ink2);opacity:.7}
+.nav{display:none;gap:24px;font-size:13px;font-weight:500;color:var(--ink2)}
+.tel{font-size:12.5px;font-weight:700;border:1px solid var(--ink);padding:7px 13px;letter-spacing:.02em}
+
+/* hero */
+.hero{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(230,216,192,.07) 0 1px,transparent 1px 26px);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding:44px 20px 40px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.22em;color:var(--sand);opacity:.85;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--sand);opacity:.6}
+.hero h1{font-size:clamp(38px,12vw,74px);line-height:1.1;letter-spacing:-1px}
+.hero h1 small{display:block;font-size:clamp(15px,4.4vw,22px);font-weight:400;color:var(--sand);letter-spacing:0;margin-top:14px;line-height:1.6}
+.hero p.sub{margin-top:18px;font-size:14px;color:rgba(247,242,232,.78);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;font-size:13.5px;font-weight:700;border:1px solid transparent}
+.btn-fill{background:var(--sand);color:var(--ink)}
+.btn-fill:hover{background:#f0e3cd}
+.btn-line{border-color:rgba(230,216,192,.45);color:var(--cream)}
+.rate{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:12.5px;color:rgba(247,242,232,.8)}
+.rate .st{color:#d8a94b;letter-spacing:2px}
+.rate b{color:var(--cream)}
+.heroGrid{display:grid;gap:12px;margin-top:26px}
+.panel{height:118px;border:1px solid var(--line-d);position:relative;overflow:hidden}
+.panel.p1{background-color:var(--ink2)}
+.panel.p2{background-color:#254a3e}
+.panel.p3{background-color:#1a3a30}
+.panel .tag{position:absolute;inset-inline:12px;bottom:12px;font-size:11.5px;color:rgba(247,242,232,.85);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-d);padding-top:8px}
+
+/* ticker */
+.tick{background:var(--sand);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line)}
+.tick .wrap{display:flex;gap:0;flex-wrap:wrap;justify-content:center;padding:11px 20px;font-size:11.5px;letter-spacing:.06em}
+.tick span{display:inline-flex;align-items:center;gap:14px;padding:0 10px}
+.tick span+span::before{content:"◆";font-size:7px;opacity:.5}
+
+/* sections */
+section{padding:56px 0}
+.hd{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.hd .n{font-family:"Reem Kufi",sans-serif;font-size:13px;color:var(--clay);letter-spacing:.12em}
+.hd h2{font-size:clamp(21px,5.6vw,30px)}
+.hd p{font-size:12px;color:var(--ink2);opacity:.75;margin-inline-start:auto;display:none}
+
+.cards{display:grid;gap:14px}
+.card{border:1px solid var(--line);background:#fff}
+.card .sw{height:132px;background-color:var(--ink);position:relative;overflow:hidden}
+.card .sw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.25))}
+.card .in{padding:15px 16px 18px}
+.card h3{font-size:16px}
+.card p{font-size:12.5px;color:var(--ink2);opacity:.85;margin-top:4px;line-height:1.85}
+
+.swatches{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.swatches::-webkit-scrollbar{display:none}
+.swi{flex:0 0 96px}
+.swi .box{height:96px;border:1px solid var(--line)}
+.swi b{display:block;font-size:11.5px;margin-top:7px;font-weight:500}
+.swi span{font-size:10px;color:var(--ink2);opacity:.6;letter-spacing:.14em}
+
+/* videos */
+.vids{display:grid;gap:14px}
+.vc{position:relative;border:1px solid var(--line-d);background-color:var(--ink);aspect-ratio:16/10;overflow:hidden;cursor:pointer;padding:0;width:100%;display:block;text-align:start}
+.vc .bgp{position:absolute;inset:0}
+.vc .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border:1px solid var(--sand);background:rgba(13,38,32,.55);display:grid;place-items:center}
+.vc .play::after{content:"\25B6";color:var(--sand);font-size:14px;margin-inline-start:3px}
+.vc .cap{position:absolute;inset-inline:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;color:var(--cream);font-size:12.5px;font-weight:500;border-top:1px solid var(--line-d);padding-top:8px}
+.vc .cap em{font-style:normal;font-size:10px;letter-spacing:.18em;opacity:.7}
+.vnote{font-size:12px;color:var(--ink2);opacity:.8;margin-top:12px;line-height:1.9}
+
+/* visit */
+.visit{background:var(--sand-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vinfo{background:var(--cream);border:1px solid var(--line);padding:20px}
+.row{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.row:last-of-type{border-bottom:0}
+.row b{display:block;font-size:12.5px}
+.row span{font-size:12px;color:var(--ink2);opacity:.85}
+.row .ic{width:26px;height:26px;flex:0 0 26px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--clay)}
+.vinfo .btn{width:100%;justify-content:center;margin-top:14px}
+.mapbox{border:1px solid var(--line);background:#e9e0cf;margin-top:14px;position:relative;overflow:hidden}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox .pin{position:absolute;inset-inline-start:44%;top:36%;width:16px;height:16px;background:var(--clay);border:3px solid var(--cream);box-shadow:0 0 0 7px rgba(192,112,63,.2)}
+.mapbox .chip{position:absolute;inset-inline-start:10px;bottom:10px;background:var(--cream);border:1px solid var(--line);padding:7px 11px;font-size:11px;line-height:1.5}
+.mapbox .chip b{display:block;font-size:12px}
+.maplink{display:block;text-align:center;font-size:12px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);padding:40px 0 92px}
+.f1{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-d);padding-bottom:18px}
+.f1 b{font-family:"Reem Kufi",sans-serif;font-size:17px}
+.f1 p{font-size:12px;opacity:.7}
+.f2{display:flex;gap:16px;font-size:12px;opacity:.8;margin-top:16px;flex-wrap:wrap}
+.f3{margin-top:18px;font-size:11.5px;opacity:.65;line-height:2}
+.f3 .cr{opacity:1;color:var(--sand);font-size:12px;margin-top:4px}
+
+/* bottom bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--ink);border-top:1px solid var(--line-d);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.bar span{color:rgba(247,242,232,.85);font-size:12.5px;flex:1}
+.bar a{background:var(--sand);color:var(--ink);padding:10px 16px;font-size:12.5px;font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:22px;background:rgba(13,38,32,.72)}
+.modal.on{display:grid}
+.modal .box{background:var(--cream);padding:24px 20px;max-width:340px;text-align:center;border:1px solid var(--line)}
+.modal h3{font-size:17px;margin-bottom:8px}
+.modal p{font-size:12.5px;color:var(--ink2);line-height:1.9}
+.modal .btn{width:100%;justify-content:center;margin-top:16px;background:var(--ink);color:var(--cream)}
+.modal .x{margin-top:10px;background:none;border:0;font-size:12px;color:var(--ink2);cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:780px){
+  .nav{display:flex}
+  .hero .wrap{padding:70px 20px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .heroGrid{margin-top:0;grid-template-columns:1fr;gap:12px}
+  .panel{height:130px}
+  section{padding:80px 0}
+  .hd p{display:block}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .card .sw{height:170px}
+  .vids{grid-template-columns:repeat(3,1fr)}
+  .vgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+  footer{padding:52px 0 52px}
+  .bar{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mk">ش</span><div><b>الشيخ</b><span>EL SHEIKH</span></div></a>
+    <nav class="nav">
+      <a href="#cats">الأقسام</a>
+      <a href="#colors">الألوان</a>
+      <a href="#videos">فيديوهات</a>
+      <a href="#visit">زورونا</a>
+    </nav>
+    <a class="tel" href="tel:+201229677780">01229677780</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">المحلة الكبرى · شارع البحر</p>
+        <h1>الشيخ <small>للبدل الرجالي والأطفالي</small></h1>
+        <p class="sub">بدل وجلابيات مقطوعة بمقاس، من جوخ وكتان وأقمشة تتحمل. رجالي وأطفالي، وفيها مقاسات لكل الجسم.</p>
+        <div class="acts">
+          <a class="btn btn-fill" data-wa href="https://wa.me/201229677780">اطلب على واتساب</a>
+          <a class="btn btn-line" href="#cats">شوف الأقسام</a>
+        </div>
+        <div class="rate"><span class="st">★★★★★</span><b>4.7</b><span>· 268 تقييم على جوجل</span></div>
+      </div>
+      <div class="heroGrid">
+        <div class="panel p1 pat-stripe reveal"><span class="tag">جوخ رجالي <em>WOOL</em></span></div>
+        <div class="panel p2 pat-check reveal"><span class="tag">قماش مناسبات <em>OCCASION</em></span></div>
+        <div class="panel p3 pat-diag reveal"><span class="tag">أطفال <em>KIDS</em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tick"><div class="wrap">
+    <span>بدل رجالي</span><span>جلابيات</span><span>أطفالي</span><span>مقاسات كبيرة</span><span>مناسبات</span>
+  </div></div>
+
+  <section id="cats">
+    <div class="wrap">
+      <div class="hd reveal"><span class="n">01</span><h2>الأقسام</h2><p>رجالي وأطفالي، مقاسات من أول الليستة لآخرها</p></div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="sw p1 pat-stripe"></div>
+          <div class="in"><h3>بدل رجالي</h3><p>بدل كاملة وجلابيات بقماش ثقيل، مقطوعة على مقاس الجسم.</p></div>
+        </article>
+        <article class="card reveal">
+          <div class="sw p2 pat-check"></div>
+          <div class="in"><h3>أطفالي</h3><p>نفس الشغل بمقاسات الصغار، للعيد والمناسبات والزيارة.</p></div>
+        </article>
+        <article class="card reveal">
+          <div class="sw p3 pat-dot"></div>
+          <div class="in"><h3>مناسبات</h3><p>قطع أهدى بتفاصيل بسيطة، تنفع للفرح والخطوبة.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="colors" style="background:var(--sand-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="hd reveal"><span class="n">02</span><h2>ألوان الموسم</h2><p>الألوان المتاحة بتتغير، كلمنا على واتساب</p></div>
+      <div class="swatches">
+        <div class="swi reveal"><div class="box" style="background:#1b2b4a"></div><b>كحلي</b><span>NAVY</span></div>
+        <div class="swi reveal"><div class="box" style="background:#2f4033"></div><b>زيتي</b><span>OLIVE</span></div>
+        <div class="swi reveal"><div class="box" style="background:#0f0f10"></div><b>أسود</b><span>BLACK</span></div>
+        <div class="swi reveal"><div class="box" style="background:#cbb894"></div><b>بيج</b><span>BEIGE</span></div>
+        <div class="swi reveal"><div class="box" style="background:#6b7078"></div><b>رمادي</b><span>GREY</span></div>
+        <div class="swi reveal"><div class="box" style="background:#7a2f2a"></div><b>نبيتي</b><span>BURGUNDY</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="hd reveal"><span class="n">03</span><h2>فيديوهات</h2><p>من جوّه المحل</p></div>
+      <div class="vids">
+        <button class="vc reveal" data-vid="جولة في المحل"><div class="bgp p1 pat-stripe"></div><span class="play"></span><span class="cap">جولة في المحل <em>STORE</em></span></button>
+        <button class="vc reveal" data-vid="الجديد"><div class="bgp p2 pat-diag"></div><span class="play"></span><span class="cap">الجديد <em>NEW IN</em></span></button>
+        <button class="vc reveal" data-vid="مقاسات الأطفال"><div class="bgp p3 pat-dot"></div><span class="play"></span><span class="cap">مقاسات الأطفال <em>KIDS</em></span></button>
+      </div>
+      <p class="vnote">الفيديوهات دي بتتحدّث من المحل — كل وصول جديد بيظهر هنا.</p>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div class="hd reveal"><span class="n">04</span><h2>زورونا</h2><p>المحلة الكبرى، شارع البحر</p></div>
+      <div class="vgrid">
+        <div class="vinfo reveal">
+          <div class="row"><span class="ic">◈</span><div><b>العنوان</b><span>المحلة الكبرى، شارع البحر</span></div></div>
+          <div class="row"><span class="ic">✆</span><div><b>واتساب وتليفون</b><span>01229677780</span></div></div>
+          <div class="row"><span class="ic">✦</span><div><b>المواعيد</b><span>مفتوح — كلمنا قبل ما تيجي نتأكدلك الميعاد.</span></div></div>
+          <div class="row"><span class="ic">★</span><div><b>التقييم</b><span>4.7 من 5 · 268 تقييم على جوجل</span></div></div>
+          <a class="btn btn-fill" data-wa href="https://wa.me/201229677780" style="background:var(--ink);color:var(--cream)">كلمنا على واتساب</a>
+        </div>
+        <div class="reveal">
+          <div class="mapbox">
+            <svg viewBox="0 0 800 460" aria-hidden="true">
+              <rect width="800" height="460" fill="#e9e0cf"/>
+              <g fill="#ddd0b9">
+                <rect x="30" y="30" width="170" height="120"/><rect x="230" y="30" width="150" height="120"/>
+                <rect x="410" y="30" width="170" height="120"/><rect x="610" y="30" width="160" height="120"/>
+                <rect x="30" y="200" width="170" height="110"/><rect x="230" y="200" width="150" height="110"/>
+                <rect x="410" y="200" width="170" height="110"/><rect x="610" y="200" width="160" height="110"/>
+                <rect x="30" y="350" width="370" height="90"/><rect x="430" y="350" width="340" height="90"/>
+              </g>
+              <g stroke="#f7f2e8" stroke-width="18"><path d="M0 175 H800"/><path d="M0 335 H800"/><path d="M212 0 V460"/><path d="M395 0 V460"/><path d="M595 0 V460"/></g>
+              <g stroke="#c9b89b" stroke-width="2" stroke-dasharray="9 11"><path d="M0 255 H800"/></g>
+              <text x="40" y="175" fill="#8a7a5e" font-size="17" font-family="sans-serif" dy="-10">شارع البحر</text>
+            </svg>
+            <span class="pin"></span>
+            <div class="chip"><b>الشيخ للبدل</b>المحلة الكبرى · شارع البحر</div>
+          </div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=El+Sheikh+thobe+shop+El+Mahalla+El+Kubra" target="_blank" rel="noopener">افتح الاتجاهات على خرائط جوجل ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f1">
+      <div><b>الشيخ للبدل الرجالي والأطفالي</b><p>المحلة الكبرى · شارع البحر</p></div>
+      <div class="f2"><a href="#cats">الأقسام</a><a href="#colors">الألوان</a><a href="#videos">فيديوهات</a><a href="#visit">زورونا</a></div>
+    </div>
+    <div class="f3">
+      <div>الألوان والباترنز توضيحية. المقاسات والأسعار على واتساب.</div>
+      <div class="cr">موقع تجريبي من زياد إبراهيم · 01031733142</div>
+    </div>
+  </div>
+</footer>
+
+<div class="bar"><span>عايز تعرف المتاح؟</span><a data-wa href="https://wa.me/201229677780">واتساب</a></div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mt">فيديو المحل</h3>
+    <p>الفيديوهات بتتحدّث من المحل. ابعتلنا على واتساب ونبعتلك آخر الفيديوهات والوصولات.</p>
+    <a class="btn" data-wa href="https://wa.me/201229677780">اطلب الفيديوهات</a>
+    <button class="x" id="mx">إغلاق</button>
+  </div>
+</div>
+
+<script>
+const WA='201229677780';
+const MSG='أهلاً الشيخ للبدل، شفت الموقع وحابب أعرف المتاح والمقاسات.';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(MSG)});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const m=document.getElementById('modal');
+document.querySelectorAll('.vc').forEach(c=>c.addEventListener('click',()=>{document.getElementById('mt').textContent=c.dataset.vid;m.classList.add('on')}));
+document.getElementById('mx').addEventListener('click',()=>m.classList.remove('on'));
+m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')});
+</script>
+</body>
+</html>

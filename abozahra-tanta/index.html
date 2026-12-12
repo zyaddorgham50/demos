@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلواني أبوزهرة | كحك وبسكويت وتورت وشرقي — طنطا</title>
+<meta name="description" content="حلواني أبوزهرة — ميت حبيش البحرية، طنطا. كحك وبسكويت، تورت، شرقي ومخبوزات. اطلب على واتساب 01151800041.">
+<meta property="og:title" content="حلواني أبوزهرة — طنطا">
+<meta property="og:description" content="كحك وبسكويت وتورت وشرقي ومخبوزات في ميت حبيش البحرية، طنطا. الطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --esp:#2A1A12; --esp-2:#3B2519; --honey:#D9A03C; --honey-2:#B8801F; --cream:#FBF3E6;
+  --brick:#8C2F1E; --ink:#241710; --muted:#8A7565; --line:rgba(42,26,18,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:"Almarai",sans-serif;font-weight:400;line-height:1.85;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Aref Ruqaa",serif;font-weight:700;line-height:1.4}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,90vw);margin-inline:auto}
+.kick{display:inline-flex;align-items:center;gap:9px;font-family:"Almarai";font-weight:700;font-size:.72rem;letter-spacing:.14em;color:var(--honey-2)}
+.kick::before{content:"";width:24px;height:1px;background:var(--honey-2)}
+
+/* nav */
+nav{position:fixed;inset-inline:0;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(42,26,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,160,60,.22)}
+.brand{font-family:"Aref Ruqaa";font-weight:700;font-size:1.12rem;color:var(--cream);line-height:1.2}
+.brand small{display:block;font-family:"Almarai";font-size:.6rem;letter-spacing:.2em;color:rgba(251,243,230,.6);font-weight:400}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--honey);color:#2a1a12;padding:10px 18px;border-radius:3px;font-family:"Almarai";font-weight:700;font-size:.8rem}
+.nav-cta svg{width:15px;height:15px;fill:#2a1a12}
+
+/* hero */
+.hero{position:relative;background:var(--esp);color:var(--cream);padding:120px 0 0;overflow:hidden}
+.hero .pat{position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9A03C' stroke-width='1.4'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z'/%3E%3Cpath d='M60 22 L98 60 L60 98 L22 60 Z'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+.hero-in{position:relative;z-index:2;text-align:center;padding-bottom:clamp(40px,7vw,70px)}
+.hero h1{font-size:clamp(2.2rem,8vw,4.6rem);margin-top:16px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--honey)}
+.hero p{max-width:44ch;margin:16px auto 0;color:rgba(251,243,230,.8);font-weight:300;font-size:clamp(.95rem,2.3vw,1.05rem)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:3px;font-family:"Almarai";font-weight:700;font-size:.88rem;transition:.25s}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn-honey{background:var(--honey);color:#2a1a12}
+.btn-honey:hover{background:#e7b155;transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(251,243,230,.35);color:var(--cream)}
+.btn-line:hover{border-color:var(--honey);color:var(--honey)}
+.hero-tiles{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:clamp(30px,6vw,56px)}
+.tile{border:1px solid rgba(217,160,60,.35);border-radius:4px;padding:22px 16px;text-align:center;background:rgba(217,160,60,.06)}
+.tile svg{width:34px;height:34px;margin:0 auto 10px;stroke:var(--honey);fill:none;stroke-width:1.4}
+.tile b{display:block;font-family:"Aref Ruqaa";font-size:1rem;color:#fff}
+.tile span{font-size:.72rem;color:rgba(251,243,230,.62)}
+
+/* sections */
+.sections{padding:clamp(50px,9vh,96px) 0 0}
+.head h2{font-size:clamp(1.5rem,4.6vw,2.4rem);margin-top:10px}
+.head p{color:var(--muted);font-size:.9rem;max-width:44ch;margin-top:6px;font-weight:300}
+.grid{display:grid;gap:12px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 22px;transition:.3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(42,26,18,.1);border-color:rgba(217,160,60,.5)}
+.card .ic{width:44px;height:44px;border-radius:3px;background:rgba(217,160,60,.14);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:24px;height:24px;stroke:var(--honey-2);fill:none;stroke-width:1.5}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{font-size:.86rem;color:var(--muted);font-weight:300}
+
+/* order steps */
+.steps{padding:clamp(50px,9vh,96px) 0 0}
+.step-grid{display:grid;gap:12px;margin-top:26px}
+.step{border-inline-start:2px solid var(--honey);padding:6px 18px 6px 0}
+.step em{font-family:"Aref Ruqaa";font-style:normal;font-weight:700;color:var(--honey-2);font-size:.95rem}
+.step b{display:block;font-family:"Almarai";font-weight:800;font-size:1rem;margin:4px 0 3px}
+.step p{font-size:.86rem;color:var(--muted);font-weight:300}
+
+/* videos */
+.videos{padding:clamp(50px,9vh,96px) 0 0}
+.vgrid{display:grid;gap:12px;margin-top:24px}
+.vcard{position:relative;border-radius:4px;overflow:hidden;border:1px solid rgba(217,160,60,.35);aspect-ratio:4/5;background:var(--esp-2)}
+.vcard .pat{position:absolute;inset:0;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D9A03C' stroke-width='1.2'%3E%3Ccircle cx='40' cy='40' r='24'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px}
+.vcard .lbl{position:absolute;inset-inline:0;bottom:14px;text-align:center;font-family:"Aref Ruqaa";font-size:.92rem;color:rgba(251,243,230,.85)}
+.play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:var(--honey);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35);height:54px}
+.play svg{width:18px;height:18px;fill:#2a1a12;margin-inline-start:2px}
+.vnote{margin-top:14px;font-size:.8rem;color:var(--muted);font-weight:300}
+
+/* store */
+.store{padding:clamp(50px,9vh,96px) 0 0}
+.store-grid{display:grid;gap:12px;margin-top:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px}
+.panel h3{font-family:"Aref Ruqaa";font-size:1.05rem;margin-bottom:14px}
+.rows{display:grid;gap:0}
+.rows div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.rows div:last-child{border-bottom:0}
+.rows span:first-child{color:var(--muted)}
+.rows span:last-child{font-family:"Almarai";font-weight:700;text-align:end}
+.loc-card{position:relative;border-radius:4px;overflow:hidden;border:1px solid var(--line);height:260px}
+.loc-map{position:absolute;inset:0;width:100%;height:100%}
+.loc-pin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.loc-pin span{background:rgba(251,243,230,.96);border-radius:3px;padding:6px 14px;font-family:"Almarai";font-weight:700;font-size:.76rem;color:var(--esp);box-shadow:0 8px 20px rgba(42,26,18,.14)}
+.map-link{display:inline-block;margin-top:12px;font-size:.82rem;color:var(--honey-2);border-bottom:1px solid rgba(184,128,31,.4);padding-bottom:2px}
+
+/* rating */
+.rating{padding:clamp(40px,7vh,70px) 0 0}
+.rating-in{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border:1px solid rgba(217,160,60,.4);border-radius:4px;padding:20px;background:rgba(217,160,60,.06)}
+.rating-in b{font-family:"Aref Ruqaa";font-size:1.9rem;font-weight:700;color:var(--honey-2);line-height:1}
+.rating-in .stars{color:var(--honey);letter-spacing:2px}
+.rating-in span{font-size:.84rem;color:var(--muted)}
+.rating-in a{font-size:.82rem;color:var(--honey-2);border-bottom:1px solid rgba(184,128,31,.4);padding-bottom:2px}
+
+/* cta */
+.cta{background:var(--esp);color:var(--cream);margin-top:clamp(46px,8vh,90px);padding:clamp(40px,8vw,72px) 0;text-align:center;position:relative;overflow:hidden}
+.cta .pat{position:absolute;inset:0;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9A03C' stroke-width='1.4'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z'/%3E%3Cpath d='M60 22 L98 60 L60 98 L22 60 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(1.6rem,5vw,2.6rem);color:#fff}
+.cta p{margin:10px auto 0;max-width:40ch;color:rgba(251,243,230,.78);font-weight:300;font-size:.94rem}
+.cta .btn{margin-top:22px}
+
+footer{background:var(--esp-2);color:rgba(251,243,230,.66);padding:38px 0 34px;text-align:center;font-size:.82rem;line-height:1.9}
+footer b{display:block;font-family:"Aref Ruqaa";font-weight:700;color:#fff;font-size:1.1rem;margin-bottom:4px}
+footer .credit{margin-top:12px;font-size:.76rem;color:rgba(251,243,230,.5)}
+footer .disc{margin-top:10px;font-size:.72rem;color:rgba(251,243,230,.42);max-width:56ch;margin-inline:auto}
+
+.mbar{position:fixed;inset-inline:0;bottom:0;z-index:80;display:flex;gap:0;background:rgba(42,26,18,.97);border-top:1px solid rgba(217,160,60,.4);transform:translateY(130%);transition:.35s;padding:8px 10px}
+.mbar.show{transform:none}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:3px;font-family:"Almarai";font-weight:800;font-size:.88rem;background:var(--honey);color:#2a1a12}
+.mbar a.alt{background:transparent;color:var(--cream);flex:0 0 auto;padding-inline:18px;font-weight:400;font-size:.82rem;border:1px solid rgba(251,243,230,.25)}
+.mbar svg{width:17px;height:17px;fill:#2a1a12}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:880px){
+  .hero-tiles{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .step-grid{grid-template-columns:repeat(3,1fr)}
+  .vgrid{grid-template-columns:repeat(3,1fr)}
+  .store-grid{grid-template-columns:1fr 1.1fr}
+  .mbar{display:none}
+}
+@media(max-width:879px){body{padding-bottom:72px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">حلواني أبوزهرة<small>TANTA · حلويات ومخبوزات</small></div>
+  <a class="nav-cta" href="https://wa.me/201151800041?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D9%86+%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A3%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D8%A9+%E2%80%94+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.3-1.7-4.4-3.2-.6-.8-1-1.6-1.1-2.2-.1-.7.1-1.2.4-1.6.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.3.5.7 1 1.2 1.4.5.4 1 .7 1.5.9.2.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.3.1.2.1.6 0 .8Z"/></svg>
+    اطلب
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="pat"></div>
+  <div class="wrap hero-in">
+    <span class="kick" style="color:var(--honey)">ميت حبيش البحرية — طنطا</span>
+    <h1>طعم البيت<br><em>بمقاس المناسبات</em></h1>
+    <p>كحك وبسكويت وتورت وشرقي ومخبوزات. بنعمل الطلب على حسب المناسبة، والاتفاق كله على واتساب.</p>
+    <div class="acts">
+      <a class="btn btn-honey" href="https://wa.me/201151800041?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D9%86+%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A3%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D8%A9+%E2%80%94+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.3-1.7-4.4-3.2-.6-.8-1-1.6-1.1-2.2-.1-.7.1-1.2.4-1.6.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.3.5.7 1 1.2 1.4.5.4 1 .7 1.5.9.2.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.3.1.2.1.6 0 .8Z"/></svg>
+        اطلب على واتساب
+      </a>
+      <a class="btn btn-line" href="#sections">الأقسام</a>
+    </div>
+  </div>
+  <div class="wrap hero-tiles">
+    <div class="tile reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg><b>كحك وبسكويت</b><span>على الطلب</span></div>
+    <div class="tile reveal"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg><b>تورت</b><span>للمناسبات</span></div>
+    <div class="tile reveal"><svg viewBox="0 0 24 24"><path d="M4 16l8-4 8 4-8 4-8-4Z"/><path d="M4 12l8-4 8 4"/><path d="M4 8l8-4 8 4"/></svg><b>شرقي</b><span>بقلاوة وكنافة</span></div>
+    <div class="tile reveal"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6Z"/><path d="M9 12v-2M15 12v-2"/></svg><b>مخبوزات</b><span>طازة يوميًا</span></div>
+  </div>
+</section>
+
+<section class="sections" id="sections">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick reveal">الأقسام</span>
+      <h2 class="reveal">كل حاجة لطقم الضيافة</h2>
+      <p class="reveal">اختار القسم وابعتلنا التفاصيل على واتساب — الكمية والميعاد بنتفق عليهم في المحادثة.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>كحك وبسكويت</h3><p>كحك العيد والبسكويت بالتمر والمكسرات، بالكيلو أو علب.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg></div><h3>تورت</h3><p>تورت للمناسبات بأشكال وكتابة على الكيك.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 16l8-4 8 4-8 4-8-4Z"/><path d="M4 12l8-4 8 4"/></svg></div><h3>حلويات شرقية</h3><p>بقلاوة وكنافة وبسبوسة على الطلب.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6Z"/></svg></div><h3>مخبوزات</h3><p>فينو وباتيه وكرواسون طازة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <span class="kick reveal">الطلب</span>
+    <h2 class="reveal" style="margin-top:10px;font-size:clamp(1.5rem,4.6vw,2.4rem)">الطلب في ٣ خطوات</h2>
+    <div class="step-grid">
+      <div class="step reveal"><em>٠١</em><b>ابعت على واتساب</b><p>اكتب الطلب والكمية والمناسبة.</p></div>
+      <div class="step reveal"><em>٠٢</em><b>نتفق على التفاصيل</b><p>الشكل والميعاد والاستلام في المحل.</p></div>
+      <div class="step reveal"><em>٠٣</em><b>استلم طلبك</b><p>جاهز في الميعاد اللي اتفقنا عليه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="videos">
+  <div class="wrap">
+    <span class="kick reveal">فيديوهات</span>
+    <h2 class="reveal" style="margin-top:10px;font-size:clamp(1.5rem,4.6vw,2.4rem)">من داخل الحلواني</h2>
+    <div class="vgrid">
+      <div class="vcard reveal"><div class="pat"></div><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div class="lbl">الكحك</div></div>
+      <div class="vcard reveal"><div class="pat"></div><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div class="lbl">التورت</div></div>
+      <div class="vcard reveal"><div class="pat"></div><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div class="lbl">الشرقي</div></div>
+    </div>
+    <p class="vnote reveal">الفيديوهات دي بتتحدّث من المحل — كل جديد بينزل هنا أول بأول.</p>
+  </div>
+</section>
+
+<section class="store" id="store">
+  <div class="wrap">
+    <span class="kick reveal">الزيارة</span>
+    <h2 class="reveal" style="margin-top:10px;font-size:clamp(1.5rem,4.6vw,2.4rem)">المحل والوصول</h2>
+    <div class="store-grid">
+      <div class="panel reveal">
+        <h3>بيانات المحل</h3>
+        <div class="rows">
+          <div><span>العنوان</span><span>ميت حبيش البحرية — طنطا، الغربية</span></div>
+          <div><span>واتساب</span><span>01151800041</span></div>
+          <div><span>ساعات العمل</span><span>من الصبح لآخر اليوم — اتأكد من الميعاد على واتساب</span></div>
+        </div>
+        <a class="btn btn-honey" style="margin-top:18px" href="https://wa.me/201151800041?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D9%86+%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A3%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D8%A9+%E2%80%94+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      </div>
+      <div>
+        <div class="loc-card">
+          <svg class="loc-map" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="240" fill="#F0E4D2"/>
+            <g stroke="#DCC9AE" stroke-width="10" stroke-linecap="round"><path d="M-20 70 L420 50"/><path d="M-20 165 L420 185"/><path d="M140 -20 L110 260"/><path d="M310 -20 L335 260"/></g>
+            <g stroke="#E6D6BE" stroke-width="4"><path d="M-20 115 L420 110"/><path d="M215 -20 L225 260"/></g>
+            <rect x="160" y="80" width="66" height="48" fill="#E8DAC3"/>
+          </svg>
+          <div class="loc-pin">
+            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#B8801F" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span>ميت حبيش البحرية — طنطا</span>
+          </div>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A7%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D9%87&query_place_id=ChIJNRChF0HJ9xQRW2qphRfDL34" target="_blank" rel="noopener">افتح الموقع في خرائط جوجل ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rating">
+  <div class="wrap">
+    <div class="rating-in reveal">
+      <b>٤.١</b>
+      <div class="stars">★★★★☆</div>
+      <span>من ٣٩١ تقييم على جوجل</span>
+      <a href="https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A7%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D9%87&query_place_id=ChIJNRChF0HJ9xQRW2qphRfDL34" target="_blank" rel="noopener">شوف التقييمات ←</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="pat"></div>
+  <div class="wrap">
+    <h2 class="reveal">اطلب قبل المناسبة بيوم</h2>
+    <p class="reveal">ابعتلنا النوع والكمية والميعاد على واتساب وهنأكدلك الطلب.</p>
+    <a class="btn btn-honey reveal" href="https://wa.me/201151800041?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D9%86+%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A3%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D8%A9+%E2%80%94+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.3-1.7-4.4-3.2-.6-.8-1-1.6-1.1-2.2-.1-.7.1-1.2.4-1.6.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.3.5.7 1 1.2 1.4.5.4 1 .7 1.5.9.2.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.3.1.2.1.6 0 .8Z"/></svg>
+      ابدأ الطلب
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>حلواني أبوزهرة</b>
+    ميت حبيش البحرية — طنطا، الغربية · واتساب: 01151800041
+    <div class="credit">موقع تجريبي من زياد إبراهيم · 01031733142</div>
+    <div class="disc">الرسومات توضيحية، والأصناف والمتاح تُحدَّد عند الطلب على واتساب.</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="https://wa.me/201151800041?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D9%86+%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A3%D8%A8%D9%88%D8%B2%D9%87%D8%B1%D8%A9+%E2%80%94+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%D8%9F" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.7-.5-3.3-1.7-4.4-3.2-.6-.8-1-1.6-1.1-2.2-.1-.7.1-1.2.4-1.6.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.3.5.7 1 1.2 1.4.5.4 1 .7 1.5.9.2.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.3.1.2.1.6 0 .8Z"/></svg>
+    اطلب على واتساب
+  </a>
+  <a class="alt" href="tel:+201151800041">اتصال</a>
+</div>
+
+<script>
+const mb=document.getElementById('mbar');
+addEventListener('scroll',()=>mb.classList.toggle('show',scrollY>380),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

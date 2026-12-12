@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Suprême | كافيه سوبريم — دمياط الجديدة</title>
+<meta name="description" content="Café Suprême — كافيه في دمياط الجديدة: قهوة، مشروبات، فطار وحلويات في مكان هادي. احجز على واتساب.">
+<meta name="theme-color" content="#241713">
+<meta property="og:title" content="Café Suprême | دمياط الجديدة">
+<meta property="og:description" content="قهوة وحلويات وقعدة هادية في دمياط الجديدة. احجز على واتساب.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241713'/%3E%3Ctext x='32' y='45' font-size='34' font-family='serif' font-weight='700' text-anchor='middle' fill='%23c08552'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Alexandria:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --cream:#f7f1e7; --cream2:#efe5d6; --esp:#241713; --esp2:#33221c;
+  --ink:#2a1c16; --ink2:#6f5d52; --caramel:#c08552; --plum:#4b2a35;
+  --line:#e0d2bf;
+  --fd:'Changa',system-ui,sans-serif; --fb:'Alexandria',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fb);font-weight:400;line-height:1.85;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:78px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:100%;max-width:1150px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--caramel)}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--caramel)}
+.h2{font-size:clamp(28px,7vw,52px);margin-top:12px}
+.lead{color:var(--ink2);font-size:clamp(15px,3.7vw,17px);max-width:52ch;margin-top:12px}
+section{padding:60px 0}
+@media(min-width:900px){section{padding:98px 0}}
+
+/* header */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:60;transition:.35s}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.hdr.solid{background:rgba(247,241,231,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--esp)}
+.brand span{font-size:9px;letter-spacing:.3em;color:var(--caramel);margin-top:5px;font-weight:600}
+.nav{display:none;gap:24px;font-size:14px;font-weight:500;color:var(--ink2)}
+.nav a:hover{color:var(--esp)}
+.hdr .btn{display:none}
+@media(min-width:900px){.nav{display:flex}.hdr .btn{display:inline-flex}}
+/* header on dark hero */
+.hdr.on-dark .brand b{color:#f7f1e7}
+.hdr.on-dark .brand span{color:var(--caramel)}
+.hdr.on-dark .nav a{color:#d9c9ba}
+.hdr.on-dark .btn-line{border-color:rgba(247,241,231,.35);color:#f7f1e7}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;font-family:var(--fb);
+  font-weight:600;font-size:14.5px;line-height:1;border:1px solid transparent;cursor:pointer;transition:.25s;letter-spacing:.01em}
+.btn-dark{background:var(--esp);color:#f7f1e7}
+.btn-dark:hover{background:#3a251e;transform:translateY(-2px)}
+.btn-caramel{background:var(--caramel);color:#2b1a10}
+.btn-caramel:hover{background:#d09565}
+.btn-line{border-color:var(--line);color:var(--esp);background:transparent}
+.btn-line:hover{border-color:var(--esp)}
+
+/* hero */
+.hero{background:var(--esp);color:#f4ece0;padding:120px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:radial-gradient(60% 60% at 70% 10%,rgba(192,133,82,.28),transparent 70%),
+             radial-gradient(50% 50% at 10% 90%,rgba(75,42,53,.5),transparent 70%)}
+.hero-in{position:relative;text-align:center;padding:0 20px}
+.hero .rule{width:1px;height:44px;background:linear-gradient(180deg,transparent,var(--caramel));margin:0 auto 22px}
+.hero .lat{font-family:var(--fd);font-size:clamp(38px,11vw,88px);line-height:1;letter-spacing:.01em;color:#faf4ea}
+.hero .ar{font-family:var(--fd);font-size:clamp(15px,3.6vw,19px);color:#dcc9b6;margin-top:14px;letter-spacing:.16em}
+.hero p{color:#c9b6a6;font-size:clamp(14.5px,3.7vw,17px);max-width:46ch;margin:18px auto 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.hero .btn-line{border-color:rgba(247,241,231,.4);color:#f7f1e7}
+.hero .btn-line:hover{border-color:var(--caramel);color:var(--caramel)}
+.hero-meta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:12.5px;color:#d3c1b1;
+  border:1px solid rgba(192,133,82,.4);padding:7px 14px}
+.hero-meta b{font-family:var(--fd);color:var(--caramel);font-size:15px}
+.hero-meta .st{color:#e8b04a;letter-spacing:1px;font-size:11px}
+/* collage */
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(112px,29vw,170px);gap:8px;margin-top:44px}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .main{grid-row:span 2}
+@media(min-width:900px){.collage{grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:330px;gap:10px;margin-top:56px}
+  .collage .main{grid-row:span 1}}
+
+/* intro band */
+.band{background:var(--cream2);border-block:1px solid var(--line)}
+.band-in{display:grid;gap:18px;text-align:center;padding:30px 0}
+.band b{font-family:var(--fd);font-size:15px;display:block;color:var(--esp)}
+.band p{color:var(--ink2);font-size:13px}
+@media(min-width:760px){.band-in{grid-template-columns:repeat(3,1fr);gap:24px;padding:34px 0;text-align:center}}
+
+/* menu */
+.menu-head{display:grid;gap:14px}
+.mgrid{display:grid;gap:34px;margin-top:34px}
+.mblock{border-top:1px solid var(--line);padding-top:16px}
+.mblock h3{font-size:19px;color:var(--esp);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mblock h3 small{font-family:var(--fb);font-size:10.5px;letter-spacing:.2em;color:var(--caramel);font-weight:600}
+.mlist{margin-top:12px;display:grid;gap:0}
+.mitem{padding:11px 0;border-bottom:1px solid #ece0cf}
+.mitem:last-child{border-bottom:0}
+.mitem b{font-family:var(--fb);font-weight:600;font-size:14.5px;display:block;color:var(--ink)}
+.mitem span{color:var(--ink2);font-size:13px}
+.mnote{margin-top:26px;font-size:12.5px;color:var(--ink2);border-inline-start:2px solid var(--caramel);padding-inline-start:12px}
+@media(min-width:820px){.mgrid{grid-template-columns:1fr 1fr;gap:34px 56px}}
+
+/* ambience */
+.amb{display:grid;gap:24px;align-items:center}
+.amb .ph{position:relative}
+.amb .ph img{width:100%;height:clamp(280px,72vw,460px);object-fit:cover}
+.amb .ph::after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--caramel);z-index:-1}
+.amb p{color:var(--ink2);font-size:15px}
+.amb p+p{margin-top:12px}
+.amb .quote{font-family:var(--fd);font-size:19px;color:var(--esp);line-height:1.7;margin-top:18px}
+@media(min-width:900px){.amb{grid-template-columns:1.05fr .95fr;gap:56px}}
+
+/* videos */
+.vids{display:grid;gap:12px;margin-top:30px}
+.vcard{margin:0;position:relative;overflow:hidden;background:#e5d8c6}
+.vcard img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:.45s}
+.vcard:hover img{transform:scale(1.04)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+  background:rgba(36,23,19,.82);color:#f4ece0;display:grid;place-items:center;backdrop-filter:blur(2px)}
+.vcard figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 11px;font-size:12.5px;font-weight:600;
+  color:#f4ece0;background:linear-gradient(180deg,transparent,rgba(36,23,19,.9))}
+.vnote{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+@media(min-width:760px){.vids{grid-template-columns:repeat(3,1fr);gap:16px}}
+
+/* visit */
+.visit{background:var(--esp);color:#f4ece0;padding:56px 0}
+.visit-grid{display:grid;gap:24px}
+.vcard2{border:1px solid rgba(192,133,82,.35);padding:24px 20px}
+.vcard2 h3{font-size:19px;color:#faf4ea;margin-bottom:14px}
+.vrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(192,133,82,.18)}
+.vrow:last-child{border-bottom:0;padding-bottom:0}
+.vrow .ic{color:var(--caramel);flex:none;margin-top:4px}
+.vrow b{font-family:var(--fd);font-size:13.5px;display:block;color:#f0e3d4;margin-bottom:2px}
+.vrow p,.vrow a{color:#c9b6a6;font-size:14px}
+.map{position:relative;border:1px solid rgba(192,133,82,.35);min-height:300px;background:#1b120f}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block;filter:grayscale(.15)}
+.map .open{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(36,23,19,.94);border:1px solid rgba(192,133,82,.4);
+  padding:9px 13px;font-size:12.5px;font-weight:600;display:inline-flex;gap:7px;align-items:center;color:#f0e3d4}
+@media(min-width:900px){.visit-grid{grid-template-columns:.95fr 1.05fr;gap:26px}.map,.map iframe{min-height:420px}}
+
+/* cta */
+.cta{background:var(--caramel);color:#2b1a10;padding:52px 0;text-align:center}
+.cta h2{font-size:clamp(28px,7.4vw,50px)}
+.cta p{margin-top:10px;font-size:15px;opacity:.85;max-width:42ch;margin-inline:auto}
+.cta .btn{margin-top:22px}
+
+/* footer */
+.ftr{background:var(--cream);border-top:1px solid var(--line);padding:38px 0 22px;font-size:13.5px}
+.ftr-grid{display:grid;gap:24px}
+.ftr h4{font-family:var(--fb);font-size:10.5px;letter-spacing:.22em;color:var(--caramel);margin-bottom:10px;font-weight:600}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;color:var(--ink2)}
+.ftr a:hover{color:var(--esp)}
+.ftr-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:26px;
+  padding-top:14px;border-top:1px solid var(--line);color:#9a8878;font-size:12px}
+.tel{direction:ltr;display:inline-block;font-weight:600}
+@media(min-width:760px){.ftr-grid{grid-template-columns:1.4fr 1fr 1fr}}
+
+/* bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(247,241,231,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;padding:13px 10px;font-size:14px}
+.bar .wa{background:#25d366;color:#06240f}
+.bar .call{border:1px solid var(--line);color:var(--esp);background:transparent}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:0}}
+
+[data-rev]{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+[data-rev].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-rev]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr on-dark" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top"><b>Café Suprême</b><span>DAMIETTA</span></a>
+    <nav class="nav">
+      <a href="#menu">المنيو</a>
+      <a href="#ambience">الأجواء</a>
+      <a href="#videos">فيديوهات</a>
+      <a href="#visit">المكان</a>
+    </nav>
+    <a class="btn btn-line" href="https://wa.me/201022226686" data-wa="السلام عليكم، جاي من موقع Café Suprême وعايز أحجز">احجز طاولة</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-in wrap">
+      <div class="rule"></div>
+      <h1><span class="lat">Café Suprême</span><span class="ar" style="display:block">كافيه سوبريم · دمياط الجديدة</span></h1>
+      <p>قهوة بتتحضّر واحدة واحدة، حلويات تتاكل معاها، وقعدة هادية في دمياط الجديدة — من الصبح لحد آخر اليوم.</p>
+      <div class="hero-cta">
+        <a class="btn btn-caramel" href="https://wa.me/201022226686" data-wa="السلام عليكم، عايز أحجز طاولة في Café Suprême">احجز طاولة على واتساب</a>
+        <a class="btn btn-line" href="#menu">شوف المنيو</a>
+      </div>
+      <div class="hero-meta"><span class="st">★★★★★</span> <b>4.4</b> <span>على جوجل · 656 تقييم</span></div>
+      <div class="collage" data-rev>
+        <img class="main" src="assets/interior.jpg" alt="صالة Café Suprême" fetchpriority="high">
+        <img src="assets/coffee.jpg" alt="إسبريسو" loading="lazy">
+        <img src="assets/dessert.jpg" alt="تشيز كيك" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <div class="band">
+    <div class="wrap band-in" data-rev>
+      <div><b>قهوة مختصة</b><p>إسبريسو، لاتيه وكابوتشينو بتتحضّر في البار</p></div>
+      <div><b>فطار وحلويات</b><p>فطار خفيف وحلويات تتاكل مع القهوة</p></div>
+      <div><b>قعدة هادية</b><p>مكان مريح للشغل أو اللمة في دمياط الجديدة</p></div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="menu-head" data-rev>
+        <span class="eyebrow">المنيو</span>
+        <h2 class="h2">اللي بنقدّمه</h2>
+        <p class="lead">قائمة مختصرة من أشهر اللي عندنا. المنيو الكامل والأسعار في المكان أو على واتساب.</p>
+      </div>
+      <div class="mgrid" data-rev>
+        <div class="mblock">
+          <h3>قهوة ومشروبات ساخنة <small>HOT</small></h3>
+          <div class="mlist">
+            <div class="mitem"><b>إسبريسو</b><span>شوت مركّز من حبوب مختصة</span></div>
+            <div class="mitem"><b>لاتيه</b><span>إسبريسو مع حليب مبخّر</span></div>
+            <div class="mitem"><b>كابوتشينو</b><span>رغوة حليب أكثف</span></div>
+            <div class="mitem"><b>موكا</b><span>قهوة وشوكولاتة</span></div>
+            <div class="mitem"><b>شاي وأعشاب</b><span>تشكيلة ساخنة</span></div>
+          </div>
+        </div>
+        <div class="mblock">
+          <h3>مشروبات باردة <small>COLD</small></h3>
+          <div class="mlist">
+            <div class="mitem"><b>آيس لاتيه</b><span>قهوة باردة على تلج</span></div>
+            <div class="mitem"><b>فرابتشينو</b><span>قهوة مخفوقة بالكريمة</span></div>
+            <div class="mitem"><b>عصائر طازجة</b><span>حسب الموسم</span></div>
+            <div class="mitem"><b>موهيتو</b><span>نعناع وليمون</span></div>
+          </div>
+        </div>
+        <div class="mblock">
+          <h3>فطار <small>BREAKFAST</small></h3>
+          <div class="mlist">
+            <div class="mitem"><b>فطار شرقي</b><span>جبنة، زيتون، بيض، عيش</span></div>
+            <div class="mitem"><b>أومليت</b><span>بالجبنة أو الخضار</span></div>
+            <div class="mitem"><b>توست</b><span>مع الجبنة أو التونة</span></div>
+            <div class="mitem"><b>كرواسون</b><span>سادة أو بالشوكولاتة</span></div>
+          </div>
+        </div>
+        <div class="mblock">
+          <h3>حلويات <small>SWEETS</small></h3>
+          <div class="mlist">
+            <div class="mitem"><b>تشيز كيك</b><span>بالفراولة أو التوت</span></div>
+            <div class="mitem"><b>براوني</b><span>شوكولاتة غنية</span></div>
+            <div class="mitem"><b>كيك الشوكولاتة</b><span>قطعة تتاكل مع القهوة</span></div>
+            <div class="mitem"><b>حلويات اليوم</b><span>اسأل عن المتاح النهاردة</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="mnote" data-rev>الأسعار مش منشورة على الموقع — ابعتلنا على واتساب أو اسأل في المكان.</p>
+    </div>
+  </section>
+
+  <!-- AMBIENCE -->
+  <section id="ambience" style="padding-top:0">
+    <div class="wrap amb">
+      <div class="ph" data-rev><img src="assets/bar.jpg" alt="بار القهوة في Café Suprême" loading="lazy"></div>
+      <div data-rev>
+        <span class="eyebrow">الأجواء</span>
+        <h2 class="h2">قعدة تفضل فيها<br>أكتر من ساعة</h2>
+        <p style="margin-top:16px">Café Suprême في دمياط الجديدة — خشب دافي وإضاءة هادية وموسيقى مش عالية. مكان تقدر تشتغل فيه، تقعد مع أصحابك، أو تاخد قهوتك وتخرج.</p>
+        <p>القهوة بتتحضّر في البار واحدة واحدة، والحلويات بتتجدّد يومياً. ولو جيت الصبح هتلاقي فطار خفيف يبدأ بيه يومك.</p>
+        <p class="quote">«قهوة عدلة، ومكان تحب ترجع له.»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" style="padding-top:0">
+    <div class="wrap">
+      <div data-rev><span class="eyebrow">فيديوهات</span><h2 class="h2">شوف المكان قبل ما تيجي</h2>
+        <p class="lead">لقطات قصيرة من البار ومن القعدة — تعرف الجو قبل أول زيارة.</p></div>
+      <div class="vids" data-rev>
+        <figure class="vcard"><img src="assets/coffee.jpg" alt="فيديو البار والقهوة" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><figcaption>البار والقهوة</figcaption></figure>
+        <figure class="vcard"><img src="assets/ambience.jpg" alt="فيديو القعدة" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><figcaption>القعدة</figcaption></figure>
+        <figure class="vcard"><img src="assets/brunch.jpg" alt="فيديو الفطار" loading="lazy"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><figcaption>الفطار والحلويات</figcaption></figure>
+      </div>
+      <p class="vnote">الفيديوهات دي بتتحدّث من الكافيه نفسه — كل جديد بيتحط هنا على طول.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div data-rev style="margin-bottom:26px"><span class="eyebrow">المكان</span><h2 class="h2" style="color:#faf4ea">تعالى في أي وقت</h2></div>
+      <div class="visit-grid">
+        <div class="vcard2" data-rev>
+          <h3>التفاصيل</h3>
+          <div class="vrow"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><b>العنوان</b><p>طريق ميناء دمياط، داخل مول مدينة دمياط للأثاث (D.F.C) — دمياط الجديدة</p></div></div>
+          <div class="vrow"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>المواعيد</b><p>مفتوح يومياً — من الصبح لحد آخر اليوم.<br>المواعيد الدقيقة على واتساب.</p></div></div>
+          <div class="vrow"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 8 7 15 15 15l1-4-5-1-2 2a12 12 0 0 1-6-6l2-2-1-5-4 1Z"/></svg></span>
+            <div><b>اتصال وواتساب</b><p><a class="tel" href="tel:+201022226686">01022226686</a></p></div></div>
+          <a class="btn btn-caramel" style="width:100%;margin-top:16px" href="https://wa.me/201022226686" data-wa="السلام عليكم، عايز أحجز طاولة في Café Suprême">احجز على واتساب</a>
+        </div>
+        <div class="map" data-rev>
+          <iframe title="موقع Café Suprême على الخريطة" src="https://maps.google.com/maps?q=31.4407169,31.7626176&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="open" href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Supr%C4%93me+-+Damietta&query_place_id=ChIJG_JQhCDl-RQRd9Quy7ysB3w" target="_blank" rel="noopener">افتح على خرائط جوجل
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap" data-rev>
+      <h2>طاولتك مستنياك</h2>
+      <p>احجز على واتساب أو اسأل عن الحلويات النهاردة — بنرد عليك على طول.</p>
+      <a class="btn btn-dark" href="https://wa.me/201022226686" data-wa="السلام عليكم، عايز أحجز طاولة في Café Suprême">احجز طاولة على واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a class="brand" href="#top"><b>Café Suprême</b><span>DAMIETTA</span></a>
+        <p style="margin-top:12px;color:var(--ink2);max-width:38ch">كافيه في دمياط الجديدة — قهوة، مشروبات، فطار وحلويات.</p>
+        <p style="margin-top:10px;color:#9a8878;font-size:12px">★ 4.4 على جوجل · 656 تقييم</p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="#menu">المنيو</a></li>
+          <li><a href="#ambience">الأجواء</a></li>
+          <li><a href="#videos">فيديوهات</a></li>
+          <li><a href="#visit">المكان</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a class="tel" href="tel:+201022226686">01022226686</a></li>
+          <li><a href="https://wa.me/201022226686" data-wa="السلام عليكم، جاي من موقع Café Suprême">واتساب</a></li>
+          <li>طريق ميناء دمياط، داخل مول دمياط للأثاث (D.F.C) — دمياط الجديدة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>الصور توضيحية</span>
+      <span>موقع تجريبي من زياد إبراهيم · <a class="tel" href="tel:+201031733142">01031733142</a></span>
+      <span>© 2026 Café Suprême</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn wa" href="https://wa.me/201022226686" data-wa="السلام عليكم، جاي من موقع Café Suprême وعايز أحجز">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-1.4-.5-3.2-1.6-4.4-3.4-.6-.9-.9-1.8-.9-2.4 0-.6.3-1.2.6-1.5.2-.2.4-.3.6-.3h.5c.2 0 .3.1.4.3l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.4.8 1.5 1.9 2.4 2.3.2.1.3.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.5.8c.2.1.3.2.3.4 0 .2 0 .6-.1.8Z"/></svg>
+    واتساب
+  </a>
+  <a class="btn call" href="tel:+201022226686">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 8 7 15 15 15l1-4-5-1-2 2a12 12 0 0 1-6-6l2-2-1-5-4 1Z"/></svg>
+    اتصال
+  </a>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Café Suprême","alternateName":"كافيه سوبريم","telephone":"+201022226686","servesCuisine":["قهوة","حلويات","فطار"],"address":{"@type":"PostalAddress","streetAddress":"طريق ميناء دمياط، داخل مول مدينة دمياط للأثاث (D.F.C)","addressLocality":"دمياط الجديدة","addressRegion":"دمياط","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":31.4407169,"longitude":31.7626176},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.4","reviewCount":"656"}}
+</script>
+
+<script>
+(function(){
+  var TEL='201022226686';
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    var m=a.getAttribute('data-wa')||'';
+    a.setAttribute('href','https://wa.me/'+TEL+(m?'?text='+encodeURIComponent(m):''));
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  });
+  var hdr=document.getElementById('hdr');
+  var f=function(){
+    var y=window.scrollY;
+    hdr.classList.toggle('solid',y>90);
+    hdr.classList.toggle('on-dark',y<=90);
+  };
+  window.addEventListener('scroll',f,{passive:true}); f();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    document.querySelectorAll('[data-rev]').forEach(function(el){io.observe(el)});
+  } else { document.querySelectorAll('[data-rev]').forEach(function(el){el.classList.add('in')}); }
+})();
+</script>
+</body>
+</html>

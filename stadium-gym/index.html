@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadium GYM — الإسماعيلية | برامج تدريب وباقات</title>
+<meta name="description" content="Stadium GYM — الإسماعيلية، الشيخ زايد/شبين. برامج تدريب ومدربين وباقات. الحجز والاستعلام على واتساب 01270102699.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0a0a0b;--panel:#131316;--panel2:#1b1b20;--lime:#d8ff3e;--white:#f4f4f2;--mute:#8d8d95;--line:rgba(244,244,242,.14)}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:'Rubik',system-ui,sans-serif;font-weight:400;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:'Rubik',sans-serif;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.en{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--lime);text-transform:uppercase}
+.kick:before{content:"";width:22px;height:2px;background:var(--lime)}
+
+/* ticker */
+.ticker{background:var(--lime);color:#0a0a0b;overflow:hidden;padding:7px 0;font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.14em}
+.ticker div{display:flex;gap:24px;white-space:nowrap;animation:tk 24s linear infinite}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.ticker i{font-style:normal;opacity:.55}
+
+nav{background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo .sq{width:34px;height:34px;background:var(--lime);display:grid;place-items:center;flex:none;transform:skewX(-8deg)}
+.logo .sq span{transform:skewX(8deg);font-family:'Anton';font-size:17px;color:#0a0a0b}
+.logo b{font-family:'Anton';font-size:19px;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-size:9px;letter-spacing:.28em;color:var(--mute);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;font-size:13.5px;font-weight:700;border:1px solid transparent;transition:.18s;font-family:'Rubik'}
+.btn-lime{background:var(--lime);color:#0a0a0b}
+.btn-lime:hover{background:#c6ec2f}
+.btn-ghost{border-color:rgba(244,244,242,.28);color:var(--white)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+nav .btn{padding:9px 16px;font-size:12.5px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);opacity:.42}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(10,10,11,.97) 18%,rgba(10,10,11,.72) 58%,rgba(10,10,11,.5))}
+.hero .in{position:relative;padding:54px 0 34px}
+.hero h1{font-size:clamp(38px,12.5vw,86px);margin-top:14px;line-height:.98}
+.hero h1 span{display:block;color:var(--lime)}
+.hero .outline{font-family:'Anton';font-size:clamp(30px,10.5vw,74px);color:transparent;-webkit-text-stroke:1.5px rgba(244,244,242,.55);letter-spacing:.04em;margin-top:6px;line-height:1}
+.hero p{color:#cfcfd4;font-size:14.5px;margin-top:16px;max-width:38ch}
+.hero .acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hero .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);margin-top:30px}
+.hero .strip div{background:rgba(10,10,11,.6);padding:14px 10px;text-align:center}
+.hero .strip b{font-family:'Anton';font-size:20px;color:var(--lime);display:block;line-height:1.1}
+.hero .strip span{font-size:11px;color:var(--mute)}
+
+section{padding:56px 0}
+.shead{max-width:54ch}
+.shead h2{font-size:clamp(27px,7.6vw,44px);margin-top:10px}
+.shead p{color:var(--mute);font-size:14px;margin-top:10px}
+
+/* programs */
+.prog{margin-top:26px;border-top:1px solid var(--line)}
+.prow{display:flex;align-items:center;gap:14px;padding:20px 4px;border-bottom:1px solid var(--line);transition:.2s}
+.prow:hover{background:var(--panel);padding-inline:12px}
+.prow .no{font-family:'Anton';font-size:26px;color:var(--lime);width:48px;flex:none;line-height:1}
+.prow .tx{flex:1}
+.prow b{font-size:16px;font-weight:700;display:block}
+.prow small{font-size:12.5px;color:var(--mute);display:block;line-height:1.6}
+.prow .ar{width:26px;height:26px;flex:none;border:1px solid var(--line);display:grid;place-items:center;color:var(--lime);font-size:13px}
+
+/* coaches */
+.coach{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cgrid{display:grid;gap:12px;margin-top:24px}
+.cc{border:1px solid var(--line);padding:20px 18px;background:var(--ink)}
+.cc .ic{width:38px;height:38px;background:var(--lime);display:grid;place-items:center;margin-bottom:12px}
+.cc .ic svg{width:19px;height:19px;stroke:#0a0a0b;fill:none;stroke-width:2}
+.cc b{font-size:15px;font-weight:700;display:block}
+.cc p{font-size:12.5px;color:var(--mute);margin-top:6px}
+
+/* plans */
+.plans{background:var(--lime);color:#0a0a0b}
+.plans .shead h2,.plans .shead p{color:#0a0a0b}
+.plans .shead p{opacity:.75}
+.plans .kick{color:#0a0a0b}.plans .kick:before{background:#0a0a0b}
+.pgrid{display:grid;gap:12px;margin-top:26px}
+.pc{border:2px solid #0a0a0b;padding:22px 18px;background:transparent;display:flex;flex-direction:column}
+.pc.hot{background:#0a0a0b;color:var(--white)}
+.pc .tag{font-family:'Anton';font-size:11px;letter-spacing:.2em;opacity:.7}
+.pc b{font-size:19px;font-weight:900;margin-top:6px;display:block}
+.pc ul{list-style:none;margin:14px 0 18px;display:grid;gap:8px;font-size:13px}
+.pc li{display:flex;gap:8px;align-items:flex-start}
+.pc li:before{content:"";width:6px;height:6px;background:currentColor;flex:none;margin-top:8px}
+.pc .btn{margin-top:auto;width:100%}
+.pc.hot .btn-lime{background:var(--lime);color:#0a0a0b}
+.pc .price{font-family:'Anton';font-size:15px;margin-top:6px;opacity:.8}
+
+/* rating */
+.rate{padding:26px 0;border-bottom:1px solid var(--line)}
+.rbox{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.rbox .st{display:flex;gap:2px}
+.rbox .st svg{width:14px;height:14px}
+.rbox b{font-family:'Anton';font-size:18px;color:var(--lime)}
+.rbox span{font-size:11.5px;color:var(--mute)}
+
+/* videos */
+.vrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-top:22px;scroll-snap-type:x mandatory}
+.vc{flex:none;width:64vw;max-width:280px;scroll-snap-align:start;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.vc img{width:100%;aspect-ratio:2/3;object-fit:cover;opacity:.8}
+.vc .pl{position:absolute;inset:0;display:grid;place-items:center}
+.vc .pl i{width:48px;height:48px;background:var(--lime);display:grid;place-items:center;transform:skewX(-8deg)}
+.vc .pl i:after{content:"";width:0;height:0;border-left:11px solid #0a0a0b;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-inline-start:3px;transform:skewX(8deg)}
+.vc .cp{position:absolute;inset-inline:0;bottom:0;padding:13px 11px;background:linear-gradient(to top,rgba(10,10,11,.96),rgba(10,10,11,0))}
+.vc .cp b{font-size:13.5px;font-weight:700;display:block}
+.vc .cp small{font-size:10.5px;color:var(--lime);letter-spacing:.1em}
+.vc .tm{position:absolute;top:8px;inset-inline-start:8px;background:rgba(10,10,11,.75);border:1px solid var(--line);font-size:9.5px;padding:2px 6px;color:#dcdce2}
+.vnote{font-size:11.5px;color:var(--mute);margin-top:12px}
+
+/* visit */
+.vgrid{display:grid;gap:12px;margin-top:22px}
+.vcard{border:1px solid var(--line);padding:20px;background:var(--panel)}
+.vr{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vr:last-of-type{border:0}
+.vr .k{font-size:11px;letter-spacing:.14em;color:var(--mute);font-weight:700}
+.vr .v{text-align:left;font-weight:500}
+.va{display:grid;gap:8px;margin-top:14px}
+.mapbox{border:1px solid var(--line);min-height:250px;filter:grayscale(.25)}
+.mapbox iframe{width:100%;height:100%;min-height:250px;border:0;display:block}
+
+footer{border-top:1px solid var(--line);padding:34px 0 96px;text-align:center}
+footer b{font-family:'Anton';font-size:18px;letter-spacing:.1em;display:block}
+footer p{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.9}
+footer .fine{font-size:11px;opacity:.6;margin-top:10px}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:1px;background:var(--line)}
+.sticky a{flex:1;text-align:center;padding:15px 8px;font-size:13.5px;font-weight:700}
+.sticky .s1{background:var(--lime);color:#0a0a0b}
+.sticky .s2{background:#17171b;color:var(--white)}
+@media(min-width:860px){
+  .hero .in{padding:80px 0 44px}
+  .cgrid{grid-template-columns:repeat(3,1fr)}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .plans .cols{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+  .vgrid{grid-template-columns:1fr 1.1fr}
+  .sticky{display:none}footer{padding-bottom:34px}
+  .hero .strip{grid-template-columns:repeat(3,1fr);max-width:520px}
+}
+</style>
+</head>
+<body>
+<div class="ticker"><div>
+  <span>STADIUM GYM</span><i>◆</i><span>ISMAILIA</span><i>◆</i><span>TRAIN HARD</span><i>◆</i><span>برامج تدريب</span><i>◆</i><span>مدربين معتمدين</span><i>◆</i>
+  <span>STADIUM GYM</span><i>◆</i><span>ISMAILIA</span><i>◆</i><span>TRAIN HARD</span><i>◆</i><span>برامج تدريب</span><i>◆</i><span>مدربين معتمدين</span><i>◆</i>
+</div></div>
+
+<nav><div class="wrap">
+  <div class="logo">
+    <span class="sq"><span>S</span></span>
+    <div><b>STADIUM GYM</b><small>ISMAILIA · EGYPT</small></div>
+  </div>
+  <a class="btn btn-lime" href="https://wa.me/201270102699?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF" target="_blank" rel="noopener">احجز</a>
+</div></nav>
+
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="hero.webp" alt="صالة الأثقال في Stadium GYM"></div>
+  <div class="in">
+    <div class="wrap">
+      <span class="kick">ISMAILIA · SHEIKH ZAYED</span>
+      <h1>اتمرّن صح.<span>وابدأ من هنا.</span></h1>
+      <div class="outline">STADIUM GYM</div>
+      <p>برامج تدريب مكتوبة لك، مدربين معاك في التمرين، وأجهزة وأوزان حرة تغطي كل حاجة — في الإسماعيلية.</p>
+      <div class="acts">
+        <a class="btn btn-lime" href="https://wa.me/201270102699?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF" target="_blank" rel="noopener">احجز على واتساب</a>
+        <a class="btn btn-ghost" href="#programs">البرامج</a>
+      </div>
+      <div class="strip">
+        <div><b class="num">4.4</b><span>تقييم جوجل</span></div>
+        <div><b class="num">464</b><span>تقييم</span></div>
+        <div><b>مفتوح</b><span>المواعيد على واتساب</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">PROGRAMS</span>
+      <h2>البرامج</h2>
+      <p>كل برنامج بيبدأ بتقييم بسيط لحالتك، وبعدها خطة مكتوبة بتتحدّث كل شهر.</p>
+    </div>
+    <div class="prog">
+      <div class="prow"><span class="no">01</span><div class="tx"><b>تخسيس وحرق دهون</b><small>أوزان + كارديو منظم، ومتابعة أسبوعية للوزن والمقاسات.</small></div><span class="ar">↗</span></div>
+      <div class="prow"><span class="no">02</span><div class="tx"><b>تضخيم وبناء عضل</b><small>تقسيم تمرين بالأوزان الحرة والأجهزة، وتقدم مكتوب كل أسبوع.</small></div><span class="ar">↗</span></div>
+      <div class="prow"><span class="no">03</span><div class="tx"><b>لياقة عامة</b><small>للي داخل جديد: تعليم أساسيات الحركة والتنفس قبل زيادة الأوزان.</small></div><span class="ar">↗</span></div>
+      <div class="prow"><span class="no">04</span><div class="tx"><b>تدريب شخصي</b><small>جلسات فردية مع مدرب، بمواعيد بتحجزها على واتساب.</small></div><span class="ar">↗</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="coach">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">COACHES</span>
+      <h2>المدربين</h2>
+      <p>أسماء المدربين ومواعيد كل واحد بتتأكد على واتساب — عشان المواعيد بتتغير مع الجداول.</p>
+    </div>
+    <div class="cgrid">
+      <div class="cc">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 8v8M17 8v8"/></svg></span>
+        <b>مدرب أوزان</b>
+        <p>تكنيك الرفع الصح، وتقسيم التمرين.</p>
+      </div>
+      <div class="cc">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></span>
+        <b>مدرب لياقة وكارديو</b>
+        <p>برامج الحرق وتحسين اللياقة القلبية.</p>
+      </div>
+      <div class="cc">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+        <b>متابعة شخصية</b>
+        <p>خطة ومتابعة أسبوعية للي عايز التزام.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plans">
+  <div class="wrap">
+    <div class="cols">
+      <div class="shead">
+        <span class="kick">MEMBERSHIP</span>
+        <h2>الباقات</h2>
+        <p>الباقات بتتحدد على حسب مدة الاشتراك ونوع المتابعة. الأسعار والتفاصيل على واتساب.</p>
+      </div>
+      <div class="pgrid">
+        <div class="pc">
+          <span class="tag">01</span><b>شهري</b>
+          <ul><li>دخول الصالة طول الشهر</li><li>برنامج تمرين مكتوب</li><li>متابعة وزن ومقاسات</li></ul>
+          <span class="price">السعر على واتساب</span>
+          <a class="btn btn-lime" href="https://wa.me/201270102699?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1" target="_blank" rel="noopener">استفسر</a>
+        </div>
+        <div class="pc hot">
+          <span class="tag">02</span><b>٣ شهور</b>
+          <ul><li>كل حاجة في الشهري</li><li>تحديث البرنامج كل شهر</li><li>جلسة تدريب شخصي</li></ul>
+          <span class="price">السعر على واتساب</span>
+          <a class="btn btn-lime" href="https://wa.me/201270102699?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%B4%D9%87%D9%88%D8%B1" target="_blank" rel="noopener">استفسر</a>
+        </div>
+        <div class="pc">
+          <span class="tag">03</span><b>تدريب شخصي</b>
+          <ul><li>جلسات فردية مع مدرب</li><li>مواعيد بتحجزها بنفسك</li><li>متابعة تغذية عامة</li></ul>
+          <span class="price">السعر على واتساب</span>
+          <a class="btn btn-lime" href="https://wa.me/201270102699?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A" target="_blank" rel="noopener">استفسر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rate">
+  <div class="wrap">
+    <div class="rbox">
+      <span class="st">
+        <svg viewBox="0 0 20 20" fill="#d8ff3e"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.9 17.6l1-5.8L1.7 7.7l5.8-.8z"/></svg>
+        <svg viewBox="0 0 20 20" fill="#d8ff3e"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.9 17.6l1-5.8L1.7 7.7l5.8-.8z"/></svg>
+        <svg viewBox="0 0 20 20" fill="#d8ff3e"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.9 17.6l1-5.8L1.7 7.7l5.8-.8z"/></svg>
+        <svg viewBox="0 0 20 20" fill="#d8ff3e"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.9 17.6l1-5.8L1.7 7.7l5.8-.8z"/></svg>
+        <svg viewBox="0 0 20 20" fill="#d8ff3e" opacity=".3"><path d="M10 1.6l2.5 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9 4.9 17.6l1-5.8L1.7 7.7l5.8-.8z"/></svg>
+      </span>
+      <b class="num">4.4</b>
+      <span><span class="num">464</span> تقييم على جوجل</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">VIDEOS</span>
+      <h2>فيديوهات من الجيم</h2>
+      <p>الصالة والأجهزة، وجزء من التمرين.</p>
+    </div>
+    <div class="vrow">
+      <a class="vc" href="https://www.google.com/maps/search/?api=1&query=Stadium+Gym+Ismailia" target="_blank" rel="noopener">
+        <img src="v1.webp" alt="فيديو من الجيم"><span class="tm num">0:19</span><span class="pl"><i></i></span>
+        <span class="cp"><small>THE FLOOR</small><b>الصالة والأوزان</b></span>
+      </a>
+      <a class="vc" href="https://www.google.com/maps/search/?api=1&query=Stadium+Gym+Ismailia" target="_blank" rel="noopener">
+        <img src="v2.webp" alt="فيديو من الجيم"><span class="tm num">0:23</span><span class="pl"><i></i></span>
+        <span class="cp"><small>THE GEAR</small><b>كيتل بيل وأوزان حرة</b></span>
+      </a>
+      <a class="vc" href="https://www.google.com/maps/search/?api=1&query=Stadium+Gym+Ismailia" target="_blank" rel="noopener">
+        <img src="v3.webp" alt="فيديو من الجيم"><span class="tm num">0:15</span><span class="pl"><i></i></span>
+        <span class="cp"><small>THE LIFT</small><b>من التمرين</b></span>
+      </a>
+    </div>
+    <p class="vnote">الفيديوهات دي بتتحدّث من الجيم نفسه — أحدث المقاطع على صفحته.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">VISIT</span>
+      <h2>مكاننا</h2>
+      <p>الإسماعيلية — الشيخ زايد / شبين.</p>
+    </div>
+    <div class="vgrid">
+      <div class="vcard">
+        <div class="vr"><span class="k">المواعيد</span><span class="v">مفتوح — المواعيد على واتساب</span></div>
+        <div class="vr"><span class="k">العنوان</span><span class="v">الإسماعيلية، الشيخ زايد / شبين</span></div>
+        <div class="vr"><span class="k">الحجز</span><span class="v num">0127 010 2699</span></div>
+        <div class="va">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Stadium+Gym+Ismailia" target="_blank" rel="noopener">افتح اللوكيشن على الخريطة ↗</a>
+          <a class="btn btn-lime" href="https://wa.me/201270102699" target="_blank" rel="noopener">كلّمنا على واتساب ↗</a>
+        </div>
+      </div>
+      <div class="mapbox"><iframe src="https://maps.google.com/maps?q=Stadium%20Gym%20Ismailia&output=embed" loading="lazy" title="خريطة Stadium GYM"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>STADIUM GYM</b>
+    <p>الإسماعيلية، الشيخ زايد / شبين</p>
+    <p>موقع تجريبي من زياد إبراهيم · <span class="num">01031733142</span></p>
+    <p class="fine">الصور توضيحية للعرض</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="s1" href="https://wa.me/201270102699" target="_blank" rel="noopener">احجز على واتساب</a>
+  <a class="s2" href="tel:+201270102699">اتصال</a>
+</div>
+</body>
+</html>
