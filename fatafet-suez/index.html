@@ -74,7 +74,7 @@ header .head-cta{display:none!important}
 .arrow{display:inline-block;transition:transform .4s var(--ease)}
 .btn:hover .arrow{transform:translateX(-5px)}
 .hero-cta .btn{flex:0 0 auto!important;width:max-content!important}
-.hero{position:relative;padding-block:116px 44px;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:grid;align-items:start;padding-block:110px 26px;overflow:hidden;isolation:isolate}
 .hero::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(58% 44% at 84% 4%,rgba(226,60,37,.16),transparent 62%),radial-gradient(46% 40% at 6% 96%,rgba(47,125,79,.14),transparent 60%),var(--cream)}
 .hero::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(rgba(35,31,26,.18) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(70% 60% at 60% 30%,#000,transparent 75%)}
 .hero-grid{display:grid;gap:clamp(22px,4.5vw,50px);align-items:center}
@@ -94,6 +94,9 @@ header .head-cta{display:none!important}
 .c2{transform:rotate(-4deg)}
 .c3{transform:rotate(4deg)}
 .sticker{position:absolute;top:6%;left:6%;z-index:4;background:var(--basil);color:#fff;font-family:'Cairo';font-weight:900;font-size:12px;padding:9px 14px;border-radius:100px;transform:rotate(-8deg);box-shadow:0 12px 20px -12px rgba(0,0,0,.5)}
+.hero-peek{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:auto;padding-top:24px}
+.hero-peek img{width:100%;height:92px;object-fit:cover;border-radius:12px}
+@media(min-width:900px){.hero-peek{display:none}}
 @media(min-width:900px){.hero{padding-block:130px 78px}.hero-grid{grid-template-columns:1.02fr .98fr;gap:clamp(30px,4vw,64px)}.collage{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:10px;height:min(58vh,470px)}}
 [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--bounce);transition-delay:calc(var(--d,0)*90ms)}
 [data-rv].in{opacity:1;transform:none}
@@ -188,6 +191,11 @@ footer .credit{margin-top:10px;font-size:11px}
         <div class="hero-facts" data-rv style="--d:4">
           <span class="chip"><b>★ <span data-count="5" data-dec="1">٥٫٠</span></b> تقييم جوجل من <span data-count="15">١٥</span> مراجعة</span>
           <span class="chip"><b>لحد ٢</b> المطعم فاتح لحد الفجر</span>
+        </div>
+        <div class="hero-peek" aria-hidden="true">
+          <img src="photos/1.jpg" alt="" width="1400" height="1280">
+          <img src="photos/2.jpg" alt="" width="1100" height="734">
+          <img src="photos/3.jpg" alt="" width="1100" height="734">
         </div>
       </div>
       <div class="collage" aria-label="صور من مطعم فتافيت">

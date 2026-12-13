@@ -83,7 +83,7 @@ nav.desk a:hover{opacity:1}nav.desk a:hover::after{transform:scaleX(1)}
 .btn:hover .arrow{transform:translateX(-5px)}
 
 /* hero */
-.hero{position:relative;padding-block:118px 40px;overflow:hidden;isolation:isolate;background:
+.hero{position:relative;min-height:100svh;display:grid;align-items:start;padding-block:112px 26px;overflow:hidden;isolation:isolate;background:
   radial-gradient(60% 50% at 88% 6%,rgba(207,106,139,.20),transparent 65%),
   radial-gradient(50% 45% at 6% 92%,rgba(185,121,63,.16),transparent 62%),var(--cream)}
 .blob{position:absolute;border-radius:50%;filter:blur(48px);opacity:.5;z-index:-1}
@@ -106,6 +106,9 @@ nav.desk a:hover{opacity:1}nav.desk a:hover::after{transform:scaleX(1)}
 .mini img{width:100%;height:100%;object-fit:cover}
 .score{position:absolute;top:8%;left:-2%;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:11px;box-shadow:0 18px 30px -22px rgba(44,26,17,.6)}
 .score b{display:block;font-family:'Noto Naskh Arabic';font-size:20px;line-height:1;color:var(--rose-deep)}
+.hero-peek{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:auto;padding-top:24px}
+.hero-peek img{width:100%;height:92px;object-fit:cover;border-radius:12px;opacity:.95}
+@media(min-width:900px){.hero-peek{display:none}}
 @media(min-width:900px){
   .hero{padding-block:140px 70px}
   .hero-grid{grid-template-columns:1.04fr .96fr;gap:clamp(30px,4vw,70px)}
@@ -251,6 +254,11 @@ header .head-cta{display:none!important}
         <div class="hero-facts" data-rv style="--d:4">
           <span><b><span data-count="4.7" data-dec="1">٤٫٧</span></b>تقييم جوجل من <span data-count="111">١١١</span> مراجعة</span>
           <span><b>مول الجامعة</b>بلازا، المنصورة</span>
+        </div>
+        <div class="hero-peek" aria-hidden="true">
+          <img src="photos/1.jpg" alt="" width="1400" height="788">
+          <img src="photos/2.jpg" alt="" width="1100" height="1467">
+          <img src="photos/4.jpg" alt="" width="1100" height="1467">
         </div>
       </div>
       <div class="hero-art">
