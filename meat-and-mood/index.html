@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meat And Mood — مارينا الغردقة | ستيك ومشويات على البحر</title>
+<meta name="description" content="Meat And Mood — ستيك هاوس في مارينا الغردقة. ستيك، مشويات، ومأكولات بحرية على البحر مباشرة. الحجز والاستعلام على واتساب.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0b0a09;--ink2:#131110;--cream:#f4ece1;--mute:#a89e92;
+  --ember:#ff5c2b;--copper:#b8722f;--line:rgba(244,236,225,.14);
+  --pad:clamp(18px,5vw,72px);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em;line-height:1.05}
+.wrap{width:min(1240px,100% - var(--pad)*2);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.eyebrow{font-size:clamp(10px,2.6vw,12px);letter-spacing:.34em;text-transform:uppercase;color:var(--copper);font-weight:800}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset-inline:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:14px var(--pad);background:rgba(11,10,9,.62);backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid transparent;transition:background .4s ease,border-color .4s ease,padding .4s ease}
+.nav.solid{background:rgba(11,10,9,.92);border-bottom-color:var(--line);padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:clamp(17px,4.4vw,22px);letter-spacing:.06em;white-space:nowrap}
+.brand b{color:var(--ember);font-weight:700}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px rgba(255,92,43,.16)}
+.nav-links{display:none;gap:26px;font-size:13.5px;letter-spacing:.02em;color:var(--mute)}
+.nav-links a{position:relative;padding-block:4px;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--ember);transform:scaleX(0);transform-origin:inline-start;transition:transform .35s ease}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.lang{font-size:11.5px;font-weight:800;letter-spacing:.16em;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--mute);transition:.3s}
+.lang:hover{color:var(--cream);border-color:var(--copper)}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--ember);color:#160a05;font-weight:800;font-size:12.5px;
+  padding:10px 16px;border-radius:999px;white-space:nowrap;transition:transform .3s ease,box-shadow .3s ease,background .3s}
+.wa:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,92,43,.34);background:#ff7147}
+.wa svg{width:15px;height:15px;fill:currentColor}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;
+  clip-path:inset(0 0 100% 0);animation:veil 1.5s cubic-bezier(.76,0,.24,1) .15s forwards}
+@keyframes veil{to{clip-path:inset(0 0 0 0)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(11,10,9,.86) 0%,rgba(11,10,9,.34) 34%,rgba(11,10,9,.72) 76%,var(--ink) 100%)}
+.hero-inner{width:min(1240px,100% - var(--pad)*2);margin-inline:auto;padding-block:120px clamp(38px,9vw,84px)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:.92;letter-spacing:-.01em;
+  font-size:clamp(46px,15vw,150px);text-transform:uppercase}
+.hero h1 .l1{display:block;opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) .5s forwards}
+.hero h1 .l2{display:block;color:var(--ember);opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) .68s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-sub{max-width:46ch;margin-top:18px;color:#e6dcd0;font-size:clamp(14px,3.6vw,17px);font-weight:300;
+  opacity:0;animation:rise .9s ease .95s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;
+  opacity:0;animation:rise .9s ease 1.1s forwards}
+.hero-meta .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(244,236,225,.28);border-radius:999px;
+  padding:8px 14px;font-size:12.5px;letter-spacing:.02em;color:#f0e7db;backdrop-filter:blur(6px)}
+.star{color:#ffc247}
+.scroll-cue{position:absolute;inset-inline-start:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--ember),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--ink2);overflow:hidden;padding-block:14px}
+.marquee-track{display:flex;gap:34px;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,4.6vw,30px);letter-spacing:.14em;text-transform:uppercase;color:#d9cfc2;white-space:nowrap;display:inline-flex;align-items:center;gap:34px}
+.marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding-block:clamp(52px,11vw,110px)}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(26px,6vw,46px)}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,8vw,64px);line-height:1.02}
+.sec-head p{color:var(--mute);max-width:52ch;font-size:clamp(14px,3.5vw,16.5px);font-weight:300}
+
+/* intro + counters */
+.intro{display:grid;gap:clamp(26px,6vw,54px)}
+.intro-copy p{font-size:clamp(16px,4.2vw,21px);font-weight:300;line-height:1.85;color:#e9dfd3}
+.intro-copy p strong{color:var(--cream);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:var(--ink2);padding:20px 16px}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(30px,8vw,46px);line-height:1;color:var(--cream)}
+.stat small{display:block;margin-top:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* menu */
+.dishes{display:grid;gap:14px}
+.dish{position:relative;overflow:hidden;border-radius:18px;background:var(--ink2);border:1px solid var(--line);isolation:isolate}
+.dish img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.92)}
+.dish:hover img{transform:scale(1.07);filter:saturate(1.08)}
+.dish figcaption{position:absolute;inset-inline:0;bottom:0;padding:34px 18px 16px;
+  background:linear-gradient(transparent,rgba(8,7,6,.92));display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.dish h3{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,4.6vw,26px);font-weight:600}
+.dish span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);white-space:nowrap}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal button{position:relative;overflow:hidden;border-radius:12px;background:var(--ink2);padding:0;line-height:0}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.gal button:hover img{transform:scale(1.08)}
+.gal button::after{content:"+";position:absolute;inset-block-end:8px;inset-inline-end:10px;font-size:18px;color:#fff;
+  opacity:0;transition:opacity .35s}
+.gal button:hover::after{opacity:.9}
+.gal .tall img{aspect-ratio:3/4}
+.gal .wide{grid-column:span 2}
+.gal .wide img{aspect-ratio:16/9}
+
+/* videos */
+.vids{display:grid;gap:14px}
+.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ink2);aspect-ratio:9/13;isolation:isolate}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform 1.2s ease,opacity .5s}
+.vid:hover img{transform:scale(1.06);opacity:1}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,92,43,.92);
+  box-shadow:0 0 0 0 rgba(255,92,43,.5);animation:pulse 2.4s infinite}
+.vid .play i::before{content:"";width:0;height:0;border-inline-start:14px solid #160a05;border-block:9px solid transparent;margin-inline-start:3px}
+@keyframes pulse{70%{box-shadow:0 0 0 20px rgba(255,92,43,0)}100%{box-shadow:0 0 0 0 rgba(255,92,43,0)}}
+.vid b{position:absolute;inset-inline:14px;bottom:14px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#f6efe6;font-weight:800}
+
+/* location */
+.loc{display:grid;gap:22px;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px);background:
+  radial-gradient(120% 90% at 100% 0%,rgba(255,92,43,.13),transparent 60%),var(--ink2)}
+.loc h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,7.4vw,52px);line-height:1.05}
+.loc dl{display:grid;gap:14px;margin-top:6px}
+.loc dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
+.loc dd{font-size:15.5px;color:#e8ded2}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(244,236,225,.3);border-radius:999px;padding:11px 18px;
+  font-size:13px;font-weight:600;color:#efe6da;transition:.3s}
+.ghost:hover{border-color:var(--ember);color:#fff;transform:translateY(-2px)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:34px 42px;background:#080706}
+.foot-grid{display:grid;gap:16px}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.04em}
+.foot-brand b{color:var(--ember)}
+footer p{font-size:12px;color:#7d7469;line-height:1.9}
+footer .demo{border:1px dashed rgba(184,114,47,.45);border-radius:12px;padding:12px 14px;color:#cbb9a2;font-size:12.5px;background:rgba(184,114,47,.06)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(6,5,4,.94);backdrop-filter:blur(8px);padding:16px}
+.lb.on{display:grid}
+.lb img{max-width:min(1100px,96vw);max-height:82svh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.lb-close{position:absolute;top:14px;inset-inline-end:16px;font-size:26px;color:#fff;opacity:.8}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:30px;color:#fff;opacity:.7;padding:10px}
+.lb-nav.prev{inset-inline-start:6px}.lb-nav.next{inset-inline-end:6px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv-clip{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.rv-clip.in{clip-path:inset(0 0 0 0)}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+
+@media(min-width:640px){
+  .dishes{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal .wide{grid-column:span 2}
+  .vids{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .intro{grid-template-columns:1.15fr .85fr;align-items:center}
+  .dishes{grid-template-columns:repeat(3,1fr)}
+  .loc{grid-template-columns:1.1fr .9fr;align-items:center}
+  .foot-grid{grid-template-columns:1fr 1fr;align-items:end}
+  .gal{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv,.rv-clip{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="dot"></span>MEAT <b>&amp;</b> MOOD</a>
+  <nav class="nav-links">
+    <a href="#story" data-ar="الحكاية" data-en="Story">الحكاية</a>
+    <a href="#menu" data-ar="الأطباق" data-en="Dishes">الأطباق</a>
+    <a href="#gallery" data-ar="الصور" data-en="Gallery">الصور</a>
+    <a href="#videos" data-ar="فيديوهات" data-en="Videos">فيديوهات</a>
+    <a href="#visit" data-ar="مكاننا" data-en="Visit">مكاننا</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+    <a class="wa" href="https://wa.me/201553300220?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Meat%20And%20Mood%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      <span data-ar="احجز واتساب" data-en="WhatsApp">احجز واتساب</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media" id="heroMedia">
+      <img src="img/img1-1600.jpg" alt="Meat And Mood — المطعم على مارينا الغردقة" fetchpriority="high">
+    </div>
+    <div class="hero-inner">
+      <span class="eyebrow">Marina Hurghada · Red Sea</span>
+      <h1><span class="l1">Meat</span><span class="l2">&amp; Mood</span></h1>
+      <p class="hero-sub" data-ar="ستيك على الفحم ومأكولات بحرية، على البحر مباشرة في مارينا الغردقة. مكان للعشاء الهادي واللمة الحلوة." data-en="Charcoal steak and fresh seafood, right on the water at Hurghada Marina. Made for slow dinners and good company.">ستيك على الفحم ومأكولات بحرية، على البحر مباشرة في مارينا الغردقة. مكان للعشاء الهادي واللمة الحلوة.</p>
+      <div class="hero-meta">
+        <span class="pill"><span class="star">★</span> <span class="ltr">4.9</span> <span data-ar="على جوجل · 1,451 تقييم" data-en="on Google · 1,451 reviews">على جوجل · 1,451 تقييم</span></span>
+        <span class="pill" data-ar="مارينا الغردقة" data-en="Hurghada Marina">مارينا الغردقة</span>
+        <span class="pill" data-ar="حجز على واتساب" data-en="Book on WhatsApp">حجز على واتساب</span>
+      </div>
+    </div>
+    <div class="scroll-cue"><i></i><span data-ar="اتفرج" data-en="Scroll">اتفرج</span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Steak</span><span>Grill</span><span>Seafood</span><span>Marina View</span>
+      <span>Steak</span><span>Grill</span><span>Seafood</span><span>Marina View</span>
+    </div>
+  </div>
+
+  <section class="sec" id="story">
+    <div class="wrap intro">
+      <div class="intro-copy rv">
+        <span class="eyebrow" data-ar="الحكاية" data-en="The story">الحكاية</span>
+        <p style="margin-top:14px" data-ar="Meat And Mood بدأ من فكرة بسيطة: لحمة كويسة، نار هادية، وبحر قدامك. كل طبق بيتحضّر على الفحم، وكل تفصيلة في المكان اتعملت عشان تقعد مرتاح وتاكل على راحتك." data-en="Meat And Mood started with a simple idea: good meat, a slow fire, and the sea in front of you. Everything is grilled over charcoal, and the whole place is built so you can sit back and eat slowly.">Meat And Mood بدأ من فكرة بسيطة: لحمة كويسة، نار هادية، وبحر قدامك. كل طبق بيتحضّر على الفحم، وكل تفصيلة في المكان اتعملت عشان تقعد مرتاح وتاكل على راحتك.</p>
+        <p style="margin-top:14px" data-ar="قعدة على المارينا، صوت المية، وريحة الشواية. ده اللي بنقدمه كل يوم." data-en="A table on the marina, the sound of the water, and the smell of the grill. That is what we serve every day.">قعدة على المارينا، صوت المية، وريحة الشواية. ده اللي بنقدمه كل يوم.</p>
+      </div>
+      <div class="stats rv rv-d1">
+        <div class="stat"><b data-count="4.9" data-dec="1">0</b><small data-ar="تقييم جوجل" data-en="Google rating">تقييم جوجل</small></div>
+        <div class="stat"><b data-count="1451">0</b><small data-ar="تقييم من الزوار" data-en="Guest reviews">تقييم من الزوار</small></div>
+        <div class="stat"><b class="ltr">Marina</b><small data-ar="موقع على البحر" data-en="Waterfront">موقع على البحر</small></div>
+        <div class="stat"><b data-count="100" data-suffix="%">0</b><small data-ar="على الفحم" data-en="Charcoal grilled">على الفحم</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu" style="background:linear-gradient(180deg,transparent,rgba(255,92,43,.04),transparent)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow" data-ar="من الشواية" data-en="From the grill">من الشواية</span>
+        <h2 data-ar="أطباق تفتكرها" data-en="Dishes you remember">أطباق تفتكرها</h2>
+        <p data-ar="ستيك، ريب آي، مشويات مشكّلة ومأكولات بحرية — كلها على الفحم. القايمة الكاملة والمقاسات متاحة على واتساب." data-en="Steak, rib eye, mixed grills and seafood — all over charcoal. The full menu and portion sizes are on WhatsApp.">ستيك، ريب آي، مشويات مشكّلة ومأكولات بحرية — كلها على الفحم. القايمة الكاملة والمقاسات متاحة على واتساب.</p>
+      </div>
+      <div class="dishes">
+        <figure class="dish rv"><img src="img/img7-900.jpg" alt="ستيك على الفحم" loading="lazy"><figcaption><h3 data-ar="ستيك على الفحم" data-en="Charcoal steak">ستيك على الفحم</h3><span data-ar="الشواية" data-en="Grill">الشواية</span></figcaption></figure>
+        <figure class="dish rv rv-d1"><img src="img/img5-900.jpg" alt="ريب آي" loading="lazy"><figcaption><h3 data-ar="ريب آي" data-en="Rib eye">ريب آي</h3><span data-ar="الأكثر طلباً" data-en="Most ordered">الأكثر طلباً</span></figcaption></figure>
+        <figure class="dish rv rv-d2"><img src="img/img8-900.jpg" alt="مشويات مشكّلة" loading="lazy"><figcaption><h3 data-ar="مشويات مشكّلة" data-en="Mixed grill">مشويات مشكّلة</h3><span data-ar="للمشاركة" data-en="To share">للمشاركة</span></figcaption></figure>
+        <figure class="dish rv"><img src="img/img9-900.jpg" alt="مأكولات بحرية" loading="lazy"><figcaption><h3 data-ar="مأكولات بحرية" data-en="Seafood">مأكولات بحرية</h3><span data-ar="طازة" data-en="Fresh">طازة</span></figcaption></figure>
+        <figure class="dish rv rv-d1"><img src="img/img10-900.jpg" alt="أطباق جانبية" loading="lazy"><figcaption><h3 data-ar="أطباق جانبية" data-en="Sides">أطباق جانبية</h3><span data-ar="مع كل طبق" data-en="With every plate">مع كل طبق</span></figcaption></figure>
+        <figure class="dish rv rv-d2"><img src="img/img11-900.jpg" alt="حلويات" loading="lazy"><figcaption><h3 data-ar="حلويات" data-en="Desserts">حلويات</h3><span data-ar="آخر الحكاية" data-en="Sweet ending">آخر الحكاية</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow" data-ar="لقطات من المكان" data-en="From the place">لقطات من المكان</span>
+        <h2 data-ar="شوف قبل ما تيجي" data-en="See it before you come">شوف قبل ما تيجي</h2>
+      </div>
+      <div class="gal" id="gal">
+        <button class="wide rv rv-clip" data-i="0"><img src="img/img1-900.jpg" alt="مارينا الغردقة" loading="lazy"></button>
+        <button class="rv rv-clip" data-i="1"><img src="img/img2-600.jpg" alt="المطعم" loading="lazy"></button>
+        <button class="tall rv rv-clip" data-i="2"><img src="img/img3-600.jpg" alt="الأكل" loading="lazy"></button>
+        <button class="rv rv-clip" data-i="3"><img src="img/img4-600.jpg" alt="ستيك" loading="lazy"></button>
+        <button class="rv rv-clip" data-i="4"><img src="img/img5-600.jpg" alt="طبق" loading="lazy"></button>
+        <button class="rv rv-clip" data-i="5"><img src="img/img6-600.jpg" alt="مشويات" loading="lazy"></button>
+        <button class="rv rv-clip" data-i="6"><img src="img/img7-600.jpg" alt="لحمة" loading="lazy"></button>
+        <button class="wide rv rv-clip" data-i="7"><img src="img/img8-900.jpg" alt="سفرة" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="videos" style="background:var(--ink2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow" data-ar="فيديوهات" data-en="Videos">فيديوهات</span>
+        <h2 data-ar="المطعم في دقيقة" data-en="The place in a minute">المطعم في دقيقة</h2>
+        <p data-ar="لقطات سريعة من المارينا والأطباق. اضغط على أي فيديو تشغله." data-en="Quick clips from the marina and the plates. Tap any card to play.">لقطات سريعة من المارينا والأطباق. اضغط على أي فيديو تشغله.</p>
+      </div>
+      <div class="vids">
+        <button class="vid rv" data-slide="0"><img src="img/img1-900.jpg" alt="جولة في المكان" loading="lazy"><span class="play"><i></i></span><b data-ar="جولة في المكان" data-en="A look around">جولة في المكان</b></button>
+        <button class="vid rv rv-d1" data-slide="1"><img src="img/img7-900.jpg" alt="من الشواية" loading="lazy"><span class="play"><i></i></span><b data-ar="من الشواية" data-en="Off the grill">من الشواية</b></button>
+        <button class="vid rv rv-d2" data-slide="2"><img src="img/img9-900.jpg" alt="على البحر" loading="lazy"><span class="play"><i></i></span><b data-ar="قعدة على البحر" data-en="By the water">قعدة على البحر</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <div class="loc rv">
+        <div>
+          <span class="eyebrow" data-ar="تعالى" data-en="Come by">تعالى</span>
+          <h2 style="margin-top:12px" data-ar="مستنيينك على المارينا" data-en="Waiting for you at the marina">مستنيينك على المارينا</h2>
+          <div class="cta-row">
+            <a class="wa" href="https://wa.me/201553300220?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Meat%20And%20Mood%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener"><span data-ar="احجز طاولة على واتساب" data-en="Book a table on WhatsApp">احجز طاولة على واتساب</span></a>
+            <a class="ghost" href="https://maps.google.com/?q=Meat+And+Mood+Hurghada+Marina" target="_blank" rel="noopener" data-ar="افتح على الخريطة" data-en="Open in Maps">افتح على الخريطة</a>
+          </div>
+        </div>
+        <dl>
+          <div><dt data-ar="العنوان" data-en="Address">العنوان</dt><dd data-ar="مارينا الغردقة، الغردقة، البحر الأحمر" data-en="Hurghada Marina, Hurghada, Red Sea">مارينا الغردقة، الغردقة، البحر الأحمر</dd></div>
+          <div><dt data-ar="الحجز والاستعلام" data-en="Booking &amp; info">الحجز والاستعلام</dt><dd class="ltr">0155 330 0220</dd></div>
+          <div><dt data-ar="التقييم" data-en="Rating">التقييم</dt><dd><span class="star">★</span> <span class="ltr">4.9</span> <span data-ar="— 1,451 تقييم على جوجل" data-en="— 1,451 Google reviews">— 1,451 تقييم على جوجل</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">MEAT <b>&amp;</b> MOOD</div>
+      <p data-ar="ستيك ومشويات ومأكولات بحرية — مارينا الغردقة." data-en="Steak, grill and seafood — Hurghada Marina.">ستيك ومشويات ومأكولات بحرية — مارينا الغردقة.</p>
+    </div>
+    <div>
+      <div class="demo" data-ar="موقع تجريبي من زياد إبراهيم · 01031733142" data-en="Demo website by Zyad Ibrahim · 01031733142">موقع تجريبي من زياد إبراهيم · 01031733142</div>
+      <p style="margin-top:10px" data-ar="الصور من صفحة المطعم على الإنترنت (تريب أدفايزر وجوجل) وصفحاتهم الرسمية." data-en="Photos are from the restaurant's public listings (Tripadvisor and Google) and their official pages.">الصور من صفحة المطعم على الإنترنت (تريب أدفايزر وجوجل) وصفحاتهم الرسمية.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('solid', window.scrollY>40); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* hero parallax */
+  var hm=document.getElementById('heroMedia');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&hm){
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(function(){
+        var y=Math.min(window.scrollY,900);
+        hm.style.transform='translate3d(0,'+(y*0.18)+'px,0) scale('+(1+y*0.00006)+')';
+        ticking=false;
+      });
+    },{passive:true});
+  }
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-clip').forEach(function(el){ io.observe(el); });
+
+  /* counters */
+  var counted=false;
+  function runCounters(){
+    if(counted)return; counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var to=parseFloat(el.getAttribute('data-count')), dec=parseInt(el.getAttribute('data-dec')||'0',10);
+      var suf=el.getAttribute('data-suffix')||'', t0=performance.now(), dur=1400;
+      function step(t){
+        var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3), v=to*e;
+        el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+suf;
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var st=document.querySelector('.stats');
+  if(st){ new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ runCounters(); o.disconnect(); } }); },{threshold:.4}).observe(st); }
+
+  /* gallery lightbox */
+  var slides=[
+    'img/img1-1600.jpg','img/img2-1600.jpg','img/img3-1600.jpg','img/img4-1600.jpg',
+    'img/img5-1600.jpg','img/img6-1600.jpg','img/img7-1600.jpg','img/img8-1600.jpg',
+    'img/img9-1600.jpg','img/img10-1600.jpg','img/img11-1600.jpg'
+  ];
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), cur=0;
+  function open(i){ cur=(i+slides.length)%slides.length; lbImg.src=slides[cur]; lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  document.querySelectorAll('#gal button').forEach(function(b){
+    b.addEventListener('click',function(){ open(parseInt(b.getAttribute('data-i'),10)); });
+  });
+  document.querySelectorAll('.vid').forEach(function(b){
+    b.addEventListener('click',function(){ open(parseInt(b.getAttribute('data-slide'),10)); });
+  });
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(){ open(cur-1); });
+  document.getElementById('lbNext').addEventListener('click',function(){ open(cur+1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close(); if(e.key==='ArrowRight')open(cur+1); if(e.key==='ArrowLeft')open(cur-1);
+  });
+
+  /* language toggle */
+  var btn=document.getElementById('langBtn'), en=false;
+  btn.addEventListener('click',function(){
+    en=!en;
+    document.documentElement.lang=en?'en':'ar';
+    document.documentElement.dir=en?'ltr':'rtl';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      el.textContent=en?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    });
+    btn.textContent=en?'ع':'EN';
+  });
+})();
+</script>
+</body>
+</html>
