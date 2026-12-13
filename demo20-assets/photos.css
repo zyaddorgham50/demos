@@ -1,0 +1,17 @@
+/* real business photos */
+.visual.photo>img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:5/3}
+.lead-photo{position:relative;margin:0;overflow:hidden;border-radius:14px;background:var(--panel)}
+.lead-photo img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:5/3}
+.lead-photo figcaption,.visual.photo figcaption{position:absolute;inset-inline-start:8px;bottom:8px;background:#151515d9;color:#fff;padding:4px 8px;font-size:10px;font-weight:700;border-radius:5px;z-index:2}
+.photos{margin-block:34px 26px}
+.photos .head,.photos .section-head{border-block-end:1px solid color-mix(in srgb,var(--ink) 24%,transparent);padding-block-end:12px;margin-block-end:14px}
+.photos .eyebrow{font-size:11px;font-weight:800;color:var(--accent)}
+.photos h2{font-size:clamp(24px,6.6vw,46px);line-height:1.24;margin-block-start:4px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shots figure{margin:0;overflow:hidden;border-radius:12px;background:var(--panel);position:relative}
+.shots img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:1/1}
+.shots figure:first-child{grid-column:1/-1}
+.shots figure:first-child img{aspect-ratio:16/10}
+.credit{font-size:11px;font-weight:700;opacity:.7;margin-block-start:10px}
+footer .credit{opacity:.62}
+@media(min-width:720px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}.shots figure:first-child{grid-column:span 2}.shots figure:first-child img{aspect-ratio:16/11}}
