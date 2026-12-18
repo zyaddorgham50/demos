@@ -136,3 +136,19 @@ body.open .burger span:nth-child(3){transform:translateY(-6.4px) rotate(-45deg)}
   .ftr-in{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* reviews + faq */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rev{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:transform .5s var(--ease)}
+.rev:hover{transform:translateY(-6px)}
+.rev q{display:block;quotes:none;font-size:16.5px;line-height:1.9;color:var(--cream)}
+.rev footer{margin-block-start:16px;display:flex;align-items:center;gap:10px;color:rgba(243,239,230,.6);font-size:14px}
+.rev .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(217,178,95,.16);color:var(--gold);font-family:var(--kufi);font-weight:700}
+.rev .st{color:var(--gold);letter-spacing:3px;font-size:13px;margin-block-end:10px}
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.faq summary{cursor:pointer;font-family:var(--kufi);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--cream)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--gold);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:12px 0 0;color:rgba(243,239,230,.7);font-size:15.5px}
+.faq a{color:var(--gold)}
