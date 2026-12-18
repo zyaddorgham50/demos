@@ -67,7 +67,7 @@ body.open .burger span:nth-child(3){transform:translateY(-6.4px) rotate(-45deg)}
 .col h3.mt{margin-block-start:34px}
 .col ul{list-style:none;margin:0;padding:0}
 .col li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:12px;border-block-end:1px dotted rgba(243,239,230,.13);font-size:16.5px}
-.col li b{font-family:var(--kufi);color:var(--cream);font-size:14.5px;white-space:nowrap}
+.col li b{font-family:var(--kufi);color:var(--cream);font-size:15px;white-space:nowrap;direction:ltr;unicode-bidi:bidi-override}
 .col li span{color:rgba(243,239,230,.86)}
 
 .oven{background:var(--ink2);border-block:1px solid var(--line)}
@@ -100,7 +100,7 @@ body.open .burger span:nth-child(3){transform:translateY(-6.4px) rotate(-45deg)}
 .place-art{margin:0;position:relative;overflow:hidden;border:1px solid var(--line)}
 .place-art img{width:100%;height:340px;object-fit:cover;transition:transform .9s var(--ease)}
 .place-art:hover img{transform:scale(1.05)}
-.place-art figcaption{position:absolute;inset-block-end:0;inset-inline:0;background:linear-gradient(to top,rgba(15,15,14,.9),transparent);padding:16px;font-family:var(--kufi);font-size:13px;letter-spacing:.08em}
+.place-art figcaption{position:absolute;inset-block-end:16px;inset-inline-start:16px;background:rgba(15,15,14,.88);border:1px solid rgba(198,161,91,.4);padding:10px 16px;font-family:var(--kufi);font-size:12.5px;letter-spacing:.08em;color:#fff;backdrop-filter:blur(4px)}
 
 .ftr{border-block-start:1px solid var(--line);padding-block:26px}
 .ftr-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:rgba(243,239,230,.55)}
