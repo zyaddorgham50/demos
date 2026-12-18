@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كافيه ريش | مقهى القاهرة التاريخي — شارع طلعت حرب</title>
+<meta name="description" content="كافيه ريش في شارع طلعت حرب بوسط القاهرة — مقهى عريق، قهوة وطعام ومكان التقى فيه الأدباء والمثقفين. من ٨ الصبح لآخر الليل. 01006042990.">
+<meta name="theme-color" content="#f6efe2">
+<meta property="og:title" content="كافيه ريش — القاهرة">
+<meta property="og:description" content="مقهى القاهرة العريق في شارع طلعت حرب. حكاية قرن من القهوة والحكايات.">
+<meta property="og:image" content="assets/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231a1512'/%3E%3Ctext x='20' y='28' font-size='20' text-anchor='middle' fill='%23c79a5b' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#f6efe2; --paper2:#efe4d2; --ink:#1a1512; --ink2:#3a2f27;
+ --brass:#a8763e; --brass2:#c79a5b; --ox:#7c2d2d; --rule:rgba(26,21,18,.18);
+ --f-d:'Amiri',Georgia,serif; --f-b:'Cairo',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-b);line-height:1.85;overflow-x:hidden;
+ background-image:radial-gradient(rgba(168,118,62,.07) 1px,transparent 1px);background-size:5px 5px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--f-d);font-weight:700;line-height:1.2}
+.eyebrow{font-family:var(--f-b);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.rule{height:1px;background:var(--rule);margin:18px 0}
+/* header */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(246,239,226,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mono{width:46px;height:46px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--f-d);font-size:1.5rem;color:var(--ox)}
+.brand b{display:block;font-family:var(--f-d);font-size:1.5rem;line-height:1}
+.brand i{display:block;font-style:normal;font-size:.62rem;letter-spacing:.3em;color:var(--brass);margin-top:4px}
+.nav{display:flex;gap:26px;font-size:.9rem;font-weight:600}
+.nav a{padding-bottom:3px;border-bottom:1px solid transparent;transition:.3s}
+.nav a:hover{border-color:var(--brass);color:var(--ox)}
+.nav .cta{border:1px solid var(--ink);padding:8px 18px;border-radius:0;background:var(--ink);color:var(--paper)}
+.nav .cta:hover{background:var(--ox);border-color:var(--ox);color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* hero editorial */
+.hero{padding:clamp(30px,5vw,60px) 0 clamp(40px,6vw,70px);position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);gap:16px;flex-wrap:wrap}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:34px;align-items:start}
+.hero h1{font-size:clamp(3rem,8.5vw,7rem);line-height:.94;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--ox);display:block}
+.hero .lead{font-family:var(--f-d);font-size:clamp(1.1rem,1.6vw,1.4rem);color:var(--ink2);margin-top:22px;max-width:48ch}
+.hero .lead::first-letter{font-size:3.1rem;float:right;line-height:.8;padding-inline-end:10px;color:var(--ox);font-family:var(--f-d)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-weight:700;font-size:.92rem;border:1px solid var(--ink);transition:.35s;font-family:var(--f-b)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--ox);border-color:var(--ox)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.hero-figs{position:relative}
+.hero-figs .f1{border:8px solid #fff;box-shadow:0 20px 50px rgba(26,21,18,.18);transform:rotate(-1.4deg)}
+.hero-figs .f1 img{width:100%;height:clamp(260px,36vw,420px);object-fit:cover}
+.hero-figs .f2{position:absolute;bottom:-38px;inset-inline-start:-18px;width:46%;border:7px solid #fff;box-shadow:0 16px 36px rgba(26,21,18,.22);transform:rotate(2.2deg)}
+.hero-figs .f2 img{height:150px;width:100%;object-fit:cover}
+.stamp{position:absolute;top:-16px;inset-inline-end:-10px;width:88px;height:88px;border-radius:50%;border:1.5px dashed var(--ox);display:grid;place-items:center;text-align:center;font-family:var(--f-b);font-size:.6rem;letter-spacing:.12em;color:var(--ox);background:rgba(246,239,226,.85);transform:rotate(9deg);line-height:1.3}
+/* marquee */
+.mq{border-block:1px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:12px 0;margin-top:24px}
+.mq-in{display:flex;gap:40px;width:max-content;animation:mqs 30s linear infinite;font-family:var(--f-d);font-size:1.1rem}
+.mq span{white-space:nowrap;display:inline-flex;align-items:center;gap:16px}
+.mq span::after{content:"✦";color:var(--brass2);font-size:.8rem}
+@keyframes mqs{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* section frame */
+.sec{padding:clamp(56px,8vw,96px) 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:40px}
+.sec-head .num{font-family:var(--f-d);font-size:3.4rem;color:var(--brass2);line-height:.8}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.sec-head p{color:var(--ink2);font-size:.95rem;margin-top:6px;max-width:60ch}
+/* story two-col */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.story p{color:var(--ink2);margin-bottom:16px;font-size:1rem}
+.story p b{color:var(--ink)}
+.pull{border-inline-start:3px solid var(--ox);padding-inline-start:18px;font-family:var(--f-d);font-size:1.35rem;color:var(--ox);margin:24px 0;line-height:1.5}
+.timeline{margin-top:30px}
+.tl-item{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:14px 0;border-bottom:1px dotted var(--rule)}
+.tl-item b{font-family:var(--f-d);color:var(--brass);font-size:1.1rem}
+.tl-item span{font-size:.92rem;color:var(--ink2)}
+/* menu */
+.menu-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 54px}
+.m-cat{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:26px 0 6px}
+.m-cat h3{font-size:1.5rem;white-space:nowrap}
+.m-cat .ln{flex:1;height:1px;background:var(--rule)}
+.m-item{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dotted rgba(26,21,18,.14)}
+.m-item .t{font-weight:600}
+.m-item .t small{display:block;font-weight:400;color:#6b5d50;font-size:.76rem}
+.m-item .p{font-family:var(--f-d);color:var(--ox);font-size:1.05rem;white-space:nowrap}
+.m-note{margin-top:26px;font-size:.8rem;color:#6b5d50;border:1px solid var(--rule);padding:12px 16px;background:rgba(255,255,255,.4)}
+/* gallery horizontal */
+.gal-strip{display:flex;gap:16px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.gal-strip figure{flex:0 0 clamp(220px,30vw,320px);scroll-snap-align:start;border:6px solid #fff;box-shadow:0 14px 34px rgba(26,21,18,.15);cursor:zoom-in}
+.gal-strip img{height:clamp(180px,24vw,240px);width:100%;object-fit:cover;transition:.6s}
+.gal-strip figure:hover img{transform:scale(1.06)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.gal-grid button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border:5px solid #fff;box-shadow:0 12px 28px rgba(26,21,18,.13)}
+.gal-grid img{height:170px;width:100%;object-fit:cover;transition:.6s}
+.gal-grid button:hover img{transform:scale(1.08)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.rev{padding:30px 26px;border-inline-end:1px solid var(--rule)}
+.rev:last-child{border:0}
+.rev .stars{color:var(--brass);letter-spacing:3px;font-size:.9rem}
+.rev p{font-family:var(--f-d);font-size:1.05rem;color:var(--ink2);margin:12px 0 16px}
+.rev .who{font-size:.78rem;color:#6b5d50;letter-spacing:.06em}
+/* video */
+.vid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.vidbox{border:10px solid #fff;box-shadow:0 26px 60px rgba(26,21,18,.22)}
+.vidbox video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+/* info */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.card{border:1px solid var(--rule);padding:26px;background:rgba(255,255,255,.45)}
+.card h3{font-size:1.3rem;margin-bottom:12px}
+.card ul{list-style:none}
+.card li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted var(--rule);font-size:.92rem}
+.card li b{color:var(--ox)}
+.mapbox{border:1px solid var(--rule);min-height:380px}
+.mapbox iframe{width:100%;height:100%;min-height:380px;border:0;filter:sepia(.18) contrast(1.02)}
+/* faq */
+.faq{border-top:1px solid var(--ink)}
+.fq{border-bottom:1px solid var(--rule)}
+.fq button{width:100%;background:none;border:0;text-align:start;padding:20px 4px;font-family:var(--f-d);font-size:1.15rem;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+.fq button i{font-style:normal;color:var(--brass);font-size:1.3rem;transition:.3s}
+.fq.on button i{transform:rotate(45deg)}
+.fq .a{max-height:0;overflow:hidden;transition:max-height .4s}
+.fq.on .a{max-height:280px}
+.fq .a p{padding:0 4px 20px;color:var(--ink2);font-size:.94rem}
+/* cta */
+.cta{background:var(--ink);color:var(--paper);padding:clamp(50px,7vw,86px) 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(199,154,91,.22),transparent 60%)}
+.cta-in{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(2rem,4.4vw,3.4rem);color:#fff}
+.cta h2 em{font-style:italic;color:var(--brass2)}
+.cta p{color:#cfc3b4;margin:14px 0 24px;max-width:46ch}
+.cta .btn{border-color:var(--brass2);color:var(--paper)}
+.cta .btn.solid{background:var(--brass2);color:var(--ink);border-color:var(--brass2)}
+.cta .btn.solid:hover{background:#fff;border-color:#fff}
+.phones{display:grid;gap:10px}
+.phones a{display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.22);padding:14px 18px;transition:.3s;font-size:.95rem}
+.phones a:hover{background:rgba(255,255,255,.08)}
+.phones b{font-family:var(--f-d);font-size:1.2rem;direction:ltr;color:var(--brass2)}
+footer{background:var(--paper2);padding:44px 0 24px;border-top:1px solid var(--rule)}
+.f-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:24px}
+.f-top p{font-size:.88rem;color:var(--ink2);max-width:36ch;margin-top:8px}
+.f-cols{display:flex;gap:54px;flex-wrap:wrap}
+.f-cols h4{font-family:var(--f-b);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.f-cols a,.f-cols span{display:block;font-size:.86rem;color:var(--ink2);margin-bottom:6px}
+.f-bot{border-top:1px solid var(--rule);padding-top:16px;font-size:.76rem;color:#6b5d50;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.wa{position:fixed;inset-inline-end:20px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.4);z-index:80}
+.wa svg{width:28px;height:28px;fill:#fff}
+.lb{position:fixed;inset:0;background:rgba(20,14,10,.94);display:none;place-items:center;z-index:120;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:86vh;border:8px solid #fff}
+.lb button{position:absolute;top:16px;inset-inline-end:22px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.rv{opacity:0;transform:translateY(28px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:960px){
+ .hero-grid,.story,.vid,.info-grid,.cta-in{grid-template-columns:1fr}
+ .menu-wrap{grid-template-columns:1fr}
+ .revs{grid-template-columns:1fr}
+ .rev{border-inline-end:0;border-bottom:1px solid var(--rule)}
+ .gal-grid{grid-template-columns:1fr 1fr}
+ .nav{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;align-items:center;gap:24px;font-size:1.15rem;transform:translateX(102%);transition:.4s;z-index:70}
+ .nav.on{transform:none}
+ .burger{display:flex;z-index:80}
+ .hero-figs .f2{position:static;width:60%;margin-top:12px;transform:none}
+ .sec-head{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="#top"><span class="mono">R</span><span><b>كافيه ريش</b><i>EST. 1908 · CAIRO</i></span></a>
+  <nav class="nav" id="nav">
+    <a href="#story">الحكاية</a><a href="#menu">المنيو</a><a href="#gallery">الصور</a><a href="#place">المكان</a><a href="#faq">أسئلة</a>
+    <a class="cta" href="https://wa.me/201006042990">احجز</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span>العدد ١١٧ — شارع طلعت حرب</span>
+      <span>قهوة · مطبخ · حكايات</span>
+      <span>القاهرة · وسط البلد</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow rv">مقهى القاهرة العريق</span>
+        <h1 class="rv" data-d="60">كافيه<br><em>ريش</em></h1>
+        <p class="lead rv" data-d="140">على بعد خطوات من ميدان طلعت حرب، فيه مكان لسه بيقدّم القهوة بنفس الطريقة، ولسه بتقعد فيه تلاقي حكايات وسط البلد حواليك. مقهى عريق، مطبخ شغال من الصبح، وطاولات بتشوف ناس من كل نوع.</p>
+        <div class="hero-btns rv" data-d="220">
+          <a class="btn solid" href="https://wa.me/201006042990">احجز طاولة</a>
+          <a class="btn ghost" href="#menu">شوف المنيو</a>
+        </div>
+      </div>
+      <div class="hero-figs rv" data-d="120">
+        <figure class="f1"><img src="assets/01.jpg" alt="كافيه ريش — وسط القاهرة" loading="eager"></figure>
+        <figure class="f2"><img src="assets/04.jpg" alt="داخل كافيه ريش" loading="lazy"></figure>
+        <div class="stamp">CAIRO<br>DOWNTOWN<br>★ ★ ★</div>
+      </div>
+    </div>
+  </div>
+  <div class="mq"><div class="mq-in">
+    <span>قهوة تركي</span><span>فطار مصري</span><span>ريش وكبدة</span><span>شاي باللبن</span><span>طاولات وسط البلد</span><span>حلويات شرقية</span>
+    <span>قهوة تركي</span><span>فطار مصري</span><span>ريش وكبدة</span><span>شاي باللبن</span><span>طاولات وسط البلد</span><span>حلويات شرقية</span>
+  </div></div>
+</section>
+
+<section class="sec" id="story"><div class="wrap">
+  <div class="sec-head rv"><span class="num">٠١</span><div><h2>الحكاية</h2><p>مقهى من سنة ١٩٠٨، في نفس الشارع اللي اتسمّى على اسم طلعت حرب، وسط القاهرة اللي مفيش زيها.</p></div></div>
+  <div class="story">
+    <div class="rv">
+      <p><b>ريش</b> من أقدم مقاهي القاهرة اللي لسه شغالة. بدأ سنة ١٩٠٨ في وسط البلد، ومن ساعتها وهو جزء من مشهد الشارع: مرايات كبيرة، كراسي خشب، وطاولات بتشوف طلبة وموظفين وأدباء وصحفيين كل يوم.</p>
+      <p>المكان ده ارتبط بالأدب المصري؛ فيه كتبت وجلست أجيال من الكتّاب، ولسه فيه ناس بتيجي تقرا أو تكتب على طاولة بعيدة عن الزحمة. الاسم نفسه بقى علامة على وسط البلد.</p>
+      <p class="pull">«مفيش وسط بلد من غير ريش. القهوة هنا مش مشروب، دي عادة يومية.»</p>
+      <p>المطبخ شغال من الصبح لآخر الليل: فطار، ساندوتشات، أطباق رئيسية، وحلويات. والخدمة سريعة لأن أغلب الزباين عندهم مواعيد وشغل.</p>
+    </div>
+    <div class="rv" data-d="100">
+      <figure style="border:8px solid #fff;box-shadow:0 20px 50px rgba(26,21,18,.18);transform:rotate(.8deg)"><img src="assets/05.jpg" alt="طاولات كافيه ريش" style="width:100%;height:300px;object-fit:cover"></figure>
+      <div class="timeline">
+        <div class="tl-item"><b>١٩٠٨</b><span>افتتاح المقهى في وسط القاهرة.</span></div>
+        <div class="tl-item"><b>الشارع</b><span>17 شارع طلعت حرب — قلب وسط البلد.</span></div>
+        <div class="tl-item"><b>الأدب</b><span>ملتقى كتّاب وصحفيين على مدار عقود.</span></div>
+        <div class="tl-item"><b>النهاردة</b><span>قهوة ومطبخ شغال من ٨ الصبح لآخر الليل.</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="menu" style="background:rgba(255,255,255,.4);border-block:1px solid var(--rule)"><div class="wrap">
+  <div class="sec-head rv"><span class="num">٠٢</span><div><h2>المنيو</h2><p>فطار، ساندوتشات، أطباق رئيسية، مشروبات وحلويات. الأسعار تقديرية للعرض.</p></div></div>
+  <div class="menu-wrap rv">
+    <div class="m-cat"><h3>الفطار</h3><span class="ln"></span></div>
+    <div class="m-item"><span class="t">فول وطعمية<small>فول مدمس، طعمية، سلطة وطحينة</small></span><span class="p">45 ج.م</span></div>
+    <div class="m-item"><span class="t">بيض بالبسطرمة<small>بيض مخفوق بالبسطرمة</small></span><span class="p">65 ج.م</span></div>
+    <div class="m-item"><span class="t">شكشوكة<small>طماطم وفلفل وبيض</small></span><span class="p">55 ج.م</span></div>
+    <div class="m-item"><span class="t">فطار ريش<small>فول + طعمية + بيض + جبنة + شاي</small></span><span class="p">95 ج.م</span></div>
+    <div class="m-cat"><h3>ساندوتشات</h3><span class="ln"></span></div>
+    <div class="m-item"><span class="t">ساندوتش كبدة<small>كبدة إسكندراني في عيش بلدي</small></span><span class="p">60 ج.م</span></div>
+    <div class="m-item"><span class="t">ساندوتش جبنة<small>جبنة رومي أو بيضاء</small></span><span class="p">45 ج.م</span></div>
+    <div class="m-item"><span class="t">ساندوتش سجق<small>سجق بلدي بالفلفل</small></span><span class="p">65 ج.م</span></div>
+    <div class="m-item"><span class="t">كلوب ساندوتش<small>فراخ وجبنة وبيض</small></span><span class="p">85 ج.م</span></div>
+    <div class="m-cat"><h3>أطباق رئيسية</h3><span class="ln"></span></div>
+    <div class="m-item"><span class="t">ريش مشوية<small>مع أرز وخضار</small></span><span class="p">260 ج.م</span></div>
+    <div class="m-item"><span class="t">كبدة إسكندراني<small>مع عيش بلدي وسلطة</small></span><span class="p">180 ج.م</span></div>
+    <div class="m-item"><span class="t">فراخ مشوية<small>نصف فرخة مع أرز</small></span><span class="p">210 ج.م</span></div>
+    <div class="m-item"><span class="t">مكرونة بشاميل<small>طبق فرن</small></span><span class="p">120 ج.م</span></div>
+    <div class="m-cat"><h3>مشروبات</h3><span class="ln"></span></div>
+    <div class="m-item"><span class="t">قهوة تركي<small>مظبوط / سادة</small></span><span class="p">25 ج.م</span></div>
+    <div class="m-item"><span class="t">إسبريسو<small>سينجل / دوبل</small></span><span class="p">35 ج.م</span></div>
+    <div class="m-item"><span class="t">شاي<small>بعد النعناع أو باللبن</small></span><span class="p">15 ج.م</span></div>
+    <div class="m-item"><span class="t">عصير برتقال<small>طازج</small></span><span class="p">40 ج.م</span></div>
+    <div class="m-cat"><h3>حلويات</h3><span class="ln"></span></div>
+    <div class="m-item"><span class="t">أم علي<small>طبق</small></span><span class="p">55 ج.م</span></div>
+    <div class="m-item"><span class="t">رز بلبن<small>طبق</small></span><span class="p">40 ج.م</span></div>
+    <div class="m-item"><span class="t">تشيز كيك<small>قطعة</small></span><span class="p">60 ج.م</span></div>
+  </div>
+  <div class="m-note">الأسعار تقديرية للعرض فقط. للأسعار الحالية والحجز كلمنا على واتساب 01006042990.</div>
+</div></section>
+
+<section class="sec" id="gallery"><div class="wrap">
+  <div class="sec-head rv"><span class="num">٠٣</span><div><h2>الصور</h2><p>صور من المقهى والشارع — اسحب بالعرض أو دوس على أي صورة.</p></div></div>
+  <div class="gal-strip rv" id="strip">
+    <figure data-src="assets/01.jpg"><img src="assets/01.jpg" alt="كافيه ريش" loading="lazy"></figure>
+    <figure data-src="assets/02.jpg"><img src="assets/02.jpg" alt="واجهة المقهى" loading="lazy"></figure>
+    <figure data-src="assets/03.jpg"><img src="assets/03.jpg" alt="داخل المقهى" loading="lazy"></figure>
+    <figure data-src="assets/04.jpg"><img src="assets/04.jpg" alt="طاولات" loading="lazy"></figure>
+    <figure data-src="assets/05.jpg"><img src="assets/05.jpg" alt="جلسات" loading="lazy"></figure>
+    <figure data-src="assets/06.jpg"><img src="assets/06.jpg" alt="المقهى" loading="lazy"></figure>
+    <figure data-src="assets/07.jpg"><img src="assets/07.jpg" alt="ريش من برّه" loading="lazy"></figure>
+    <figure data-src="assets/08.jpg"><img src="assets/08.jpg" alt="لافتة المقهى" loading="lazy"></figure>
+  </div>
+  <div class="gal-grid rv">
+    <button data-src="assets/14.jpg"><img src="assets/14.jpg" alt="قهوة" loading="lazy"></button>
+    <button data-src="assets/15.jpg"><img src="assets/15.jpg" alt="كوب قهوة" loading="lazy"></button>
+    <button data-src="assets/16.jpg"><img src="assets/16.jpg" alt="بار المقهى" loading="lazy"></button>
+    <button data-src="assets/17.jpg"><img src="assets/17.jpg" alt="طاولة قهوة" loading="lazy"></button>
+    <button data-src="assets/18.jpg"><img src="assets/18.jpg" alt="قهوة عربية" loading="lazy"></button>
+    <button data-src="assets/02.jpg"><img src="assets/02.jpg" alt="ريش" loading="lazy"></button>
+  </div>
+</div></section>
+
+<section class="sec" style="background:rgba(255,255,255,.4);border-block:1px solid var(--rule)"><div class="wrap">
+  <div class="sec-head rv"><span class="num">٠٤</span><div><h2>آراء الزباين</h2><p>آراء توضيحية بتعكس الانطباع العام عن المكان.</p></div></div>
+  <div class="revs rv">
+    <div class="rev"><div class="stars">★★★★★</div><p>«مقهى عريق ومكان مميز، القعدة فيه ليها طعم تاني — وسط البلد بحالها.»</p><div class="who">زائر · تقييم جوجل</div></div>
+    <div class="rev"><div class="stars">★★★★☆</div><p>«الفطار حلو والخدمة سريعة. المكان بياخدك لزمن تاني، والمرايات والخشب ليهم روح.»</p><div class="who">زائر · تقييم جوجل</div></div>
+    <div class="rev"><div class="stars">★★★★☆</div><p>«أحسن حاجة فيه إنك تقعد برا وتتفرج على الشارع. قهوة تركي مظبوطة.»</p><div class="who">زائر · تقييم جوجل</div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap vid">
+  <div class="rv">
+    <span class="eyebrow">فيديو</span>
+    <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin:10px 0 12px">٢٠ ثانية جوّه ريش</h2>
+    <p style="color:var(--ink2)">جولة سريعة في المقهى: الطاولات، المرايات، والقهوة. شوف المكان قبل ما تيجي.</p>
+    <div class="hero-btns"><a class="btn solid" href="https://wa.me/201006042990">احجز طاولة</a></div>
+  </div>
+  <div class="vidbox rv" data-d="100"><video controls preload="none" poster="assets/01.jpg" playsinline><source src="assets/tour.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<section class="sec" id="place" style="background:rgba(255,255,255,.4);border-block:1px solid var(--rule)"><div class="wrap">
+  <div class="sec-head rv"><span class="num">٠٥</span><div><h2>المكان والمواعيد</h2><p>في قلب وسط البلد، على بعد دقايق من ميدان طلعت حرب ومحطة المترو.</p></div></div>
+  <div class="info-grid">
+    <div class="card rv">
+      <h3>العنوان</h3>
+      <p style="color:var(--ink2);font-size:.94rem">١٧ شارع طلعت حرب، باب اللوق، قسم قصر النيل، القاهرة.</p>
+      <div class="rule"></div>
+      <h3>المواعيد</h3>
+      <ul>
+        <li><span>السبت – الخميس</span><b>٨ ص – ١٢ م</b></li>
+        <li><span>الجمعة</span><b>٨ ص – ١٢ م</b></li>
+        <li><span>الأحد</span><b>٨ ص – ١١:٣٠ م</b></li>
+      </ul>
+      <div class="rule"></div>
+      <h3>التواصل</h3>
+      <ul>
+        <li><span>واتساب / موبايل</span><b dir="ltr">0100 604 2990</b></li>
+        <li><span>حجز طاولات</span><b dir="ltr">0100 604 2990</b></li>
+      </ul>
+    </div>
+    <div class="mapbox rv" data-d="90"><iframe title="خريطة كافيه ريش" loading="lazy" src="https://maps.google.com/maps?q=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B1%D9%8A%D8%B4%2017%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%B7%D9%84%D8%B9%D8%AA%20%D8%AD%D8%B1%D8%A8%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9&output=embed&hl=ar"></iframe></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sec-head rv"><span class="num">٠٦</span><div><h2>أسئلة شائعة</h2></div></div>
+  <div class="faq rv">
+    <div class="fq"><button>المقهى بيفتح الساعة كام؟<i>+</i></button><div class="a"><p>من ٨ الصبح كل يوم، ويقفل ١٢ بالليل (الأحد ١١:٣٠).</p></div></div>
+    <div class="fq"><button>ينفع أحجز طاولة؟<i>+</i></button><div class="a"><p>ينفع. كلمنا على واتساب 01006042990 بالعدد والوقت ونأكدلك.</p></div></div>
+    <div class="fq"><button>في قعدة برّه؟<i>+</i></button><div class="a"><p>أيوه، فيه طاولات على الشارع، وداخل المقهى قعدة هادية.</p></div></div>
+    <div class="fq"><button>المكان مناسب للشغل أو المذاكرة؟<i>+</i></button><div class="a"><p>مناسب، وفيه طاولات بعيدة عن الزحمة. الأوقات الهادية عادة الصبح وبعد العصر.</p></div></div>
+    <div class="fq"><button>الأسعار إيه؟<i>+</i></button><div class="a"><p>الأسعار في الموقع تقديرية للعرض. الأسعار الحالية موجودة في المقهى أو على واتساب.</p></div></div>
+    <div class="fq"><button>بتقبلوا كروت؟<i>+</i></button><div class="a"><p>كلمنا على واتساب قبل ما تيجي لو محتاج تعرف طرق الدفع المتاحة.</p></div></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap cta-in">
+  <div class="rv"><h2>طاولتك <em>مستنياك</em></h2><p>احجز على واتساب أو كلمنا مباشرة. للمجموعات والمناسبات، ابعتلنا العدد والوقت ونرتّبلك.</p>
+   <div class="hero-btns"><a class="btn solid" href="https://wa.me/201006042990">احجز على واتساب</a><a class="btn" href="tel:+201006042990">اتصل</a></div></div>
+  <div class="phones rv" data-d="100">
+    <a href="https://wa.me/201006042990"><span>واتساب</span><b>01006042990</b></a>
+    <a href="tel:+201006042990"><span>اتصال</span><b>01006042990</b></a>
+    <a href="https://maps.google.com/maps?q=30.0459,31.2407" target="_blank" rel="noopener"><span>الموقع</span><b style="font-family:var(--f-b);font-size:.9rem">شارع طلعت حرب</b></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-top">
+    <div><a class="brand" href="#top"><span class="mono">R</span><span><b>كافيه ريش</b><i>EST. 1908 · CAIRO</i></span></a>
+      <p>مقهى القاهرة العريق في ١٧ شارع طلعت حرب. قهوة، مطبخ، وحكايات وسط البلد.</p></div>
+    <div class="f-cols">
+      <div><h4>الموقع</h4><a href="#story">الحكاية</a><a href="#menu">المنيو</a><a href="#gallery">الصور</a><a href="#faq">أسئلة شائعة</a></div>
+      <div><h4>التواصل</h4><a href="https://wa.me/201006042990">واتساب 01006042990</a><a href="tel:+201006042990">اتصال 01006042990</a><span>١٧ ش طلعت حرب، القاهرة</span></div>
+      <div><h4>المواعيد</h4><span>يوميًا من ٨ ص</span><span>لحد ١٢ م</span></div>
+    </div>
+  </div>
+  <div class="f-bot"><span>© 2026 كافيه ريش — القاهرة</span><span>بعض صور المشروبات توضيحية · الأسعار تقديرية</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/201006042990" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.9-.6-3.9-2.6-4.7-4.4-.3-.7-.4-1.3-.3-1.8.1-.5.6-1.4 1.1-1.6.3-.1.7-.1.9.1.2.1.4.7.6 1.1.1.3.1.5 0 .7l-.4.6c-.1.2-.2.3 0 .6.5.8 1.2 1.4 2 1.8.3.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1.3.1 1.1.5 1.3.6.2.1.4.2.4.3.1.2 0 .7-.2 1.3z"/></svg></a>
+<div class="lb" id="lb"><button aria-label="إغلاق">×</button><img id="lbi" alt=""></div>
+
+<script>
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{burger.classList.toggle('on');nav.classList.toggle('on')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('on');nav.classList.remove('on')}));
+document.querySelectorAll('.fq button').forEach(b=>b.addEventListener('click',()=>{
+ const it=b.closest('.fq'),open=it.classList.contains('on');
+ document.querySelectorAll('.fq').forEach(x=>x.classList.remove('on'));
+ if(!open) it.classList.add('on');
+}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),+(e.target.dataset.d||0));io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.querySelectorAll('[data-src]').forEach(el=>el.addEventListener('click',()=>{lbi.src=el.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+addEventListener('scroll',()=>{document.getElementById('hdr').style.boxShadow=scrollY>30?'0 10px 30px rgba(26,21,18,.08)':'none'});
+</script>
+</body>
+</html>
