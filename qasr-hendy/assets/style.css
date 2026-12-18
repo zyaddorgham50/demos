@@ -217,7 +217,7 @@ h1,h2,h3,.display{font-family:"Aref Ruqaa",serif;font-weight:700;line-height:1.2
 }
 @media(max-width:640px){
   .sec{padding:3.4rem 0}
-  .hero-in{padding-top:7rem;padding-bottom:5.8rem}
+  .hero-in{padding-top:7rem;padding-bottom:7.6rem}
   .hero-meta{margin-top:1.8rem;padding-top:1.2rem}
   .hero h1 small{letter-spacing:.3em}
   .hero-meta{gap:1rem;font-size:.82rem}
