@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قرية حسني | مشويات ومأكولات بحرية — المندرة، الإسكندرية</title>
+<meta name="description" content="قرية حسني للمشويات والمأكولات البحرية في المندرة بحري، الإسكندرية — كباب وكفتة وريش على الفحم، سمك وجمبري، جلسات عائلية كبيرة، ومفتوح لـ٤ الصبح. 01220000517.">
+<meta name="theme-color" content="#12100e">
+<meta property="og:title" content="قرية حسني للمشويات — الإسكندرية">
+<meta property="og:description" content="مشويات على الفحم ومأكولات بحرية في قرية واحدة. المندرة بحري.">
+<meta property="og:image" content="assets/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2312100e'/%3E%3Cpath d='M20 8c4 6 6 9 6 13a6 6 0 11-12 0c0-4 2-7 6-13z' fill='%23e2571e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Changa:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --coal:#12100e; --coal2:#1c1815; --coal3:#272119; --ember:#e2571e; --ember2:#ff8a3d;
+ --sand:#e8d8bf; --sand2:#c9b191; --line:rgba(232,216,191,.16);
+ --f-d:'Rakkas',cursive; --f-b:'Changa',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--coal);color:var(--sand);font-family:var(--f-b);line-height:1.8;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;line-height:1.25;letter-spacing:.01em}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ember2);font-weight:700}
+/* header */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:60;transition:.35s;padding:16px 0}
+.hdr.solid{background:rgba(18,16,14,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .fl{width:40px;height:46px;display:grid;place-items:center}
+.brand .fl svg{width:32px;height:38px}
+.brand b{display:block;font-family:var(--f-d);font-size:1.5rem;line-height:1}
+.brand i{display:block;font-style:normal;font-size:.6rem;letter-spacing:.26em;color:var(--sand2);margin-top:3px}
+.nav{display:flex;align-items:center;gap:24px;font-size:.93rem;font-weight:600}
+.nav a{color:var(--sand);opacity:.85;transition:.3s}
+.nav a:hover{opacity:1;color:var(--ember2)}
+.nav .cta{background:var(--ember);color:#fff;padding:10px 22px;border-radius:6px;opacity:1;box-shadow:0 10px 26px rgba(226,87,30,.3)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer}
+.burger span{width:26px;height:2px;background:var(--sand);transition:.3s}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* hero */
+.hero{position:relative;min-height:min(96vh,900px);display:flex;align-items:flex-end;overflow:hidden;padding-bottom:60px}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/01.jpg) center/cover;transform:scale(1.06);animation:zoom 26s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,16,14,.98) 8%,rgba(18,16,14,.72) 42%,rgba(18,16,14,.55) 70%,rgba(18,16,14,.9))}
+@keyframes zoom{to{transform:scale(1.16)}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;padding-top:120px}
+.hero h1{font-size:clamp(3rem,8vw,6rem);line-height:.98;color:#fff;margin:10px 0 16px}
+.hero h1 em{font-style:normal;color:var(--ember2);display:block}
+.hero p{color:#e0cfb8;max-width:48ch;font-size:1.03rem}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:6px;font-weight:700;font-size:.95rem;transition:.3s;border:1.5px solid transparent}
+.btn.fire{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#1a0d06;box-shadow:0 14px 34px rgba(226,87,30,.32)}
+.btn.fire:hover{transform:translateY(-3px)}
+.btn.out{border-color:rgba(232,216,191,.4);color:var(--sand)}
+.btn.out:hover{background:rgba(232,216,191,.1)}
+.hero-badges{display:flex;gap:12px;flex-wrap:wrap}
+.hb{background:rgba(18,16,14,.7);border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-align:center;backdrop-filter:blur(6px)}
+.hb b{display:block;font-family:var(--f-d);font-size:1.6rem;color:var(--ember2)}
+.hb span{font-size:.72rem;color:var(--sand2)}
+/* ember strip */
+.strip{background:linear-gradient(90deg,#2a1a12,var(--coal3),#2a1a12);border-block:1px solid var(--line);overflow:hidden;padding:12px 0}
+.strip-in{display:flex;gap:34px;width:max-content;animation:mv 30s linear infinite;font-size:.88rem;font-weight:700;color:var(--sand)}
+.strip span{white-space:nowrap;display:inline-flex;gap:12px;align-items:center}
+.strip span::after{content:"✦";font-size:.7rem;color:var(--ember2)}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* sec */
+.sec{padding:clamp(58px,8vw,100px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:42px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);color:#fff}
+.sec-head h2 span{color:var(--ember2)}
+.sec-head p{color:#c6b49d;max-width:50ch;font-size:.95rem}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.story .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story .grid2 img{width:100%;height:210px;object-fit:cover;border-radius:8px}
+.story .grid2 img:first-child{grid-column:span 2;height:280px}
+.story p{color:#d3c0a9;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center;background:rgba(255,255,255,.02)}
+.fact b{display:block;font-family:var(--f-d);font-size:1.5rem;color:var(--ember2)}
+.fact span{font-size:.74rem;color:var(--sand2)}
+/* menu */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 46px}
+.mcat{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:24px 0 8px}
+.mcat h3{font-size:1.7rem;color:var(--ember2);white-space:nowrap}
+.mcat .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.mi{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(232,216,191,.14)}
+.mi .n{font-weight:600;color:#fff;font-size:.98rem}
+.mi .n small{display:block;font-weight:400;font-size:.75rem;color:#b6a48e}
+.mi .p{font-family:var(--f-d);color:var(--ember2);font-size:1.1rem;white-space:nowrap}
+.mnote{margin-top:24px;font-size:.8rem;color:#b6a48e;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:rgba(255,255,255,.02)}
+/* fire steps */
+.fire{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fstep{border:1px solid var(--line);border-radius:14px;padding:26px 22px;background:linear-gradient(170deg,rgba(226,87,30,.08),transparent)}
+.fstep svg{width:34px;height:34px;stroke:var(--ember2);fill:none;stroke-width:1.5;margin-bottom:12px}
+.fstep h4{font-family:var(--f-d);font-size:1.25rem;color:#fff;margin-bottom:6px}
+.fstep p{font-size:.86rem;color:#c6b49d}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:10px}
+.gal button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:8px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:1s}
+.gal button:hover img{transform:scale(1.08)}
+.gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal button:nth-child(5){grid-row:span 2}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{border:1px solid var(--line);border-radius:12px;padding:24px;background:rgba(255,255,255,.025)}
+.rev .st{color:var(--ember2);letter-spacing:2px}
+.rev p{color:#dccbb5;font-size:.94rem;margin:10px 0 12px}
+.rev span{font-size:.75rem;color:#a99madjust}
+.rev span{color:#a9977f}
+/* video */
+.vid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.vbox{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.vbox video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+/* info */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ic{border:1px solid var(--line);border-radius:12px;padding:26px;background:rgba(255,255,255,.02)}
+.ic h3{font-family:var(--f-d);font-size:1.3rem;color:#fff;margin-bottom:12px}
+.ic li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(232,216,191,.14);font-size:.9rem;color:#d3c0a9}
+.ic li b{color:var(--ember2)}
+.map{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.85) contrast(1.05)}
+/* faq */
+.faq{max-width:860px;margin-inline:auto}
+.fq{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,.02);overflow:hidden}
+.fq button{width:100%;background:none;border:0;color:#fff;text-align:start;padding:18px 22px;font-family:var(--f-b);font-weight:700;font-size:.98rem;cursor:pointer;display:flex;justify-content:space-between;gap:14px}
+.fq button i{font-style:normal;color:var(--ember2);font-size:1.3rem;transition:.3s}
+.fq.on button i{transform:rotate(45deg)}
+.fq .a{max-height:0;overflow:hidden;transition:.4s}
+.fq.on .a{max-height:300px}
+.fq .a p{padding:0 22px 18px;color:#c6b49d;font-size:.9rem}
+/* cta */
+.cta{background:linear-gradient(140deg,#2a1a12,var(--coal) 60%,#0d0b0a);border-block:1px solid var(--line);padding:clamp(50px,7vw,86px) 0}
+.cta-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(2rem,4.2vw,3.2rem);color:#fff}
+.cta h2 em{font-style:normal;color:var(--ember2)}
+.cta p{color:#cbb8a1;margin:12px 0 22px;max-width:46ch}
+.nums{display:grid;gap:10px}
+.nums a,.nums div{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25);font-size:.9rem;transition:.3s}
+.nums a:hover{background:rgba(226,87,30,.14)}
+.nums b{font-family:var(--f-d);direction:ltr;color:var(--ember2);font-size:1.1rem}
+footer{background:#0d0b0a;padding:44px 0 24px;border-top:1px solid var(--line)}
+.f-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:22px}
+.f-top p{font-size:.87rem;color:#a9977f;max-width:34ch;margin-top:10px}
+.f-cols{display:flex;gap:52px;flex-wrap:wrap}
+.f-cols h4{font-size:.76rem;letter-spacing:.2em;color:var(--ember2);margin-bottom:10px}
+.f-cols a,.f-cols span{display:block;font-size:.85rem;color:#a9977f;margin-bottom:6px}
+.f-bot{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.75rem;color:#8b7a66}
+.wa{position:fixed;inset-inline-end:20px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.4);z-index:80}
+.wa svg{width:28px;height:28px;fill:#fff}
+.lb{position:fixed;inset:0;background:rgba(8,7,6,.95);display:none;place-items:center;z-index:120;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+.lb button{position:absolute;top:16px;inset-inline-end:22px;background:none;border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.rv{opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .hero-in,.story,.vid,.info,.cta-in{grid-template-columns:1fr}
+ .menu{grid-template-columns:1fr}
+ .fire,.revs{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .nav{position:fixed;inset:0;background:rgba(18,16,14,.98);flex-direction:column;justify-content:center;gap:24px;font-size:1.15rem;transform:translateX(102%);transition:.4s;z-index:70}
+ .nav.on{transform:none}
+ .burger{display:flex;z-index:80}
+ .facts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="#top"><span class="fl"><svg viewBox="0 0 32 38"><path d="M16 2c5 8 8 12 8 17a8 8 0 11-16 0c0-5 3-9 8-17z" fill="#e2571e"/><path d="M16 14c2.4 3.6 3.6 5.4 3.6 7.4a3.6 3.6 0 11-7.2 0c0-2 1.2-3.8 3.6-7.4z" fill="#ff8a3d"/></svg></span><span><b>قرية حسني</b><i>GRILL &amp; SEAFOOD</i></span></a>
+  <nav class="nav" id="nav">
+    <a href="#story">القرية</a><a href="#menu">المنيو</a><a href="#fire">الفحم</a><a href="#gallery">الصور</a><a href="#place">الموقع</a><a href="#faq">أسئلة</a>
+    <a class="cta" href="https://wa.me/201220000517">اطلب</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow rv">المندرة بحري · الإسكندرية</span>
+      <h1 class="rv" data-d="70">قرية حسني<br><em>مشويات على الفحم</em></h1>
+      <p class="rv" data-d="140">كباب وكفتة وريش على الفحم، وسمك وجمبري على نفس الطريقة. جلسات كبيرة للعيلة والأصحاب، والقرية مفتوحة لـ٤ الصبح.</p>
+      <div class="hero-acts rv" data-d="210">
+        <a class="btn fire" href="https://wa.me/201220000517">اطلب على واتساب</a>
+        <a class="btn out" href="#menu">شوف المنيو</a>
+      </div>
+    </div>
+    <div class="hero-badges rv" data-d="260">
+      <div class="hb"><b>٤.١★</b><span>تقييم جوجل</span></div>
+      <div class="hb"><b>٩١٢٩</b><span>مراجعة</span></div>
+      <div class="hb"><b>١١ص–٤ص</b><span>يوميًا</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="strip-in">
+  <span>كباب وكفتة</span><span>ريش على الفحم</span><span>سمك طازة</span><span>جمبري</span><span>جلسات عائلية</span><span>مفتوح لـ٤ الصبح</span>
+  <span>كباب وكفتة</span><span>ريش على الفحم</span><span>سمك طازة</span><span>جمبري</span><span>جلسات عائلية</span><span>مفتوح لـ٤ الصبح</span>
+</div></div>
+
+<section class="sec" id="story"><div class="wrap story">
+  <div class="grid2 rv">
+    <img src="assets/02.jpg" alt="قرية حسني" loading="lazy">
+    <img src="assets/03.jpg" alt="جلسات القرية" loading="lazy">
+    <img src="assets/04.jpg" alt="مشويات" loading="lazy">
+  </div>
+  <div class="rv" data-d="90">
+    <span class="eyebrow">القرية</span>
+    <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);color:#fff;margin:8px 0 14px">مكان واسع، فحم شغال، وأكل بيتحضّر على الطلب</h2>
+    <p>قرية حسني في المندرة بحري من الأماكن اللي بتجمع العيلة كلها. المكان واسع وفيه جلسات داخلية وخارجية، والطلبات بتتحضّر على الفحم أول ما تطلب.</p>
+    <p>المشويات هي الأساس: كباب، كفتة، ريش، وفراخ. وجنبها قسم مأكولات بحرية: سمك وجمبري وسبيط. الرز والسلطات والمقبلات بتكمّل الأوردر.</p>
+    <div class="facts">
+      <div class="fact"><b>٩١٢٩</b><span>تقييم جوجل</span></div>
+      <div class="fact"><b>٤.١★</b><span>متوسط التقييم</span></div>
+      <div class="fact"><b>لـ٤ص</b><span>مفتوح يوميًا</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="menu" style="background:var(--coal2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">المنيو</span><h2>المشويات <span>بالتفصيل</span></h2></div><p>الأسعار تقديرية للعرض — سعر اليوم ووزن الأطباق بيتحدد في المطعم أو على واتساب.</p></div>
+  <div class="menu rv">
+    <div class="mcat"><h3>مشويات على الفحم</h3><span class="ln"></span></div>
+    <div class="mi"><span class="n">كباب<small>لحم مفروم متبل · طبق</small></span><span class="p">٢٦٠ ج.م</span></div>
+    <div class="mi"><span class="n">كفتة<small>طبق مع أرز أو عيش</small></span><span class="p">٢٣٠ ج.م</span></div>
+    <div class="mi"><span class="n">ريش ضاني<small>بالكيلو</small></span><span class="p">٦٥٠ ج/ك</span></div>
+    <div class="mi"><span class="n">فراخ مشوية<small>نصف فرخة</small></span><span class="p">١٩٠ ج.م</span></div>
+    <div class="mi"><span class="n">مشكل مشويات<small>يكفي ٣ أشخاص</small></span><span class="p">٧٥٠ ج.م</span></div>
+    <div class="mi"><span class="n">حمام مشوي<small>حسب المتاح</small></span><span class="p">٢٨٠ ج.م</span></div>
+    <div class="mcat"><h3>مأكولات بحرية</h3><span class="ln"></span></div>
+    <div class="mi"><span class="n">سمك بلطي<small>بالكيلو · مشوي أو مقلي</small></span><span class="p">١٨٠ ج/ك</span></div>
+    <div class="mi"><span class="n">سمك دنيس<small>بالكيلو</small></span><span class="p">٢٦٠ ج/ك</span></div>
+    <div class="mi"><span class="n">جمبري<small>طبق · مشوي بالثوم</small></span><span class="p">٢٤٠ ج.م</span></div>
+    <div class="mi"><span class="n">سبيط<small>طبق · مقلي أو مشوي</small></span><span class="p">١٩٠ ج.م</span></div>
+    <div class="mcat"><h3>مع المشويات</h3><span class="ln"></span></div>
+    <div class="mi"><span class="n">رز بخاري<small>طبق</small></span><span class="p">٤٠ ج.م</span></div>
+    <div class="mi"><span class="n">رز صيادية<small>طبق</small></span><span class="p">٤٥ ج.م</span></div>
+    <div class="mi"><span class="n">سلطة بلدي<small>طبق</small></span><span class="p">٣٠ ج.م</span></div>
+    <div class="mi"><span class="n">طحينة وسلطة خضراء<small>طبق</small></span><span class="p">٣٠ ج.م</span></div>
+    <div class="mi"><span class="n">مشروبات غازية<small>كانز</small></span><span class="p">٢٠ ج.م</span></div>
+    <div class="mi"><span class="n">شاي<small>كوب</small></span><span class="p">١٠ ج.م</span></div>
+  </div>
+  <div class="mnote">الأسعار تقديرية للعرض فقط. للأسعار الحالية والطلبات: واتساب 01220000517.</div>
+</div></section>
+
+<section class="sec" id="fire"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">على الفحم</span><h2>ليه الطعم <span>بيختلف</span></h2></div><p>الفحم بيدي طعم مش موجود في الشواية الكهربا، واللحمة بتتحضّر على الطلب.</p></div>
+  <div class="fire">
+    <div class="fstep rv"><svg viewBox="0 0 24 24"><path d="M12 3c4 6 6 9 6 13a6 6 0 11-12 0c0-4 2-7 6-13z"/></svg><h4>تتبيلة قبل الفحم</h4><p>اللحمة بتتبّل قبل الشوي بوقت كافي، من غير مبالغة في البهارات.</p></div>
+    <div class="fstep rv" data-d="80"><svg viewBox="0 0 24 24"><path d="M4 20h16M8 20V9M16 20V9M6 9h12l-2-5H8z"/></svg><h4>شوي على الفحم</h4><p>الشوي على الفحم مباشرة، وبيتقلّب لحد ما يستوي من غير ما ينشف.</p></div>
+    <div class="fstep rv" data-d="160"><svg viewBox="0 0 24 24"><path d="M3 17h18M6 17V8h12v9"/><path d="M9 8V5h6v3"/></svg><h4>تقديم سخن</h4><p>الأطباق بتطلع من الفحم على الطاولة، ومعاها الرز والسلطات.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="gallery" style="background:var(--coal2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">الصور</span><h2>من جوّه <span>القرية</span></h2></div><p>دوس على أي صورة تكبر.</p></div>
+  <div class="gal rv">
+    <button data-src="assets/01.jpg"><img src="assets/01.jpg" alt="القرية" loading="lazy"></button>
+    <button data-src="assets/02.jpg"><img src="assets/02.jpg" alt="الجلسات" loading="lazy"></button>
+    <button data-src="assets/03.jpg"><img src="assets/03.jpg" alt="المشويات" loading="lazy"></button>
+    <button data-src="assets/04.jpg"><img src="assets/04.jpg" alt="الفحم" loading="lazy"></button>
+    <button data-src="assets/05.jpg"><img src="assets/05.jpg" alt="أطباق" loading="lazy"></button>
+    <button data-src="assets/06.jpg"><img src="assets/06.jpg" alt="جلسة عائلية" loading="lazy"></button>
+    <button data-src="assets/07.jpg"><img src="assets/07.jpg" alt="سمك" loading="lazy"></button>
+    <button data-src="assets/08.jpg"><img src="assets/08.jpg" alt="كباب" loading="lazy"></button>
+    <button data-src="assets/09.jpg"><img src="assets/09.jpg" alt="القرية من برّه" loading="lazy"></button>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">آراء الزباين</span><h2>الناس <span>بتقول إيه</span></h2></div><p>آراء توضيحية بتعكس الانطباع العام.</p></div>
+  <div class="revs">
+    <div class="rev rv"><div class="st">★★★★★</div><p>«الأكل طعمه حلو جدًا، وطلبنا رز ومشويات وكانت الكمية كويسة.»</p><span>زائر · تقييم جوجل</span></div>
+    <div class="rev rv" data-d="80"><div class="st">★★★★☆</div><p>«مكان واسع ينفع للعيلة، والجلسة برّه أحلى في الجو الحلو.»</p><span>زائر · تقييم جوجل</span></div>
+    <div class="rev rv" data-d="160"><div class="st">★★★★☆</div><p>«المشويات على الفحم طعمها مختلف، والخدمة سريعة مع إن المكان مليان.»</p><span>زائر · تقييم جوجل</span></div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--coal2);border-block:1px solid var(--line)"><div class="wrap vid">
+  <div class="rv"><span class="eyebrow">فيديو</span><h2 style="font-size:clamp(1.7rem,3.2vw,2.5rem);color:#fff;margin:10px 0 12px">٢٠ ثانية من القرية</h2><p style="color:#c6b49d">شوف المكان والأطباق قبل ما تيجي.</p><div class="hero-acts"><a class="btn fire" href="https://wa.me/201220000517">احجز طاولة</a></div></div>
+  <div class="vbox rv" data-d="90"><video controls preload="none" poster="assets/01.jpg" playsinline><source src="assets/tour.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<section class="sec" id="place"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">الموقع</span><h2>إزاي <span>توصلنا</span></h2></div></div>
+  <div class="info">
+    <div class="ic rv">
+      <h3>العنوان</h3><p style="color:#d3c0a9;font-size:.92rem">ثاني متفرع من شارع جمال عبد الناصر، المندرة بحري، قسم ثان المنتزة، الإسكندرية.</p>
+      <div style="height:16px"></div><h3>المواعيد</h3>
+      <ul><li><span>السبت – الخميس</span><b>١١ ص – ٤ ص</b></li><li><span>الجمعة</span><b>١١ ص – ٤ ص</b></li><li><span>الجلسات الخارجية</span><b>متاحة</b></li></ul>
+      <div style="height:16px"></div><h3>التواصل</h3>
+      <ul><li><span>واتساب / موبايل</span><b dir="ltr">0122 000 0517</b></li><li><span>حجز طاولات</span><b dir="ltr">0122 000 0517</b></li></ul>
+    </div>
+    <div class="map rv" data-d="80"><iframe title="خريطة قرية حسني" loading="lazy" src="https://maps.google.com/maps?q=%D9%82%D8%B1%D9%8A%D8%A9%20%D8%AD%D8%B3%D9%86%D9%8A%20%D9%84%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%AF%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&output=embed&hl=ar"></iframe></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="background:var(--coal2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">أسئلة شائعة</span><h2>قبل ما تيجي</h2></div></div>
+  <div class="faq rv">
+    <div class="fq"><button>المطعم بيفتح لحد امتى؟<i>+</i></button><div class="a"><p>يوميًا من ١١ الصبح لـ٤ الصبح.</p></div></div>
+    <div class="fq"><button>ينفع حجز طاولة لعزومة؟<i>+</i></button><div class="a"><p>ينفع. كلمنا على واتساب 01220000517 بالعدد والوقت ونأكدلك.</p></div></div>
+    <div class="fq"><button>في جلسات برّه؟<i>+</i></button><div class="a"><p>أيوه، جلسات داخلية وخارجية، والمكان واسع للعائلات والمجموعات.</p></div></div>
+    <div class="fq"><button>في توصيل؟<i>+</i></button><div class="a"><p>التوصيل بيتحدد حسب المنطقة. كلمنا على واتساب بالعنوان ونقولك المتاح.</p></div></div>
+    <div class="fq"><button>الأسعار بالكيلو ولا بالطبق؟<i>+</i></button><div class="a"><p>الاتنين: المشويات أطباق، والريش والسمك بالكيلو. الأسعار في الموقع تقديرية.</p></div></div>
+    <div class="fq"><button>بتقبلوا كروت؟<i>+</i></button><div class="a"><p>كلمنا على واتساب قبل ما تيجي لو محتاج تعرف طرق الدفع المتاحة.</p></div></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap cta-in">
+  <div class="rv"><h2>طاولتك على <em>الفحم</em></h2><p>احجز على واتساب أو كلمنا مباشرة. للمجموعات الكبيرة، ابعتلنا العدد والوقت قبلها بوقت.</p>
+    <div class="hero-acts"><a class="btn fire" href="https://wa.me/201220000517">واتساب</a><a class="btn out" href="tel:+201220000517">اتصل</a></div></div>
+  <div class="nums rv" data-d="90">
+    <a href="https://wa.me/201220000517"><span>واتساب</span><b>01220000517</b></a>
+    <a href="tel:+201220000517"><span>اتصال</span><b>01220000517</b></a>
+    <div><span>العنوان</span><b style="font-family:var(--f-b);font-size:.85rem">المندرة بحري — الإسكندرية</b></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-top">
+    <div><a class="brand" href="#top"><span class="fl"><svg viewBox="0 0 32 38"><path d="M16 2c5 8 8 12 8 17a8 8 0 11-16 0c0-5 3-9 8-17z" fill="#e2571e"/></svg></span><span><b>قرية حسني</b><i>GRILL &amp; SEAFOOD</i></span></a><p>مشويات على الفحم ومأكولات بحرية في المندرة بحري، الإسكندرية.</p></div>
+    <div class="f-cols">
+      <div><h4>الموقع</h4><a href="#story">القرية</a><a href="#menu">المنيو</a><a href="#gallery">الصور</a><a href="#faq">أسئلة شائعة</a></div>
+      <div><h4>التواصل</h4><a href="https://wa.me/201220000517">واتساب 01220000517</a><a href="tel:+201220000517">اتصال 01220000517</a><span>المندرة بحري، الإسكندرية</span></div>
+      <div><h4>المواعيد</h4><span>يوميًا ١١ ص – ٤ ص</span><span>جلسات داخلية وخارجية</span></div>
+    </div>
+  </div>
+  <div class="f-bot"><span>© 2026 قرية حسني — الإسكندرية</span><span>صور توضيحية · الأسعار تقديرية</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/201220000517" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.9-.6-3.9-2.6-4.7-4.4-.3-.7-.4-1.3-.3-1.8.1-.5.6-1.4 1.1-1.6.3-.1.7-.1.9.1.2.1.4.7.6 1.1.1.3.1.5 0 .7l-.4.6c-.1.2-.2.3 0 .6.5.8 1.2 1.4 2 1.8.3.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1.3.1 1.1.5 1.3.6.2.1.4.2.4.3.1.2 0 .7-.2 1.3z"/></svg></a>
+<div class="lb" id="lb"><button aria-label="إغلاق">×</button><img id="lbi" alt=""></div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30));
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{burger.classList.toggle('on');nav.classList.toggle('on')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('on');nav.classList.remove('on')}));
+document.querySelectorAll('.fq button').forEach(b=>b.addEventListener('click',()=>{
+ const it=b.closest('.fq'),open=it.classList.contains('on');
+ document.querySelectorAll('.fq').forEach(x=>x.classList.remove('on'));
+ if(!open) it.classList.add('on');
+}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),+(e.target.dataset.d||0));io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.querySelectorAll('[data-src]').forEach(el=>el.addEventListener('click',()=>{lbi.src=el.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
