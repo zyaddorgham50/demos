@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسماك عروس البحر | مطعم أسماك ومأكولات بحرية — الإسكندرية</title>
+<meta name="description" content="أسماك عروس البحر في السيالة، الإسكندرية — سمك طازة يوميًا، مقلي ومشوي، جمبري وسبيط وكابوريا، جلسة عائلية داخلية، ومفتوح ٢٤ ساعة. اطلب على 01000077080.">
+<meta name="theme-color" content="#06202b">
+<meta property="og:title" content="أسماك عروس البحر — الإسكندرية">
+<meta property="og:description" content="سمك البحر الطازة على طريقتنا. من السيالة في قلب الإسكندرية.">
+<meta property="og:image" content="assets/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2306202b'/%3E%3Cpath d='M8 21c5-7 12-7 17 0-5 7-12 7-17 0z' fill='%23c8873f'/%3E%3Ccircle cx='21' cy='19' r='1.6' fill='%2306202b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06202b; --ink2:#0a2f3e; --deep:#03151d;
+  --copper:#c8873f; --copper2:#e8b06a; --sand:#f4e9d8; --sand2:#e7d6bd;
+  --sea:#2b8fa6; --line:rgba(232,176,106,.28);
+  --f-disp:'Aref Ruqaa',serif; --f-body:'Almarai',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--sand);font-family:var(--f-body);line-height:1.75;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.25}
+.kicker{font-size:.82rem;letter-spacing:.22em;color:var(--copper2);text-transform:uppercase}
+/* ===== top bar ===== */
+.topbar{background:var(--deep);border-bottom:1px solid var(--line);font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:9px 0;flex-wrap:wrap}
+.topbar b{color:var(--copper2);font-weight:700}
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(6,32,43,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.35s}
+.hdr.small{background:rgba(3,21,29,.96);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font-family:var(--f-disp);font-size:1.32rem;color:var(--sand)}
+.brand i{display:block;font-style:normal;font-size:.68rem;letter-spacing:.28em;color:var(--copper2)}
+.nav{display:flex;align-items:center;gap:22px;font-size:.94rem}
+.nav a{position:relative;padding:4px 0;color:var(--sand2)}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:right;transition:.35s}
+.nav a:hover::after{transform:scaleX(1)}
+.nav-cta{background:linear-gradient(135deg,var(--copper),var(--copper2));color:#22140a!important;padding:9px 20px!important;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(200,135,63,.3)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+.burger span{display:block;width:24px;height:2px;background:var(--sand);transition:.3s}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* ===== hero ===== */
+.hero{position:relative;min-height:clamp(620px,92vh,900px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#0d4055 0%,var(--ink) 55%,var(--deep) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(3,21,29,.92) 0%,rgba(6,32,43,.72) 45%,rgba(3,21,29,.55) 100%),url(assets/02.jpg) center/cover;opacity:.5}
+.hero .waves{position:absolute;inset-inline:0;bottom:-2px;height:210px;opacity:.5}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding:70px 0 90px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:#fff;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--copper2);display:block}
+.hero p{color:#cfe3e6;max-width:46ch;font-size:1.05rem}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:800;font-size:.96rem;transition:.3s;border:1px solid transparent}
+.btn.gold{background:linear-gradient(135deg,var(--copper),var(--copper2));color:#22140a;box-shadow:0 12px 34px rgba(200,135,63,.35)}
+.btn.gold:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(200,135,63,.45)}
+.btn.line{border-color:var(--line);color:var(--sand)}
+.btn.line:hover{background:rgba(232,176,106,.1)}
+.hero-art{position:relative;height:clamp(320px,44vw,520px)}
+.hero-art figure{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(232,176,106,.25)}
+.hero-art figure img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+.hero-art .a1{inset:0 6% 24% 0}
+.hero-art .a2{width:54%;height:44%;bottom:0;left:0;animation:float 7s ease-in-out infinite}
+.hero-art .badge{position:absolute;top:6%;left:2%;background:rgba(3,21,29,.88);border:1px solid var(--line);border-radius:16px;padding:12px 16px;text-align:center;animation:float 6s ease-in-out infinite}
+.hero-art .badge b{display:block;font-family:var(--f-disp);font-size:1.7rem;color:var(--copper2)}
+.hero-art .badge span{font-size:.72rem;letter-spacing:.12em;color:var(--sand2)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* ===== ticker ===== */
+.ticker{background:var(--copper);color:#20130a;overflow:hidden;padding:11px 0;font-weight:800;font-size:.9rem;letter-spacing:.04em}
+.ticker-in{display:flex;gap:34px;width:max-content;animation:slide 26s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.ticker span::after{content:"◆";font-size:.6rem;opacity:.6}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ===== sections ===== */
+section{position:relative}
+.sec{padding:clamp(64px,9vw,110px) 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(1.9rem,4vw,3rem);color:#fff}
+.sec-h h2 span{color:var(--copper2)}
+.sec-h p{color:#a9c2c6;max-width:52ch;font-size:.98rem}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* story */
+.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center}
+.story-visual{position:relative}
+.story-visual .main{border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.story-visual .main img{width:100%;height:520px;object-fit:cover;transition:1.2s}
+.story-visual:hover .main img{transform:scale(1.06)}
+.story-visual .mini{position:absolute;bottom:-26px;inset-inline-start:-22px;width:44%;border-radius:18px;overflow:hidden;border:6px solid var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.story-visual .mini img{height:190px;width:100%;object-fit:cover}
+.story h2{font-size:clamp(1.9rem,3.6vw,2.9rem);color:#fff;margin-bottom:16px}
+.story p{color:#b7cdd1;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.fact{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.fact b{display:block;font-family:var(--f-disp);font-size:1.6rem;color:var(--copper2)}
+.fact span{font-size:.78rem;color:#9fb8bc}
+/* ===== menu ===== */
+.menu-sec{background:linear-gradient(180deg,var(--deep),var(--ink2) 40%,var(--deep))}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--sand2);padding:10px 20px;border-radius:999px;cursor:pointer;font-family:var(--f-body);font-size:.92rem;transition:.3s}
+.tab:hover{border-color:var(--copper2);color:#fff}
+.tab.on{background:linear-gradient(135deg,var(--copper),var(--copper2));color:#22140a;border-color:transparent;font-weight:800}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;animation:fade .55s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mrow{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(232,176,106,.18)}
+.mrow .nm{font-weight:700;color:#fff;font-size:1rem}
+.mrow .ds{font-size:.78rem;color:#8fadb2;display:block;font-weight:400}
+.mrow .dots{flex:1;border-bottom:1px dotted rgba(232,176,106,.3);transform:translateY(-4px)}
+.mrow .pr{font-family:var(--f-disp);color:var(--copper2);font-size:1.05rem;white-space:nowrap}
+.mrow .pr small{font-size:.62rem;color:#8fadb2;font-family:var(--f-body)}
+.menu-note{margin-top:24px;font-size:.8rem;color:#89a5aa;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feat{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:26px 20px;transition:.4s;position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(200,135,63,.22),transparent 70%);opacity:0;transition:.5s}
+.feat:hover{transform:translateY(-8px);border-color:var(--copper2)}
+.feat:hover::before{opacity:1}
+.feat svg{width:38px;height:38px;stroke:var(--copper2);fill:none;stroke-width:1.5;margin-bottom:14px}
+.feat h3{font-size:1.12rem;color:#fff;margin-bottom:6px}
+.feat p{font-size:.86rem;color:#a6c0c4}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal button{padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1/1}
+.gal button img{width:100%;height:100%;object-fit:cover;transition:1s}
+.gal button:hover img{transform:scale(1.12)}
+.gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,21,29,.65));opacity:0;transition:.4s}
+.gal button:hover::after{opacity:1}
+.gal button:nth-child(1),.gal button:nth-child(6){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.lb{position:fixed;inset:0;background:rgba(3,10,14,.94);display:none;align-items:center;justify-content:center;z-index:120;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 30px 80px #000}
+.lb .x{position:absolute;top:18px;inset-inline-end:24px;background:none;border:1px solid var(--line);color:var(--sand);width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:20px;padding:28px 24px;position:relative}
+.rev .q{font-family:var(--f-disp);font-size:2.6rem;color:var(--copper);line-height:.6;opacity:.7}
+.rev p{color:#cfe1e4;font-size:.95rem;margin:12px 0 18px}
+.rev .who{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#9db8bc}
+.rev .who b{color:var(--copper2)}
+.stars{color:var(--copper2);letter-spacing:2px;font-size:.85rem}
+/* video */
+.vid-sec{background:var(--deep)}
+.vidbox{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.vidbox video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.vidbox .cap{position:absolute;inset-inline:0;bottom:0;padding:26px;background:linear-gradient(0deg,rgba(3,21,29,.92),transparent);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;pointer-events:none}
+.vidbox .cap h3{color:#fff;font-size:1.5rem}
+.vidbox .cap span{font-size:.82rem;color:#b9d0d4}
+/* map + hours */
+.place{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.mapcard{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:420px}
+.mapcard iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.2) contrast(1.05)}
+.info{display:flex;flex-direction:column;gap:16px}
+.icard{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:22px}
+.icard h3{font-size:1.15rem;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.icard h3 svg{width:20px;height:20px;stroke:var(--copper2);fill:none;stroke-width:1.6}
+.icard p,.icard li{font-size:.92rem;color:#b8cfd3}
+.icard ul{list-style:none}
+.icard li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(232,176,106,.15)}
+.icard li:last-child{border:0}
+.icard li b{color:var(--copper2);font-weight:700}
+/* faq */
+.faq{max-width:860px;margin-inline:auto}
+.q-item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.03)}
+.q-item h3{margin:0}
+.q-item button{width:100%;text-align:start;background:none;border:0;color:#fff;font-family:var(--f-body);font-weight:700;font-size:1rem;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.q-item button span{color:var(--copper2);font-size:1.4rem;transition:.35s}
+.q-item.on button span{transform:rotate(45deg)}
+.q-item .ans{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.q-item.on .ans{max-height:320px}
+.q-item .ans p{padding:0 22px 18px;color:#a9c3c7;font-size:.92rem}
+/* contact */
+.cta-sec{background:linear-gradient(135deg,#0d3f52,var(--ink) 60%,#082b39);border-block:1px solid var(--line)}
+.cta-in{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.cta-in h2{font-size:clamp(2rem,4vw,3.2rem);color:#fff}
+.cta-in h2 em{font-style:normal;color:var(--copper2)}
+.cta-in p{color:#bdd4d8;margin:14px 0 24px}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.nums{display:grid;gap:12px}
+.num{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(3,21,29,.5);border:1px solid var(--line);border-radius:16px;padding:16px 20px;transition:.3s}
+.num:hover{border-color:var(--copper2);transform:translateX(-4px)}
+.num b{font-family:var(--f-disp);font-size:1.35rem;color:#fff;direction:ltr}
+.num span{font-size:.78rem;color:#9fb9bd}
+footer{background:var(--deep);padding:46px 0 26px;border-top:1px solid var(--line)}
+.f-in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:26px}
+.f-brand{max-width:340px}
+.f-brand p{font-size:.86rem;color:#93aeb2;margin-top:10px}
+.f-cols{display:flex;gap:60px;flex-wrap:wrap}
+.f-col h4{color:var(--copper2);font-size:.9rem;margin-bottom:10px;letter-spacing:.06em}
+.f-col a,.f-col p{display:block;font-size:.86rem;color:#a6bec2;margin-bottom:6px}
+.f-bot{border-top:1px solid rgba(232,176,106,.12);padding-top:18px;font-size:.78rem;color:#7b9599;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa-float{position:fixed;inset-inline-end:20px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.45);animation:pulse 2.6s infinite}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(37,211,102,.4)}50%{box-shadow:0 14px 44px rgba(37,211,102,.75)}}
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:30px;padding:52px 0 70px}
+  .hero-art{height:360px;order:-1}
+  .story,.place,.cta-in{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:1fr}
+  .panel.on{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .nav{position:fixed;inset:0 0 auto;top:0;height:100vh;background:rgba(3,21,29,.98);flex-direction:column;justify-content:center;gap:26px;font-size:1.2rem;transform:translateY(-102%);transition:.45s;z-index:70}
+  .nav.on{transform:none}
+  .burger{display:flex;z-index:80}
+  .brand i{font-size:.6rem}
+}
+@media(max-width:560px){
+  .facts{grid-template-columns:1fr 1fr}
+  .feats{grid-template-columns:1fr}
+  .topbar .wrap{font-size:.72rem;justify-content:center}
+  .story-visual .main img{height:360px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>مفتوح ٢٤ ساعة · ٧ أيام في الأسبوع</span>
+  <span>السيالة — السيد محمد كريم، الإسكندرية · <b>01000077080</b></span>
+</div></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="أسماك عروس البحر">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#c8873f" stroke-width="1.4"/><path d="M9 21c5-7 12-7 17 0-5 7-12 7-17 0z" fill="#c8873f"/><circle cx="22" cy="19" r="1.5" fill="#06202b"/><path d="M26 21c2-1 3-3 3-3s0 3-3 3z" fill="#c8873f"/></svg>
+      <span><b>عروس البحر</b><i>SEAFOOD · ALEXANDRIA</i></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#story">المكان</a>
+      <a href="#menu">المنيو</a>
+      <a href="#gallery">الصور</a>
+      <a href="#place">الموقع</a>
+      <a href="#faq">أسئلة</a>
+      <a class="nav-cta" href="https://wa.me/201000077080">اطلب دلوقتي</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,110 C240,40 480,170 720,110 C960,50 1200,160 1440,100 L1440,200 L0,200Z" fill="#0a2f3e" opacity=".75"/>
+    <path d="M0,140 C260,80 520,190 780,130 C1040,70 1240,170 1440,120 L1440,200 L0,200Z" fill="#06202b" opacity=".9"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker rv">من قلب السيالة · الإسكندرية</span>
+      <h1 class="rv" data-d="80">سمك البحر<br><em>على طريقتنا</em></h1>
+      <p class="rv" data-d="160">بنختار السمك طازة كل يوم، ننضّفه في المطعم، ونقليه أو نشويه على طلبك. جمبري وسبيط وكابوريا، جلسة عائلية في الدور التاني، والمطعم مفتوح ٢٤ ساعة.</p>
+      <div class="hero-btns rv" data-d="240">
+        <a class="btn gold" href="https://wa.me/201000077080">اطلب على واتساب</a>
+        <a class="btn line" href="#menu">شوف المنيو</a>
+      </div>
+    </div>
+    <div class="hero-art rv" data-d="120">
+      <figure class="a1"><img src="assets/03.jpg" alt="مطعم أسماك عروس البحر — الإسكندرية" loading="eager"></figure>
+      <figure class="a2"><img src="assets/09.jpg" alt="أطباق أسماك" loading="lazy"></figure>
+      <div class="badge"><b>٤.٢★</b><span>٨٥٧٧ تقييم</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in">
+  <span>سمك طازة يوميًا</span><span>مقلي على الطلب</span><span>جمبري جامبو</span><span>سبيط وكابوريا</span><span>رز صيادية</span><span>جلسة عائلية</span><span>مفتوح ٢٤ ساعة</span><span>تيك أواي</span>
+  <span>سمك طازة يوميًا</span><span>مقلي على الطلب</span><span>جمبري جامبو</span><span>سبيط وكابوريا</span><span>رز صيادية</span><span>جلسة عائلية</span><span>مفتوح ٢٤ ساعة</span><span>تيك أواي</span>
+</div></div>
+
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div class="story-visual rv">
+      <div class="main"><img src="assets/04.jpg" alt="داخل مطعم عروس البحر" loading="lazy"></div>
+      <div class="mini"><img src="assets/11.jpg" alt="سمك مقلي" loading="lazy"></div>
+    </div>
+    <div class="rv" data-d="100">
+      <span class="kicker">حكايتنا</span>
+      <h2>مطعم سمك شعبي بحري،<br>بيفهم في السمك</h2>
+      <p>عروس البحر اسم معروف في السيالة وجمرك الإسكندرية. الناس بتيجي له مخصوص عشان السمك الطازة والطبخ البسيط اللي مبيغطيش على طعم البحر: مقلي مقرمش، مشوي على الفحم، وجمبري بيتقشر قدامك.</p>
+      <p>الدور الأرضي للتيك أواي والطلبات السريعة، والدور التاني جلسة عائلية هادية تنفع للغدا الجماعي أو العزومة. والمطعم شغال على مدار الساعة، تقدر تلاقيه فاتح في أي وقت.</p>
+      <div class="facts">
+        <div class="fact"><b>٢٤</b><span>ساعة شغل متواصل</span></div>
+        <div class="fact"><b>٨.٥ ألف</b><span>تقييم على جوجل</span></div>
+        <div class="fact"><b>٤.٢★</b><span>متوسط التقييم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><span class="kicker">المنيو</span><h2>كل حاجة من البحر <span>بالكيلو والطبق</span></h2></div>
+      <p>الأسعار المعروضة تقديرية للعرض، والسعر النهائي بيتحدد حسب وزن السمك وسعر السوق اليوم.</p>
+    </div>
+    <div class="tabs rv" id="tabs">
+      <button class="tab on" data-p="p1">مقبلات وسلطات</button>
+      <button class="tab" data-p="p2">السمك</button>
+      <button class="tab" data-p="p3">الجمبري</button>
+      <button class="tab" data-p="p4">سبيط وكابوريا</button>
+      <button class="tab" data-p="p5">أطباق رئيسية</button>
+      <button class="tab" data-p="p6">مشروبات</button>
+    </div>
+    <div class="panel on" id="p1">
+      <div class="mrow"><span class="nm">طحينة<small>طحينة بلدي بالليمون</small></span><span class="dots"></span><span class="pr">25 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">بابا غنوج<small>باذنجان مشوي على الفحم</small></span><span class="dots"></span><span class="pr">30 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">سلطة بلدي<small>طماطم وخيار وبصل</small></span><span class="dots"></span><span class="pr">25 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">سلطة خضراء<small>جرجير وخس وبقدونس</small></span><span class="dots"></span><span class="pr">30 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">مخلل مشكل<small>بيتزا مخلل بلدي</small></span><span class="dots"></span><span class="pr">20 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">شوربة سي فود<small>شوربة سمك وجمبري</small></span><span class="dots"></span><span class="pr">70 <small>ج.م</small></span></div>
+    </div>
+    <div class="panel" id="p2">
+      <div class="mrow"><span class="nm">بلطي مقلي<small>بالكيلو · مقلي على الطلب</small></span><span class="dots"></span><span class="pr">180 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">بلطي مشوي<small>بالكيلو · على الفحم</small></span><span class="dots"></span><span class="pr">190 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">قشر بياض<small>بالكيلو · فيليه متاح</small></span><span class="dots"></span><span class="pr">220 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">دنيس<small>بالكيلو · مشوي أو مقلي</small></span><span class="dots"></span><span class="pr">260 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">بوري<small>بالكيلو</small></span><span class="dots"></span><span class="pr">200 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">سردين<small>بالكيلو · مقلي مقرمش</small></span><span class="dots"></span><span class="pr">160 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">ماكريل<small>بالكيلو · مشوي</small></span><span class="dots"></span><span class="pr">210 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">وقار<small>بالكيلو · حسب المتاح</small></span><span class="dots"></span><span class="pr">240 <small>ج/ك</small></span></div>
+    </div>
+    <div class="panel" id="p3">
+      <div class="mrow"><span class="nm">جمبري مقلي<small>طبق · مقرمش</small></span><span class="dots"></span><span class="pr">210 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">جمبري مشوي<small>طبق · بالليمون والثوم</small></span><span class="dots"></span><span class="pr">230 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">جمبري بالثوم<small>طبق · صوص ثوم وكركم</small></span><span class="dots"></span><span class="pr">240 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">جمبري جامبو<small>بالكيلو · حسب المتاح</small></span><span class="dots"></span><span class="pr">480 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">رز بالجمبري<small>طبق يكفي شخص</small></span><span class="dots"></span><span class="pr">150 <small>ج.م</small></span></div>
+    </div>
+    <div class="panel" id="p4">
+      <div class="mrow"><span class="nm">سبيط مقلي<small>حلقات مقرمشة</small></span><span class="dots"></span><span class="pr">190 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">سبيط مشوي<small>على الفحم</small></span><span class="dots"></span><span class="pr">200 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">كابوريا<small>بالكيلو · مسلوقة أو مشوية</small></span><span class="dots"></span><span class="pr">350 <small>ج/ك</small></span></div>
+      <div class="mrow"><span class="nm">كاليماري<small>طبق · مقلي</small></span><span class="dots"></span><span class="pr">180 <small>ج.م</small></span></div>
+    </div>
+    <div class="panel" id="p5">
+      <div class="mrow"><span class="nm">فيليه قشر بياض<small>طبق · مقلي أو مشوي</small></span><span class="dots"></span><span class="pr">190 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">طاجن سي فود<small>سمك وجمبري وسبيط في طاجن</small></span><span class="dots"></span><span class="pr">260 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">رز صيادية<small>رز بالبصل والبهارات</small></span><span class="dots"></span><span class="pr">45 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">مكرونة سي فود<small>مكرونة بصوص الطماطم والجمبري</small></span><span class="dots"></span><span class="pr">160 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">صينية مشكل بحري<small>تكفي ٣–٤ أشخاص</small></span><span class="dots"></span><span class="pr">650 <small>ج.م</small></span></div>
+    </div>
+    <div class="panel" id="p6">
+      <div class="mrow"><span class="nm">شاي<small>كوب</small></span><span class="dots"></span><span class="pr">10 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">مياه معدنية<small>٦٠٠ مل</small></span><span class="dots"></span><span class="pr">10 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">بيبسي<small>كانز</small></span><span class="dots"></span><span class="pr">20 <small>ج.م</small></span></div>
+      <div class="mrow"><span class="nm">ليمون بالنعناع<small>طازج</small></span><span class="dots"></span><span class="pr">30 <small>ج.م</small></span></div>
+    </div>
+    <div class="menu-note">الأسعار تقديرية للعرض فقط — السعر النهائي بيتحدد حسب سعر السوق ووزن السمك. كلمنا على واتساب 01000077080 لمعرفة أسعار اليوم.</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="kicker">ليه عروس البحر</span><h2>أربع حاجات <span>بتفرق</span></h2></div></div>
+    <div class="feats">
+      <div class="feat rv"><svg viewBox="0 0 24 24"><path d="M2 12c4-6 10-6 14 0-4 6-10 6-14 0z"/><circle cx="12" cy="10.5" r="1"/><path d="M16 12c2-1 3-3 3-3s0 3-3 3z"/></svg><h3>سمك طازة كل يوم</h3><p>بنستلم السمك من السوق كل يوم وننضّفه في المطعم، مفيش سمك من يوم قبله.</p></div>
+      <div class="feat rv" data-d="80"><svg viewBox="0 0 24 24"><path d="M4 20c2-3 4-5 7-5s5 2 7 5"/><path d="M8 12a4 4 0 108 0 4 4 0 10-8 0"/><path d="M12 3v3"/></svg><h3>مقلي على الطلب</h3><p>مفيش قلي جاهز. بنقلي أول ما تطلب، عشان المقرمش يوصلك سخن.</p></div>
+      <div class="feat rv" data-d="160"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v9h14v-9"/><path d="M8 6h8l2 4H6z"/></svg><h3>جلسة عائلية</h3><p>الدور التاني جلسة داخلية هادية تنفع للعيلة والغدا الجماعي.</p></div>
+      <div class="feat rv" data-d="240"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>مفتوح ٢٤ ساعة</h3><p>مطعم شغال طول اليوم وطول الأسبوع، في أي وقت تلاقيه فاتح.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="kicker">الصور</span><h2>المنظر من <span>جوّه</span></h2></div><p>صور من المطعم والأطباق — دوس على أي صورة تكبر.</p></div>
+    <div class="gal rv" id="gal">
+      <button data-src="assets/01.jpg"><img src="assets/01.jpg" alt="واجهة المطعم" loading="lazy"></button>
+      <button data-src="assets/02.jpg"><img src="assets/02.jpg" alt="المطعم" loading="lazy"></button>
+      <button data-src="assets/03.jpg"><img src="assets/03.jpg" alt="مدخل المطعم" loading="lazy"></button>
+      <button data-src="assets/04.jpg"><img src="assets/04.jpg" alt="داخل المطعم" loading="lazy"></button>
+      <button data-src="assets/05.jpg"><img src="assets/05.jpg" alt="جلسات المطعم" loading="lazy"></button>
+      <button data-src="assets/06.jpg"><img src="assets/06.jpg" alt="المطعم من برّه" loading="lazy"></button>
+      <button data-src="assets/07.jpg"><img src="assets/07.jpg" alt="لافتة المطعم" loading="lazy"></button>
+      <button data-src="assets/09.jpg"><img src="assets/09.jpg" alt="سمك مقلي" loading="lazy"></button>
+      <button data-src="assets/10.jpg"><img src="assets/10.jpg" alt="طبق سي فود" loading="lazy"></button>
+      <button data-src="assets/11.jpg"><img src="assets/11.jpg" alt="جمبري" loading="lazy"></button>
+      <button data-src="assets/12.jpg"><img src="assets/12.jpg" alt="سمك مشوي" loading="lazy"></button>
+      <button data-src="assets/13.jpg"><img src="assets/13.jpg" alt="أطباق بحرية" loading="lazy"></button>
+      <button data-src="assets/15.jpg"><img src="assets/15.jpg" alt="طبق سمك" loading="lazy"></button>
+      <button data-src="assets/17.jpg"><img src="assets/17.jpg" alt="سي فود" loading="lazy"></button>
+      <button data-src="assets/19.jpg"><img src="assets/19.jpg" alt="سمك طازة" loading="lazy"></button>
+      <button data-src="assets/21.jpg"><img src="assets/21.jpg" alt="أكل بحري" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec vid-sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="kicker">فيديو</span><h2>جولة سريعة <span>في المكان</span></h2></div><p>٢٠ ثانية تشوف فيها المطعم والأطباق قبل ما تيجي.</p></div>
+    <div class="vidbox rv">
+      <video controls preload="none" poster="assets/03.jpg" playsinline>
+        <source src="assets/tour.mp4" type="video/mp4">
+      </video>
+      <div class="cap"><div><h3>عروس البحر — من الداخل</h3><span>السيالة · جمرك الإسكندرية</span></div><a class="btn gold" href="https://wa.me/201000077080">احجز طاولة</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="kicker">آراء الزباين</span><h2>الناس <span>بتقول إيه</span></h2></div><p>آراء توضيحية مكتوبة بشكل يمثل الانطباع العام عن المكان.</p></div>
+    <div class="revs">
+      <div class="rev rv"><div class="q">”</div><p>السمك بحري وطازة، والمقلي أحسن حاجة عندهم. الجمبري والفيليه قشر بياض كانوا حلوين جدًا والتتبيلة هادية.</p><div class="stars">★★★★★</div><div class="who"><b>زائر من الإسكندرية</b> · تقييم جوجل</div></div>
+      <div class="rev rv" data-d="90"><div class="q">”</div><p>الأكل حلو جدًا والخدمة ممتازة، وقعدنا في الـ indoor في الدور التاني وكانت جلسة مريحة للعيلة.</p><div class="stars">★★★★★</div><div class="who"><b>زائر</b> · تقييم جوجل</div></div>
+      <div class="rev rv" data-d="180"><div class="q">”</div><p>مكان معروف في السيالة، بتيجي له مخصوص عشان السمك. الطلب بياخد وقت بسيط لأن القلي على الطلب.</p><div class="stars">★★★★☆</div><div class="who"><b>زائر</b> · تقييم جوجل</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="place">
+  <div class="wrap">
+    <div class="sec-h rv"><div><span class="kicker">الموقع</span><h2>إزاي <span>توصلنا</span></h2></div></div>
+    <div class="place">
+      <div class="mapcard rv"><iframe title="خريطة مطعم أسماك عروس البحر" loading="lazy" src="https://maps.google.com/maps?q=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A3%D8%B3%D9%85%D8%A7%D9%83%20%D8%B9%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&output=embed&hl=ar"></iframe></div>
+      <div class="info rv" data-d="90">
+        <div class="icard"><h3><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>العنوان</h3><p>شارع السيد محمد كريم، السيالة شرق، قسم الجمرك، الإسكندرية.</p><p style="margin-top:8px;font-size:.85rem;color:#8fa9ad">أقرب علامة: ميدان السيالة — المطعم على الناصية بلافتة «عروس البحر».</p></div>
+        <div class="icard"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>مواعيد العمل</h3><ul><li><span>السبت – الخميس</span><b>٢٤ ساعة</b></li><li><span>الجمعة</span><b>٢٤ ساعة</b></li><li><span>التيك أواي</span><b>متاح طول اليوم</b></li></ul></div>
+        <div class="icard"><h3><svg viewBox="0 0 24 24"><path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2c-2-1-4-3-5-5l2-2-2-5z"/></svg>التواصل</h3><ul><li><span>واتساب / موبايل</span><b dir="ltr">0100 007 7080</b></li><li><span>طلبات التيك أواي</span><b dir="ltr">0100 007 7080</b></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="sec-h rv" style="justify-content:center;text-align:center"><div><span class="kicker">أسئلة شائعة</span><h2>أي حاجة <span>مش واضحة؟</span></h2></div></div>
+    <div class="rv">
+      <div class="q-item"><h3><button>المطعم بيفتح امتى؟<span>+</span></button></h3><div class="ans"><p>المطعم شغال ٢٤ ساعة طول أيام الأسبوع، بما فيها الجمعة والأعياد.</p></div></div>
+      <div class="q-item"><h3><button>في جلسة عائلية ولا تيك أواي بس؟<span>+</span></button></h3><div class="ans"><p>الاتنين. الدور الأرضي للتيك أواي والطلبات السريعة، والدور التاني جلسة داخلية عائلية.</p></div></div>
+      <div class="q-item"><h3><button>الأسعار ثابتة؟<span>+</span></button></h3><div class="ans"><p>أسعار السمك بتتغير حسب السوق والوزن. الأسعار اللي في الموقع تقديرية، وأسعار اليوم بتتحدد على واتساب أو في المطعم.</p></div></div>
+      <div class="q-item"><h3><button>بتعملوا توصيل؟<span>+</span></button></h3><div class="ans"><p>الطلب الرئيسي تيك أواي من المطعم. كلمنا على 01000077080 ونسّق معانا الطلب.</p></div></div>
+      <div class="q-item"><h3><button>ينفع أحجز طاولة لعزومة؟<span>+</span></button></h3><div class="ans"><p>ينفع. ابعتلنا على واتساب بالعدد والوقت، ونأكدلك الطاولة في الدور التاني.</p></div></div>
+      <div class="q-item"><h3><button>في أطباق غير السمك؟<span>+</span></button></h3><div class="ans"><p>في رز صيادية ومكرونة سي فود وسلطات ومقبلات. الأطباق الأساسية كلها بحرية.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta-sec">
+  <div class="wrap cta-in">
+    <div class="rv">
+      <span class="kicker">اطلب دلوقتي</span>
+      <h2>سمك النهاردة <em>مستنيك</em></h2>
+      <p>ابعتلنا على واتساب عشان تعرف أسعار اليوم وتطلب، أو كلمنا مباشرة. الطلبات الكبيرة والعزومات بنجهزها بترتيب مسبق.</p>
+      <div class="cta-btns"><a class="btn gold" href="https://wa.me/201000077080">اطلب على واتساب</a><a class="btn line" href="tel:+201000077080">اتصل بالمطعم</a></div>
+    </div>
+    <div class="nums rv" data-d="100">
+      <a class="num" href="https://wa.me/201000077080"><span><span>واتساب</span><br><b>01000077080</b></span><span>←</span></a>
+      <a class="num" href="tel:+201000077080"><span><span>اتصال مباشر</span><br><b>01000077080</b></span><span>←</span></a>
+      <div class="num"><span><span>العنوان</span><br><b style="font-family:var(--f-body);font-size:.95rem;direction:rtl">السيالة شرق — الجمرك</b></span><span>📍</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <div class="f-brand">
+        <a class="brand" href="#top"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="#c8873f" stroke-width="1.4"/><path d="M9 21c5-7 12-7 17 0-5 7-12 7-17 0z" fill="#c8873f"/></svg><span><b>عروس البحر</b><i>SEAFOOD · ALEXANDRIA</i></span></a>
+        <p>مطعم أسماك ومأكولات بحرية في السيالة، الإسكندرية. سمك طازة، مقلي ومشوي، ومفتوح ٢٤ ساعة.</p>
+      </div>
+      <div class="f-cols">
+        <div class="f-col"><h4>الموقع</h4><a href="#story">عن المطعم</a><a href="#menu">المنيو</a><a href="#gallery">الصور</a><a href="#faq">أسئلة شائعة</a></div>
+        <div class="f-col"><h4>التواصل</h4><a href="https://wa.me/201000077080">واتساب: 01000077080</a><a href="tel:+201000077080">اتصال: 01000077080</a><p>السيالة شرق، الجمرك، الإسكندرية</p></div>
+        <div class="f-col"><h4>المواعيد</h4><p>يوميًا: ٢٤ ساعة</p><p>تيك أواي متاح</p></div>
+      </div>
+    </div>
+    <div class="f-bot"><span>© 2026 أسماك عروس البحر — الإسكندرية</span><span>بعض صور الأطباق توضيحية · الأسعار تقديرية</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201000077080" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.9-.6-3.9-2.6-4.7-4.4-.3-.7-.4-1.3-.3-1.8.1-.5.6-1.4 1.1-1.6.3-.1.7-.1.9.1.2.1.4.7.6 1.1.1.3.1.5 0 .7l-.4.6c-.1.2-.2.3 0 .6.5.8 1.2 1.4 2 1.8.3.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1.3.1 1.1.5 1.3.6.2.1.4.2.4.3.1.2 0 .7-.2 1.3z"/></svg></a>
+
+<div class="lb" id="lb"><button class="x" aria-label="إغلاق">×</button><img id="lbimg" alt=""></div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('small',scrollY>40));
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{burger.classList.toggle('on');nav.classList.toggle('on')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('on');nav.classList.remove('on')}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on');
+}));
+document.querySelectorAll('.q-item button').forEach(b=>b.addEventListener('click',()=>{
+  const it=b.closest('.q-item');const open=it.classList.contains('on');
+  document.querySelectorAll('.q-item').forEach(x=>x.classList.remove('on'));
+  if(!open) it.classList.add('on');
+}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),+(e.target.dataset.d||0));io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
+document.querySelectorAll('#gal button').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const counts=document.querySelectorAll('.fact b');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+}),{threshold:.6});
+counts.forEach(c=>cio.observe(c));
+</script>
+</body>
+</html>
