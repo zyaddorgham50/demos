@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلويات الشيخ وفيق | حلويات شرقية وغربية — رأس التين، الإسكندرية</title>
+<meta name="description" content="حلويات الشيخ وفيق في رأس التين، الإسكندرية — حلويات شرقية وشرائح، شوكولاتة، كحك وبسكويت، وتورت للمناسبات. من ٩ الصبح لـ١:٣٠ بعد منتصف الليل. 01063328930.">
+<meta name="theme-color" content="#2a0f1a">
+<meta property="og:title" content="حلويات الشيخ وفيق — الإسكندرية">
+<meta property="og:description" content="حلويات شرقية وغربية بتتعمل طازة كل يوم. رأس التين، الإسكندرية.">
+<meta property="og:image" content="assets/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%232a0f1a'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23d4af37' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23d4af37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;600;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --plum:#2a0f1a; --plum2:#3c1626; --ink:#1a0810; --gold:#d4af37; --gold2:#f0d27a;
+ --cream:#fbf3e6; --rose:#e8b4b8; --line:rgba(212,175,55,.28);
+ --f-d:'Marhey',cursive; --f-b:'Cairo',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--plum);color:var(--cream);font-family:var(--f-b);line-height:1.85;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-d);font-weight:600;line-height:1.3}
+.eyebrow{font-size:.75rem;letter-spacing:.28em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0}
+.orn::before,.orn::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.orn span{color:var(--gold);font-size:1rem;letter-spacing:.4em}
+/* header */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:60;transition:.4s;padding:14px 0}
+.hdr.solid{background:rgba(26,8,16,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:9px 0}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mk{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+.brand .mk svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.brand b{display:block;font-family:var(--f-d);font-size:1.3rem;color:var(--cream)}
+.brand i{display:block;font-style:normal;font-size:.62rem;letter-spacing:.26em;color:var(--gold)}
+.nav{display:flex;align-items:center;gap:24px;font-size:.92rem}
+.nav a{color:#f0e2d0;position:relative;padding:3px 0}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:.3s;transform-origin:right}
+.nav a:hover::after{transform:scaleX(1)}
+.nav .cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a0f1a;padding:10px 22px;border-radius:999px;font-weight:800}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer}
+.burger span{width:26px;height:2px;background:var(--cream);transition:.3s}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* hero */
+.hero{position:relative;min-height:min(94vh,860px);display:flex;align-items:center;overflow:hidden;padding:120px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/02.jpg) center/cover;opacity:.34;transform:scale(1.05);animation:slow 24s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,8,16,.86),rgba(42,15,26,.72) 45%,rgba(26,8,16,.95))}
+@keyframes slow{to{transform:scale(1.16) translateY(-10px)}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.1;margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold2);display:block}
+.hero p{color:#e7d3c6;max-width:46ch;font-size:1.02rem}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:.95rem;transition:.35s;border:1px solid transparent}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a0f1a;box-shadow:0 14px 34px rgba(212,175,55,.28)}
+.btn.gold:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(212,175,55,.4)}
+.btn.ghost{border-color:var(--line);color:var(--cream)}
+.btn.ghost:hover{background:rgba(212,175,55,.12)}
+.hero-cake{position:relative}
+.hero-cake .f{border-radius:200px 200px 18px 18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hero-cake .f img{width:100%;height:clamp(320px,40vw,500px);object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.hero-cake .tag{position:absolute;bottom:-18px;inset-inline-start:-14px;background:var(--gold);color:#2a0f1a;padding:12px 20px;border-radius:12px;font-weight:800;font-size:.86rem;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hero-cake .rate{position:absolute;top:10px;inset-inline-end:-10px;background:rgba(26,8,16,.9);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center}
+.hero-cake .rate b{display:block;font-family:var(--f-d);color:var(--gold2);font-size:1.4rem}
+.hero-cake .rate span{font-size:.68rem;color:#d9c3b4}
+/* ticker */
+.tk{background:linear-gradient(90deg,var(--plum2),#4d1a2e,var(--plum2));border-block:1px solid var(--line);overflow:hidden;padding:12px 0}
+.tk-in{display:flex;gap:36px;width:max-content;animation:mv 28s linear infinite;font-weight:700;color:var(--gold2);font-size:.9rem}
+.tk span{white-space:nowrap;display:inline-flex;gap:12px;align-items:center}
+.tk span::after{content:"✦";color:var(--gold);font-size:.7rem}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(58px,8vw,100px) 0;position:relative}
+.sec-head{text-align:center;margin-bottom:46px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,3rem);color:#fff}
+.sec-head p{color:#dcbfae;max-width:56ch;margin:10px auto 0;font-size:.95rem}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.story .imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story .imgs img{width:100%;height:200px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.story .imgs img:first-child{grid-column:span 2;height:260px}
+.story h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:#fff;margin-bottom:14px}
+.story p{color:#e2cbbc;margin-bottom:14px;font-size:.98rem}
+.mini-stats{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+.mini-stats div b{display:block;font-family:var(--f-d);font-size:1.5rem;color:var(--gold2)}
+.mini-stats div span{font-size:.76rem;color:#c9ab99}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cat{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.03);transition:.4s}
+.cat:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.cat img{height:200px;width:100%;object-fit:cover;transition:1s}
+.cat:hover img{transform:scale(1.07)}
+.cat .b{padding:20px 22px 24px}
+.cat h3{font-size:1.15rem;color:#fff;margin-bottom:6px}
+.cat p{font-size:.85rem;color:#d6b9a8}
+/* price list */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:0 46px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:28px 32px}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(212,175,55,.22)}
+.prow span{font-size:.96rem;color:#f0ded0}
+.prow span small{display:block;font-size:.74rem;color:#c1a291}
+.prow b{font-family:var(--f-d);color:var(--gold2);font-size:1.05rem;white-space:nowrap}
+.note{margin-top:20px;text-align:center;font-size:.8rem;color:#c1a291}
+/* occasions */
+.occ{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.oc{border:1px solid var(--line);border-radius:16px;padding:24px 18px;text-align:center;background:linear-gradient(160deg,rgba(212,175,55,.08),transparent)}
+.oc svg{width:34px;height:34px;stroke:var(--gold2);fill:none;stroke-width:1.4;margin:0 auto 12px}
+.oc h4{font-family:var(--f-d);font-size:1.02rem;color:#fff;margin-bottom:4px}
+.oc p{font-size:.8rem;color:#cfae9c}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal button{padding:0;border:1px solid var(--line);background:none;cursor:zoom-in;overflow:hidden;border-radius:14px;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:1s}
+.gal button:hover img{transform:scale(1.1)}
+.gal button:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(255,255,255,.03)}
+.rev .st{color:var(--gold2);letter-spacing:2px}
+.rev p{color:#ead7c8;font-size:.94rem;margin:12px 0 14px}
+.rev span{font-size:.76rem;color:#bd9f8d}
+/* video */
+.vid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.vbox{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.vbox video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+/* info */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ic{border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(255,255,255,.03)}
+.ic h3{color:#fff;font-size:1.15rem;margin-bottom:12px}
+.ic li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(212,175,55,.2);font-size:.9rem;color:#e3cbba}
+.ic li b{color:var(--gold2)}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.8)}
+/* faq */
+.faq{max-width:840px;margin-inline:auto}
+.fq{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:rgba(255,255,255,.03)}
+.fq button{width:100%;background:none;border:0;color:#fff;text-align:start;padding:18px 22px;font-family:var(--f-b);font-weight:700;font-size:.98rem;cursor:pointer;display:flex;justify-content:space-between;gap:14px}
+.fq button i{font-style:normal;color:var(--gold2);font-size:1.3rem;transition:.3s}
+.fq.on button i{transform:rotate(45deg)}
+.fq .a{max-height:0;overflow:hidden;transition:.4s}
+.fq.on .a{max-height:280px}
+.fq .a p{padding:0 22px 18px;color:#d9bcab;font-size:.9rem}
+/* cta */
+.cta{background:linear-gradient(135deg,#4d1a2e,var(--plum) 55%,#1a0810);border-block:1px solid var(--line);padding:clamp(50px,7vw,84px) 0}
+.cta-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(1.9rem,4vw,3rem);color:#fff}
+.cta h2 em{font-style:normal;color:var(--gold2)}
+.cta p{color:#dfc4b3;margin:12px 0 22px;max-width:46ch}
+.nums{display:grid;gap:10px}
+.nums a,.nums div{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:12px;font-size:.9rem;background:rgba(0,0,0,.2);transition:.3s}
+.nums a:hover{background:rgba(212,175,55,.12)}
+.nums b{font-family:var(--f-d);direction:ltr;color:var(--gold2)}
+footer{background:#1a0810;padding:44px 0 24px;border-top:1px solid var(--line)}
+.f-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:22px}
+.f-top p{font-size:.87rem;color:#c4a595;max-width:34ch;margin-top:10px}
+.f-cols{display:flex;gap:52px;flex-wrap:wrap}
+.f-cols h4{font-size:.76rem;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.f-cols a,.f-cols span{display:block;font-size:.85rem;color:#c4a595;margin-bottom:6px}
+.f-bot{border-top:1px solid rgba(212,175,55,.16);padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.75rem;color:#a98876}
+.wa{position:fixed;inset-inline-end:20px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.4);z-index:80}
+.wa svg{width:28px;height:28px;fill:#fff}
+.lb{position:fixed;inset:0;background:rgba(10,4,8,.95);display:none;place-items:center;z-index:120;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:86vh;border-radius:12px}
+.lb button{position:absolute;top:16px;inset-inline-end:22px;background:none;border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.rv{opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:960px){
+ .hero-in,.story,.vid,.info,.cta-in{grid-template-columns:1fr}
+ .cats,.revs{grid-template-columns:1fr}
+ .occ{grid-template-columns:1fr 1fr}
+ .prices{grid-template-columns:1fr;padding:22px}
+ .gal{grid-template-columns:1fr 1fr}
+ .nav{position:fixed;inset:0;background:rgba(26,8,16,.98);flex-direction:column;justify-content:center;gap:24px;font-size:1.15rem;transform:translateX(102%);transition:.4s;z-index:70}
+ .nav.on{transform:none}
+ .burger{display:flex;z-index:80}
+ .hero{padding-top:100px}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>الشيخ وفيق</b><i>SWEETS · ALEXANDRIA</i></span></a>
+  <nav class="nav" id="nav">
+    <a href="#story">المحل</a><a href="#cats">الأنواع</a><a href="#prices">الأسعار</a><a href="#gallery">الصور</a><a href="#place">الموقع</a><a href="#faq">أسئلة</a>
+    <a class="cta" href="https://wa.me/201063328930">اطلب</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow rv">رأس التين · الإسكندرية</span>
+      <h1 class="rv" data-d="70">حلويات<br><em>الشيخ وفيق</em></h1>
+      <div class="orn rv" data-d="120"><span>✦ ✦ ✦</span></div>
+      <p class="rv" data-d="160">حلويات شرقية وشرائح، شوكولاتة، كحك وبسكويت، وتورت للمناسبات — بتتعمل طازة كل يوم في رأس التين. المحل مفتوح من ٩ الصبح لـ١:٣٠ بعد منتصف الليل.</p>
+      <div class="hero-acts rv" data-d="220">
+        <a class="btn gold" href="https://wa.me/201063328930">اطلب على واتساب</a>
+        <a class="btn ghost" href="#cats">شوف الأنواع</a>
+      </div>
+    </div>
+    <div class="hero-cake rv" data-d="120">
+      <div class="f"><img src="assets/01.jpg" alt="حلويات الشيخ وفيق — رأس التين" loading="eager"></div>
+      <div class="tag">طازة كل يوم</div>
+      <div class="rate"><b>٤.٣★</b><span>٢٨ ألف تقييم</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tk"><div class="tk-in">
+  <span>بقلاوة</span><span>بسبوسة</span><span>كنافة</span><span>شوكولاتة</span><span>كحك وبسكويت</span><span>تورت مناسبات</span><span>علب هدايا</span>
+  <span>بقلاوة</span><span>بسبوسة</span><span>كنافة</span><span>شوكولاتة</span><span>كحك وبسكويت</span><span>تورت مناسبات</span><span>علب هدايا</span>
+</div></div>
+
+<section class="sec" id="story"><div class="wrap story">
+  <div class="imgs rv">
+    <img src="assets/02.jpg" alt="واجهة المحل" loading="lazy">
+    <img src="assets/03.jpg" alt="حلويات شرقية" loading="lazy">
+    <img src="assets/04.jpg" alt="صواني حلويات" loading="lazy">
+  </div>
+  <div class="rv" data-d="90">
+    <span class="eyebrow">المحل</span>
+    <h2>حلويات بيتعمل كل يوم، في مكان معروف في رأس التين</h2>
+    <p>الشيخ وفيق من الأسماء اللي أهل إسكندرية يعرفوها في الحلويات الشرقية. الصواني بتتجهّز يوميًا، والبقلاوة والبسبوسة والكنافة بتتقطع وتتوزن قدامك.</p>
+    <p>وفيه قسم للحلويات الغربية والشوكولاتة، وقسم للمناسبات: تورت وأطباق وكحك وبسكويت في الأعياد والمواسم. وتقدر تطلب علب هدايا مغلّفة للزيارات والمناسبات.</p>
+    <div class="mini-stats">
+      <div><b>٤.٣★</b><span>تقييم جوجل</span></div>
+      <div><b>٢٨ ألف</b><span>مراجعة</span></div>
+      <div><b>٩ص–١:٣٠ص</b><span>مواعيد العمل</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="cats" style="background:rgba(0,0,0,.18);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">الأنواع</span><h2>من إيه بتختار؟</h2><p>كل الأنواع بتتوزن بالكيلو أو بالعلبة، وتقدر تخلّط أكتر من نوع في نفس الطلب.</p></div>
+  <div class="cats">
+    <article class="cat rv"><img src="assets/03.jpg" alt="حلويات شرقية" loading="lazy"><div class="b"><h3>حلويات شرقية</h3><p>بقلاوة، بسبوسة، كنافة، هريسة، وبلح الشام — بالسمن البلدي.</p></div></article>
+    <article class="cat rv" data-d="80"><img src="assets/05.jpg" alt="شوكولاتة" loading="lazy"><div class="b"><h3>شوكولاتة وحلويات غربية</h3><p>شوكولاتة بلجيكي، ترافل، وتشكيلات للتقديم والهدايا.</p></div></article>
+    <article class="cat rv" data-d="160"><img src="assets/06.jpg" alt="كحك وبسكويت" loading="lazy"><div class="b"><h3>كحك وبسكويت</h3><p>كحك بالعجوة والمكسرات، وبسكويت بالبرتقال والشوكولاتة.</p></div></article>
+    <article class="cat rv"><img src="assets/07.jpg" alt="تورت" loading="lazy"><div class="b"><h3>تورت وأعياد ميلاد</h3><p>تورت بالطلب بالاسم والتصميم، ومقاسات مختلفة.</p></div></article>
+    <article class="cat rv" data-d="80"><img src="assets/08.jpg" alt="علب هدايا" loading="lazy"><div class="b"><h3>علب هدايا</h3><p>علب مشكّلة مغلّفة للمناسبات والزيارات والشركات.</p></div></article>
+    <article class="cat rv" data-d="160"><img src="assets/09.jpg" alt="حلويات المناسبات" loading="lazy"><div class="b"><h3>طلبات المناسبات</h3><p>أفراح وسبوع وعزومات — أطباق كبيرة بترتيب مسبق.</p></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="prices"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">الأسعار</span><h2>أسعار تقديرية بالكيلو</h2><p>الأسعار المعروضة للعرض فقط وبتتغير حسب سعر المكسرات والسمن. اسأل عن سعر اليوم على واتساب.</p></div>
+  <div class="prices rv">
+    <div class="prow"><span>بقلاوة بالمكسرات <small>الكيلو</small></span><b>٣٨٠ ج.م</b></div>
+    <div class="prow"><span>بسبوسة بالسمن البلدي <small>الكيلو</small></span><b>١٤٠ ج.م</b></div>
+    <div class="prow"><span>كنافة بالمكسرات <small>الكيلو</small></span><b>٣٢٠ ج.م</b></div>
+    <div class="prow"><span>بلح الشام <small>الكيلو</small></span><b>١٨٠ ج.م</b></div>
+    <div class="prow"><span>هريسة <small>الكيلو</small></span><b>١٦٠ ج.م</b></div>
+    <div class="prow"><span>شوكولاتة مشكّلة <small>الكيلو</small></span><b>٤٢٠ ج.م</b></div>
+    <div class="prow"><span>كحك بالعجوة <small>الكيلو</small></span><b>٢٦٠ ج.م</b></div>
+    <div class="prow"><span>بسكويت مشكّل <small>الكيلو</small></span><b>٢٢٠ ج.م</b></div>
+    <div class="prow"><span>علبة هدايا وسط <small>٧٠٠ جرام</small></span><b>٣٥٠ ج.م</b></div>
+    <div class="prow"><span>تورت مناسبات <small>حسب التصميم</small></span><b>من ٤٥٠ ج.م</b></div>
+  </div>
+  <div class="note">الأسعار تقديرية للعرض. سعر اليوم بيتحدد في المحل أو على واتساب 01063328930.</div>
+</div></section>
+
+<section class="sec" style="background:rgba(0,0,0,.18);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">المناسبات</span><h2>بنجهّز لكل مناسبة</h2></div>
+  <div class="occ">
+    <div class="oc rv"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8l-1 5H9z"/><path d="M9 12c0 4 1 6 3 9 2-3 3-5 3-9"/></svg><h4>أفراح وخطوبة</h4><p>أطباق كبيرة وعلب ضيافة</p></div>
+    <div class="oc rv" data-d="70"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><h4>سبوع</h4><p>توزيعات وعلب مغلّفة</p></div>
+    <div class="oc rv" data-d="140"><svg viewBox="0 0 24 24"><path d="M5 19V9l7-5 7 5v10z"/><path d="M9 19v-5h6v5"/></svg><h4>رمضان والأعياد</h4><p>كحك وبسكويت وكنافة</p></div>
+    <div class="oc rv" data-d="210"><svg viewBox="0 0 24 24"><path d="M4 10h16v9H4z"/><path d="M4 10l2-5h12l2 5M12 5v14"/></svg><h4>هدايا وشركات</h4><p>علب باسم الشعار</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="gallery"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">الصور</span><h2>من داخل المحل</h2><p>دوس على أي صورة تكبر.</p></div>
+  <div class="gal rv">
+    <button data-src="assets/01.jpg"><img src="assets/01.jpg" alt="المحل" loading="lazy"></button>
+    <button data-src="assets/02.jpg"><img src="assets/02.jpg" alt="واجهة" loading="lazy"></button>
+    <button data-src="assets/03.jpg"><img src="assets/03.jpg" alt="حلويات" loading="lazy"></button>
+    <button data-src="assets/04.jpg"><img src="assets/04.jpg" alt="صواني" loading="lazy"></button>
+    <button data-src="assets/05.jpg"><img src="assets/05.jpg" alt="شوكولاتة" loading="lazy"></button>
+    <button data-src="assets/06.jpg"><img src="assets/06.jpg" alt="كحك" loading="lazy"></button>
+    <button data-src="assets/07.jpg"><img src="assets/07.jpg" alt="تورت" loading="lazy"></button>
+    <button data-src="assets/08.jpg"><img src="assets/08.jpg" alt="علب" loading="lazy"></button>
+    <button data-src="assets/09.jpg"><img src="assets/09.jpg" alt="حلويات شرقية" loading="lazy"></button>
+  </div>
+</div></section>
+
+<section class="sec" style="background:rgba(0,0,0,.18);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">آراء الزباين</span><h2>الناس بتقول إيه</h2><p>آراء توضيحية بتعكس الانطباع العام.</p></div>
+  <div class="revs">
+    <div class="rev rv"><div class="st">★★★★★</div><p>«من أحلى أماكن الحلويات الشرقية في إسكندرية، ومن الأماكن اللي تستاهل التجربة.»</p><span>زائر · تقييم جوجل</span></div>
+    <div class="rev rv" data-d="80"><div class="st">★★★★☆</div><p>«البقلاوة والكنافة تحفة، والوزن قدامك والاختيار سهل.»</p><span>زائر · تقييم جوجل</span></div>
+    <div class="rev rv" data-d="160"><div class="st">★★★★★</div><p>«طلبت علب للمناسبة واتجهزت في الوقت، والتغليف كان مرتب.»</p><span>زائر · تقييم جوجل</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap vid">
+  <div class="rv"><span class="eyebrow">فيديو</span><h2 style="font-size:clamp(1.7rem,3.2vw,2.5rem);margin:10px 0 12px">٢٠ ثانية من المحل</h2><p style="color:#dcbfae">جولة سريعة على الصواني والأنواع قبل ما تيجي.</p><div class="hero-acts"><a class="btn gold" href="https://wa.me/201063328930">اطلب دلوقتي</a></div></div>
+  <div class="vbox rv" data-d="90"><video controls preload="none" poster="assets/01.jpg" playsinline><source src="assets/tour.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<section class="sec" id="place"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">الموقع</span><h2>المحل والمواعيد</h2></div>
+  <div class="info">
+    <div class="ic rv">
+      <h3>العنوان</h3><p style="color:#dfc4b3;font-size:.92rem">٢٤ شارع قصر رأس التين، رأس التين، الجمرك، الإسكندرية.</p>
+      <div style="height:16px"></div><h3>المواعيد</h3>
+      <ul><li><span>السبت – الخميس</span><b>٩ ص – ١ ص</b></li><li><span>الجمعة</span><b>٩ ص – ١:٣٠ ص</b></li><li><span>طلبات المناسبات</span><b>بترتيب مسبق</b></li></ul>
+      <div style="height:16px"></div><h3>التواصل</h3>
+      <ul><li><span>واتساب / موبايل</span><b dir="ltr">0106 332 8930</b></li><li><span>طلبات وهدايا</span><b dir="ltr">0106 332 8930</b></li></ul>
+    </div>
+    <div class="map rv" data-d="80"><iframe title="خريطة حلويات الشيخ وفيق" loading="lazy" src="https://maps.google.com/maps?q=%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%88%D9%81%D9%8A%D9%82%20%D8%B1%D8%A3%D8%B3%20%D8%A7%D9%84%D8%AA%D9%8A%D9%86%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&output=embed&hl=ar"></iframe></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="background:rgba(0,0,0,.18);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">أسئلة شائعة</span><h2>قبل ما تطلب</h2></div>
+  <div class="faq rv">
+    <div class="fq"><button>بتوصلوا؟<i>+</i></button><div class="a"><p>التوصيل بيتحدد حسب المنطقة. كلمنا على واتساب 01063328930 بالعنوان ونقولك المتاح.</p></div></div>
+    <div class="fq"><button>الأسعار بالكيلو؟<i>+</i></button><div class="a"><p>أيوه، أغلب الأنواع بالكيلو، وفيه علب جاهزة بسعر ثابت.</p></div></div>
+    <div class="fq"><button>بتعملوا تورت بالطلب؟<i>+</i></button><div class="a"><p>أيوه، بالاسم والتصميم. اطلب قبل الموعد بيوم على الأقل.</p></div></div>
+    <div class="fq"><button>طلبات كبيرة للمناسبات؟<i>+</i></button><div class="a"><p>بنعمل أطباق كبيرة وعلب ضيافة. الأفضل تحجز قبل المناسبة بـ٤٨ ساعة.</p></div></div>
+    <div class="fq"><button>بتقبلوا كروت؟<i>+</i></button><div class="a"><p>كلمنا على واتساب قبل ما تيجي لو محتاج تعرف طرق الدفع المتاحة.</p></div></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap cta-in">
+  <div class="rv"><h2>اطلب حلوياتك <em>دلوقتي</em></h2><p>ابعتلنا طلبك على واتساب — أنواع وأوزان، أو صورة التورت اللي عايزها، ونأكدلك السعر والوقت.</p>
+    <div class="hero-acts"><a class="btn gold" href="https://wa.me/201063328930">واتساب</a><a class="btn ghost" href="tel:+201063328930">اتصل</a></div></div>
+  <div class="nums rv" data-d="90">
+    <a href="https://wa.me/201063328930"><span>واتساب</span><b>01063328930</b></a>
+    <a href="tel:+201063328930"><span>اتصال</span><b>01063328930</b></a>
+    <div><span>العنوان</span><b style="font-family:var(--f-b);font-size:.85rem">٢٤ ش قصر رأس التين</b></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-top">
+    <div><a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>الشيخ وفيق</b><i>SWEETS · ALEXANDRIA</i></span></a><p>حلويات شرقية وغربية في رأس التين، الإسكندرية. طازة يوميًا.</p></div>
+    <div class="f-cols">
+      <div><h4>الموقع</h4><a href="#story">المحل</a><a href="#cats">الأنواع</a><a href="#prices">الأسعار</a><a href="#faq">أسئلة شائعة</a></div>
+      <div><h4>التواصل</h4><a href="https://wa.me/201063328930">واتساب 01063328930</a><a href="tel:+201063328930">اتصال 01063328930</a><span>٢٤ ش قصر رأس التين</span></div>
+      <div><h4>المواعيد</h4><span>٩ ص – ١ ص</span><span>الجمعة لـ١:٣٠ ص</span></div>
+    </div>
+  </div>
+  <div class="f-bot"><span>© 2026 حلويات الشيخ وفيق — الإسكندرية</span><span>صور توضيحية · الأسعار تقديرية</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/201063328930" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-1.9-.6-3.9-2.6-4.7-4.4-.3-.7-.4-1.3-.3-1.8.1-.5.6-1.4 1.1-1.6.3-.1.7-.1.9.1.2.1.4.7.6 1.1.1.3.1.5 0 .7l-.4.6c-.1.2-.2.3 0 .6.5.8 1.2 1.4 2 1.8.3.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1.3.1 1.1.5 1.3.6.2.1.4.2.4.3.1.2 0 .7-.2 1.3z"/></svg></a>
+<div class="lb" id="lb"><button aria-label="إغلاق">×</button><img id="lbi" alt=""></div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30));
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{burger.classList.toggle('on');nav.classList.toggle('on')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('on');nav.classList.remove('on')}));
+document.querySelectorAll('.fq button').forEach(b=>b.addEventListener('click',()=>{
+ const it=b.closest('.fq'),open=it.classList.contains('on');
+ document.querySelectorAll('.fq').forEach(x=>x.classList.remove('on'));
+ if(!open) it.classList.add('on');
+}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),+(e.target.dataset.d||0));io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.querySelectorAll('[data-src]').forEach(el=>el.addEventListener('click',()=>{lbi.src=el.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
