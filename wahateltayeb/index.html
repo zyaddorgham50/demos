@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>واحة الطيب | مأكولات بدوية على الفحم — أسيوط</title>
+<meta name="description" content="واحة الطيب للمأكولات البدوية في أسيوط — مشويات على الفحم، طواجن، مندي وفطير بلدي. شارع سيتي الأول أمام كشري الميدان.">
+<meta name="theme-color" content="#1b140c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23211a12%27/%3E%3Cpath d=%27M32 12c6 8 12 12 12 21a12 12 0 0 1-24 0c0-6 4-9 6-13 2 4 4 5 4 9 0 3-2 5-2 7 0 3 2 5 5 5s5-2 5-5c0-8-6-14-6-24z%27 fill=%27%23c79a45%27/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#f3e7d3;
+    --sand-2:#ead9bf;
+    --cream:#fbf5ea;
+    --ink:#211a12;
+    --ink-soft:#4a3d2e;
+    --terra:#ad4322;
+    --terra-2:#8e3418;
+    --olive:#4a5334;
+    --gold:#c79a45;
+    --line:rgba(33,26,18,.14);
+    --r:22px;
+    --pad:clamp(18px,4.5vw,64px);
+    --ease:cubic-bezier(.19,.71,.22,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--sand);color:var(--ink);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--terra);color:#fff}
+
+  /* grain + progress */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:70;background:transparent}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--terra));transform-origin:right center}
+
+  /* header */
+  .top{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;gap:18px;
+    padding:14px var(--pad);
+    color:#fff;
+    transition:background .45s var(--ease),color .45s var(--ease),padding .45s var(--ease),box-shadow .45s var(--ease);
+  }
+  .top.solid{background:rgba(243,231,211,.92);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line);padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;flex-direction:column;line-height:1.1;font-weight:900;font-size:1.12rem}
+  .brand small{font-weight:400;font-size:.66rem;opacity:.75;letter-spacing:0}
+  .top nav{margin-inline-start:auto;display:none;gap:26px;font-size:.92rem;font-weight:600;opacity:.9}
+  .top nav a{position:relative;padding-bottom:2px}
+  .top nav a::after{content:"";position:absolute;right:0;bottom:0;height:1.5px;width:0;background:currentColor;transition:width .35s var(--ease)}
+  .top nav a:hover::after{width:100%}
+  .top .cta{
+    margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;
+    background:var(--terra);color:#fff;padding:10px 18px;border-radius:100px;
+    font-weight:700;font-size:.9rem;box-shadow:0 8px 24px -10px rgba(173,67,34,.9);
+    transition:transform .3s var(--ease),background .3s
+  }
+  .top .cta:hover{transform:translateY(-2px);background:var(--terra-2)}
+  .top nav + .cta{margin-inline-start:0}
+  @media(min-width:900px){ .top nav{display:flex} }
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#120d08}
+  .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+  .hero img{object-fit:cover;object-position:center 35%;animation:ken 22s var(--ease) infinite alternate;will-change:transform}
+  @keyframes ken{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(0,-1.5%,0)}}
+  .hero-veil{position:absolute;inset:0;background:
+    linear-gradient(to top,rgba(12,8,4,.94) 0%,rgba(12,8,4,.6) 34%,rgba(12,8,4,.22) 58%,rgba(12,8,4,.55) 100%)}
+  .hero-in{position:relative;z-index:2;padding:0 var(--pad) clamp(54px,9vh,110px);color:#fff;max-width:1000px}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:600;margin:0 0 18px;opacity:.92}
+  .kicker::before{content:"";width:46px;height:1px;background:var(--gold)}
+  .hero h1{
+    margin:0;font-weight:900;line-height:.98;
+    font-size:clamp(3.1rem,11.5vw,7.4rem);
+    text-shadow:0 18px 60px rgba(0,0,0,.45);
+  }
+  .hero h1 span{display:block;font-size:.34em;font-weight:600;opacity:.86;margin-top:14px;line-height:1.4}
+  .lead{max-width:33ch;margin:20px 0 0;font-size:clamp(1rem,2.6vw,1.24rem);font-weight:300;opacity:.94}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:100px;font-weight:700;font-size:.98rem;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:#1f8f4e;color:#fff;box-shadow:0 14px 34px -16px rgba(31,143,78,.95)}
+  .btn-wa:hover{background:#177b41;transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .btn-ink{background:var(--ink);color:var(--cream)}
+  .btn-ink:hover{background:#000;transform:translateY(-2px)}
+  .btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--cream)}
+  .scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-size:.7rem;opacity:.7;display:none}
+  .scrollcue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(to bottom,#fff,transparent);animation:cue 2s infinite}
+  @keyframes cue{0%,100%{opacity:.2;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+  @media(min-width:900px){.scrollcue{display:block}}
+
+  /* section shell */
+  section{position:relative}
+  .wrap{padding:clamp(56px,9vw,120px) var(--pad)}
+  .eyebrow{display:flex;align-items:center;gap:14px;font-size:.78rem;font-weight:700;color:var(--terra);margin:0 0 14px}
+  .eyebrow b{font-weight:900;font-size:.95rem;letter-spacing:0}
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{font-size:clamp(1.9rem,5.4vw,3.3rem);line-height:1.15;margin:0 0 14px;font-weight:900}
+  .sub{max-width:52ch;margin:0;color:var(--ink-soft);font-size:clamp(.98rem,2.4vw,1.1rem);font-weight:300}
+
+  /* intro */
+  .intro{background:var(--cream)}
+  .intro .grid{display:grid;gap:clamp(24px,4vw,54px);align-items:end}
+  @media(min-width:900px){.intro .grid{grid-template-columns:1.15fr .85fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:.84rem;font-weight:600;color:var(--ink-soft);background:rgba(255,255,255,.5)}
+
+  /* kitchen cards */
+  .cards{display:grid;gap:clamp(16px,2.4vw,26px);margin-top:clamp(28px,5vw,54px);grid-template-columns:1fr}
+  @media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+  .card{position:relative;border-radius:var(--r);overflow:hidden;background:#120d08;isolation:isolate;
+    box-shadow:0 24px 60px -40px rgba(33,26,18,.9)}
+  .card .ph{position:relative;overflow:hidden;aspect-ratio:4/3}
+  .card:nth-child(1) .ph,.card:nth-child(4) .ph{aspect-ratio:4/3.4}
+  @media(min-width:700px){ .card:nth-child(2){transform:translateY(38px)} .card:nth-child(4){transform:translateY(38px)} }
+  .card img{width:100%;height:100%;object-fit:cover;transition:transform 1.15s var(--ease),filter .6s}
+  .card:hover img{transform:scale(1.08)}
+  .card .txt{position:absolute;inset:auto 0 0 0;padding:clamp(18px,3vw,30px);color:#fff;
+    background:linear-gradient(to top,rgba(10,7,4,.92),rgba(10,7,4,.45) 55%,transparent)}
+  .card h3{margin:0 0 6px;font-size:clamp(1.25rem,3.4vw,1.65rem);font-weight:900}
+  .card p{margin:0;font-size:.94rem;font-weight:300;opacity:.9;max-width:34ch}
+  .card .num{position:absolute;top:16px;inset-inline-start:18px;font-size:.78rem;font-weight:700;color:#fff;
+    background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);
+    padding:4px 11px;border-radius:100px}
+
+  /* band */
+  .band{position:relative;height:clamp(280px,52vh,460px);overflow:hidden;background:#0c0805}
+  .band img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover;object-position:center 45%;will-change:transform}
+  .band .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,5,3,.75),rgba(8,5,3,.25))}
+  .band q{position:absolute;inset:auto 0 clamp(24px,6vw,54px) 0;z-index:2;display:block;text-align:center;color:#fff;
+    font-size:clamp(1.3rem,4.4vw,2.5rem);font-weight:900;padding:0 var(--pad);quotes:none}
+  .band q small{display:block;font-size:.42em;font-weight:400;opacity:.75;margin-top:10px}
+
+  /* gallery */
+  .gal-wrap{background:var(--cream)}
+  .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:clamp(26px,4vw,46px);grid-auto-rows:minmax(0,auto)}
+  @media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr);gap:14px}}
+  .tile{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:#ddd0ba;aspect-ratio:1/1;border:0;padding:0;font:inherit;display:block;width:100%}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .5s}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.28),transparent 55%);opacity:0;transition:opacity .45s}
+  .tile:hover img{transform:scale(1.09)}
+  .tile:hover::after{opacity:1}
+  .tile.tall{grid-row:span 2;aspect-ratio:auto}
+  .tile.wide{grid-column:span 2;aspect-ratio:auto}
+  @media(min-width:760px){ .tile:nth-child(1){grid-column:span 2;grid-row:span 2} }
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:clamp(12px,3vw,40px);
+    background:rgba(10,7,4,.965);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:100%;max-height:80svh;border-radius:12px;transform:scale(.96);transition:transform .45s var(--ease);box-shadow:0 40px 120px -40px #000}
+  .lb.on img{transform:scale(1)}
+  .lb figcaption{color:#f0e6d6;text-align:center;font-size:.9rem;margin-top:14px;opacity:.85}
+  .lb button{z-index:3;position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+  .lb .nav{top:50%;transform:translateY(-50%);inset-inline-end:auto;inset-inline-start:14px}
+  .lb .nav.next{inset-inline-start:auto;inset-inline-end:14px}
+
+  /* place */
+  .place{background:var(--sand-2)}
+  .place .grid{display:grid;gap:clamp(22px,4vw,46px);align-items:center}
+  @media(min-width:900px){.place .grid{grid-template-columns:1fr 1fr}}
+  .place .shot{border-radius:var(--r);overflow:hidden;box-shadow:0 30px 70px -44px rgba(33,26,18,.95)}
+  .place .shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:5/4;transition:transform 1.2s var(--ease)}
+  .place .shot:hover img{transform:scale(1.05)}
+  .info{display:grid;gap:14px;margin:24px 0 28px;padding:0;list-style:none}
+  .info li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem;color:var(--ink-soft)}
+  .info b{color:var(--ink);font-weight:700;min-width:64px}
+  .info a{border-bottom:1px solid rgba(33,26,18,.3);font-weight:700;color:var(--ink)}
+  .info a:hover{color:var(--terra);border-color:var(--terra)}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .maplink{font-weight:700;font-size:.95rem;color:var(--ink-soft);border-bottom:1px solid rgba(33,26,18,.25);padding-bottom:2px}
+  .maplink:hover{color:var(--terra);border-color:var(--terra)}
+
+  /* footer */
+  footer{background:var(--ink);color:#e9dcc7;padding:clamp(40px,7vw,76px) var(--pad) calc(clamp(90px,14vw,120px))}
+  .f-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+  .f-brand{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;line-height:1.2;margin:0}
+  .f-brand small{display:block;font-size:.42em;font-weight:400;opacity:.6;margin-top:6px}
+  .f-links{display:flex;flex-wrap:wrap;gap:18px;font-size:.92rem;opacity:.85}
+  .f-links a:hover{color:var(--gold)}
+  .f-note{margin-top:34px;padding-top:20px;border-top:1px solid rgba(233,220,199,.16);
+    display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:.8rem;opacity:.6}
+
+  /* sticky call bar */
+  .bar{position:fixed;inset:auto 0 0 0;z-index:55;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(251,245,234,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+    transform:translateY(120%);transition:transform .5s var(--ease)}
+  .bar.on{transform:none}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:14px;font-weight:800;font-size:.95rem}
+  .bar .wa{background:#1f8f4e;color:#fff}
+  .bar .cl{background:var(--ink);color:var(--cream)}
+  @media(min-width:900px){.bar{display:none}}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(30px) scale(.985);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="progress"><i></i></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#top">واحة الطيب<small>مأكولات بدوية · أسيوط</small></a>
+  <nav>
+    <a href="#kitchen">المطبخ</a>
+    <a href="#gallery">الصور</a>
+    <a href="#place">المكان</a>
+  </nav>
+  <a class="cta" href="https://wa.me/201050092920" target="_blank" rel="noopener">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5s-.7-1.7-.9-2.3c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.3zM12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/></svg>
+    واتساب
+  </a>
+</header>
+
+<section class="hero" id="hero">
+  <picture>
+    <source media="(min-width:900px)" srcset="assets/hero-d.jpg">
+    <img src="assets/hero-m.jpg" alt="أسياخ كباب على الفحم" fetchpriority="high">
+  </picture>
+  <div class="hero-veil"></div>
+  <div class="hero-in">
+    <p class="kicker">أسيوط · شارع سيتي الأول</p>
+    <h1>واحة الطيب<span>للمأكولات البدوية</span></h1>
+    <p class="lead">لحم على الفحم، طواجن على نار هادية، وعيش طالع من الفرن — على طريقة البلد.</p>
+    <div class="hero-actions">
+      <a class="btn btn-wa" href="https://wa.me/201050092920" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn btn-ghost" href="tel:+201149741500">اتصل بينا</a>
+    </div>
+  </div>
+  <div class="scrollcue">انزل</div>
+</section>
+
+<section class="intro wrap">
+  <div class="grid">
+    <div class="rv">
+      <p class="eyebrow"><b>٠١</b> الحكاية</p>
+      <h2>أكل بدوي… على نار هادية</h2>
+      <p class="sub">في واحة الطيب الأكل بيتعمل على مهل: الفحم يولّع، الطاجن يستوى، والعيش يطلع سخن من الفرن. مفيش استعجال، والطعم بيبان في أول لقمة.</p>
+      <div class="chips">
+        <span class="chip">على الفحم</span>
+        <span class="chip">طواجن</span>
+        <span class="chip">عيش بلدي</span>
+      </div>
+    </div>
+    <div class="rv" style="--d:120ms">
+      <p class="sub" style="border-inline-start:2px solid var(--gold);padding-inline-start:18px">
+        المكان في قلب أسيوط على شارع سيتي الأول، قدام كشري الميدان — تقدر تيجي تقعد، أو تكلمنا وتطلب.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="kitchen" style="background:var(--sand)">
+  <div class="rv">
+    <p class="eyebrow"><b>٠٢</b> المطبخ</p>
+    <h2>اللي بيطلع من الفحم</h2>
+    <p class="sub">أربع حاجات بنعملها كل يوم — كل واحدة ليها طريقتها.</p>
+  </div>
+  <div class="cards">
+    <article class="card rv" style="--d:0ms">
+      <div class="ph"><img src="assets/grills.jpg" alt="أسياخ مشويات على الفحم" loading="lazy"></div>
+      <span class="num">٠١</span>
+      <div class="txt"><h3>المشويات</h3><p>كباب وكفتة وفراخ على الفحم، تطلع من النار على السفرة على طول.</p></div>
+    </article>
+    <article class="card rv" style="--d:90ms">
+      <div class="ph"><img src="assets/tagine.jpg" alt="طاجن فراخ بالبطاطس" loading="lazy"></div>
+      <span class="num">٠٢</span>
+      <div class="txt"><h3>الطواجن</h3><p>طواجن بتستوى على نار هادية، لحم أو فراخ بالخضار والتوابل.</p></div>
+    </article>
+    <article class="card rv" style="--d:180ms">
+      <div class="ph"><img src="assets/mandi.jpg" alt="رز بلحم مشوي — مندي" loading="lazy"></div>
+      <span class="num">٠٣</span>
+      <div class="txt"><h3>المندي والحنيذ</h3><p>رز بالبهارات مع لحم مستوي، ودقوس يظبط الكلام — سفرة يمنية على أصولها.</p></div>
+    </article>
+    <article class="card rv" style="--d:270ms">
+      <div class="ph"><img src="assets/bread.jpg" alt="عيش بلدي طازج" loading="lazy"></div>
+      <span class="num">٠٤</span>
+      <div class="txt"><h3>الفطير والعيش</h3><p>عيش بلدي وفطير من الفرن، يتاكل سخن مع كل حاجة.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <img src="assets/coals.jpg" alt="جمر متوهج تحت الشوي" loading="lazy" id="bandImg">
+  <div class="veil"></div>
+  <q>الفحم هو اللي بيعمل الطعم<small>كل حاجة بتتقلب على الجمر بإيد الناس اللي فاهمة النار</small></q>
+</section>
+
+<section class="gal-wrap wrap" id="gallery">
+  <div class="rv">
+    <p class="eyebrow"><b>٠٣</b> الصور</p>
+    <h2>شوف قبل ما تطلب</h2>
+    <p class="sub">دوس على أي صورة تكبّرها.</p>
+  </div>
+  <div class="gal" id="gal">
+    <button class="tile rv" data-cap="أسياخ على الجمر"><img src="assets/g2.jpg" alt="أسياخ على الجمر" loading="lazy"></button>
+    <button class="tile rv" data-cap="لحمة على الشواية"><img src="assets/g1.jpg" alt="لحمة على الشواية" loading="lazy"></button>
+    <button class="tile rv" style="--d:120ms" data-cap="طاجن فراخ على الطين"><img src="assets/g3.jpg" alt="طاجن فراخ على الطين" loading="lazy"></button>
+    <button class="tile rv" style="--d:170ms" data-cap="طاجن بالبرقوق واللوز"><img src="assets/g4.jpg" alt="طاجن بالبرقوق واللوز" loading="lazy"></button>
+    <button class="tile rv" style="--d:220ms" data-cap="مقبلات وحمص"><img src="assets/g5.jpg" alt="مقبلات وحمص" loading="lazy"></button>
+    <button class="tile rv" style="--d:270ms" data-cap="عيش على الفرن البلدي"><img src="assets/g6.jpg" alt="خبز على الفرن البلدي" loading="lazy"></button>
+    <button class="tile rv" style="--d:320ms" data-cap="قهوة وتمر"><img src="assets/g7.jpg" alt="قهوة وتمر" loading="lazy"></button>
+    <button class="tile rv" style="--d:370ms" data-cap="كبة ومقبلات"><img src="assets/g8.jpg" alt="كبة ومقبلات" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="place wrap" id="place">
+  <div class="grid">
+    <div class="shot rv"><img src="assets/place.jpg" alt="قعدة المطعم من الداخل" loading="lazy"></div>
+    <div class="rv" style="--d:110ms">
+      <p class="eyebrow"><b>٠٤</b> المكان</p>
+      <h2>تعالى اقعد… أو كلمنا</h2>
+      <p class="sub">قعدة هادية وأكل بيتعمل في نفس اللحظة. لو جاي بعزومة كبيرة، كلمنا قبلها نجهزلك.</p>
+      <ul class="info">
+        <li><b>العنوان</b><span>شارع سيتي الأول، أمام كشري الميدان — أسيوط</span></li>
+        <li><b>واتساب</b><a href="https://wa.me/201050092920" target="_blank" rel="noopener" dir="ltr">01050092920</a></li>
+        <li><b>تليفون</b><a href="tel:+201149741500" dir="ltr">01149741500</a></li>
+      </ul>
+      <div class="acts">
+        <a class="btn btn-wa" href="https://wa.me/201050092920" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <a class="btn btn-ink" href="tel:+201149741500">اتصل بينا</a>
+        <a class="maplink" href="https://maps.google.com/?q=%D9%88%D8%A7%D8%AC%D8%A9+%D8%A7%D9%84%D8%B7%D9%8A%D8%A8+%D8%A3%D8%B3%D9%8A%D9%88%D8%B7+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B3%D9%8A%D8%AA%D9%8A+%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener">افتح الموقع على الخريطة ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-top">
+    <p class="f-brand">واحة الطيب<small>مأكولات بدوية · أسيوط</small></p>
+    <div class="f-links">
+      <a href="https://wa.me/201050092920" target="_blank" rel="noopener">واتساب</a>
+      <a href="tel:+201149741500" dir="ltr">01149741500</a>
+      <a href="https://www.instagram.com/wahateltayeb/" target="_blank" rel="noopener">إنستجرام</a>
+      <a href="#hero">فوق</a>
+    </div>
+  </div>
+  <div class="f-note">
+    <span>الصور توضيحية.</span>
+    <span>شارع سيتي الأول، أمام كشري الميدان — أسيوط</span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="wa" href="https://wa.me/201050092920" target="_blank" rel="noopener">واتساب</a>
+  <a class="cl" href="tel:+201149741500">اتصل بينا</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <button class="close" id="lbClose" aria-label="قفل">✕</button>
+  <button class="nav prev" id="lbPrev" aria-label="السابق">›</button>
+  <button class="nav next" id="lbNext" aria-label="التالي">‹</button>
+  <figure style="margin:0;z-index:1;display:flex;flex-direction:column;align-items:center">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  function checkReveal(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    for (var i = items.length - 1; i >= 0; i--){
+      var el = items[i], r = el.getBoundingClientRect();
+      if (r.top < vh * 0.9 && r.bottom > -40){ el.classList.add('in'); items.splice(i,1); }
+    }
+  }
+  if (rm){ items.forEach(function(el){ el.classList.add('in'); }); items = []; }
+  checkReveal();
+
+  /* header + bar + progress */
+  var top = document.getElementById('top'), bar = document.getElementById('bar');
+  var pbar = document.querySelector('.progress i');
+  var bandImg = document.getElementById('bandImg');
+  var band = bandImg ? bandImg.closest('.band') : null;
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    top.classList.toggle('solid', y > window.innerHeight * 0.55);
+    if (bar) bar.classList.toggle('on', y > window.innerHeight * 0.6);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (pbar) pbar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if (band && !rm){
+      var r = band.getBoundingClientRect();
+      var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      bandImg.style.transform = 'translate3d(0,' + ((p - .5) * 90).toFixed(2) + 'px,0)';
+    }
+    checkReveal();
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* lightbox */
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  var idx = 0, lastFocus = null;
+  function open(i){
+    idx = (i + tiles.length) % tiles.length;
+    var t = tiles[idx], im = t.querySelector('img');
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCap.textContent = t.getAttribute('data-cap') || '';
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    lastFocus = document.activeElement;
+    document.getElementById('lbClose').focus();
+  }
+  function close(){
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  tiles.forEach(function(t,i){ t.addEventListener('click', function(){ open(i); }); });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); open(idx-1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); open(idx+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.tagName === 'FIGURE') close(); });
+  var tx = 0;
+  lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 45) open(idx + (dx > 0 ? 1 : -1));
+  }, {passive:true});
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft') open(idx+1);
+    if(e.key === 'ArrowRight') open(idx-1);
+  });
+})();
+</script>
+</body>
+</html>
