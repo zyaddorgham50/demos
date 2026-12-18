@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العتاولة — مشويات وطواجن على الفحم | أسيوط</title>
+<meta name="description" content="مطعم العتاولة، شارع الهلالي تقسيم البترول أمام برج الصدفي بجوار ميدان الحمامة، أسيوط. مشويات على الفحم، طواجن، ران وفتة، سندوتشات. اطلب على واتساب.">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0f0d0b; --coal:#1a1512; --coal2:#241c17;
+  --ember:#e2571f; --ember2:#ff7a2f; --gold:#d9a441;
+  --sand:#f6ece0; --sand2:#e8d7c3; --mute:#b8a795;
+  --maxw:1180px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--sand);font-family:'Almarai',system-ui,sans-serif;
+  font-weight:400;line-height:1.75;overflow-x:hidden;position:relative}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+.display{font-family:'Rakkas',serif;font-weight:400;line-height:.92;letter-spacing:0}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset-inline:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 16px;transition:background .4s,backdrop-filter .4s,padding .4s}
+.top.solid{background:rgba(15,13,11,.86);backdrop-filter:blur(14px);padding:8px 16px;border-bottom:1px solid rgba(217,164,65,.18)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(145deg,var(--ember),#8d2f0c);
+  display:grid;place-items:center;font-family:'Rakkas',serif;font-size:24px;color:#fff;box-shadow:0 6px 18px rgba(226,87,31,.35)}
+.brand b{font-size:16px;font-weight:800;letter-spacing:.01em;display:block;line-height:1.1}
+.brand span{font-size:10px;color:var(--mute);letter-spacing:.12em;display:block}
+.topcta{display:inline-flex;align-items:center;gap:7px;background:var(--sand);color:#1a1512;font-weight:800;
+  font-size:13px;padding:9px 15px;border-radius:999px;white-space:nowrap}
+.topcta svg{width:15px;height:15px;fill:currentColor}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:-6% 0 -6%;z-index:-2;will-change:transform}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(1.06) contrast(1.03)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,8,6,.72) 0%,rgba(10,8,6,.28) 34%,rgba(10,8,6,.72) 74%,var(--ink) 100%)}
+.hero-in{position:relative;padding-block:120px 112px;width:100%}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;
+  color:#ffe9d6;background:rgba(226,87,31,.22);border:1px solid rgba(255,122,47,.45);
+  padding:7px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--ember2);display:block;box-shadow:0 0 10px var(--ember2)}
+.hero h1{font-size:clamp(46px,15.5vw,150px);margin:14px 0 6px;text-shadow:0 18px 60px rgba(0,0,0,.6)}
+.hero h1 em{font-style:normal;color:var(--ember2)}
+.hero p{font-size:clamp(14px,4.1vw,20px);color:#f0e2d3;max-width:34ch;font-weight:300}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:15px;
+  padding:15px 24px;border-radius:999px;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-wa{background:#1faa59;color:#fff;box-shadow:0 14px 34px rgba(31,170,89,.3)}
+.btn-ghost{border-color:rgba(246,236,224,.38);color:var(--sand);background:rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+.btn:active{transform:scale(.97)}
+.hero-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:12px;color:var(--mute)}
+.hero-foot span{display:flex;align-items:center;gap:6px}
+.hero-foot svg{width:14px;height:14px;fill:var(--gold);opacity:.9}
+
+/* ---------- marquee ---------- */
+.marq{background:var(--ember);color:#1a0d06;overflow:hidden;padding:11px 0;position:relative;z-index:2}
+.marq-in{display:flex;width:max-content;animation:slide 26s linear infinite;will-change:transform}
+.marq-in span{font-family:'Rakkas',serif;font-size:22px;padding-inline:16px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.marq-in span::after{content:"◆";font-size:10px;opacity:.55}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- generic section ---------- */
+.sec{padding:74px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(34px,10vw,62px);margin-top:6px}
+.sec-head p{color:var(--mute);font-size:14px;max-width:36ch;font-weight:300}
+.line{height:1px;background:linear-gradient(90deg,transparent,rgba(217,164,65,.45),transparent);margin:0 0 40px}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:1fr;gap:14px}
+.cat{position:relative;border-radius:20px;overflow:hidden;background:var(--coal);min-height:250px;
+  display:flex;align-items:flex-end;isolation:isolate;border:1px solid rgba(217,164,65,.14)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s;will-change:transform}
+.cat::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,8,6,.05) 0%,rgba(10,8,6,.55) 52%,rgba(10,8,6,.93) 100%)}
+.cat-body{padding:20px 20px 22px;width:100%}
+.cat-body h3{font-size:30px;font-family:'Rakkas',serif;line-height:1.1}
+.cat-body p{font-size:13px;color:#dccbba;font-weight:300;margin-top:5px;max-width:32ch}
+.cat-tag{position:absolute;top:14px;inset-inline-start:14px;font-size:11px;font-weight:800;letter-spacing:.08em;
+  background:rgba(15,13,11,.62);border:1px solid rgba(255,255,255,.16);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.cat:hover img,.cat:focus-within img{transform:scale(1.07)}
+
+/* ---------- offer band ---------- */
+.band{position:relative;overflow:hidden;isolation:isolate;margin:8px 0}
+.band-img{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.band-img img{width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(10,8,6,.93) 0%,rgba(10,8,6,.66) 55%,rgba(10,8,6,.3) 100%)}
+.band-in{padding-block:64px}
+.band h2{font-size:clamp(32px,9.5vw,58px);margin:8px 0 10px;max-width:16ch}
+.band p{color:#e5d5c4;font-size:14px;max-width:36ch;font-weight:300}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.price b{font-family:'Rakkas',serif;font-size:clamp(46px,14vw,86px);color:var(--ember2);line-height:1}
+.price span{font-size:14px;color:var(--sand2);font-weight:700}
+.price small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+
+/* ---------- menu ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font-size:13px;font-weight:800;padding:10px 16px;border-radius:999px;
+  background:var(--coal2);border:1px solid rgba(217,164,65,.2);color:var(--sand2);transition:.25s}
+.tab[aria-selected="true"]{background:var(--ember);border-color:var(--ember);color:#fff;box-shadow:0 8px 22px rgba(226,87,31,.3)}
+.menu-panel{display:none;margin-top:22px;animation:fadeUp .5s ease both}
+.menu-panel.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dishes{display:grid;grid-template-columns:1fr;gap:2px}
+.dish{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px dashed rgba(217,164,65,.2)}
+.dish:last-child{border-bottom:0}
+.dish-i{width:56px;height:56px;flex:0 0 56px;border-radius:14px;overflow:hidden;background:var(--coal2)}
+.dish-i img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover .dish-i img{transform:scale(1.12)}
+.dish-t{flex:1 1 auto;min-width:0}
+.dish-t b{display:block;font-size:15px;font-weight:800}
+.dish-t span{display:block;font-size:12px;color:var(--mute);font-weight:300}
+.dish-p{font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap;background:rgba(217,164,65,.1);
+  border:1px solid rgba(217,164,65,.22);padding:6px 10px;border-radius:999px}
+.menu-note{margin-top:18px;font-size:12.5px;color:var(--mute);background:rgba(226,87,31,.08);
+  border:1px solid rgba(226,87,31,.24);border-radius:14px;padding:12px 14px;font-weight:300}
+.menu-note b{color:var(--sand)}
+
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.gal button{position:relative;overflow:hidden;border:0;padding:0;background:var(--coal);border-radius:14px;cursor:pointer;
+  aspect-ratio:1/1;display:block}
+.gal button:nth-child(1),.gal button:nth-child(6){grid-column:span 2;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .5s;will-change:transform}
+.gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,6,.5));opacity:0;transition:opacity .4s}
+.gal button:hover img{transform:scale(1.08)}
+.gal button:hover::after{opacity:1}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,6,5,.96);display:none;place-items:center;padding:16px;backdrop-filter:blur(6px)}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:82svh;border-radius:14px;object-fit:contain}
+.lb-x,.lb-p,.lb-n{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;cursor:pointer}
+.lb-x{top:16px;inset-inline-end:16px}
+.lb-p{top:50%;inset-inline-start:12px;transform:translateY(-50%)}
+.lb-n{top:50%;inset-inline-end:12px;transform:translateY(-50%)}
+.lb-cap{position:absolute;bottom:18px;inset-inline:0;text-align:center;font-size:12px;color:var(--mute)}
+
+/* ---------- place ---------- */
+.place{display:grid;grid-template-columns:1fr;gap:18px}
+.place-card{background:var(--coal);border:1px solid rgba(217,164,65,.16);border-radius:20px;padding:22px}
+.place-card h3{font-family:'Rakkas',serif;font-size:26px;margin-bottom:12px}
+.row{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(217,164,65,.16);align-items:flex-start}
+.row:last-child{border-bottom:0}
+.row svg{width:18px;height:18px;flex:0 0 18px;fill:var(--gold);margin-top:4px}
+.row div b{display:block;font-size:13px;font-weight:800}
+.row div span{font-size:12.5px;color:var(--mute);font-weight:300;display:block}
+.place-img{border-radius:20px;overflow:hidden;min-height:220px;position:relative;background:var(--coal)}
+.place-img img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.place-btns{display:grid;gap:9px;margin-top:16px}
+
+/* ---------- footer + sticky callbar ---------- */
+footer{padding:34px 0 96px;border-top:1px solid rgba(217,164,65,.16);margin-top:20px}
+.foot{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.foot .mark{width:44px;height:44px;font-size:26px}
+.foot b{font-family:'Rakkas',serif;font-size:22px;letter-spacing:.02em}
+.foot p{font-size:12px;color:var(--mute);font-weight:300}
+.foot .disc{font-size:11px;color:#8d7d6d;margin-top:6px}
+.callbar{position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(15,13,11,.93);backdrop-filter:blur(14px);border-top:1px solid rgba(217,164,65,.2)}
+.callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;
+  padding:12px 8px;border-radius:12px}
+.callbar a svg{width:16px;height:16px;fill:currentColor}
+.callbar .c1{background:#1faa59;color:#fff}
+.callbar .c2{background:rgba(246,236,224,.1);border:1px solid rgba(246,236,224,.28);color:var(--sand)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .marq-in{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- responsive ---------- */
+@media(min-width:640px){
+  .wrap{padding-inline:28px}
+  .cats{grid-template-columns:repeat(2,1fr);gap:16px}
+  .cat{min-height:300px}
+  .dishes{grid-template-columns:repeat(2,1fr);column-gap:28px}
+  .gal{grid-template-columns:repeat(3,1fr);gap:12px}
+  .gal button:nth-child(1){grid-column:span 2}
+  .gal button:nth-child(6){grid-column:span 1;aspect-ratio:1/1}
+  .place-btns{grid-template-columns:1fr 1fr}
+  .hero-in{padding-block:140px 80px}
+  .band-in{padding:84px 0}
+}
+@media(min-width:960px){
+  .sec{padding:104px 0}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .cat{min-height:380px}
+  .cat-body h3{font-size:32px}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .gal button:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
+  .gal button:nth-child(6){grid-column:span 2;aspect-ratio:16/9}
+  .place{grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+  .callbar{display:none}
+  footer{padding-bottom:40px}
+  .hero-in{padding-block:180px 80px}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa:hover{box-shadow:0 18px 40px rgba(31,170,89,.42)}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero">
+    <span class="mark" aria-hidden="true">ع</span>
+    <span><b>العتاولة</b><span>مشويات على الفحم — أسيوط</span></span>
+  </a>
+  <a class="topcta" href="https://wa.me/201000142238" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l-.4.7.7 2.5-2.6-.7-.7.4A8 8 0 1112 4zm-3 4c-.3 0-.7.1-1 .5-.4.5-.7 1.1-.7 1.9 0 1 .4 2 1 2.8 1 1.3 2.4 2.4 4 3 1 .4 1.8.4 2.4 0 .4-.3.7-.8.7-1.3 0-.2 0-.4-.2-.5l-1.8-.9c-.2-.1-.5 0-.6.2l-.5.7c-.1.2-.3.2-.5.1-.7-.3-1.4-.8-2-1.4-.5-.6-1-1.3-1.2-2 0-.2 0-.4.1-.5l.6-.6c.2-.2.2-.4.1-.6l-.8-1.7c-.1-.3-.3-.4-.5-.4z"/></svg>
+    اطلب على واتساب
+  </a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-img" id="heroImg"><picture><source media="(max-width:639px)" srcset="img/heroM.webp"><img src="img/hero.webp" alt="مشويات العتاولة على الفحم" fetchpriority="high" width="1900" height="1267"></picture></div>
+  <div class="hero-in wrap">
+    <span class="pill"><i></i> مشويات على الفحم · طواجن · ران وفتة</span>
+    <h1 class="display">العتاولة<em>.</em></h1>
+    <p>أكل بلدي على أصوله، مشوي على الفحم قدامك، وتتبيلة سرية بتخليك ترجع تاني.</p>
+    <div class="hero-btns">
+      <a class="btn btn-wa" href="https://wa.me/201000142238" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l-.4.7.7 2.5-2.6-.7-.7.4A8 8 0 1112 4zm-3 4c-.3 0-.7.1-1 .5-.4.5-.7 1.1-.7 1.9 0 1 .4 2 1 2.8 1 1.3 2.4 2.4 4 3 1 .4 1.8.4 2.4 0 .4-.3.7-.8.7-1.3 0-.2 0-.4-.2-.5l-1.8-.9c-.2-.1-.5 0-.6.2l-.5.7c-.1.2-.3.2-.5.1-.7-.3-1.4-.8-2-1.4-.5-.6-1-1.3-1.2-2 0-.2 0-.4.1-.5l.6-.6c.2-.2.2-.4.1-.6l-.8-1.7c-.1-.3-.3-.4-.5-.4z"/></svg>
+        اطلب على واتساب
+      </a>
+      <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
+    </div>
+    <div class="hero-foot">
+      <span><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg> الحمامة — أسيوط</span>
+      <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg> 01000142184</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 6a6 6 0 100 12 6 6 0 000-12zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg> يوميًا من ١٢ الظهر</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq-in">
+    <span>مشويات على الفحم</span><span>طواجن</span><span>ران وفتة</span><span>ورق عنب</span><span>سندوتشات</span><span>صواني للعزومات</span>
+    <span>مشويات على الفحم</span><span>طواجن</span><span>ران وفتة</span><span>ورق عنب</span><span>سندوتشات</span><span>صواني للعزومات</span>
+  </div>
+</div>
+
+<section class="sec" id="cats">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">اللي بنعمله</span>
+        <h2 class="display">كل حاجة على الفحم</h2>
+      </div>
+      <p>من الكفتة والريش للسندوتش، ومن طواجن الفرن للران والفتة. كل حاجة بتتعمل في اليوم، ومفيش حاجة بتتخزن.</p>
+    </div>
+    <div class="cats">
+      <article class="cat rv">
+        <img src="img/grill.webp" alt="كباب وكفتة على الفحم" loading="lazy" width="900" height="1347">
+        <span class="cat-tag">الأشهر</span>
+        <div class="cat-body">
+          <h3>مشويات</h3>
+          <p>كفتة وريش وشيش وكباب على الفحم، بتتشوي قدامك وتوصل سخنة.</p>
+        </div>
+      </article>
+      <article class="cat rv">
+        <img src="img/tagen2.webp" alt="طاجن لحم في الفرن" loading="lazy" width="900" height="1125">
+        <span class="cat-tag">طواجن الفرن</span>
+        <div class="cat-body">
+          <h3>طواجن</h3>
+          <p>ورق عنب وكوارع مخلية ولحمة، طواجن بتدخل الفرن وتطلع على الطبلية.</p>
+        </div>
+      </article>
+      <article class="cat rv">
+        <img src="img/ran.webp" alt="صينية ران باللحمة" loading="lazy" width="900" height="900">
+        <span class="cat-tag">للصواني</span>
+        <div class="cat-body">
+          <h3>ران وفتة</h3>
+          <p>صواني تكفي العيلة، ران وفتة باللحمة أو الفراخ — للعزومة واللمة.</p>
+        </div>
+      </article>
+      <article class="cat rv">
+        <img src="img/sandwich.webp" alt="سندوتشات شاورما ولحمة" loading="lazy" width="900" height="600">
+        <span class="cat-tag">على الطريق</span>
+        <div class="cat-body">
+          <h3>سندوتشات</h3>
+          <p>كبدة وحواوشي وكفتة وسجق في عيش طازة، جاهزة في دقايق.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-img" id="bandImg"><img src="img/band.webp" alt="شوي على النار" loading="lazy" width="1200" height="2133"></div>
+  <div class="band-in wrap">
+    <span class="eyebrow rv">عرض العتاولة</span>
+    <h2 class="display rv">فرخة كاملة مشوية على الفحم</h2>
+    <p class="rv">متتبلة من الصبح، بتتشوي على الفحم لحد ما القشرة تبقى مقرمشة والجوه طري. تكفي اتنين، ومعاها عيش وسلطة.</p>
+    <div class="price rv">
+      <b>٢٧٠</b><span>جنيه<small>سعر الفرخة الكاملة</small></span>
+    </div>
+    <div class="hero-btns rv" style="margin-top:22px">
+      <a class="btn btn-wa" href="https://wa.me/201000142238" target="_blank" rel="noopener">احجز فرختك</a>
+      <a class="btn btn-ghost" href="tel:+201000142184">اتصل بالمطعم</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">المنيو</span>
+        <h2 class="display">اختار من القايمة</h2>
+      </div>
+      <p>كل قسم فيه أشهر اللي بيتطلب. الأسعار بتتغير مع السوق، فبنبعتهالك محدثة على واتساب في ثانية.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="أقسام المنيو">
+      <button class="tab" role="tab" aria-selected="true" data-t="m1">مشويات</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="m2">طواجن</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="m3">ران وفتة</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="m4">سندوتشات</button>
+    </div>
+
+    <div class="menu-panel on" id="m1" role="tabpanel">
+      <div class="dishes">
+        <div class="dish"><span class="dish-i"><img src="img/kofta.webp" alt="" loading="lazy"></span><span class="dish-t"><b>كفتة مشوية</b><span>لحمة مفرومة متتبلة، ربع / نص / كيلو</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/riyash.webp" alt="" loading="lazy"></span><span class="dish-t"><b>ريش ضاني</b><span>ريش بتتشوي على الفحم لحد ما تطلع طربة</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/shish.webp" alt="" loading="lazy"></span><span class="dish-t"><b>شيش طاووق</b><span>فراخ متبلة على أسياخ، ومعاها عيش</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/grill.webp" alt="" loading="lazy"></span><span class="dish-t"><b>كباب بلدي</b><span>كباب على الفحم، بيتقطع ويقدم سخن</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/farakh.webp" alt="" loading="lazy"></span><span class="dish-t"><b>فرخة كاملة مشوية</b><span>عرض العتاولة، تكفي اتنين</span></span><span class="dish-p">٢٧٠ ج</span></div>
+        <div class="dish"><span class="dish-i"><img src="img/chickengrill.webp" alt="" loading="lazy"></span><span class="dish-t"><b>مشكل مشويات</b><span>كفتة وشيش وكباب في صينية واحدة</span></span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="m2" role="tabpanel">
+      <div class="dishes">
+        <div class="dish"><span class="dish-i"><img src="img/warak.webp" alt="" loading="lazy"></span><span class="dish-t"><b>طاجن ورق عنب</b><span>ملفوف على أصوله، مش بيتفتت ومش بيتهرول</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/tagen1.webp" alt="" loading="lazy"></span><span class="dish-t"><b>طاجن كوارع مخلية</b><span>مخلية من العضم، منظفة بالكامل</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/tagen2.webp" alt="" loading="lazy"></span><span class="dish-t"><b>طاجن لحم بالبصل</b><span>لحمة بتدوب في طاجن الفخار</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/tagen3.webp" alt="" loading="lazy"></span><span class="dish-t"><b>طاجن بامية باللحمة</b><span>بامية وصوص طماطم وريحة بلدي</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/tagen2.webp" alt="" loading="lazy"></span><span class="dish-t"><b>طاجن بطاطس بالفراخ</b><span>حجم صغير أو كبير</span></span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="m3" role="tabpanel">
+      <div class="dishes">
+        <div class="dish"><span class="dish-i"><img src="img/ran.webp" alt="" loading="lazy"></span><span class="dish-t"><b>ران باللحمة</b><span>صينية للعيلة، تكفي ٣–٤ أفراد</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/ran.webp" alt="" loading="lazy"></span><span class="dish-t"><b>فتة باللحمة</b><span>فتة بعيش محمص وصوص وخل</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/chickengrill.webp" alt="" loading="lazy"></span><span class="dish-t"><b>فتة فراخ</b><span>نفس الطعم، بالفراخ المشوية</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/grill.webp" alt="" loading="lazy"></span><span class="dish-t"><b>صينية العتاولة المشكلة</b><span>للعزومات: مشويات وران وسلطات</span></span></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="m4" role="tabpanel">
+      <div class="dishes">
+        <div class="dish"><span class="dish-i"><img src="img/sandwich.webp" alt="" loading="lazy"></span><span class="dish-t"><b>سندوتش كبدة</b><span>كبدة اسكندراني على الصاج</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/grill.webp" alt="" loading="lazy"></span><span class="dish-t"><b>حواوشي</b><span>لحمة مفرومة في عيش بلدي على الفحم</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/kofta.webp" alt="" loading="lazy"></span><span class="dish-t"><b>سندوتش كفتة</b><span>كفتة مشوية وسلطة وطحينة</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/sandwich.webp" alt="" loading="lazy"></span><span class="dish-t"><b>سندوتش سجق</b><span>سجق بلدي على الصاج</span></span></div>
+        <div class="dish"><span class="dish-i"><img src="img/shish.webp" alt="" loading="lazy"></span><span class="dish-t"><b>سندوتش شيش طاووق</b><span>فراخ مشوية مع مخلل وطحينة</span></span></div>
+      </div>
+    </div>
+
+    <p class="menu-note rv"><b>الأسعار:</b> المنيو بيتحدث كل فترة حسب السوق، فبنبعتلك القايمة والأسعار الحالية على واتساب قبل ما تطلب — عشان تطلب وإنت عارف بتدفع كام بالظبط.</p>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">من المطبخ</span>
+        <h2 class="display">صور من العتاولة</h2>
+      </div>
+      <p>دوس على أي صورة تكبر.</p>
+    </div>
+    <div class="gal" id="gal">
+      <button data-i="0" aria-label="تكبير صورة"><img src="img/place.webp" alt="جلسة المطعم" loading="lazy"></button>
+      <button data-i="1" aria-label="تكبير صورة"><img src="img/warak.webp" alt="طاجن ورق عنب" loading="lazy"></button>
+      <button data-i="2" aria-label="تكبير صورة"><img src="img/kofta.webp" alt="كفتة على الفحم" loading="lazy"></button>
+      <button data-i="3" aria-label="تكبير صورة"><img src="img/tagen3.webp" alt="طاجن بامية" loading="lazy"></button>
+      <button data-i="4" aria-label="تكبير صورة"><img src="img/shish.webp" alt="شيش طاووق" loading="lazy"></button>
+      <button data-i="5" aria-label="تكبير صورة"><img src="img/ran.webp" alt="صينية ران" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="place" style="padding-top:10px">
+  <div class="wrap">
+    <div class="place">
+      <div class="place-card rv">
+        <span class="eyebrow">مكانا</span>
+        <h3>تعالى عندنا</h3>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          <div><b>العنوان</b><span>شارع الهلالي — تقسيم البترول — أمام برج الصدفي — بجوار ميدان الحمامة، أسيوط</span></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>
+          <div><b>مكالمات</b><span><a href="tel:+201000142184" dir="ltr">0100 014 2184</a> · <a href="tel:+201000142238" dir="ltr">0100 014 2238</a></span></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l-.4.7.7 2.5-2.6-.7-.7.4A8 8 0 1112 4z"/></svg>
+          <div><b>واتساب</b><span>للطلب والاستفسار عن المنيو والصواني</span></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M12 6a6 6 0 100 12 6 6 0 000-12zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+          <div><b>المواعيد</b><span>يوميًا من ١٢ الظهر لحد آخر الليل</span></div>
+        </div>
+        <div class="place-btns">
+          <a class="btn btn-wa" href="https://wa.me/201000142238" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l-.4.7.7 2.5-2.6-.7-.7.4A8 8 0 1112 4z"/></svg>
+            واتساب
+          </a>
+          <a class="btn btn-ghost" href="https://maps.google.com/?q=%D9%85%D8%B7%D8%B9%D9%85+%D8%A7%D9%84%D8%B9%D8%AA%D8%A7%D9%88%D9%84%D8%A9+%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9+%D8%A3%D8%B3%D9%8A%D9%88%D8%B7" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            الاتجاهات
+          </a>
+        </div>
+      </div>
+      <div class="place-img rv"><img src="img/place.webp" alt="جلسة المطعم من الداخل" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mark" aria-hidden="true">ع</span>
+    <b>مطعم العتاولة</b>
+    <p>مشويات على الفحم · طواجن · ران وفتة · سندوتشات</p>
+    <p>شارع الهلالي، تقسيم البترول، أمام برج الصدفي — الحمامة، أسيوط</p>
+    <p class="disc">الصور توضيحية — صور المنتجات لأغراض العرض.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="c1" href="https://wa.me/201000142238" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l-.4.7.7 2.5-2.6-.7-.7.4A8 8 0 1112 4z"/></svg>
+    اطلب واتساب
+  </a>
+  <a class="c2" href="tel:+201000142184">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>
+    اتصل
+  </a>
+</div>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <img id="lbImg" src="" alt="">
+  <button class="lb-x" id="lbX" aria-label="قفل">✕</button>
+  <button class="lb-p" id="lbP" aria-label="السابق">‹</button>
+  <button class="lb-n" id="lbN" aria-label="التالي">›</button>
+  <span class="lb-cap" id="lbCap"></span>
+</div>
+
+<script>
+(function(){
+  var d=document, w=window;
+  var reduce=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header solid on scroll */
+  var top=d.getElementById('top');
+  function onScrollTop(){ if(w.scrollY>40){top.classList.add('solid');} else {top.classList.remove('solid');} }
+  onScrollTop();
+
+  /* reveal */
+  var rvs=[].slice.call(d.querySelectorAll('.rv'));
+  if('IntersectionObserver' in w && !reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rvs.forEach(function(el,i){ el.style.transitionDelay=(Math.min(i,4)*40)+'ms'; io.observe(el); });
+  } else { rvs.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* parallax on images */
+  var hero=d.getElementById('heroImg'), band=d.getElementById('bandImg');
+  var ticking=false;
+  function frame(){
+    var y=w.scrollY||w.pageYOffset, vh=w.innerHeight;
+    onScrollTop();
+    if(!reduce){
+      if(hero && y<vh*1.25){ hero.style.transform='translate3d(0,'+(y*0.22)+'px,0) scale(1.02)'; }
+      if(band){
+        var r=band.parentNode.getBoundingClientRect();
+        if(r.top<vh && r.bottom>0){ band.style.transform='translate3d(0,'+((r.top-vh/2)*0.09)+'px,0)'; }
+      }
+    }
+    ticking=false;
+  }
+  w.addEventListener('scroll',function(){ if(!ticking){ ticking=true; w.requestAnimationFrame(frame); } },{passive:true});
+  frame();
+
+  /* menu tabs */
+  var tabs=[].slice.call(d.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      [].slice.call(d.querySelectorAll('.menu-panel')).forEach(function(p){ p.classList.remove('on'); });
+      var p=d.getElementById(t.dataset.t); if(p){ p.classList.add('on'); }
+    });
+  });
+
+  /* lightbox */
+  var gal=d.getElementById('gal'), lb=d.getElementById('lb'), lbImg=d.getElementById('lbImg'),
+      lbCap=d.getElementById('lbCap'), idx=0;
+  var imgs=[].slice.call(gal.querySelectorAll('img'));
+  var caps=['جلسة المطعم','طاجن ورق عنب','كفتة على الفحم','طاجن بامية','شيش طاووق','صينية ران'];
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    lbImg.src=imgs[idx].src; lbImg.alt=imgs[idx].alt||'';
+    lbCap.textContent=caps[idx]||'';
+  }
+  gal.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    show(parseInt(b.dataset.i,10)||0);
+    lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); d.body.style.overflow='hidden';
+  });
+  function close(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); d.body.style.overflow=''; }
+  d.getElementById('lbX').addEventListener('click',close);
+  d.getElementById('lbP').addEventListener('click',function(e){ e.stopPropagation(); show(idx-1); });
+  d.getElementById('lbN').addEventListener('click',function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  d.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') show(idx+1);
+    if(e.key==='ArrowRight') show(idx-1);
+  });
+  /* swipe */
+  var sx=null;
+  lb.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(sx===null) return;
+    var dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>45){ show(dx>0?idx-1:idx+1); }
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
