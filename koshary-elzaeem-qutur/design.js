@@ -1,0 +1,4 @@
+const body=document.body, progress=document.querySelector('.progress'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && 'IntersectionObserver'in window){body.classList.add('motion'); const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}}),{threshold:.075});document.querySelectorAll('[data-pop]').forEach(el=>obs.observe(el));}
+function position(){const available=document.documentElement.scrollHeight-innerHeight;progress.style.width=`${available>0?100*scrollY/available:0}%`;} addEventListener('scroll',position,{passive:true});position();
+const dialog=document.querySelector('.lightbox');document.querySelectorAll('[data-photo]').forEach(btn=>btn.addEventListener('click',()=>{const img=dialog.querySelector('img');img.src=btn.dataset.photo;img.alt=btn.dataset.label;dialog.showModal();}));
