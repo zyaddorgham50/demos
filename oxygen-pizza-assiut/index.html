@@ -145,10 +145,10 @@ p{margin:0}
 .marquee-track{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
 .marquee span{
   font-family:"Cairo",serif;font-size:clamp(18px,2.1vw,26px);padding-inline:28px;
-  display:inline-flex;align-items:center;gap:28px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:28px;white-space:nowrap;direction:rtl;unicode-bidi:isolate;
 }
 .marquee span::after{content:"✦";font-size:13px;color:var(--brass-2)}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(25%)}}
 
 /* ---------- story ---------- */
 .story{padding:var(--pad) 0;background:var(--cream)}
@@ -502,7 +502,7 @@ p{margin:0}
   onScroll(); addEventListener('scroll',onScroll,{passive:true});
 
   var mq=document.getElementById('mq');
-  if(mq){ mq.innerHTML+=mq.innerHTML; }
+  if(mq){ mq.innerHTML+=mq.innerHTML; mq.innerHTML+=mq.innerHTML; }
 
   document.getElementById('yr').textContent=new Date().getFullYear();
 
