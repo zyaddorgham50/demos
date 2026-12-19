@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واحة الطيب | مندي وحنيذ ومضغوط — أسيوط</title>
+<meta name="description" content="واحة الطيب للمأكولات البدوية واليمنية في أسيوط — مندي، حنيذ، مضغوط، فحسة وطواجن. شارع سيتي الأول، أمام كشري الميدان. اطلب على واتساب.">
+<meta name="theme-color" content="#0d0b09">
+<meta property="og:title" content="واحة الطيب | مندي وحنيذ ومضغوط — أسيوط">
+<meta property="og:description" content="أول مطعم متخصص في الأكل اليمني بأسيوط. مندي وحنيذ ومضغوط وفحسة على أصولها.">
+<meta property="og:image" content="img/mandi-lamb.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b09'/%3E%3Cpath d='M32 52V30' stroke='%23f2c14e' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c-10 0-14-6-14-12 8 0 14 4 14 12Zm0 0c10 0 14-6 14-12-8 0-14 4-14 12Z' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/mandi-lamb.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="واحة الطيب">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38"><path d="M32 54V31" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 31c-10.5 0-15-6.4-15-12.6 8.4 0 15 4.2 15 12.6Zm0 0c10.5 0 15-6.4 15-12.6-8.4 0-15 4.2-15 12.6Z" fill="currentColor"/><path d="M18 54h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>واحة الطيب</b><i data-en="Bedouin & Yemeni kitchen">مأكولات بدوية ويمنية</i></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#story" data-en="The story">الحكاية</a>
+      <a href="#menu" data-en="Menu">المنيو</a>
+      <a href="#majlis" data-en="Seating">القعدة</a>
+      <a href="#photos" data-en="Photos">الصور</a>
+      <a href="#video" data-en="Videos">فيديوهات</a>
+      <a href="#visit" data-en="Find us">مكاننا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang" id="langBtn" type="button" aria-label="English">EN</button>
+      <a class="btn btn-ghost hide-sm" href="tel:+201149741500"><span data-en="Call">اتصل</span></a>
+      <a class="btn btn-gold hide-sm" href="https://wa.me/201050092920" data-wa><span data-en="Order">اطلب</span></a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="hero-media">
+      <img src="img/mandi-lamb.jpg" alt="صينية مندي لحم من واحة الطيب" fetchpriority="high">
+      <div class="hero-veil"></div>
+      <canvas id="dust" aria-hidden="true"></canvas>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="line"></span><span data-en="Bedouin & Yemeni restaurant · Assiut">مطعم وكافية للمأكولات البدوية · أسيوط</span></p>
+      <h1 class="hero-title"><span class="w">واحة</span> <span class="w gold">الطيب</span></h1>
+      <p class="hero-lede" data-en="Mandi, haneeth, madghout and fahsa — cooked the slow way, served straight from the fire. On Siti El Awal Street, Assiut.">مندي وحنيذ ومضغوط وفحسة… على أصولها. على شارع سيتي الأول، أمام كشري الميدان.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-lg" href="https://wa.me/201050092920" data-wa><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.7-1.4-.7-2 0-.7.4-1.3.8-1.6.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3-.1.5.4.8 1.5 2.1 2.9 2.7.2.1.4.1.5-.1l.7-.8c.1-.2.3-.2.5-.1l1.8.9c.2.1.3.2.3.3 0 .1 0 .4-.1.8Z"/></svg><span data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+        <a class="btn btn-outline btn-lg" href="#menu"><span data-en="See the menu">شوف المنيو</span></a>
+      </div>
+      <ul class="hero-facts">
+        <li><b data-en="Open till 2 AM">فاتح لحد ٢ بعد نص الليل</b></li>
+        <li><b data-en="Siti El Awal St. — Assiut">شارع سيتي الأول — أسيوط</b></li>
+        <li><b dir="ltr">011 4974 1500</b></li>
+      </ul>
+    </div>
+    <a class="scroll-hint" href="#story" aria-label="انزل"><span></span></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>مندي</span><i>✦</i><span>حنيذ</span><i>✦</i><span>مضغوط</span><i>✦</i><span>فحسة</span><i>✦</i><span>طواجن</span><i>✦</i><span>مشويات</span><i>✦</i>
+      <span>مندي</span><i>✦</i><span>حنيذ</span><i>✦</i><span>مضغوط</span><i>✦</i><span>فحسة</span><i>✦</i><span>طواجن</span><i>✦</i><span>مشويات</span><i>✦</i>
+    </div>
+  </div>
+
+  <section class="section story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <p class="kicker" data-reveal><span data-en="The story">الحكاية</span></p>
+        <h2 class="h2" data-reveal data-en="Cooked slowly. Tastes from the first bite.">أكل بيتعمل على مهل…<br><span class="gold">وطعمه بيبان من أول لقمة</span></h2>
+        <p data-reveal data-en="The mandi rests in the clay oven until it takes its smoke, the haneeth sits over the coals, and the tagine simmers on a low flame. Nothing is rushed — and it reaches your table hot.">المندي بيتدفن في التنور لحد ما ياخد طعمه، والحنيذ بياخد وقته على الجمر، والطاجن بيستوى على نار هادية. مفيش استعجال — والنتيجة بتوصل السفرة سخنة.</p>
+        <p data-reveal data-en="We are the first restaurant in Assiut dedicated to Yemeni cooking. The seating is Bedouin: floor majlis, patterned cushions, and private alcoves for families who want more privacy — just ask.">واحنا أول مطعم متخصص في الأكل اليمني في أسيوط. القعدة بدوية: جلسات أرضية، وسجاد ووسايد بطابع بدوي، وفي مقصورات للعائلات اللي عايزة خصوصية أكتر — اسأل عنها.</p>
+        <ul class="pills" data-reveal>
+          <li data-en="Clay oven">تنور</li>
+          <li data-en="Charcoal">على الجمر</li>
+          <li data-en="Clay tagine">طواجن فخار</li>
+          <li data-en="Bedouin majlis">جلسات بدوية</li>
+        </ul>
+      </div>
+      <div class="story-media" data-reveal>
+        <figure class="shot shot-a"><img src="img/rice-meat.jpg" alt="رز بلحم على الطريقة اليمنية" loading="lazy"></figure>
+        <figure class="shot shot-b"><img src="img/tagine-lamb.jpg" alt="طاجن لحم على النار" loading="lazy"></figure>
+        <div class="story-badge"><b>٢</b><span data-en="AM · still open">بعد نص الليل<br>لسه فاتحين</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal><span data-en="Menu">المنيو</span></p>
+        <h2 class="h2" data-reveal data-en="What comes off the fire">اللي بيطلع من النار</h2>
+        <p class="sec-sub" data-reveal data-en="Every plate is made to order. Prices and the day's dishes are a WhatsApp message away.">كل حاجة بتتعمل على الطلب. الأسعار وأصناف اليوم على واتساب في ثانية.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish dish-wide" data-reveal>
+          <div class="dish-img"><img src="img/mandi-lamb.jpg" alt="مندي لحم" loading="lazy"><span class="dish-tag" data-en="Signature">الأشهر</span></div>
+          <div class="dish-body">
+            <h3>المندي</h3>
+            <p data-en="Basmati rice with our spice mix, and lamb or chicken cooked in the clay oven. Served on one big platter to share.">رز بسمتي بالبهارات، ولحم أو فراخ مستوية في التنور — بيتقدم في صنية واحدة تتقسم مع اللي معاك.</p>
+            <ul class="dish-items">
+              <li><span>مندي لحم</span><em data-en="Lamb">لحم</em></li>
+              <li><span>مندي فراخ</span><em data-en="Chicken">فراخ</em></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish" data-reveal>
+          <div class="dish-img"><img src="img/rice-meat.jpg" alt="حنيذ لحم" loading="lazy"></div>
+          <div class="dish-body">
+            <h3>الحنيذ</h3>
+            <p data-en="Lamb cooked slowly over the coals until it falls apart.">لحم بيتستوى على الجمر بهدوء لحد ما يطرى ويسيح في البق.</p>
+            <ul class="dish-items"><li><span>حنيذ لحم</span><em data-en="Lamb">لحم</em></li></ul>
+          </div>
+        </article>
+
+        <article class="dish" data-reveal>
+          <div class="dish-img"><img src="img/mandi-chicken.jpg" alt="مضغوط فراخ" loading="lazy"></div>
+          <div class="dish-body">
+            <h3>المضغوط والفحسة</h3>
+            <p data-en="Spiced rice pressed with meat, Yemeni style.">رز مضغوط بالتوابل مع اللحم، على الطريقة اليمنية.</p>
+            <ul class="dish-items">
+              <li><span>مضغوط لحم</span><em data-en="Lamb">لحم</em></li>
+              <li><span>مضغوط فراخ</span><em data-en="Chicken">فراخ</em></li>
+              <li><span>فحسة</span><em data-en="Yemeni">يمني</em></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish" data-reveal>
+          <div class="dish-img"><img src="img/tagine-lime.jpg" alt="طاجن لحم" loading="lazy"></div>
+          <div class="dish-body">
+            <h3>الطواجن</h3>
+            <p data-en="Cooked in clay pots on a low flame, with vegetables and spice.">في الطاجن الفخار على نار هادية، مع الخضار والتوابل — طعم البيت اللي بيفضل في النار.</p>
+            <ul class="dish-items">
+              <li><span>طاجن لحم</span><em data-en="Lamb">لحم</em></li>
+              <li><span>طاجن فراخ</span><em data-en="Chicken">فراخ</em></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish dish-wide" data-reveal>
+          <div class="dish-img"><img src="img/mandi-chicken.jpg" alt="مشويات على الفحم" loading="lazy"></div>
+          <div class="dish-body">
+            <h3>المشويات</h3>
+            <p data-en="Kebab, kofta and chicken over charcoal — off the fire and onto the table.">كباب وكفتة وفراخ على الفحم، طالعة من النار على السفرة على طول.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-note" data-reveal>
+        <div>
+          <b data-en="Prices & today's dishes">الأسعار وأصناف اليوم</b>
+          <span data-en="Send us a message and we will reply with everything on the fire today.">ابعتلنا رسالة وبنرد عليك بكل اللي موجود النهاردة وأسعاره.</span>
+        </div>
+        <div class="menu-note-actions">
+          <a class="btn btn-gold" href="https://wa.me/201050092920" data-wa><span data-en="WhatsApp">واتساب</span></a>
+          <a class="btn btn-outline" href="tel:+201149741500"><span data-en="Call">اتصل</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section majlis" id="majlis">
+    <div class="wrap majlis-grid">
+      <div class="majlis-media" data-reveal>
+        <img src="img/chicken-plate.jpg" alt="جلسة بدوية داخل واحة الطيب" loading="lazy">
+        <div class="majlis-frame"></div>
+      </div>
+      <div class="majlis-copy">
+        <p class="kicker" data-reveal><span data-en="Seating">القعدة</span></p>
+        <h2 class="h2" data-reveal data-en="Sit on the floor. Share the platter. Stay late.">اقعد على الأرض…<br><span class="gold">وكل بالراحة</span></h2>
+        <p data-reveal data-en="Red majlis, patterned cushions and one big platter in the middle. Bring the family, or book an alcove for a gathering — we set it up before you arrive.">جلسة حمرا وسجاد ووسايد بطابع بدوي، وصنية واحدة في النص. تعالى بالعيلة، أو احجز مقصورة لمة — بنجهزها قبل ما توصل.</p>
+        <ul class="majlis-list">
+          <li data-reveal><b data-en="Floor majlis">جلسات أرضية</b><span data-en="Comfortable Bedouin seating for groups.">قعدة بدوية مريحة للجروبات والعزايم.</span></li>
+          <li data-reveal><b data-en="Private alcoves">مقصورات للعائلات</b><span data-en="Ask for a private room for more privacy.">اطلب مقصورة لو عايز خصوصية أكتر.</span></li>
+          <li data-reveal><b data-en="Open till 2 AM">فاتح لحد ٢ ص</b><span data-en="Late dinners and after-midnight gatherings.">عشا متأخر ولمّات بعد نص الليل.</span></li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/201050092920" data-wa data-reveal><span data-en="Book an alcove">احجز مقصورة</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section photos" id="photos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal><span data-en="Photos">الصور</span></p>
+        <h2 class="h2" data-reveal data-en="From our kitchen">من مطبخنا</h2>
+        <p class="sec-sub" data-reveal data-en="Tap any photo to see it full screen.">دوس على أي صورة تكبّرها على الشاشة كلها.</p>
+      </div>
+      <div class="gallery" id="gallery">
+        <figure class="g" data-reveal><img src="img/mandi-lamb.jpg" alt="مندي لحم" loading="lazy"><figcaption data-en="Lamb mandi">مندي لحم</figcaption></figure>
+        <figure class="g tall" data-reveal><img src="img/storefront.jpg" alt="واجهة المطعم" loading="lazy"><figcaption data-en="Our place — Siti El Awal St.">واجهتنا — شارع سيتي الأول</figcaption></figure>
+        <figure class="g" data-reveal><img src="img/tagine-lamb.jpg" alt="طاجن لحم" loading="lazy"><figcaption data-en="Lamb tagine">طاجن لحم</figcaption></figure>
+        <figure class="g" data-reveal><img src="img/mandi-chicken.jpg" alt="مندي فراخ" loading="lazy"><figcaption data-en="Chicken mandi">مندي فراخ</figcaption></figure>
+        <figure class="g" data-reveal><img src="img/tagine-lime.jpg" alt="طاجن بالليمون" loading="lazy"><figcaption data-en="Tagine with lime">طاجن بالليمون</figcaption></figure>
+        <figure class="g tall" data-reveal><img src="img/rice-meat.jpg" alt="رز بلحم" loading="lazy"><figcaption data-en="Rice & meat">رز بلحم</figcaption></figure>
+        <figure class="g" data-reveal><img src="img/tagine-2.jpg" alt="طاجن فراخ" loading="lazy"><figcaption data-en="Chicken tagine">طاجن فراخ</figcaption></figure>
+        <figure class="g" data-reveal><img src="img/chicken-plate.jpg" alt="فراخ على الرز" loading="lazy"><figcaption data-en="Chicken on rice">فراخ على الرز</figcaption></figure>
+        <figure class="g" data-reveal><img src="img/tagine-egg.jpg" alt="طاجن بالبيض" loading="lazy"><figcaption data-en="Tagine">طاجن</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section video-sec" id="video">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal><span data-en="Videos">فيديوهات</span></p>
+        <h2 class="h2" data-reveal data-en="The videos corner">ركن الفيديوهات</h2>
+        <p class="sec-sub" data-reveal data-en="All of our videos in one place — so customers watch them here instead of scrolling the page.">فيديوهات المطعم كلها في مكان واحد، عشان العميل يشوفها هنا بدل ما يقلّب في الصفحة.</p>
+      </div>
+      <div class="video-card" data-reveal>
+        <video id="reel" poster="img/mandi-lamb.jpg" playsinline preload="none">
+          <source src="video/showcase.mp4" type="video/mp4">
+        </video>
+        <button class="play" id="playBtn" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></button>
+        <div class="video-meta">
+          <b data-en="Wahat El Tayeb — 20 seconds">واحة الطيب — ٢٠ ثانية</b>
+          <span data-en="Mandi · Haneeth · Tagine">مندي · حنيذ · طاجن</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-copy">
+        <p class="kicker" data-reveal><span data-en="Find us">مكاننا</span></p>
+        <h2 class="h2" data-reveal data-en="Siti El Awal St. — Assiut">شارع سيتي الأول — أسيوط</h2>
+        <p data-reveal data-en="In front of Koshary El Midan, Assiut. Open daily till 2 AM.">أمام كشري الميدان، أسيوط. فاتح يوميًا لحد ٢ بعد نص الليل.</p>
+        <ul class="contact-list">
+          <li data-reveal>
+            <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
+            <div><b data-en="Address">العنوان</b><span>شارع سيتي الأول، أمام كشري الميدان — أسيوط</span></div>
+          </li>
+          <li data-reveal>
+            <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6 4 2.4-.8 1.4-5.2-3.1V6h2Z"/></svg></span>
+            <div><b data-en="Hours">المواعيد</b><span data-en="Daily · till 2 AM">يوميًا · لحد ٢ بعد نص الليل</span></div>
+          </li>
+          <li data-reveal>
+            <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.2 1l-2.2 2.2Z"/></svg></span>
+            <div><b data-en="Phone">التليفون</b><a href="tel:+201149741500" dir="ltr">011 4974 1500</a></div>
+          </li>
+          <li data-reveal>
+            <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>
+            <div><b data-en="WhatsApp">واتساب</b><a href="https://wa.me/201050092920" data-wa dir="ltr">010 5009 2920</a></div>
+          </li>
+        </ul>
+        <div class="visit-actions" data-reveal>
+          <a class="btn btn-gold" href="https://wa.me/201050092920" data-wa><span data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+          <a class="btn btn-outline" href="https://maps.google.com/?q=27.1822327,31.177511" target="_blank" rel="noopener"><span data-en="Directions">الاتجاهات</span></a>
+        </div>
+      </div>
+      <div class="visit-map" data-reveal>
+        <iframe title="خريطة واحة الطيب" src="https://maps.google.com/maps?q=27.1822327,31.177511&z=16&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="f-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="34" height="34"><path d="M32 54V31" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 31c-10.5 0-15-6.4-15-12.6 8.4 0 15 4.2 15 12.6Zm0 0c10.5 0 15-6.4 15-12.6-8.4 0-15 4.2-15 12.6Z" fill="currentColor"/><path d="M18 54h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+      <div><b>واحة الطيب</b><span data-en="Bedouin & Yemeni kitchen — Assiut">مأكولات بدوية ويمنية — أسيوط</span></div>
+    </div>
+    <p class="f-line" data-en="Siti El Awal St., in front of Koshary El Midan · Open daily till 2 AM">شارع سيتي الأول، أمام كشري الميدان · فاتح يوميًا لحد ٢ ص</p>
+    <div class="f-actions">
+      <a href="tel:+201149741500" dir="ltr">011 4974 1500</a>
+      <a href="https://wa.me/201050092920" data-wa><span data-en="WhatsApp">واتساب</span></a>
+    </div>
+  </div>
+  <div class="wrap f-credit"><span>تصميم وتطوير: زياد إبراهيم</span></div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="mb-call" href="tel:+201149741500"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.2 1l-2.2 2.2Z"/></svg><span data-en="Call">اتصل</span></a>
+  <a class="mb-wa" href="https://wa.me/201050092920" data-wa><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.7-1.4-.7-2 0-.7.4-1.3.8-1.6.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3-.1.5.4.8 1.5 2.1 2.9 2.7.2.1.4.1.5-.1l.7-.8c.1-.2.3-.2.5-.1l1.8.9c.2.1.3.2.3.3 0 .1 0 .4-.1.8Z"/></svg><span data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="قفل">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="السابق">›</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" id="lbNext" aria-label="التالي">‹</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
