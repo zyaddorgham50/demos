@@ -276,7 +276,7 @@ html[dir=rtl] .cart{transform:translateX(102%)}
 .line .nm{font-weight:800;font-size:.92rem}
 .line .sz{font-size:.75rem;color:var(--muted);font-weight:700}
 .line .pr{font-weight:900;font-size:.92rem;color:var(--ember);white-space:nowrap}
-.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;grid-column:1/2}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;grid-column:1/2;justify-self:start;width:max-content}
 .qty button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--text);font-size:1rem;line-height:1}
 .qty button:hover{background:var(--sand)}
 .qty b{min-width:22px;text-align:center;font-size:.86rem}
