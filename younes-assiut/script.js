@@ -144,8 +144,21 @@
     if (name.length < 2){ err.textContent = t('اكتب اسمك عشان المحل يعرف يرد عليك.','Please add your name.'); $('#cname').focus(); return; }
     if (addr.length < 6){ err.textContent = t('اكتب العنوان بالتفصيل (الشارع وعلامة مميزة).','Please add your full address and a landmark.'); $('#caddr').focus(); return; }
     err.textContent = '';
-    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(orderText()), '_blank');
+    window.location.href = 'tel:' + WA;
   });
+
+  var copyBtn = $('#copyorder');
+  if (copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var err = $('#cerr');
+      if (!cart.length){ err.textContent = t('ضيف حاجة للسلة الأول.','Add something to the cart first.'); return; }
+      var text = orderText();
+      var done = function(){ err.textContent = t('اتنسخ ✓ — ابعته على ماسنجر المحل لو تحب.','Copied ✓ — you can paste it to the shop on Messenger.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ err.textContent = text; });
+      } else { err.textContent = text; }
+    });
+  }
 
   /* ---------- menu search + tabs ---------- */
   var search = $('#q');
