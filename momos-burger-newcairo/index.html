@@ -1,0 +1,121 @@
+<!doctype html>
+<html dir="rtl" lang="ar-EG" data-lang="ar" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موموز برجر | برجر أنجوس سماش — القاهرة الجديدة</title>
+<meta name="description" content="منيو موموز برجر كامل بأسعاره: سماش برجر أنجوس، تشيكن برجر، أطباق جانبية، حلويات وإضافات — سلة طلب تحسب الإجمالي وملخص طلب جاهز للمكالمة.">
+<meta name="theme-color" content="#0d3b3e">
+<meta property="og:title" content="موموز برجر — سماش برجر أنجوس، القاهرة الجديدة">
+<meta property="og:description" content="منيو كامل بأسعاره، سلة طلب، وملخص طلب جاهز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;900&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Momo's Burger","alternateName":"موموز برجر",
+"servesCuisine":["Burgers","American","Fried Chicken"],"priceRange":"$$","telephone":"+201115561142",
+"address":{"@type":"PostalAddress","streetAddress":"B-yard Mall, in front of EBIS School, 1st Settlement","addressLocality":"New Cairo","addressRegion":"Cairo","addressCountry":"EG"}}
+</script>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a class="mk" href="#top"><span class="mk-b">MB</span><span class="mk-t"><b class="ar">موموز برجر</b><b class="en">Momo's Burger</b><i>ANGUS SMASH · NEW CAIRO</i></span></a>
+  <div class="hd-r">
+    <button class="ic" id="langBtn" type="button">EN</button>
+    <button class="ic" id="themeBtn" type="button" aria-label="الوضع"><span class="a">☾</span><span class="b">☀</span></button>
+    <button class="ic bag" id="cartBtn" type="button"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.4 3.6H3"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="mast">
+    <div class="mast-in">
+      <p class="eyebrow"><span class="ar">القاهرة الجديدة · التجمع الأول · BYARD MALL</span><span class="en">New Cairo · 1st Settlement · B-yard Mall</span></p>
+      <h1><span class="ar">موموز<br><em>برجر</em></span><span class="en">MOMO'S<br><em>BURGER</em></span></h1>
+      <div class="mast-cols">
+        <p class="lede ar">باتي أنجوس بيتسمّش على الصاج، جبنة أمريكاني، خس عضوي وصلصة مومو — في عيش بريوش ذهبي ومعاه بطاطس مقلية. اختار من المنيو، والسلة بتحسب الإجمالي وتجهّز ملخص طلبك، وتتصل بالمحل.</p>
+        <p class="lede en">Angus patties smashed to order, American cheese, organic lettuce and Momo's sauce in a golden brioche bun with fries. Build the order, the cart totals it, then call the shop with a ready summary.</p>
+        <ul class="mast-facts">
+          <li><b>34</b><span class="ar">صنف في المنيو</span><span class="en">menu items</span></li>
+          <li><b>6</b><span class="ar">أقسام</span><span class="en">sections</span></li>
+          <li><b dir="ltr">4.8</b><span class="ar">تقييم العملاء</span><span class="en">customer rating</span></li>
+        </ul>
+      </div>
+      <div class="mast-cta">
+        <a class="b1" href="#menu"><span class="ar">المنيو</span><span class="en">The menu</span></a>
+        <a class="b2" href="tel:+201115561142" dir="ltr">0111 556 1142</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-wrap">
+      <aside class="side">
+        <h2><span class="ar">المنيو</span><span class="en">MENU</span></h2>
+        <nav id="chips" class="side-nav"></nav>
+        <div class="side-note">
+          <b class="ar">الطلب إزاي؟</b><b class="en">How it works</b>
+          <p class="ar">اختار أصنافك، اكتب اسمك وعنوانك، وبعدين اتصل بالمحل واقرأ الملخص — أو انسخه.</p>
+          <p class="en">Pick items, add your details, then call and read the summary — or copy it.</p>
+        </div>
+      </aside>
+      <div class="list">
+        <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دور على صنف…" aria-label="بحث"></label>
+        <div id="sections"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="visit">
+    <div class="end-in">
+      <h2><span class="ar">المحل</span><span class="en">The shop</span></h2>
+      <p class="ar">B-yard مول، أمام مدرسة EBIS، التجمع الأول — القاهرة الجديدة.</p>
+      <p class="en">B-yard Mall, in front of EBIS School, 1st Settlement, New Cairo.</p>
+      <div class="end-btns">
+        <a class="b1" href="tel:+201115561142" dir="ltr">0111 556 1142</a>
+        <a class="b2" target="_blank" rel="noopener" href="https://maps.google.com/?q=Momo%27s+Burger+B-yard+Mall+New+Cairo">خريطة / Map</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <span class="mk-b sm">MB</span>
+  <p><span class="ar">موموز برجر — برجر أنجوس سماش، القاهرة الجديدة.</span><span class="en">Momo's Burger — Angus smash burgers, New Cairo.</span></p>
+  <a href="tel:+201115561142" dir="ltr">0111 556 1142</a>
+</footer>
+
+<aside class="bag-panel" id="panel" aria-hidden="true">
+  <div class="bp-head">
+    <h3><span class="ar">طلبك</span><span class="en">Your order</span></h3>
+    <button class="x" id="closePanel" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="bp-body">
+    <div id="lines"></div>
+    <p id="empty" class="empty ar">السلة فاضية — اختار من المنيو.</p>
+    <form id="order" class="form">
+      <label><span class="ar">الاسم</span><span class="en">Name</span><input name="name" required></label>
+      <label><span class="ar">الموبايل</span><span class="en">Phone</span><input name="phone" inputmode="tel" required dir="ltr"></label>
+      <label class="wide"><span class="ar">العنوان</span><span class="en">Address</span><input name="addr" required></label>
+      <label class="wide"><span class="ar">ملاحظات</span><span class="en">Notes</span><input name="notes" placeholder="من غير مخلل، صوص زيادة…"></label>
+    </form>
+  </div>
+  <div class="bp-foot">
+    <div class="tt"><span class="ar">الإجمالي</span><span class="en">Total</span><b id="total" dir="ltr">0 ج.م</b></div>
+    <a class="b1 wide" id="callBtn" href="tel:+201115561142"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="ar">اتصل بالمحل</span><span class="en">Call the shop</span></a>
+    <button class="b2 wide" id="copyBtn" type="button"><span class="ar">انسخ الملخص</span><span class="en">Copy summary</span></button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="bar" id="bar">
+  <span><b id="barCount">0</b> <span class="ar">أصناف</span><span class="en">items</span></span>
+  <b id="barTotal" dir="ltr">0 ج.م</b>
+  <button class="b1 sm" id="barOpen" type="button"><span class="ar">السلة</span><span class="en">Cart</span></button>
+</div>
+
+</body>
+</html>
