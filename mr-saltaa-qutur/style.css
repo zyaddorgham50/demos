@@ -103,7 +103,7 @@ nav#nav a:hover{color:var(--coral2);border-color:var(--coral)}
 
 /* menu bar */
 .menu-sec{background:var(--bg2)}
-.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:24px;position:sticky;top:82px;z-index:40;background:color-mix(in srgb,var(--bg2) 95%,transparent);padding-block:10px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:24px;position:sticky;top:82px;z-index:40;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:8px;overflow-x:auto}
 .tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 15px;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
 .tab i{font-style:normal;font-size:.68rem;opacity:.7}
@@ -239,3 +239,4 @@ footer.site nav{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
   .gal{grid-template-columns:1fr 1fr}
 }
 @media(max-width:420px){ .grid,.grid.four{grid-template-columns:1fr} }
+@media(max-width:860px){.bar{top:96px}}
