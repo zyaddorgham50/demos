@@ -73,7 +73,7 @@ function itemCard(it) {
       `<button type="button" data-size="${i}" class="${i === 0 ? "on" : ""}">${s[0]}</button>`).join("") + `</div>`;
   }
   const priceHtml = it.sizes
-    ? `<span class="price" dir="ltr">${it.sizes[0][0]}–${it.sizes[it.sizes.length - 1][0]} <small>${lang() === "ar" ? "حسب الحجم" : "by size"}</small></span>`
+    ? `<span class="price">${lang() === "ar" ? `من ${it.sizes[0][0]} لـ ${it.sizes[it.sizes.length - 1][0]}` : `from ${it.sizes[0][0]} to ${it.sizes[it.sizes.length - 1][0]}`} <small>${lang() === "ar" ? "حسب الحجم" : "by size"}</small></span>`
     : `<span class="price" dir="ltr">${it.price} <small>${lang() === "ar" ? "ج.م" : "EGP"}</small></span>`;
   card.innerHTML = `
     <h4>${title}</h4>
