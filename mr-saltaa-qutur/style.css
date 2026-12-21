@@ -254,6 +254,7 @@ footer.site nav{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
   .brand .mark svg{width:20px;height:20px}
   .tools{gap:6px;margin-inline-start:6px}
   .tools button{height:34px;min-width:34px;font-size:.72rem}
-  .tools .cart{padding:0 10px;gap:4px}
-  #theme{display:none}
+  .tools .cart{padding:0 9px;gap:3px}
+  .wrap{width:min(1240px,96vw)}
+  header.site .wrap{height:70px}
 }
