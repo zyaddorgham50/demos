@@ -48,6 +48,11 @@ nav#nav a:hover{color:var(--coral2);border-color:var(--coral)}
 .kick{display:inline-flex;align-items:center;gap:8px;background:rgba(31,182,166,.14);border:1px solid rgba(31,182,166,.45);color:#8fe4da;font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:999px}
 .kick svg{width:16px;height:16px}
 .hero h1{font-family:var(--t);font-weight:700;font-size:clamp(2.8rem,8vw,5.6rem);line-height:1.3;margin:16px 0 0;padding-block:10px;letter-spacing:0}
+.hero h1,.hero .btn.ghost{color:#f4f8fb}
+.hero .btn.ghost{border-color:rgba(238,244,248,.4)}
+.hero .facts b{color:#fff}
+.hero .facts div{color:#a9bfcd}
+.hero .kick{color:#dceaf2}
 .hero .tag{font-family:var(--h);font-size:clamp(1.1rem,2.6vw,1.7rem);color:var(--coral2);margin:0}
 .hero .lede{max-width:600px;margin:16px 0 0;color:#cddbe4;font-size:1rem}
 .cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
