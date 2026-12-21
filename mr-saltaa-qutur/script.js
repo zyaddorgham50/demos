@@ -60,7 +60,7 @@
         body.innerHTML = cart.map(function(l,i){
           var nm = t(l.nameAr, l.nameEn), sz = t(l.sizeAr, l.sizeEn);
           return '<div class="line">' +
-            '<div><div class="nm">' + nm + '</div><div class="sz">' + (sz||'') + '</div></div>' +
+            '<div><div class="nm">' + nm + '</div>' + (sz ? '<div class="csz">' + sz + '</div>' : '') + '</div>' +
             '<div class="pr">' + money(l.price*l.qty) + ' ' + t('ج.م','EGP') + '</div>' +
             '<div class="qty"><button type="button" data-q="-1" data-i="' + i + '" aria-label="' + t('أقل','less') + '">−</button><b>' + l.qty + '</b><button type="button" data-q="1" data-i="' + i + '" aria-label="' + t('أكتر','more') + '">+</button></div>' +
             '<button type="button" class="del" data-del="' + i + '">' + t('شيل','remove') + '</button>' +

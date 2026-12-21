@@ -1,3 +1,4 @@
+img{max-width:100%}
 /* مستر سلطع / Mr Saltaa — premium seafood: deep sea navy + coral, El Messiri display. */
 :root{
   --bg:#06131f; --bg2:#0a1c2b; --card:#0d2233; --line:#17364a; --text:#eef4f8; --muted:#9db3c2;
@@ -176,16 +177,20 @@ footer.site nav{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
 /* cart */
 #scrim{position:fixed;inset:0;background:rgba(3,11,18,.7);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
 #scrim.on{opacity:1;pointer-events:auto}
-#cart{position:fixed;inset-block:0;right:0;width:min(420px,94vw);background:var(--bg2);z-index:90;transform:translateX(103%);transition:transform .3s;display:flex;flex-direction:column;border-inline-start:1px solid var(--line)}
-#cart.on{transform:none}
+#cart{position:fixed;inset-block:0;left:0;right:0;width:auto;max-width:420px;margin-left:auto;background:var(--bg2);z-index:90;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .22s ease,transform .26s ease,visibility .26s;display:flex;flex-direction:column;border-inline-start:1px solid var(--line)}
+#cart.on{opacity:1;visibility:visible;transform:none}
 #cart header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
 #cart header h3{margin:0;font-family:var(--h);font-size:1.2rem}
 #cart .x{background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--muted)}
 #cart .body{flex:1;overflow:auto;padding:10px 20px}
-#cart .line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-#cart .line h4{margin:0;font-size:.9rem;font-weight:500}
-#cart .line small{color:var(--muted);font-size:.74rem}
-#cart .qty{display:flex;align-items:center;gap:8px}
+#cart .line{display:grid;grid-template-columns:1fr auto;gap:9px 10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+#cart .line>div:first-child{grid-column:1;grid-row:1;min-width:0}
+#cart .line .nm{font-size:.9rem;font-weight:500;line-height:1.35}
+#cart .line .csz{display:inline-block;margin-top:4px;font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;line-height:1.5}
+#cart .line .pr{grid-column:2;grid-row:1;justify-self:end;font-weight:700;color:var(--gold);font-size:.9rem;white-space:nowrap}
+#cart .line .del{grid-column:2;grid-row:2;justify-self:end;background:none;border:0;padding:2px 0;font:inherit;font-size:.72rem;color:var(--muted);cursor:pointer;border-bottom:1px dashed currentColor;line-height:1.4}
+#cart .line .del:hover{color:var(--coral)}
+#cart .qty{grid-column:1;grid-row:2;display:flex;align-items:center;gap:8px}
 #cart .qty button{width:26px;height:26px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;cursor:pointer}
 #cart .foot{padding:14px 20px 20px;border-top:1px solid var(--line)}
 .totrow{display:flex;justify-content:space-between;font-family:var(--h);font-size:1.15rem;margin-bottom:6px;color:var(--gold)}
@@ -240,3 +245,15 @@ footer.site nav{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
 }
 @media(max-width:420px){ .grid,.grid.four{grid-template-columns:1fr} }
 @media(max-width:860px){.bar{top:96px}}
+
+@media(max-width:430px){
+  header.site .wrap{gap:10px}
+  .brand small{display:none}
+  .brand strong{font-size:1.12rem}
+  .brand .mark{width:38px;height:38px}
+  .brand .mark svg{width:20px;height:20px}
+  .tools{gap:6px;margin-inline-start:6px}
+  .tools button{height:34px;min-width:34px;font-size:.72rem}
+  .tools .cart{padding:0 10px;gap:4px}
+  #theme{display:none}
+}
