@@ -210,6 +210,8 @@
   window.addEventListener('scroll', function(){
     var h = document.querySelector('header.site');
     if (h) h.classList.toggle('scrolled', window.scrollY > 8);
+    var fab = document.querySelector('.fab'), heroEl = document.querySelector('.hero');
+    if (fab && heroEl) fab.classList.toggle('on', window.scrollY > (heroEl.offsetHeight * 0.75));
   }, {passive:true});
 
   /* ---------- lightbox ---------- */
