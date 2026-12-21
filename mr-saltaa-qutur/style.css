@@ -28,7 +28,7 @@ header.site .wrap{display:flex;align-items:center;gap:18px;height:82px}
 .brand .mark svg{width:24px;height:24px}
 .brand .txt{display:flex;flex-direction:column;line-height:1.05}
 .brand strong{font-family:var(--t);font-size:1.35rem;font-weight:700;letter-spacing:0}
-.brand small{font-size:.54rem;letter-spacing:.34em;color:var(--muted);margin-top:5px}
+.brand small{font-size:.5rem;letter-spacing:.26em;white-space:nowrap;color:var(--muted);margin-top:5px}
 nav#nav{display:flex;gap:18px;margin-inline-start:auto;font-size:.9rem;font-weight:500}
 nav#nav a{color:var(--muted);padding-block:4px;border-bottom:1px solid transparent}
 nav#nav a:hover{color:var(--coral2);border-color:var(--coral)}
