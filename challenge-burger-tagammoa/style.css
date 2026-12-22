@@ -134,7 +134,7 @@ section{position:relative}
 .msec-h h3{font-size:19px; font-weight:800}
 .msec-h .en{margin-inline-start:auto; font-family:'Anton',sans-serif; font-size:11.5px; letter-spacing:.16em; color:var(--mut2); text-transform:uppercase}
 .msec-fig{margin:14px 0 4px; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
-.msec-fig img{width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
+.msec-fig img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block}
 .mrow{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:start; padding:17px 0; border-bottom:1px solid var(--line)}
 .mrow:last-child{border-bottom:0}
 .mrow-t{min-width:0}
@@ -203,7 +203,7 @@ section{position:relative}
 .info dd a{border-bottom:1px solid var(--line2)}
 .visit-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
 .map-card{position:relative; margin:0; border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow)}
-.map-card img{width:100%; aspect-ratio:8/5; object-fit:cover; filter:saturate(.9) contrast(1.08) brightness(.98)}
+.map-card img{width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; filter:saturate(.9) contrast(1.08) brightness(.98)}
 .map-pin{position:absolute; top:52.7%; left:63%; transform:translate(-50%,-100%);
   background:var(--acc); color:#fff; font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; white-space:nowrap;
   box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
