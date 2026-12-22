@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Alexandria:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8412c'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffc247'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="script.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="script.js?v=10" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"سبايسي قطور","alternateName":"Spicy Qutur",
 "image":"media/hero.webp","servesCuisine":["Crepes","Sandwiches","Fast Food"],"priceRange":"$",
@@ -289,20 +289,20 @@
   <section class="videos" id="videos">
     <div class="vid-copy">
       <h2><span class="ar">فيديوهات المحل</span><span class="en">Shop videos</span></h2>
-      <p class="ar">هنا بتتحط فيديوهات المحل: الكريب وهو بيتفرد على الصاج، الساندوتش وهو بيتجمّع، والأوردر وهو بيتغلّف للتوصيل. الفيديو اللي جنبك نموذج للعرض — وقت التسليم بيتحط مكانه فيديو المحل نفسه.</p>
-      <p class="en">This is where the shop's videos go: batter spread on the griddle, a sandwich built to order, an order packed for delivery. The clip here is a sample — the shop's own footage replaces it at handover.</p>
+      <p class="ar">القسم ده محجوز لفيديوهات المحل نفسه: الكريب وهو بيتفرد على الصاج، الساندوتش وهو بيتجمّع، والأوردر وهو بيتغلّف للتوصيل. الإطارات فاضية دلوقتي، وأول ما فيديوهات المحل توصل بتتحط هنا في مكانها.</p>
+      <p class="en">This section is reserved for the shop's own videos: batter spread on the griddle, a sandwich built to order, an order packed for delivery. The frames are empty for now, and the shop's footage drops straight into them.</p>
+      <p class="vid-line"><span class="ar">هنا فيديوهات المحل</span><span class="en">The shop's videos go here</span></p>
       <ul class="vid-list">
         <li><span class="ar">الكريب بيتفرد على الصاج</span><span class="en">Crepe spread on the griddle</span></li>
         <li><span class="ar">تجميع الساندوتش خطوة بخطوة</span><span class="en">A sandwich built step by step</span></li>
         <li><span class="ar">تغليف وتسليم أوردرات التوصيل</span><span class="en">Delivery orders packed and handed over</span></li>
       </ul>
     </div>
-    <figure class="vid-card">
-      <video id="shopVideo" controls playsinline preload="metadata" poster="media/vposter.jpg" width="720" height="1280">
-        <source src="video/shop-clip.mp4" type="video/mp4">
-      </video>
-      <figcaption><span class="ar">فيديو تجريبي للعرض</span><span class="en">Sample video</span></figcaption>
-    </figure>
+    <div class="vid-slots" aria-label="أماكن فيديوهات المحل">
+      <div class="vid-slot"><span class="vid-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b><span class="ar">فيديو ١</span><span class="en">Video 1</span></b><small><span class="ar">مكان فاضي</span><span class="en">Empty slot</span></small></div>
+      <div class="vid-slot"><span class="vid-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b><span class="ar">فيديو ٢</span><span class="en">Video 2</span></b><small><span class="ar">مكان فاضي</span><span class="en">Empty slot</span></small></div>
+      <div class="vid-slot"><span class="vid-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b><span class="ar">فيديو ٣</span><span class="en">Video 3</span></b><small><span class="ar">مكان فاضي</span><span class="en">Empty slot</span></small></div>
+    </div>
   </section>
 
   <section class="reviews" id="reviews">
@@ -383,7 +383,7 @@
       <a class="ft-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%82%D8%B7%D9%88%D8%B1%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9"><span class="ar">الخريطة</span><span class="en">Map</span></a>
     </div>
   </div>
-  <p class="ft-note"><span class="ar">الصور والفيديوهات والآراء في الصفحة دي نماذج توضيحية للعرض — مش صور المحل ولا آراء ناس حقيقية، وبتتبدّل بصور المحل وآرائه الحقيقية. الأسعار مش منشورة على الموقع وبتتأكد على الواتساب.</span><span class="en">The photos, videos and reviews on this page are illustrative samples — not the shop's own photos or real customer quotes. They are replaced with the shop's real content. Prices are not published here and are confirmed on WhatsApp.</span></p>
+  <p class="ft-note"><span class="ar">الصور والآراء في الصفحة دي نماذج توضيحية للعرض — مش صور المحل ولا آراء ناس حقيقية، وبتتبدّل بصور المحل وآرائه الحقيقية. الأسعار مش منشورة على الموقع وبتتأكد على الواتساب.</span><span class="en">The photos and reviews on this page are illustrative samples — not the shop's own photos or real customer quotes. They are replaced with the shop's real content. Prices are not published here and are confirmed on WhatsApp.</span></p>
   <div class="ft-bar">
     <span><span class="ar">© ٢٠٢٦ سبايسي قطور — كل الحقوق محفوظة</span><span class="en">© 2026 Spicy Qutur</span></span>
     <a href="#top"><span class="ar">لأعلى ↑</span><span class="en">Back to top ↑</span></a>

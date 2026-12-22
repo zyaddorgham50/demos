@@ -175,15 +175,26 @@ html[dir="rtl"] .ticker-in{animation-name:tickR}
 .g5{grid-column:span 2; grid-row:span 1}
 
 /* ---------- videos ---------- */
-.videos{display:grid; grid-template-columns:1fr minmax(240px,330px); gap:clamp(24px,4vw,58px); align-items:center; max-width:1220px; margin:0 auto; padding:0 clamp(16px,4vw,44px) clamp(46px,6vw,86px)}
+.videos{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(280px,430px); gap:clamp(24px,4vw,58px); align-items:center; max-width:1220px; margin:0 auto; padding:0 clamp(16px,4vw,44px) clamp(46px,6vw,86px)}
 .vid-copy h2{font-size:clamp(28px,4vw,48px); margin-bottom:16px}
 .vid-copy p{color:var(--ink-2); font-size:15px; max-width:56ch}
 .vid-list{margin-top:18px; display:grid; gap:10px}
 .vid-list li{position:relative; padding-inline-start:24px; font-size:14px; color:var(--ink-2)}
 .vid-list li::before{content:"◆"; position:absolute; inset-inline-start:0; color:var(--red); font-size:10px; top:6px}
-.vid-card{position:relative; margin:0; border-radius:18px; overflow:hidden; background:#000; box-shadow:var(--shadow); border:2px solid var(--line-2)}
-.vid-card video{width:100%; display:block; aspect-ratio:9/16; object-fit:cover}
-.vid-card figcaption{position:absolute; inset-inline-start:10px; top:10px; font-size:11px; background:rgba(0,0,0,.6); color:#fff; padding:4px 10px; border-radius:7px}
+.vid-line{display:inline-flex; align-items:center; gap:10px; margin-top:18px; padding:10px 16px; border-radius:12px; background:rgba(224,58,42,.10); border:1.5px solid rgba(224,58,42,.35); font-weight:900; font-size:15px; color:var(--ink)}
+.vid-line::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(224,58,42,.18)}
+.vid-slots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.4vw,14px)}
+.vid-slot{position:relative; aspect-ratio:9/16; border-radius:16px; border:2px dashed rgba(120,100,90,.35); background:linear-gradient(180deg,rgba(120,100,90,.07),rgba(120,100,90,.03)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; padding:10px 6px; overflow:hidden; transition:border-color .25s, transform .25s, background .25s}
+.vid-slot::after{content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%); transform:translateX(-120%); animation:vidSweep 4.6s ease-in-out infinite}
+.vid-slot:nth-child(2)::after{animation-delay:.5s}
+.vid-slot:nth-child(3)::after{animation-delay:1s}
+@keyframes vidSweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.vid-slot:hover{border-color:rgba(224,58,42,.55); transform:translateY(-3px); background:linear-gradient(180deg,rgba(224,58,42,.10),rgba(224,58,42,.03))}
+.vid-play{width:clamp(38px,4vw,46px); height:clamp(38px,4vw,46px); border-radius:50%; background:var(--red); display:grid; place-items:center; box-shadow:0 12px 22px -12px rgba(224,58,42,.9); transition:transform .25s}
+.vid-play svg{width:18px; height:18px; fill:#fff; margin-inline-start:2px}
+.vid-slot:hover .vid-play{transform:scale(1.08)}
+.vid-slot b{font-size:clamp(11px,1.15vw,13px); color:var(--ink); position:relative; z-index:1}
+.vid-slot small{font-size:10.5px; color:var(--ink-2); position:relative; z-index:1}
 
 /* ---------- reviews ---------- */
 .reviews{padding:0 clamp(16px,4vw,44px) clamp(46px,6vw,86px); max-width:1220px; margin:0 auto}
@@ -262,7 +273,9 @@ html[dir="rtl"] .ticker-in{animation-name:tickR}
   .story-num{border:0; padding:0}
   .menu-panel,.why-grid,.rev-grid,.steps{grid-template-columns:1fr 1fr}
   .videos,.visit{grid-template-columns:1fr}
-  .vid-card{max-width:320px}
+  .vid-slots{grid-template-columns:repeat(3,1fr)}
+  .vid-slot{border-radius:13px}
+  .vid-slot small{display:none}
   .ft-top{grid-template-columns:1fr 1fr}
   .gal-grid{grid-auto-rows:130px}
 }
