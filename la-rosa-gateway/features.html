@@ -1,0 +1,71 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Cairo',sans-serif;color:#2a1a18;background:#fdf7f0;-webkit-print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:16mm 16mm 12mm;position:relative;page-break-after:always;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #8a2436;padding-bottom:8mm}
+.brand{font-family:'Fraunces',serif;font-size:26pt;line-height:1}
+.brand i{color:#8a2436;font-style:normal}
+.brand small{display:block;font-family:'Cairo';font-size:8pt;letter-spacing:.3em;color:#8a6a5c;margin-top:3mm}
+.meta{text-align:left;font-size:8.5pt;color:#5d4640;line-height:1.7}
+h1{font-size:22pt;line-height:1.35;margin:10mm 0 4mm;letter-spacing:-.02em}
+h1 em{color:#8a2436;font-style:normal}
+.lead{font-size:10.5pt;color:#5d4640;line-height:1.9;max-width:150mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:8mm}
+.box{border:1px solid #e6d4c3;border-radius:6mm;padding:6mm;background:#fff}
+.box h3{font-size:11pt;margin-bottom:3mm;color:#8a2436}
+.box p{font-size:9pt;color:#5d4640;line-height:1.8}
+.num{font-family:'Fraunces',serif;font-size:9pt;color:#c4576b;letter-spacing:.2em;display:block;margin-bottom:2mm}
+.list{list-style:none;margin-top:6mm;display:grid;gap:3mm}
+.list li{font-size:9.5pt;line-height:1.7;padding-right:6mm;position:relative;color:#3b2724}
+.list li::before{content:"•";position:absolute;right:0;color:#c4576b;font-weight:700}
+.foot{margin-top:auto;border-top:1px solid #e6d4c3;padding-top:5mm;display:flex;justify-content:space-between;font-size:8pt;color:#8a6a5c}
+.big{font-family:'Fraunces',serif;font-size:34pt;color:#8a2436;line-height:1;margin-top:auto}
+</style></head><body>
+
+<div class="page">
+  <div class="top">
+    <div class="brand">La <i>Rosa</i><small>RESTAURANT &amp; CAFÉ</small></div>
+    <div class="meta">جيت واي مول — التجمع الخامس<br>01010281669<br>★ ٤.٩ على جوجل · ١٢٠٩ تقييم</div>
+  </div>
+  <h1>موقعك بقى شغال<br><em>وقايمة الأوردر بتوصلك واتساب</em></h1>
+  <p class="lead">الصفحة دي مش مجرد شكل. الزبون بيشوف المنيو كامل، يختار اللي عايزه، ويبعتهولك على واتساب في ضغطة واحدة — من غير ما يكتب حاجة ولا يسأل على رقمك.</p>
+  <div class="grid">
+    <div class="box"><span class="num">01</span><h3>منيو مقسّم وسهل</h3><p>فطار، مقبلات، أطباق رئيسية، بيتزا، حلويات ومشروبات — كل قسم لوحده، والزبون يقلب بصبعه من غير ما يتوه.</p></div>
+    <div class="box"><span class="num">02</span><h3>قايمة أوردر بتتبعت لوحدها</h3><p>كل صنف فيه زرار "ضيف للقايمة". القايمة بتتجمّع فوق، ولما يبعتها بتوصلك رسالة واتساب فيها الأصناف بالاسم.</p></div>
+    <div class="box"><span class="num">03</span><h3>مفتوح على الموبايل</h3><p>الصفحة معمولة للموبايل الأول — بتفتح بسرعة، والزرار في مكانه تحت الإيد، مش محتاج يتقرّب.</p></div>
+    <div class="box"><span class="num">04</span><h3>بتظهر على جوجل</h3><p>الاسم، العنوان، المواعيد والتقييم متسجلين بطريقة بتخلي جوجل يفهمها، فالمكان يظهر لما حد يدوّر عليه.</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:auto;margin-bottom:6mm">
+    <img src="media/facade.jpg" style="width:100%;height:52mm;object-fit:cover;border-radius:5mm">
+    <img src="media/interior-1.jpg" style="width:100%;height:52mm;object-fit:cover;border-radius:5mm">
+    <img src="media/desserts.jpg" style="width:100%;height:52mm;object-fit:cover;border-radius:5mm">
+  </div>
+  <div class="foot"><span>La Rosa Restaurant &amp; Café — جيت واي مول، التجمع الخامس</span><span>نموذج تجريبي</span></div>
+</div>
+
+<div class="page">
+  <div class="top">
+    <div class="brand">La <i>Rosa</i><small>اللي جوه الموقع</small></div>
+    <div class="meta">كل حاجة جاهزة<br>وبتتظبط على مكانك</div>
+  </div>
+  <h1>اللي بياخده الزبون<br><em>من أول ثانية</em></h1>
+  <ul class="list">
+    <li>صفحة أولى بصورة المكان واسمه وتقييمه على جوجل — يعرف إنه في المكان الصح.</li>
+    <li>حكاية المكان: إيه اللي بيقدّمه وإمتى، مكتوبة بالمصري وبصوتك.</li>
+    <li>المنيو كامل بالأصناف والوصف، والأسعار بتتأكد على واتساب قبل الطلب.</li>
+    <li>صور المكان والأكل والحلويات مرتّبة في شبكة بتتقلب لوحدها.</li>
+    <li>قسم للمناسبات: أعياد ميلاد، لمّات أصحاب، قهوة شغل — بحجز من واتساب.</li>
+    <li>خطوات الأوردر مشروحة في تلات خطوات بس، مفيش لخبطة.</li>
+    <li>العنوان والمواعيد وكل أيام الأسبوع، واليوم اللي إحنا فيه متلوّن.</li>
+    <li>أسئلة الزباين المتكررة (باركنج، حجز، دليفري، مناسبات) متجاوبة قبل ما يسألوا.</li>
+    <li>زرار واتساب ثابت في كل صفحة — مش لازم يدوّر على رقمك.</li>
+    <li>فوتر كامل: الاسم، العنوان، المواعيد، التليفون، الخريطة، والتقييمات.</li>
+  </ul>
+  <div class="big">وكل ده<br>من الموبايل.</div>
+  <p style="font-size:9pt;color:#5d4640;margin-top:6mm;line-height:1.8">الأسعار مش منشورة على الموقع — الزبون بيطلب السعر على واتساب، وإنت اللي بتحدد. والصور والمحتوى بيتغيّروا على المكان الحقيقي قبل النشر.</p>
+  <div class="foot"><span>01010281669</span><span>جيت واي مول — التجمع الخامس</span></div>
+</div>
+</body></html>
