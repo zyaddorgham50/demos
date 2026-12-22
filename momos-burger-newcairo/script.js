@@ -1,213 +1,272 @@
-/* Momo's Burger — menu, cart, order summary */
-const PHONE_INTL = "+201115561142";
-const KEY = "momos-cart-v1";
+/* Momo's Burger — menu, cart, language */
+const PHONE = "+201115561142";
 
 const MENU = [
-  { id: "beef", ar: "برجر لحمة", en: "Beef Burgers", items: [
-    { id: "b1", ar: "اوريجينال مو", en: "Original Moo", d: "أنجوس بجبنة أمريكاني وخس عضوي وطماطم وبصل ومخلل وصلصة مومو، في عيش بريوش ومعاه بطاطس.", ask: true },
-    { id: "b2", ar: "موموز برجر", en: "Momo's Burger", d: "أنجوس بجبنة أمريكاني وخس وطماطم وبصل كراميل ومخلل وصلصة مومو، في بريوش ومعاه بطاطس.", ask: true },
-    { id: "b3", ar: "اس تي ريبيل", en: "S.t Rebel", d: "أنجوس بجبنة وبيكون وفلفل حار وخس وطماطم وبصل ومخلل وصلصة سرية حارة.", ask: true },
-    { id: "b4", ar: "ترافل برجر", en: "Truffle Burger", d: "أنجوس بجبنة وجرجير وطماطم ومخلل وبصل كراميل ومشروم ومايونيز ترافل.", ask: true },
-    { id: "b5", ar: "بونز", en: "Bonnez", d: "أنجوس بجبنة أمريكاني وإضافات المحل في عيش بريوش ومعاه بطاطس.", ask: true },
-    { id: "b6", ar: "تريبل تشيز برجر", en: "Triple Cheese Burger", d: "٣ باتيز أنجوس سماش و٥ سلايسات جبنة أمريكاني.", price: 370 }
-  ]},
-  { id: "chicken", ar: "برجر فراخ", en: "Chicken Burgers", items: [
-    { id: "c1", ar: "كلاسيك تشيكن", en: "Classic Chicken", d: "صدر فراخ مقلي بجبنة أمريكاني وخس وطماطم وبصل ومخلل وصوص موموز.", price: 270 },
-    { id: "c2", ar: "مو بومب", en: "Moo - Bomb", d: "صدر فراخ مقلي مع بيف مدخن وجبنة وصوص المحل.", price: 290 },
-    { id: "c3", ar: "ديناميت تشيكن برجر", en: "Dynamite Chicken Burger", d: "فراخ مقلي بجبنة وصوص ديناميت حار.", price: 280 },
-    { id: "c4", ar: "بافلو تشيكن", en: "Buffalo Chicken", d: "فراخ مقلي بصوص بافلو وجبنة أمريكاني.", price: 280 },
-    { id: "c5", ar: "ترافل تشيكن برجر", en: "Truffle Chicken Burger", d: "فراخ مقلي بجبنة ومايونيز ترافل.", price: 330 },
-    { id: "c6", ar: "تشيكن تندرز", en: "Chicken Tenders", d: "قطع فراخ طرية بالصوص اللي تختاره.", price: 270 }
-  ]},
-  { id: "sides", ar: "أطباق جانبية", en: "Sides", items: [
-    { id: "s1", ar: "بطاطس مقلية", en: "French Fries", d: "بطاطس ذهبية مقرمشة.", price: 90 },
-    { id: "s2", ar: "حلقات بصل", en: "Onion Rings", d: "حلقات بصل مقرمشة.", price: 110 },
-    { id: "s3", ar: "تشيز فرايز", en: "Cheese Fries", d: "بطاطس مغطاة بصوص الجبنة السايح.", price: 160 },
-    { id: "s4", ar: "موتزاريلا ستيكس", en: "Mozzarella Sticks", d: "أصابع موتزاريلا مقرمشة.", price: 180 },
-    { id: "s5", ar: "لودد فرايز", en: "Loaded Fries", d: "بطاطس بالجبنة والصوصات والإضافات.", price: 200 },
-    { id: "s6", ar: "تشيكن بايتس", en: "Chicken Bites", d: "قطع فراخ صغيرة بالصوص اللي تختاره.", price: 250 },
-    { id: "s7", ar: "تشيكن وينجز", en: "Chicken Wings", d: "٣٨٠ جرام — مش أقل من ٨ قطع وينجز مقرمشة.", price: 250 },
-    { id: "s8", ar: "تشيكن تندرز (طبق)", en: "Original Chicken Tenders", d: "استربس فراخ مقرمشة بتتبيلة المحل.", price: 250 }
-  ]},
-  { id: "sweet", ar: "حلويات", en: "Dessert", items: [
-    { id: "w1", ar: "شوكو فرايز", en: "Momo's Choco French Fries", d: "بطاطس بالقرفة والسكر والشوكولاتة.", price: 150 }
-  ]},
-  { id: "drinks", ar: "مشروبات", en: "Drinks", items: [
-    { id: "d1", ar: "بيبسي", en: "Pepsi Cola", d: "مشروب غازي.", price: 40 },
-    { id: "d2", ar: "ريد بُل", en: "Red Bull", d: "مشروب طاقة.", price: 120 },
-    { id: "d3", ar: "مياه", en: "Water (Small)", d: "مياه معدنية صغيرة.", price: 30 },
-    { id: "d4", ar: "سودا", en: "Soda", d: "مشروب غازي.", price: 40 }
-  ]},
-  { id: "extra", ar: "إضافات وصوصات", en: "Extras & Sauces", items: [
-    { id: "e1", ar: "صوص موموز", en: "Momo's Sauce", d: "", price: 40 },
-    { id: "e2", ar: "صوص باربكيو", en: "BBQ", d: "", price: 40 },
-    { id: "e3", ar: "صوص ديناميت", en: "Dynam Sauce", d: "", price: 40 },
-    { id: "e4", ar: "صوص بافلو", en: "Buffalo Sauce", d: "", price: 40 },
-    { id: "e5", ar: "صوص هاني سيراشا", en: "Honey Sriracha Sauce", d: "", price: 60 },
-    { id: "e6", ar: "مايونيز ترافل", en: "Truffle Mayo", d: "", price: 80 },
-    { id: "e7", ar: "صوص شيدر", en: "Cheddar Cheese Sauce", d: "", price: 60 },
-    { id: "e8", ar: "بصل كراميل", en: "Caramelized Onions", d: "", price: 30 },
-    { id: "e9", ar: "مخلل أمريكاني", en: "American Pickles", d: "", price: 30 }
-  ]}
+  { id:"beef", ar:"برجر لحمة", en:"Beef Burgers", img:"media/s1.webp",
+    imgAlt:"سماش برجر بجبنة سائحة على ورق مربعات",
+    dAr:"باتي أنجوس سماش بيتشوى على الجريل، جبنة أمريكاني، وعيش بريوش دهبي.",
+    dEn:"Angus smash patties on the grill, American cheese, golden brioche.",
+    items:[
+      { id:"b1", ar:"اوريجينال مو", en:"Original Moo", ask:true,
+        arD:"أنجوس وجبنة أمريكاني وخس عضوي وطماطم وبصل ومخلل وصوص مومو، في بريوش ومعاه بطاطس.",
+        enD:"Angus, American cheese, organic lettuce, tomato, onion, pickles, Momo sauce, brioche, with fries." },
+      { id:"b2", ar:"موموز برجر", en:"Momo's Burger", ask:true,
+        arD:"أنجوس وجبنة أمريكاني وخس وطماطم وبصل كراميل ومخلل وصوص موموز، في بريوش ومعاه بطاطس.",
+        enD:"Angus, American cheese, lettuce, tomato, caramelised onion, pickles, Momo sauce, brioche, with fries." },
+      { id:"b3", ar:"اس تي ريبيل", en:"S.T. Rebel", ask:true,
+        arD:"أنجوس وجبنة وبيكون وفلفل حار وخس وطماطم وبصل ومخلل وصوص سري حار.",
+        enD:"Angus, cheese, beef bacon, jalapeños, lettuce, tomato, onion, pickles, spicy secret sauce." },
+      { id:"b4", ar:"ترافل برجر", en:"Truffle Burger", ask:true,
+        arD:"أنجوس وجبنة وجرجير وطماطم ومخلل وبصل كراميل ومشروم ومايونيز ترافل.",
+        enD:"Angus, cheese, arugula, tomato, pickles, caramelised onion, mushrooms, truffle mayo." },
+      { id:"b5", ar:"بونز", en:"Bonz", ask:true,
+        arD:"أنجوس وجبنة وخس وطماطم وبيف مدخن ومشروم ومخلل وصوص موموز، في بريوش ومعاه بطاطس.",
+        enD:"Angus, cheese, lettuce, tomato, smoked beef, mushrooms, pickles, Momo sauce, with fries." },
+      { id:"b6", ar:"تريبل تشيز برجر", en:"Triple Cheese Burger", price:370,
+        arD:"٣ باتيز أنجوس سماش و٥ سلايسات جبنة أمريكاني وصوص موموز ومخلل، ومعاه بطاطس.",
+        enD:"3 Angus smash patties, 5 slices of American cheese, Momo sauce, pickles, with fries." }
+    ]},
+  { id:"chicken", ar:"برجر فراخ", en:"Chicken Burgers", img:"media/s2.webp",
+    imgAlt:"برجر فراخ مقرمش مع بطاطس",
+    dAr:"صدر فراخ مقلي مقرمش مع الصوصات والإضافات.",
+    dEn:"Crispy fried chicken breast with sauces and toppings.",
+    items:[
+      { id:"c1", ar:"كلاسيك تشيكن", en:"Classic Chicken", price:270,
+        arD:"صدر فراخ مقلي وجبنة أمريكاني وخس وطماطم وبصل ومخلل وصوص مومو.",
+        enD:"Fried chicken breast, American cheese, lettuce, tomato, onion, pickles, Momo sauce." },
+      { id:"c2", ar:"مو بومب", en:"Moo-Bomb", price:290,
+        arD:"فراخ مقلي مع بيف مدخن وجبنة وخس وطماطم ومخلل وصوص سري حار.",
+        enD:"Fried chicken with smoked beef, cheese, lettuce, tomato, pickles, spicy secret sauce." },
+      { id:"c3", ar:"ديناميت تشيكن", en:"Dynamite Chicken", price:280,
+        arD:"فراخ مقلي بجبنة أمريكاني وخس وطماطم وبصل ومخلل وصوص ديناميت.",
+        enD:"Fried chicken, American cheese, lettuce, tomato, onion, pickles, dynamite sauce." },
+      { id:"c4", ar:"بافلو تشيكن", en:"Buffalo Chicken", price:280,
+        arD:"فراخ مقلي بصوص بافلو وجبنة أمريكاني وخس ومخلل.",
+        enD:"Fried chicken, buffalo sauce, American cheese, lettuce, pickles." },
+      { id:"c5", ar:"ترافل تشيكن", en:"Truffle Chicken", price:330,
+        arD:"فراخ مقلي بجبنة وجرجير ومشروم وبصل كراميل ومخلل وطماطم ومايونيز ترافل.",
+        enD:"Fried chicken, cheese, arugula, mushrooms, caramelised onion, pickles, tomato, truffle mayo." },
+      { id:"c6", ar:"تشيكن تندرز", en:"Chicken Tenders", price:270,
+        arD:"قطع فراخ طرية بالصوص اللي تختاره.",
+        enD:"Tender chicken pieces in the sauce of your choice." }
+    ]},
+  { id:"sides", ar:"أطباق جانبية", en:"Sides", img:"media/s3.webp",
+    imgAlt:"بطاطس مقلية مقرمشة في سلة",
+    dAr:"فرايز سخنة وحاجات تتحط جنب البرجر.",
+    dEn:"Hot fries and everything that goes next to the burger.",
+    items:[
+      { id:"s1", ar:"بطاطس مقلية", en:"French Fries", price:90,
+        arD:"بطاطس ذهبية مقرمشة من برّه وطرية من جوّه.", enD:"Golden fries, crisp outside, soft inside." },
+      { id:"s2", ar:"حلقات بصل", en:"Onion Rings", price:110,
+        arD:"حلقات بصل مقرمشة بتتقدم سخنة.", enD:"Crispy onion rings, served hot." },
+      { id:"s3", ar:"تشيز فرايز", en:"Cheese Fries", price:160,
+        arD:"بطاطس مغطاة بصوص جبنة سايح.", enD:"Fries covered in melted cheese sauce." },
+      { id:"s4", ar:"موتزاريلا ستيكس", en:"Mozzarella Sticks", price:180,
+        arD:"أصابع موتزاريلا مقرمشة ومعاها صوص للتغميس.", enD:"Breaded mozzarella sticks with a dipping sauce." },
+      { id:"s5", ar:"لودد فرايز", en:"Loaded Fries", price:200,
+        arD:"بطاطس بالجبنة والصوصات والإضافات — للمشاركة.", enD:"Fries with cheese, sauces and toppings — made to share." },
+      { id:"s6", ar:"تشيكن بايتس", en:"Chicken Bites", price:250,
+        arD:"قطع فراخ صغيرة بالصوص اللي تختاره.", enD:"Chicken bites in the sauce of your choice." },
+      { id:"s7", ar:"أجنحة دجاج", en:"Chicken Wings", price:250,
+        arD:"٣٨٠ جرام — مش أقل من ٨ قطع أجنحة مقرمشة مع صوص من اختيارك.",
+        enD:"380 g, at least 8 crispy wings with a sauce of your choice." },
+      { id:"s8", ar:"تشيكن تندرز (طبق)", en:"Chicken Tenders (plate)", price:250,
+        arD:"استربس فراخ مقرمشة بتتبيلة المحل.", enD:"Crispy chicken strips in the house seasoning." }
+    ]},
+  { id:"sweet", ar:"حلويات", en:"Dessert", img:"media/s4.webp",
+    imgAlt:"حلوى بالشوكولاتة والكريمة",
+    dAr:"حاجة ساقعة وحلوة بعد البرجر.",
+    dEn:"Something sweet after the burger.",
+    items:[
+      { id:"w1", ar:"موموز شوكو فرايز", en:"Momo's Choco Fries", price:150,
+        arD:"بطاطس بالقرفة والسكر وشوكولاتة نوتيلا.", enD:"Fries with cinnamon, sugar and Nutella chocolate." }
+    ]},
+  { id:"drinks", ar:"مشروبات", en:"Drinks", img:"media/s5.webp",
+    imgAlt:"كوب كولا بالتلج",
+    dAr:"مشروبات ساقعة مع الطلب.",
+    dEn:"Cold drinks for the order.",
+    items:[
+      { id:"d1", ar:"بيبسي", en:"Pepsi", price:40, arD:"مشروب غازي ساقع.", enD:"Chilled soft drink." },
+      { id:"d2", ar:"ريد بُل", en:"Red Bull", price:120, arD:"مشروب طاقة.", enD:"Energy drink." },
+      { id:"d3", ar:"مياه", en:"Water", price:30, arD:"مياه معدنية صغيرة.", enD:"Small mineral water." },
+      { id:"d4", ar:"سودا", en:"Soda", price:40, arD:"مشروب غازي.", enD:"Soft drink." }
+    ]},
+  { id:"extra", ar:"إضافات وصوصات", en:"Extras & Sauces", img:"media/s6.webp",
+    imgAlt:"طبق صوص للتغميس",
+    dAr:"زوّد صوص أو إضافة على أي برجر.",
+    dEn:"Add a sauce or an extra to any burger.",
+    items:[
+      { id:"e1", ar:"صوص موموز", en:"Momo Sauce", price:40, arD:"صوص المحل.", enD:"House sauce." },
+      { id:"e2", ar:"صوص باربكيو", en:"BBQ Sauce", price:40, arD:"صوص باربكيو مدخّن.", enD:"Smoky BBQ sauce." },
+      { id:"e3", ar:"صوص ديناميت", en:"Dynamite Sauce", price:40, arD:"صوص حار.", enD:"Spicy sauce." },
+      { id:"e4", ar:"صوص بافلو", en:"Buffalo Sauce", price:40, arD:"صوص بافلو حار.", enD:"Hot buffalo sauce." },
+      { id:"e5", ar:"عسل وسيراتشا", en:"Honey Sriracha", price:60, arD:"صوص حلو وحار.", enD:"Sweet and spicy sauce." },
+      { id:"e6", ar:"مايونيز ترافل", en:"Truffle Mayo", price:80, arD:"مايونيز بالترافل.", enD:"Truffle mayonnaise." },
+      { id:"e7", ar:"صوص شيدر", en:"Cheddar Sauce", price:60, arD:"صوص جبنة شيدر كريمي.", enD:"Creamy cheddar sauce." },
+      { id:"e8", ar:"بصل كراميل", en:"Caramelised Onion", price:30, arD:"بصل مكرمل حلو.", enD:"Slow-cooked sweet onions." },
+      { id:"e9", ar:"مخلل أمريكاني", en:"American Pickles", price:30, arD:"مخلل أمريكاني حلو.", enD:"Sweet American pickles." }
+    ]}
 ];
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const lang = () => document.documentElement.dataset.lang;
-const money = n => new Intl.NumberFormat("en-US").format(n) + (lang() === "ar" ? " ج.م" : " EGP");
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const lang = () => document.documentElement.getAttribute("data-lang") || "ar";
+const money = n => lang() === "ar" ? `${n} ج.م` : `EGP ${n}`;
+const askLabel = () => lang() === "ar" ? "السعر عند الاختيار" : "Price on choice";
 
+const ALL = {};
+MENU.forEach(s => s.items.forEach(it => { it.sec = s.id; ALL[it.id] = it; }));
+
+/* ---------- render menu ---------- */
+function renderMenu(){
+  const rows = $("#menuRows");
+  rows.innerHTML = MENU.map((s, i) => `
+    <article class="mrow reveal ${i % 2 ? "rev" : ""}" id="sec-${s.id}">
+      <div class="mrow-fig"><img src="${s.img}" alt="${s.imgAlt}" width="1200" height="750" loading="lazy"></div>
+      <div class="mrow-b">
+        <header class="msec-h">
+          <span class="mn">${String(i + 1).padStart(2, "0")}</span>
+          <h3>${lang() === "ar" ? s.ar : s.en}</h3>
+          <span class="men">${lang() === "ar" ? s.en : s.ar}</span>
+        </header>
+        <p class="msec-d">${lang() === "ar" ? s.dAr : s.dEn}</p>
+        <ul class="items">
+          ${s.items.map(it => `
+            <li class="item">
+              <div class="item-b">
+                <div class="item-top">
+                  <span class="item-n">${lang() === "ar" ? it.ar : it.en}</span>
+                  <span class="item-p ${it.ask ? "ask" : ""}">${it.ask ? askLabel() : money(it.price)}</span>
+                </div>
+                <div class="item-d">${lang() === "ar" ? it.arD : it.enD}</div>
+              </div>
+              <button class="add" type="button" data-add="${it.id}" aria-label="${lang() === "ar" ? "ضيف " + it.ar : "Add " + it.en}">+</button>
+            </li>`).join("")}
+        </ul>
+      </div>
+    </article>`).join("");
+  const idx = $("#mindex");
+  idx.innerHTML = MENU.map((s, i) => `<a href="#sec-${s.id}"><span>${String(i + 1).padStart(2, "0")}</span>${lang() === "ar" ? s.ar : s.en}</a>`).join("");
+  observeReveals();
+}
+
+/* ---------- cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
-let cat = "all", q = "";
-const find = id => { for (const s of MENU) { const i = s.items.find(x => x.id === id); if (i) return i; } return null; };
+try { cart = JSON.parse(localStorage.getItem("momoCart") || "[]"); } catch (e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem("momoCart", JSON.stringify(cart)); } catch (e) {} };
+const total = () => cart.reduce((t, l) => t + (ALL[l.id] && ALL[l.id].price ? ALL[l.id].price * l.qty : 0), 0);
+const hasAsk = () => cart.some(l => ALL[l.id] && ALL[l.id].ask);
 
-function renderMenu() {
-  const wrap = $("#sections");
-  wrap.innerHTML = "";
-  let n = 0;
-  MENU.forEach(sec => {
-    if (cat !== "all" && cat !== sec.id) return;
-    const items = sec.items.filter(it => !q || (it.ar + " " + it.en + " " + (it.d || "")).toLowerCase().includes(q));
-    if (!items.length) return;
-    const box = document.createElement("section");
-    box.className = "sec";
-    box.innerHTML = `<div class="sec-h"><h3>${lang() === "ar" ? sec.ar : sec.en}</h3><span>${lang() === "ar" ? sec.en : sec.ar}</span></div>`;
-    items.forEach((it, i) => {
-      const row = document.createElement("article");
-      row.className = "row";
-      const priceHtml = it.ask
-        ? `<span class="ask">${lang() === "ar" ? "السعر عند الاختيار" : "price on choice"}</span>`
-        : `<span class="amt" dir="ltr">${it.price}<small>${lang() === "ar" ? " ج.م" : " EGP"}</small></span>
-           <button class="add" type="button" aria-label="أضف">+</button>`;
-      row.innerHTML = `
-        <span class="ix">${String(i + 1).padStart(2, "0")}</span>
-        <div><h4>${lang() === "ar" ? it.ar : it.en}</h4><div class="lat">${lang() === "ar" ? it.en : it.ar}</div>${it.d ? `<p>${it.d}</p>` : ""}</div>
-        <div class="pr">${priceHtml}</div>`;
-      const btn = $(".add", row);
-      if (btn) btn.addEventListener("click", () => add(it));
-      box.appendChild(row);
-      n++;
-    });
-    wrap.appendChild(box);
-  });
-  if (!n) {
-    const p = document.createElement("p");
-    p.className = "no-res";
-    p.textContent = lang() === "ar" ? "مفيش صنف بالاسم ده." : "Nothing matches that.";
-    wrap.appendChild(p);
+function renderCart(){
+  const list = $("#drawerList");
+  $("#cartCount").textContent = cart.reduce((t, l) => t + l.qty, 0);
+  if (!cart.length){
+    list.innerHTML = `<p class="empty">${lang() === "ar" ? "السلة فاضية — اختار من المنيو." : "Your cart is empty — pick from the menu."}</p>`;
+  } else {
+    list.innerHTML = cart.map(l => {
+      const it = ALL[l.id];
+      return `<div class="ci">
+        <div class="ci-b">
+          <div class="ci-n">${lang() === "ar" ? it.ar : it.en}</div>
+          <div class="ci-p">${it.ask ? askLabel() : money(it.price)}</div>
+        </div>
+        <div class="qty">
+          <button type="button" data-dec="${l.id}" aria-label="−">−</button>
+          <b>${l.qty}</b>
+          <button type="button" data-inc="${l.id}" aria-label="+">+</button>
+        </div>
+        <button class="ci-x" type="button" data-del="${l.id}" aria-label="✕">✕</button>
+      </div>`;
+    }).join("");
   }
+  $("#totalVal").textContent = money(total());
 }
 
-function renderChips() {
-  const box = $("#chips");
-  box.innerHTML = "";
-  [{ id: "all", ar: "كل المنيو", en: "Everything" }, ...MENU].forEach(c => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = lang() === "ar" ? c.ar : c.en;
-    if (c.id === cat) b.classList.add("on");
-    b.addEventListener("click", () => { cat = c.id; renderChips(); renderMenu(); });
-    box.appendChild(b);
+function addItem(id){
+  const line = cart.find(l => l.id === id);
+  if (line) line.qty++; else cart.push({ id, qty: 1 });
+  saveCart(); renderCart();
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(){ $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+
+/* ---------- copy summary ---------- */
+function summary(){
+  const lines = cart.map(l => {
+    const it = ALL[l.id];
+    const nm = lang() === "ar" ? it.ar : it.en;
+    return it.ask ? `• ${nm} × ${l.qty} — ${askLabel()}` : `• ${nm} × ${l.qty} = ${it.price * l.qty} ${lang() === "ar" ? "ج.م" : "EGP"}`;
   });
+  const head = lang() === "ar" ? "طلب موموز برجر:" : "Momo's Burger order:";
+  const foot = lang() === "ar"
+    ? `الإجمالي (من غير أصناف السعر عند الاختيار): ${total()} ج.م`
+    : `Total (excluding price-on-choice items): EGP ${total()}`;
+  return [head, ...lines, "", foot].join("\n");
 }
 
-function add(it) {
-  const l = cart.find(x => x.id === it.id);
-  if (l) l.qty++; else cart.push({ id: it.id, qty: 1 });
-  save(); openPanel();
-}
-function save() { localStorage.setItem(KEY, JSON.stringify(cart)); paint(); }
-const total = () => cart.reduce((s, l) => { const it = find(l.id); return it && it.price ? s + it.price * l.qty : s; }, 0);
-const count = () => cart.reduce((n, l) => n + l.qty, 0);
-
-function paint() {
-  const box = $("#lines");
-  box.innerHTML = "";
-  cart.forEach(l => {
-    const it = find(l.id);
-    if (!it) return;
-    const row = document.createElement("div");
-    row.className = "line";
-    row.innerHTML = `<div><div class="nm">${lang() === "ar" ? it.ar : it.en}</div><div class="sz" dir="ltr">${it.price} ${lang() === "ar" ? "ج.م" : "EGP"}</div></div>
-      <div class="rt"><div class="qty"><button type="button" data-a="m">−</button><b>${l.qty}</b><button type="button" data-a="p">+</button></div>
-      <button class="rm" type="button" data-a="r">${lang() === "ar" ? "شيل" : "remove"}</button></div>`;
-    $("[data-a=m]", row).addEventListener("click", () => { l.qty--; if (l.qty <= 0) cart = cart.filter(x => x !== l); save(); });
-    $("[data-a=p]", row).addEventListener("click", () => { l.qty++; save(); });
-    $("[data-a=r]", row).addEventListener("click", () => { cart = cart.filter(x => x !== l); save(); });
-    box.appendChild(row);
-  });
-  const n = count(), t = total();
-  $("#empty").style.display = n ? "none" : "block";
-  $("#total").textContent = money(t);
-  $("#cartCount").textContent = n;
-  $("#barCount").textContent = n;
-  $("#barTotal").textContent = money(t);
-  $("#bar").classList.toggle("show", n > 0 && !$("#panel").classList.contains("open"));
+/* ---------- language ---------- */
+function setLang(l){
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("lang", l === "ar" ? "ar-EG" : "en");
+  $("#langBtn").textContent = l === "ar" ? "EN" : "ع";
+  try { localStorage.setItem("momoLang", l); } catch (e) {}
+  renderMenu(); renderCart();
 }
 
-function openPanel() {
-  $("#panel").classList.add("open");
-  $("#panel").setAttribute("aria-hidden", "false");
-  $("#scrim").classList.add("on");
-  $("#bar").classList.remove("show");
-  document.body.style.overflow = "hidden";
-}
-function closePanel() {
-  $("#panel").classList.remove("open");
-  $("#panel").setAttribute("aria-hidden", "true");
-  $("#scrim").classList.remove("on");
-  document.body.style.overflow = "";
-  paint();
+/* ---------- reveals ---------- */
+let io;
+function observeReveals(){
+  if (!("IntersectionObserver" in window)){ $$(".reveal").forEach(el => el.classList.add("in")); return; }
+  if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+  $$(".reveal:not(.in)").forEach(el => io.observe(el));
 }
 
-function summary() {
-  const f = new FormData($("#order"));
-  const ar = lang() === "ar";
-  const rows = cart.map(l => { const it = find(l.id); return `• ${ar ? it.ar : it.en} × ${l.qty} = ${it.price * l.qty}`; });
-  const out = [ar ? "طلب موموز برجر" : "Momo's Burger order", ...rows,
-    `${ar ? "الإجمالي" : "Total"}: ${total()} ${ar ? "ج.م" : "EGP"}`, ""];
-  const add = (k, label) => { const v = (f.get(k) || "").toString().trim(); if (v) out.push(`${label}: ${v}`); };
-  add("name", ar ? "الاسم" : "Name");
-  add("phone", ar ? "الموبايل" : "Phone");
-  add("addr", ar ? "العنوان" : "Address");
-  add("notes", ar ? "ملاحظات" : "Notes");
-  return out.join("\n");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderChips(); renderMenu(); paint();
-  $("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); renderMenu(); });
-  $("#cartBtn").addEventListener("click", openPanel);
-  $("#barOpen").addEventListener("click", openPanel);
-  $("#closePanel").addEventListener("click", closePanel);
-  $("#scrim").addEventListener("click", closePanel);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
-
-  $("#copyBtn").addEventListener("click", async () => {
-    const txt = summary();
-    try { await navigator.clipboard.writeText(txt); }
-    catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-    }
-    const b = $("#copyBtn"), old = b.innerHTML;
-    b.innerHTML = lang() === "ar" ? "اتنسخ ✓" : "Copied ✓";
-    setTimeout(() => { b.innerHTML = old; }, 1500);
-  });
-
-  const t = localStorage.getItem("momos-theme");
-  if (t) document.documentElement.dataset.theme = t;
-  $("#themeBtn").addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("momos-theme", next);
-  });
-  $("#langBtn").addEventListener("click", () => {
-    const next = lang() === "ar" ? "en" : "ar";
-    document.documentElement.dataset.lang = next;
-    document.documentElement.lang = next === "ar" ? "ar-EG" : "en";
-    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-    $("#langBtn").textContent = next === "ar" ? "EN" : "ع";
-    renderChips(); renderMenu(); paint();
-  });
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (add){
+    addItem(add.dataset.add);
+    add.classList.add("done"); add.textContent = "✓";
+    setTimeout(() => { add.classList.remove("done"); add.textContent = "+"; }, 900);
+    return;
+  }
+  const inc = e.target.closest("[data-inc]"); if (inc){ addItem(inc.dataset.inc); return; }
+  const dec = e.target.closest("[data-dec]");
+  if (dec){
+    const l = cart.find(x => x.id === dec.dataset.dec);
+    if (l){ l.qty--; if (l.qty <= 0) cart = cart.filter(x => x.id !== l.id); saveCart(); renderCart(); }
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if (del){ cart = cart.filter(x => x.id !== del.dataset.del); saveCart(); renderCart(); return; }
 });
+
+$("#cartBtn").addEventListener("click", () => { renderCart(); openDrawer(); });
+$("#drawerClose").addEventListener("click", closeDrawer);
+$("#drawerBd").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+$("#langBtn").addEventListener("click", () => setLang(lang() === "ar" ? "en" : "ar"));
+$("#copyBtn").addEventListener("click", async () => {
+  const txt = summary();
+  const ok = lang() === "ar" ? "اتنسخ — الصقه في رسالة أو اقراه في المكالمة." : "Copied — paste it in a message or read it on the call.";
+  const no = lang() === "ar" ? "مقدرتش أنسخ، اختار النص وانسخه بنفسك." : "Couldn't copy automatically.";
+  try { await navigator.clipboard.writeText(txt); $("#copied").textContent = ok; }
+  catch (e){
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); $("#copied").textContent = ok; } catch (e2){ $("#copied").textContent = no; }
+    document.body.removeChild(ta);
+  }
+  setTimeout(() => { $("#copied").textContent = ""; }, 4000);
+});
+
+/* ---------- init ---------- */
+let saved = "ar";
+try { saved = localStorage.getItem("momoLang") || "ar"; } catch (e) {}
+$("#yr").textContent = new Date().getFullYear();
+renderMenu();
+renderCart();
+if (saved !== "ar") setLang(saved);
+observeReveals();
