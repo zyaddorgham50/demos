@@ -5,25 +5,25 @@ const LKEY = "challenge-lang";
 const TKEY = "challenge-theme";
 
 const MENU = [
-  { id: "sig", ar: "سيجنتشر برجر", en: "Signature Burger", items: [
+  { id: "sig", chipAr: "سيجنتشر", chipEn: "Signature", img: "media/s1.webp", imgAlt: "برجر لحمة سماش على عيش بريوش", ar: "سيجنتشر برجر", en: "Signature Burger", items: [
     { id: "s1", ar: "سنجل تشيز برجر", en: "Single Cheese Burger", arD: "سماش أنجوس، جبنة أمريكاني، كاتشب ومستردة ومخلل وبصل.", enD: "Angus smash, American cheese, ketchup, mustard, pickles, onion.", price: 120 },
     { id: "s2", ar: "دبل تشيز برجر", en: "Double Cheese Burger", arD: "باتين سماش أنجوس بجبنة أمريكاني، كاتشب ومستردة ومخلل وبصل.", enD: "Two Angus smash patties, American cheese, ketchup, mustard, pickles, onion.", price: 200 },
     { id: "s3", ar: "تريبل تشيز برجر", en: "Triple Cheese Burger", arD: "تلات باتيز سماش أنجوس بجبنة أمريكاني، كاتشب ومستردة ومخلل وبصل.", enD: "Three Angus smash patties, American cheese, ketchup, mustard, pickles, onion.", price: 270 }
   ]},
-  { id: "truffle", ar: "ترافل مشروم", en: "Truffle Mushroom", items: [
+  { id: "truffle", chipAr: "ترافل", chipEn: "Truffle", img: "media/s2.webp", imgAlt: "برجر بصوص الترافل المشروم", ar: "ترافل مشروم", en: "Truffle Mushroom", items: [
     { id: "t1", ar: "سنجل ترافل مشروم", en: "Single Truffle Mushroom", arD: "سماش أنجوس وجبنة أمريكاني وصوص ترافل مشروم.", enD: "Angus smash, American cheese, truffle mushroom sauce.", price: 140 },
     { id: "t2", ar: "دبل ترافل مشروم", en: "Double Truffle Mushroom", arD: "باتين سماش أنجوس وجبنة أمريكاني وصوص ترافل مشروم.", enD: "Two Angus smash patties, American cheese, truffle mushroom sauce.", price: 235 },
     { id: "t3", ar: "تريبل ترافل مشروم", en: "Triple Truffle Mushroom", arD: "تلات باتيز سماش أنجوس وجبنة أمريكاني وصوص ترافل مشروم.", enD: "Three Angus smash patties, American cheese, truffle mushroom sauce.", price: 300 }
   ]},
-  { id: "chicken", ar: "برجر فراخ", en: "Chicken Burger", items: [
+  { id: "chicken", chipAr: "فراخ", chipEn: "Chicken", img: "media/s3.webp", imgAlt: "برجر فراخ على الجريل", ar: "برجر فراخ", en: "Chicken Burger", items: [
     { id: "c1", ar: "تشيكن جريل برجر", en: "Chicken Grill Burger", arD: "برجر فراخ على الجريل.", enD: "Grilled chicken burger.", price: 200 }
   ]},
-  { id: "items", ar: "سايد آيتيمز", en: "Side Items", items: [
+  { id: "items", chipAr: "سايد", chipEn: "Sides+", img: "media/s4.webp", imgAlt: "بطاطس مقلية وعلبة تشالنج برجر", ar: "سايد آيتيمز", en: "Side Items", items: [
     { id: "i1", ar: "تشيز فرايز", en: "Cheese Fries", arD: "بطاطس بصوص الجبنة وهالابينو.", enD: "Fries, cheese sauce, jalapeno.", price: 75 },
     { id: "i2", ar: "لودد بيف فرايز", en: "Loaded Beef Fries", arD: "بطاطس بباتي سماش وجبنة وهالابينو.", enD: "Smash beef patty, fries, cheese, jalapeno.", price: 150 },
     { id: "i3", ar: "مكس ابيتيزر", en: "Mix Appetizer", arD: "موتزاريلا ستيكس وحلقات جبنة وقطع فراخ وهالابينو وصوص باربكيو.", enD: "Mozzarella sticks, cheese rings, chicken tenders, jalapeno, BBQ sauce.", price: 140 }
   ]},
-  { id: "sauces", ar: "صوصات", en: "Sauces", items: [
+  { id: "sauces", chipAr: "صوصات", chipEn: "Sauces", img: "media/s5.webp", imgAlt: "صوصات تشالنج برجر", ar: "صوصات", en: "Sauces", items: [
     { id: "a1", ar: "سويت شيلي", en: "Sweet Chili", arD: "", enD: "", price: 10 },
     { id: "a2", ar: "ديناميت", en: "Dynamite", arD: "", enD: "", price: 13 },
     { id: "a3", ar: "لودد آيلاند", en: "Loaded Island", arD: "", enD: "", price: 10 },
@@ -31,13 +31,13 @@ const MENU = [
     { id: "a5", ar: "هالابينو", en: "Jalapeno", arD: "", enD: "", price: 30 },
     { id: "a6", ar: "تشيز صوص", en: "Cheese Sauce", arD: "", enD: "", price: 25 }
   ]},
-  { id: "sides", ar: "بطاطس ومشروبات", en: "Sides & Drinks", items: [
+  { id: "sides", chipAr: "بطاطس", chipEn: "Fries", img: "media/s6.webp", imgAlt: "بطاطس مقلية في كوب برتقالي", ar: "بطاطس ومشروبات", en: "Sides & Drinks", items: [
     { id: "d1", ar: "فرايز", en: "Fries", arD: "بطاطس مقرمشة.", enD: "Crispy fries.", price: 50 },
     { id: "d2", ar: "درينك", en: "Soft Drink", arD: "مشروب غازي.", enD: "Soft drink.", price: 25 },
     { id: "d3", ar: "مياه", en: "Water", arD: "مياه معدنية.", enD: "Mineral water.", price: 15 },
     { id: "d4", ar: "اكسترا تشيز", en: "Extra Cheese", arD: "سلايس جبنة زيادة.", enD: "Extra slice of cheese.", price: 15 }
   ]},
-  { id: "combo", ar: "كومبو", en: "Combo", items: [
+  { id: "combo", chipAr: "كومبو", chipEn: "Combo", img: "media/s7.webp", imgAlt: "وجبة كومبو برجر وبطاطس", ar: "كومبو", en: "Combo", items: [
     { id: "m1", ar: "فرايز + درينك", en: "Fries + Drink", arD: "بطاطس ومشروب غازي مع بعض.", enD: "Fries and a soft drink together.", price: 70 }
   ]}
 ];
@@ -122,7 +122,7 @@ function renderMenu() {
   const chips = $("#chips");
   const body = $("#menuBody");
   chips.innerHTML = MENU.map((s, i) =>
-    `<button class="chip${i === 0 ? " on" : ""}" type="button" data-go="${s.id}" role="tab">${lang === "en" ? s.en : s.ar}</button>`
+    `<button class="chip${i === 0 ? " on" : ""}" type="button" data-go="${s.id}" role="tab">${lang === "en" ? s.chipEn : s.chipAr}</button>`
   ).join("");
 
   body.innerHTML = MENU.map((s, i) => `
@@ -132,6 +132,7 @@ function renderMenu() {
         <h3>${lang === "en" ? s.en : s.ar}</h3>
         <span class="en">${lang === "en" ? s.ar : s.en}</span>
       </div>
+      <div class="msec-fig"><img src="${s.img}" alt="${s.imgAlt}" loading="lazy" width="1000" height="562"></div>
       ${s.items.map(it => {
         const d = lang === "en" ? it.enD : it.arD;
         return `<div class="mrow">
@@ -152,7 +153,8 @@ function renderMenu() {
     if (!b) return;
     const sec = document.getElementById("sec-" + b.dataset.go);
     if (sec) {
-      const y = sec.getBoundingClientRect().top + window.scrollY - 132;
+      const off = document.querySelector(".hdr").offsetHeight + document.querySelector(".chips").offsetHeight + 12;
+      const y = sec.getBoundingClientRect().top + window.scrollY - off;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
     chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
