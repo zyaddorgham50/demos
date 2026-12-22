@@ -50,6 +50,7 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
 let cat = "all", q = "";
 const chosen = {};   /* itemId -> selected size index */
+const SECPHOTO = { beef: "media/p1.jpg", chicken: "media/p4.jpg", fries: "media/p5.jpg", sides: "media/p3.jpg", sauces: "media/p2.jpg", drinks: "media/p6.jpg" };
 
 function renderMenu() {
   const wrap = $("#sections");
@@ -61,7 +62,7 @@ function renderMenu() {
     if (!items.length) return;
     const box = document.createElement("section");
     box.className = "sec";
-    box.innerHTML = `<h3>${lang() === "ar" ? sec.ar : sec.en}</h3>`;
+    box.innerHTML = `${SECPHOTO[sec.id] ? `<figure class="sec-photo"><img src="${SECPHOTO[sec.id]}" alt="" loading="lazy"></figure>` : ""}<h3>${lang() === "ar" ? sec.ar : sec.en}</h3>`;
     items.forEach(it => {
       const row = document.createElement("article");
       row.className = "row";
