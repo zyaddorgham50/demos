@@ -140,7 +140,9 @@ function renderMenu(){
                 </div>
                 <div class="item-d">${lang() === "ar" ? it.arD : it.enD}</div>
               </div>
-              <button class="add" type="button" data-add="${it.id}" aria-label="${lang() === "ar" ? "ضيف " + it.ar : "Add " + it.en}">+</button>
+              ${it.ask
+                ? `<a class="ask-link" href="tel:+201115561142" aria-label="${lang() === "ar" ? "اسأل على السعر — اتصل بالفرع" : "Ask for the price — call the branch"}"><span class="ar">اسأل على السعر</span><span class="en">Ask price</span></a>`
+                : `<button class="add" type="button" data-add="${it.id}" aria-label="${lang() === "ar" ? "ضيف " + it.ar : "Add " + it.en}">+</button>`}
             </li>`).join("")}
         </ul>
       </div>
@@ -153,6 +155,7 @@ function renderMenu(){
 /* ---------- cart ---------- */
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("momoCart") || "[]"); } catch (e) { cart = []; }
+cart = cart.filter(l => ALL[l.id] && !ALL[l.id].ask);
 const saveCart = () => { try { localStorage.setItem("momoCart", JSON.stringify(cart)); } catch (e) {} };
 const total = () => cart.reduce((t, l) => t + (ALL[l.id] && ALL[l.id].price ? ALL[l.id].price * l.qty : 0), 0);
 const hasAsk = () => cart.some(l => ALL[l.id] && ALL[l.id].ask);
