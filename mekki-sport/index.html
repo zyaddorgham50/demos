@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="script.js?v=2" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportingGoodsStore","name":"محل مكي للملابس الرياضية","alternateName":"Mekki Sport","telephone":"+201273309207",
 "address":{"@type":"PostalAddress","streetAddress":"شارع نعمان الاعصر","addressLocality":"المحلة الكبرى","addressRegion":"الغربية","addressCountry":"EG"},
@@ -174,10 +174,36 @@
 </main>
 
 <footer class="ftr">
-  <div class="wrap ftr__in">
-    <strong>MEKKI SPORT</strong>
-    <p class="ar">نموذج توضيحي معمول للمحل — الصور من المحل نفسه.</p>
-    <p class="en">A demo website made for the shop — photos are the shop’s own.</p>
+  <div class="wrap ftr__grid">
+    <div class="ftr__col ftr__brand">
+      <strong>MEKKI<span>SPORT</span></strong>
+      <small class="ar">محل مكي للملابس الرياضية</small><small class="en">Mekki Sport — sportswear</small>
+      <p class="ar">شارع نعمان الاعصر، المحلة الكبرى قسم ٢ — الغربية</p>
+      <p class="en">Naaman El-Asr St, Mahalla El-Kubra Qism 2 — Gharbia</p>
+    </div>
+    <div class="ftr__col">
+      <h4 class="ar">الأقسام</h4><h4 class="en">Sections</h4>
+      <a href="#sections" class="ar">كل الأقسام</a><a href="#sections" class="en">All sections</a>
+      <a href="#shelf" class="ar">من الرف</a><a href="#shelf" class="en">From the shelf</a>
+      <a href="#brands" class="ar">البراندات</a><a href="#brands" class="en">Brands</a>
+      <a href="#visit" class="ar">المحل</a><a href="#visit" class="en">Store</a>
+    </div>
+    <div class="ftr__col">
+      <h4 class="ar">تواصل</h4><h4 class="en">Contact</h4>
+      <a data-wa="foot" href="#" target="_blank" rel="noopener"><span class="ar">واتساب المحل</span><span class="en">Store WhatsApp</span></a>
+      <a href="tel:+201273309207" dir="ltr">0127 330 9207</a>
+      <a href="https://www.facebook.com/MakeySports/" target="_blank" rel="noopener">Facebook — MakeySports</a>
+      <a href="https://maps.google.com/?q=Mekki+Sport+Naaman+El-Asr+Mahalla" target="_blank" rel="noopener"><span class="ar">الموقع على الخريطة</span><span class="en">Find us on the map</span></a>
+    </div>
+    <div class="ftr__col">
+      <h4 class="ar">المواعيد</h4><h4 class="en">Hours</h4>
+      <p class="ar">مفتوح ٢٤ ساعة — ٧ أيام في الأسبوع</p>
+      <p class="en">Open 24 hours — 7 days a week</p>
+    </div>
+  </div>
+  <div class="wrap ftr__bottom">
+    <span class="ar">© 2026 مكي سبورت — كل الحقوق محفوظة.</span><span class="en">© 2026 Mekki Sport — all rights reserved.</span>
+    <span class="ar">نموذج توضيحي معمول للمحل — الصور من المحل نفسه.</span><span class="en">A demo website made for the shop — photos are the shop’s own.</span>
   </div>
 </footer>
 
@@ -188,6 +214,7 @@ window.SHOP = {
     head:  ["السلام عليكم، جاي من موقع مكي سبورت — عايز أعرف إيه اللي موجود جديد.", "Hello, I'm on the Mekki Sport website — what's new in stock?"],
     hero:  ["السلام عليكم، عايز أستفسر عن أحذية كرة ومقاساتها.", "Hello, I'd like to ask about football boots and sizes."],
     visit: ["السلام عليكم، المحل فاتح دلوقتي؟", "Hello, is the shop open now?"],
+    foot:  ["السلام عليكم، جاي من موقع مكي سبورت — عايز أعرف المتاح دلوقتي.", "Hello, I am on the Mekki Sport website — what do you have in stock?"],
     p1:    ["السلام عليكم، مهتم بأحذية الكرة — عايز أعرف المقاسات المتاحة والسعر.", "Hello, interested in the football boots — sizes and price please."],
     p2:    ["السلام عليكم، مهتم بتيشيرتات أديداس — عايز أعرف المقاسات والسعر.", "Hello, interested in the adidas tees — sizes and price please."],
     p3:    ["السلام عليكم، مهتم بجيرسي ريال مدريد الأبيض — المقاسات والسعر؟", "Hello, interested in the white Real Madrid jersey — sizes and price?"],

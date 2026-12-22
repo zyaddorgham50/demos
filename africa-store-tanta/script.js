@@ -138,7 +138,9 @@
       'Hello, I want to order from Africa Store.\nSize: \nColour: \nPlease send photos and price.'),
     visit: () => T('السلام عليكم، الفرع فاتح لحد امتى النهاردة؟', 'Hello, how late is the shop open today?'),
     fab: () => T('السلام عليكم، جاي من موقع أفريقيا ستور — محتاج مساعدة في الاختيار.',
-      'Hello, I am on the Africa Store website — I need help choosing.')
+      'Hello, I am on the Africa Store website — I need help choosing.'),
+    foot: () => T('السلام عليكم، جاي من موقع أفريقيا ستور — عايز أعرف المتاح والمواعيد.',
+      'Hello, I am on the Africa Store website — what is in stock and when are you open?')
   };
   $$('[data-wa]').forEach((a) => {
     const k = a.dataset.wa;

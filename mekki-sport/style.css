@@ -150,3 +150,17 @@ html[data-lang=en] .visit h2{font-family:var(--d);font-weight:900}
   .sh h3{font-size:13px}
   .sh div{padding:12px}
 }
+
+/* full footer */
+.ftr__grid{display:grid;grid-template-columns:1.5fr .8fr 1fr 1fr;gap:34px;padding:44px 0 26px}
+.ftr__col h4{margin:0 0 12px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ftr__col a,.ftr__col p{display:block;margin:0 0 8px;font-size:13.5px;color:#3f3e39;line-height:1.65}
+.ftr__col a:hover{color:var(--red)}
+.ftr__brand strong{font-size:18px;margin-bottom:6px}
+.ftr__brand small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.ftr__bottom{border-top:1px solid var(--rule);padding:14px 0 26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+@media (max-width:860px){
+  .ftr__grid{grid-template-columns:1fr 1fr;gap:24px 18px;padding:30px 0 18px}
+  .ftr__brand{grid-column:1/-1}
+  .ftr__bottom{font-size:10.5px;padding-bottom:20px}
+}

@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="script.js?v=2" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"الشريف للأثاث","telephone":"+201005239635",
 "address":{"@type":"PostalAddress","streetAddress":"قرية كتامة — المدخل الرئيسي من طريق القناة السادسة، عطف أبو جندي","addressLocality":"مركز قطور","addressRegion":"الغربية","addressCountry":"EG"},
@@ -155,10 +155,35 @@
 </main>
 
 <footer class="ftr">
-  <div class="wrap ftr__in">
-    <div><span class="brand__ar">الشريف</span><small class="ar">للأثاث — قرية كتامة، مركز قطور، الغربية</small><small class="en">Furniture — Kotama, Qutur, Gharbia</small></div>
-    <p class="ar">نموذج توضيحي معمول للمعرض — الصور من المعرض والورشة.</p>
-    <p class="en">A demo website made for the showroom — photos are the showroom’s own.</p>
+  <div class="wrap ftr__grid">
+    <div class="ftr__col ftr__brand">
+      <span class="brand__ar">الشريف</span>
+      <small class="ar">للأثاث — قرية كتامة، مركز قطور، الغربية</small><small class="en">Furniture — Kotama, Qutur, Gharbia</small>
+      <p class="ar">قرية كتامة — المدخل الرئيسي من طريق القناة السادسة، عطف أبو جندي</p>
+      <p class="en">Kotama village — main entrance off the Sixth Canal road, Atf Abu Gendy</p>
+    </div>
+    <div class="ftr__col">
+      <h4 class="ar">الموقع</h4><h4 class="en">The site</h4>
+      <a href="#craft" class="ar">الصنعة</a><a href="#craft" class="en">The craft</a>
+      <a href="#work" class="ar">المعروض</a><a href="#work" class="en">The work</a>
+      <a href="#kotama" class="ar">ليه كتامة</a><a href="#kotama" class="en">Why Kotama</a>
+      <a href="#faq" class="ar">أسئلة</a><a href="#faq" class="en">FAQ</a>
+    </div>
+    <div class="ftr__col">
+      <h4 class="ar">تواصل</h4><h4 class="en">Contact</h4>
+      <a data-wa="foot" href="#" target="_blank" rel="noopener"><span class="ar">واتساب المعرض</span><span class="en">Showroom WhatsApp</span></a>
+      <a href="tel:+201005239635" dir="ltr">0100 523 9635</a>
+      <a href="https://maps.google.com/?q=El+Sherif+Furniture+Kotama+Qutur" target="_blank" rel="noopener"><span class="ar">الموقع على الخريطة</span><span class="en">Find us on the map</span></a>
+    </div>
+    <div class="ftr__col">
+      <h4 class="ar">المواعيد</h4><h4 class="en">Hours</h4>
+      <p class="ar">كل يوم: ٩ صباحًا – ٩ مساءً</p><p class="en">Every day: 9am – 9pm</p>
+      <p class="ar">مدير المعرض: أ. شريف عطية</p><p class="en">Showroom manager: Sherif Attia</p>
+    </div>
+  </div>
+  <div class="wrap ftr__bottom">
+    <span class="ar">© 2026 الشريف للأثاث — كل الحقوق محفوظة.</span><span class="en">© 2026 El Sherif Furniture — all rights reserved.</span>
+    <span class="ar">نموذج توضيحي معمول للمعرض — الصور من المعرض والورشة.</span><span class="en">A demo website made for the showroom — photos are the showroom’s own.</span>
   </div>
 </footer>
 
@@ -180,6 +205,7 @@ window.SHOP = {
   msgs: {
     head:["السلام عليكم، جاي من موقع الشريف للأثاث — عايز أستفسر عن الأثاث.", "Hello, I'm on the El Sherif Furniture website — I'd like to ask about furniture."],
     hero:["السلام عليكم، عايز غرفة نوم/سفرة على المقاس — أقدر أبعت المقاسات؟", "Hello, I want a bedroom/dining set to measure — can I send the measurements?"],
+    foot:["السلام عليكم، جاي من موقع الشريف للأثاث — عايز أستفسر عن الأثاث.", "Hello, I am on the El Sherif website — I would like to ask about furniture."],
     visit:["السلام عليكم، عايز أزور المعرض في كتامة — ممكن تبعتلي اللوكيشن والطريق؟", "Hello, I'd like to visit the showroom in Kotama — could you send the location and directions?"]
   }
 };
