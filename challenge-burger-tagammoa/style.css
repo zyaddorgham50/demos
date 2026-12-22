@@ -126,7 +126,7 @@ section{position:relative}
 .chip.on{background:var(--acc); border-color:var(--acc); color:#fff}
 
 /* menu list */
-.mbody{max-width:840px; margin-top:6px}
+.mbody{max-width:840px; margin:6px auto 0}
 .msec{padding-top:34px; scroll-margin-top:calc(var(--hdr) + 70px)}
 .msec:first-child{padding-top:18px}
 .msec-h{display:flex; align-items:baseline; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line2)}
