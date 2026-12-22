@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سبايسي قطور | كريب وساندوتشات — قطور، الغربية</title>
-<meta name="description" content="سبايسي قطور — كريب وساندوتشات وخبرة ٢٠ سنة في قطور، الغربية. اطلب على واتساب أو كلمنا، والتوصيل لحد باب البيت.">
+<meta name="description" content="سبايسي قطور — كريب وساندوتشات وخبرة ٢٠ سنة في قطور، الغربية. اختار من المنيو، ضيف للسلة، وابعت طلبك على واتساب المحل.">
 <meta name="theme-color" content="#100e0c">
 <meta property="og:title" content="سبايسي قطور — كريب وساندوتشات">
 <meta property="og:description" content="٢٠ سنة في قطور. كريب، ساندوتشات، ووجبات. اطلب على واتساب.">
@@ -46,7 +46,10 @@
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
     </button>
-    <a class="order-btn" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اطلب دلوقتي</span><span class="en">Order now</span></a>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="السلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.4 3.6H3"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+      <span id="cartCount">0</span>
+    </button>
   </div>
 </header>
 
@@ -54,7 +57,7 @@
 
   <section class="hero">
     <div class="hero-img">
-      <img src="media/hero.webp" alt="ساندوتش برجر سبايسي" width="1200" height="1500" fetchpriority="high">
+      <img src="media/hero.webp" alt="ساندوتش برجر سبايسي" width="1200" height="1500" fetchpriority="high" id="heroImg">
       <span class="hero-sticker"><b>20</b><i class="ar">سنة خبرة</i><i class="en">years</i></span>
     </div>
     <div class="hero-copy">
@@ -62,13 +65,13 @@
       <h1 class="reveal"><span class="ar">سبايسي<br><em>قطور</em></span><span class="en">Spicy<br><em>Qutur</em></span></h1>
       <p class="lede reveal"><span class="ar">٢٠ سنة بنعمل كريب وساندوتشات على أصولها في قطور. عجينة طازة، حشوات على مزاجك، وساندوتشات سخنة تطلع من الإيد للسفرة — والتوصيل لحد باب البيت.</span><span class="en">Twenty years of crepes and sandwiches in Qutur. Fresh batter, fillings to order, and hot sandwiches from our hands to your table — with delivery to your door.</span></p>
       <div class="hero-cta reveal">
-        <a class="btn hot" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a>
+        <a class="btn hot" href="#menu"><span class="ar">اطلب من المنيو</span><span class="en">Order from the menu</span></a>
         <a class="btn ghost" href="tel:+201034369106"><span class="ar">اتصل بينا</span><span class="en">Call us</span></a>
       </div>
       <ul class="hero-facts reveal">
         <li><b dir="ltr">20</b><span class="ar">سنة في قطور</span><span class="en">years in Qutur</span></li>
+        <li><b><span class="ar">سلة</span><span class="en">Cart</span></b><span class="ar">بتجمّع طلبك</span><span class="en">builds your order</span></li>
         <li><b><span class="ar">توصيل</span><span class="en">Delivery</span></b><span class="ar">لحد باب البيت</span><span class="en">to your door</span></li>
-        <li><b><span class="ar">طلبات</span><span class="en">Orders</span></b><span class="ar">واتساب ومكالمة</span><span class="en">WhatsApp or call</span></li>
       </ul>
     </div>
   </section>
@@ -93,13 +96,18 @@
         <li><span class="ar">حشوات على مزاجك</span><span class="en">Fillings your way</span></li>
         <li><span class="ar">تغليف للتوصيل</span><span class="en">Packed for delivery</span></li>
       </ul>
+      <ul class="story-stats reveal">
+        <li><b dir="ltr">20</b><span class="ar">سنة خبرة</span><span class="en">years</span></li>
+        <li><b dir="ltr">4</b><span class="ar">أقسام منيو</span><span class="en">menu sections</span></li>
+        <li><b dir="ltr">3</b><span class="ar">خطوات للأوردر</span><span class="en">steps to order</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="menu" id="menu">
     <div class="menu-head">
       <h2><span class="ar">المنيو</span><span class="en">The menu</span></h2>
-      <p class="menu-note"><span class="ar">المنيو الكامل بأسعاره على الواتساب — وكل صنف بنجهّزه على مزاجك.</span><span class="en">The full menu with prices is on WhatsApp — every item is made to order.</span></p>
+      <p class="menu-note"><span class="ar">اختار الأصناف وضيفها للسلة — والسلة بتجهّز طلبك وتبعته على واتساب المحل.</span><span class="en">Pick your items and add them to the cart — it builds your order and sends it to the shop on WhatsApp.</span></p>
     </div>
     <div class="menu-tabs" role="tablist">
       <button class="tab is-on" data-cat="savory" type="button"><span class="ar">كريب حادق</span><span class="en">Savoury crepe</span></button>
@@ -109,92 +117,126 @@
     </div>
 
     <div class="menu-panel is-on" data-panel="savory">
-      <article class="dish">
-        <figure><img src="media/m-crepe.webp" alt="كريب حادق" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="crepe-chicken" data-ar="كريب بالفراخ" data-en="Chicken crepe">
+        <figure><img src="media/m-crepe.webp" alt="كريب بالفراخ" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">كريب بالفراخ</span><span class="en">Chicken crepe</span></h3>
           <p><span class="ar">فراخ مشوية أو مقرمشة مع الجبنة والصوص اللي تحبه.</span><span class="en">Grilled or crispy chicken with cheese and your sauce.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
+      <article class="dish" data-id="crepe-meat" data-ar="كريب باللحمة" data-en="Meat crepe">
         <figure><img src="media/m-crepe2.webp" alt="كريب باللحمة" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">كريب باللحمة</span><span class="en">Meat crepe</span></h3>
           <p><span class="ar">لحمة مفرومة أو سجق مع جبنة وخضار طازة.</span><span class="en">Minced meat or sausage with cheese and fresh veg.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
-        <figure><img src="media/m-sand.webp" alt="كريب مشكل" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="crepe-mix" data-ar="كريب مشكّل" data-en="Mixed crepe">
+        <figure><img src="media/m-mix.webp" alt="كريب مشكل" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">كريب مشكّل</span><span class="en">Mixed crepe</span></h3>
           <p><span class="ar">ميكس فراخ ولحوم وجبنة — اللي بيطلبوه أكتر عندنا.</span><span class="en">Chicken, meat and cheese together — our most ordered.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
     </div>
 
     <div class="menu-panel" data-panel="sweet">
-      <article class="dish">
-        <figure><img src="media/m-crepe2.webp" alt="كريب حلو" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="crepe-choc" data-ar="كريب شوكولاتة" data-en="Chocolate crepe">
+        <figure><img src="media/m-choc.webp" alt="كريب شوكولاتة" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">كريب شوكولاتة</span><span class="en">Chocolate crepe</span></h3>
           <p><span class="ar">شوكولاتة سايحة، مكسرات، وفواكه حسب المتاح.</span><span class="en">Melted chocolate, nuts and fruit when available.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
-        <figure><img src="media/m-juice2.webp" alt="كريب فواكه" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="crepe-fruit" data-ar="كريب فواكه" data-en="Fruit crepe">
+        <figure><img src="media/m-fruit.webp" alt="كريب فواكه" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">كريب فواكه</span><span class="en">Fruit crepe</span></h3>
           <p><span class="ar">فواكه طازة وكريمة — بيتطلب أكتر في الصيف.</span><span class="en">Fresh fruit and cream — a summer favourite.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
-        <figure><img src="media/m-crepe.webp" alt="كريب بالعسل" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="crepe-honey" data-ar="كريب بالعسل" data-en="Honey crepe">
+        <figure><img src="media/m-honey.webp" alt="كريب بالعسل" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">كريب بالعسل</span><span class="en">Honey crepe</span></h3>
           <p><span class="ar">بسيط وطازة — عسل وجبنة أو عسل ومكسرات.</span><span class="en">Simple and fresh — honey with cheese or nuts.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
     </div>
 
     <div class="menu-panel" data-panel="sand">
-      <article class="dish">
-        <figure><img src="media/m-burger.webp" alt="برجر" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="burger-beef" data-ar="برجر لحم" data-en="Beef burger">
+        <figure><img src="media/m-burger.webp" alt="برجر لحم" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">برجر لحم</span><span class="en">Beef burger</span></h3>
           <p><span class="ar">برجر مشوي على الصاج مع الجبنة والصوص.</span><span class="en">Griddled beef patty with cheese and sauce.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
+      <article class="dish" data-id="sand-chicken" data-ar="ساندوتش فراخ" data-en="Chicken sandwich">
         <figure><img src="media/m-chicken.webp" alt="ساندوتش فراخ" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">ساندوتش فراخ</span><span class="en">Chicken sandwich</span></h3>
           <p><span class="ar">فراخ مقرمشة أو مشوية مع السلطة والصوص.</span><span class="en">Crispy or grilled chicken with salad and sauce.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
+      <article class="dish" data-id="sand-mix" data-ar="ساندوتش مشكّل" data-en="Mixed sandwich">
         <figure><img src="media/m-burger2.webp" alt="ساندوتش مشكل" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">ساندوتش مشكّل</span><span class="en">Mixed sandwich</span></h3>
           <p><span class="ar">للي مش عارف يختار — ميكس لحوم وفراخ.</span><span class="en">For the undecided — meat and chicken together.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
     </div>
 
     <div class="menu-panel" data-panel="sides">
-      <article class="dish">
+      <article class="dish" data-id="fries" data-ar="بطاطس" data-en="Fries">
         <figure><img src="media/m-fries.webp" alt="بطاطس" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">بطاطس</span><span class="en">Fries</span></h3>
           <p><span class="ar">طازة ومقرمشة، لوحدها أو مع الصوص.</span><span class="en">Fresh and crisp, plain or with sauce.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
-        <figure><img src="media/m-juice.webp" alt="عصير" width="900" height="1125" loading="lazy"></figure>
+      <article class="dish" data-id="juice" data-ar="عصير طازة" data-en="Fresh juice">
+        <figure><img src="media/m-juice.webp" alt="عصير طازة" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">عصير طازة</span><span class="en">Fresh juice</span></h3>
           <p><span class="ar">عصير برتقال وليمون طازة — بيتعمل وقت الطلب.</span><span class="en">Fresh orange and lemon, squeezed to order.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
-      <article class="dish">
+      <article class="dish" data-id="drinks" data-ar="مشروبات" data-en="Drinks">
         <figure><img src="media/m-juice2.webp" alt="مشروبات" width="900" height="1125" loading="lazy"></figure>
         <div class="dish-body"><h3><span class="ar">مشروبات</span><span class="en">Drinks</span></h3>
           <p><span class="ar">مياه، مشروبات غازية، ومشروبات ساقعة.</span><span class="en">Water, soft drinks and cold drinks.</span></p>
-          <a class="ask" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اسأل على السعر</span><span class="en">Ask for price</span></a></div>
+          <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
+        </div>
       </article>
     </div>
+  </section>
 
-    <div class="menu-foot">
-      <p><span class="ar">محتاج تعرف الأسعار أو تعمل أوردر كبير؟ ابعتلنا على الواتساب وإحنا نبعتلك المنيو والأسعار.</span><span class="en">Need prices or a big order? Message us on WhatsApp and we'll send the menu and prices.</span></p>
-      <a class="btn hot" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">المنيو والأسعار على واتساب</span><span class="en">Menu &amp; prices on WhatsApp</span></a>
+  <section class="picks">
+    <div class="picks-head">
+      <h2><span class="ar">الأكثر طلبًا</span><span class="en">Most ordered</span></h2>
+      <p><span class="ar">التلاتة اللي الناس بتطلبهم أكتر — ضيفهم للسلة بضغطة.</span><span class="en">The three people order most — add them in one tap.</span></p>
+    </div>
+    <div class="picks-grid">
+      <article class="pick" data-id="crepe-chicken" data-ar="كريب بالفراخ" data-en="Chicken crepe">
+        <img src="media/m-crepe.webp" alt="كريب بالفراخ" width="900" height="1125" loading="lazy">
+        <div><h3><span class="ar">كريب بالفراخ</span><span class="en">Chicken crepe</span></h3>
+          <p><span class="ar">فراخ وجبنة وصوص على مزاجك.</span><span class="en">Chicken, cheese and your sauce.</span></p>
+          <button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button></div>
+      </article>
+      <article class="pick" data-id="crepe-choc" data-ar="كريب شوكولاتة" data-en="Chocolate crepe">
+        <img src="media/m-choc.webp" alt="كريب شوكولاتة" width="900" height="1125" loading="lazy">
+        <div><h3><span class="ar">كريب شوكولاتة</span><span class="en">Chocolate crepe</span></h3>
+          <p><span class="ar">شوكولاتة سايحة ومكسرات.</span><span class="en">Melted chocolate and nuts.</span></p>
+          <button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button></div>
+      </article>
+      <article class="pick" data-id="sand-chicken" data-ar="ساندوتش فراخ" data-en="Chicken sandwich">
+        <img src="media/m-chicken.webp" alt="ساندوتش فراخ" width="900" height="1125" loading="lazy">
+        <div><h3><span class="ar">ساندوتش فراخ</span><span class="en">Chicken sandwich</span></h3>
+          <p><span class="ar">مقرمش أو مشوي مع الصوص.</span><span class="en">Crispy or grilled with sauce.</span></p>
+          <button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button></div>
+      </article>
     </div>
   </section>
 
@@ -212,10 +254,11 @@
     <div class="gal-head"><h2><span class="ar">صور من الشغل</span><span class="en">From the counter</span></h2></div>
     <div class="gal-grid">
       <figure class="g1"><img src="media/g-1.webp" alt="تجهيز ساندوتش" width="1000" height="750" loading="lazy"></figure>
-      <figure class="g2"><img src="media/m-crepe.webp" alt="كريب" width="900" height="1125" loading="lazy"></figure>
-      <figure class="g3"><img src="media/g-2.webp" alt="أكل" width="1000" height="750" loading="lazy"></figure>
+      <figure class="g2"><img src="media/m-choc.webp" alt="كريب شوكولاتة" width="900" height="1125" loading="lazy"></figure>
+      <figure class="g3"><img src="media/g-5.webp" alt="كريب حلو" width="1000" height="750" loading="lazy"></figure>
       <figure class="g4"><img src="media/g-3.webp" alt="مشويات" width="1000" height="750" loading="lazy"></figure>
       <figure class="g5"><img src="media/g-4.webp" alt="الشارع بالليل" width="1000" height="750" loading="lazy"></figure>
+      <figure class="g6"><img src="media/m-crepe.webp" alt="كريب حادق" width="900" height="1125" loading="lazy"></figure>
     </div>
   </section>
 
@@ -254,12 +297,12 @@
     <div class="order-in">
       <h2><span class="ar">اطلب في ٣ خطوات</span><span class="en">Order in three steps</span></h2>
       <ol class="steps">
-        <li><b>1</b><h3><span class="ar">اختار</span><span class="en">Pick</span></h3><p><span class="ar">شوف المنيو أو قولنا اللي نفسك فيه.</span><span class="en">Check the menu or tell us what you fancy.</span></p></li>
-        <li><b>2</b><h3><span class="ar">ابعت</span><span class="en">Send</span></h3><p><span class="ar">ابعت الأوردر على الواتساب أو اتصل بينا.</span><span class="en">Send the order on WhatsApp or call us.</span></p></li>
-        <li><b>3</b><h3><span class="ar">استلم</span><span class="en">Collect</span></h3><p><span class="ar">تستلم من المحل أو نوصّلك في قطور.</span><span class="en">Pick it up, or we deliver in Qutur.</span></p></li>
+        <li><b>1</b><h3><span class="ar">اختار وضيف للسلة</span><span class="en">Pick &amp; add to cart</span></h3><p><span class="ar">من المنيو، بكمياتك — والسلة بتحسب الطلب كله.</span><span class="en">From the menu, with your quantities — the cart keeps the whole order.</span></p></li>
+        <li><b>2</b><h3><span class="ar">اكتب بياناتك</span><span class="en">Add your details</span></h3><p><span class="ar">الاسم والتليفون والعنوان — مرة واحدة بس.</span><span class="en">Name, phone and address — once.</span></p></li>
+        <li><b>3</b><h3><span class="ar">ابعت على واتساب</span><span class="en">Send on WhatsApp</span></h3><p><span class="ar">الطلب بيوصل للمحل مرتب، والسعر بيتأكد في الشات.</span><span class="en">The order reaches the shop neatly, and the price is confirmed in the chat.</span></p></li>
       </ol>
       <div class="order-btns">
-        <a class="btn hot" href="https://wa.me/201034369106" target="_blank" rel="noopener"><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a>
+        <button class="btn hot" type="button" id="openCart2"><span class="ar">افتح السلة وابعت الطلب</span><span class="en">Open the cart</span></button>
         <a class="btn ghost" href="tel:+201034369106"><span class="ar">0103 436 9106</span><span class="en">0103 436 9106</span></a>
       </div>
     </div>
@@ -316,16 +359,45 @@
       <a class="ft-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%82%D8%B7%D9%88%D8%B1%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9"><span class="ar">الخريطة</span><span class="en">Map</span></a>
     </div>
   </div>
-  <p class="ft-note"><span class="ar">الصور والفيديوهات والآراء في الصفحة دي نماذج توضيحية للعرض — مش صور المحل ولا آراء ناس حقيقية، وبتتبدّل بصور المحل وآرائه الحقيقية.</span><span class="en">The photos, videos and reviews on this page are illustrative samples — not the shop's own photos or real customer quotes. They are replaced with the shop's real content.</span></p>
+  <p class="ft-note"><span class="ar">الصور والفيديوهات والآراء في الصفحة دي نماذج توضيحية للعرض — مش صور المحل ولا آراء ناس حقيقية، وبتتبدّل بصور المحل وآرائه الحقيقية. الأسعار مش منشورة على الموقع وبتتأكد على الواتساب.</span><span class="en">The photos, videos and reviews on this page are illustrative samples — not the shop's own photos or real customer quotes. They are replaced with the shop's real content. Prices are not published here and are confirmed on WhatsApp.</span></p>
   <div class="ft-bar">
     <span><span class="ar">© ٢٠٢٦ سبايسي قطور — كل الحقوق محفوظة</span><span class="en">© 2026 Spicy Qutur</span></span>
     <a href="#top"><span class="ar">لأعلى ↑</span><span class="en">Back to top ↑</span></a>
   </div>
 </footer>
 
+<!-- cart -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart" id="cart" aria-label="سلة الطلب">
+  <div class="cart-top">
+    <h2><span class="ar">سلة الطلب</span><span class="en">Your order</span></h2>
+    <button class="cart-close" id="cartClose" type="button" aria-label="قفل">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <p class="cart-empty"><span class="ar">السلة فاضية — ضيف أصناف من المنيو.</span><span class="en">Your cart is empty — add items from the menu.</span></p>
+  </div>
+  <div class="cart-foot">
+    <p class="cart-note"><span class="ar">السعر يتأكد على الواتساب — مفيش أسعار منشورة على الموقع.</span><span class="en">The price is confirmed on WhatsApp — no prices are published here.</span></p>
+    <div class="cart-form">
+      <label><span class="ar">الاسم</span><span class="en">Name</span><input id="fName" type="text" autocomplete="name" placeholder="اسمك"></label>
+      <label><span class="ar">التليفون</span><span class="en">Phone</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+      <label class="wide"><span class="ar">العنوان</span><span class="en">Address</span><input id="fAddr" type="text" autocomplete="street-address" placeholder="العنوان بالتفصيل في قطور"></label>
+      <label class="wide"><span class="ar">ملاحظات (اختياري)</span><span class="en">Notes (optional)</span><input id="fNote" type="text" placeholder="مثلاً: من غير بصل"></label>
+    </div>
+    <p class="cart-err" id="cartErr"></p>
+    <button class="btn hot wide" id="sendOrder" type="button"><span class="ar">ابعت الطلب على واتساب</span><span class="en">Send the order on WhatsApp</span></button>
+    <button class="cart-clear" id="clearCart" type="button"><span class="ar">امسح السلة</span><span class="en">Clear cart</span></button>
+  </div>
+</aside>
+
 <a class="fab" href="https://wa.me/201034369106" target="_blank" rel="noopener" aria-label="واتساب">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.4 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2 0-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5Z"/></svg>
 </a>
+
+<div class="mobile-bar" id="mobileBar">
+  <button class="mb-open" type="button" id="mbOpen"><span class="ar">السلة</span><span class="en">Cart</span> <b id="mbCount">0</b></button>
+  <a class="mb-call" href="tel:+201034369106"><span class="ar">اتصل</span><span class="en">Call</span></a>
+</div>
 
 </body>
 </html>
