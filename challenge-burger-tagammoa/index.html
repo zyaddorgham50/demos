@@ -1,137 +1,256 @@
-<!doctype html>
-<html dir="rtl" lang="ar-EG" data-lang="ar" data-theme="dark">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تشالنج برجر (فيول أب) | سماش برجر — التجمع الخامس</title>
-<meta name="description" content="منيو تشالنج برجر (فيول أب) كامل بأسعاره: سنجل ودبل وتريبل تشيز، ترافل ماشروم، تشيكن جريل، فرايز، صوصات ومشروبات — سلة طلب تحسب الإجمالي وملخص طلب جاهز.">
-<meta name="theme-color" content="#0b0d10">
-<meta property="og:title" content="تشالنج برجر (فيول أب) — سماش برجر التجمع الخامس">
-<meta property="og:description" content="منيو كامل بأسعاره، سلة طلب، وملخص طلب جاهز.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تشالنج برجر (فيول أب) — القاهرة الجديدة</title>
+<meta name="description" content="تشالنج برجر فيول أب، القاهرة الجديدة. سماش برجر أنجوس طازة، ترافل مشروم، بطاطس بالجبنة. فاتح كل يوم من ١٢ الضهر لحد ٣ الفجر. منيو وأسعار وطلب مباشر.">
+<meta name="theme-color" content="#0C0B0A">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="تشالنج برجر (فيول أب) — القاهرة الجديدة">
+<meta property="og:description" content="سماش برجر أنجوس، ترافل مشروم، وبطاطس بالجبنة. فاتح كل يوم لحد ٣ الفجر.">
+<meta property="og:image" content="media/og.jpg">
+<meta property="og:locale" content="ar_EG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="icon" href="media/logo.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Challenge Burger (Fuel Up)","alternateName":"تشالنج برجر",
-"servesCuisine":["American","Burgers","Fast Food"],"priceRange":"$$","telephone":"+201500900552",
-"address":{"@type":"PostalAddress","streetAddress":"التجمع الخامس","addressLocality":"القاهرة الجديدة","addressRegion":"Cairo","addressCountry":"EG"}}
+{"@context":"https://schema.org","@type":"Restaurant","name":"تشالنج برجر (فيول أب)","servesCuisine":"Burgers","priceRange":"EGP","telephone":"+201500900552",
+"address":{"@type":"PostalAddress","streetAddress":"محور مصطفى كامل، آخر سور أكاديمية الشرطة، التجمع الأول","addressLocality":"القاهرة الجديدة","addressCountry":"EG"},
+"geo":{"@type":"GeoCoordinates","latitude":30.049014,"longitude":31.4417439},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"03:00"}],
+"hasMenu":"#menu"}
 </script>
 </head>
 <body>
+<a class="skip" href="#menu" data-i18n="skip">تخطّى للمنيو</a>
 
-<div class="rail">
-  <span class="rail-item"><b>FUEL UP</b></span>
-  <span class="rail-item">التجمع الخامس · القاهرة الجديدة</span>
-  <a class="rail-phone" href="tel:+201500900552" dir="ltr">0150 090 0552</a>
-</div>
-
-<header class="nav" id="nav">
-  <a class="logo" href="#top">
-    <span class="logo-mark">CB</span>
-    <span class="logo-txt"><b class="ar">تشالنج برجر</b><b class="en">Challenge Burger</b><i>FUEL UP</i></span>
-  </a>
-  <div class="nav-btns">
-    <button class="nb" id="langBtn" type="button">EN</button>
-    <button class="nb" id="themeBtn" type="button" aria-label="الوضع"><span class="m">☾</span><span class="s">☀</span></button>
-    <button class="nb cart" id="cartBtn" type="button"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.4 3.6H3"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><b id="cartCount">0</b></button>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="تشالنج برجر">
+      <img class="brand-logo" src="media/logo.png" alt="شعار تشالنج برجر" width="42" height="42">
+      <span class="brand-t"><b>CHALLENGE</b><i data-i18n="brandSub">برجر · القاهرة الجديدة</i></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="#menu" data-i18n="navMenu">المنيو</a>
+      <a href="#videos" data-i18n="navVideos">فيديوهات</a>
+      <a href="#reviews" data-i18n="navReviews">آراء</a>
+      <a href="#visit" data-i18n="navVisit">المكان</a>
+    </nav>
+    <div class="hdr-act">
+      <button class="ico" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      <button class="ico" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="السلة">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 8h12l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H8.8a1.6 1.6 0 0 1-1.6-1.4L6 8z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cnt" id="cnt">0</span>
+        <span class="lbl" data-i18n="cart">السلة</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero">
-    <div class="hero-grid"></div>
-    <div class="hero-in">
-      <span class="kicker">SMASH · FUEL UP · NEW CAIRO</span>
-      <h1><span class="l1">CHALLENGE</span><span class="l2">BURGER</span></h1>
-      <p class="hero-ar ar">سماش برجر أنجوس على الصاج — سنجل ودبل وتريبل، ترافل ماشروم، وتشيكن جريل. اختار من المنيو، السلة بتحسب الإجمالي وتجهّز ملخص طلبك، وتتصل بالمحل وتطلبه في دقيقة.</p>
-      <p class="hero-ar en">Angus smash burgers — single, double, triple, truffle mushroom and grilled chicken. Build the order, the cart totals it, and call the shop with a ready summary.</p>
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width:899px)" srcset="media/hero-m.webp" type="image/webp">
+        <source media="(max-width:899px)" srcset="media/hero-m.jpg">
+        <source srcset="media/hero.webp" type="image/webp">
+        <img src="media/hero.jpg" alt="واجهة تشالنج برجر بالليل وبرجر سماش مزدوج" width="1600" height="1000" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="wrap hero-in">
+      <p class="eyebrow"><span data-i18n="heroEyebrow">القاهرة الجديدة · أمام أكاديمية الشرطة</span></p>
+      <h1><span data-i18n="heroH1a">سماش برجر</span> <em data-i18n="heroH1b">بسيط، طازة، ومظبوط.</em></h1>
+      <p class="lead" data-i18n="heroLead">لحمة أنجوس بتتسمش على الصاج السخن، جبنة أمريكاني بتسيح، وعيش بريوش طري. بنفتح كل يوم من ١٢ الضهر لحد ٣ الفجر.</p>
       <div class="hero-cta">
-        <a class="btn lime" href="#menu"><span class="ar">شوف المنيو</span><span class="en">See the menu</span></a>
-        <a class="btn out" href="tel:+201500900552"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="ar">اتصل بالمحل</span><span class="en">Call the shop</span></a>
+        <a class="btn btn-p" href="#menu" data-i18n="ctaMenu">اطلب من المنيو</a>
+        <a class="btn btn-g" href="tel:+201500900552" data-i18n="ctaCall">اتصل بالمحل</a>
       </div>
-      <ul class="stats">
-        <li><b>21</b><i class="ar">صنف في المنيو</i><i class="en">menu items</i></li>
-        <li><b>7</b><i class="ar">أقسام</i><i class="en">sections</i></li>
-        <li><b>120</b><i class="ar">يبدأ من ج.م</i><i class="en">EGP to start</i></li>
-      </ul>
-    </div>
-    <div class="hero-badge"><b>SMASH</b><i>SINGLE · DOUBLE<br>TRIPLE</i></div>
-  </section>
-
-  <div class="tape" aria-hidden="true"><div class="tape-in"><span>FUEL UP</span><i>◆</i><span>SMASH BURGERS</span><i>◆</i><span>TRUFFLE MUSHROOM</span><i>◆</i><span>CHALLENGE BURGER</span><i>◆</i><span>FUEL UP</span><i>◆</i><span>SMASH BURGERS</span><i>◆</i><span>TRUFFLE MUSHROOM</span><i>◆</i><span>CHALLENGE BURGER</span><i>◆</i></div></div>
-
-  <section class="feat">
-    <div class="feat-in">
-      <div class="f"><b>01</b><h3 class="ar">المنيو بأسعاره</h3><h3 class="en">Menu with prices</h3><p class="ar">٢١ صنف في ٧ أقسام — وكل سعر مكتوب من منيو المحل المنشور.</p><p class="en">21 items, 7 sections, every price published.</p></div>
-      <div class="f"><b>02</b><h3 class="ar">سلة بتحسب</h3><h3 class="en">Cart that adds up</h3><p class="ar">زوّد وقلل وشيل، والإجمالي بيتحسب لوحده، والسلة محفوظة لو قفلت الصفحة.</p><p class="en">Add, remove, totals follow. Cart survives a refresh.</p></div>
-      <div class="f"><b>03</b><h3 class="ar">ملخص للمكالمة</h3><h3 class="en">Summary for the call</h3><p class="ar">اسم ورقم وعنوان، وملخص بالأصناف والإجمالي — اتصال أو نسخ بزرار.</p><p class="en">Name, phone, address — call or copy in one tap.</p></div>
     </div>
   </section>
+
+  <div class="facts">
+    <div class="wrap facts-in">
+      <div class="fact"><b data-i18n="fact1b">١٢ الضهر – ٣ الفجر</b><span data-i18n="fact1s">كل يوم، طول الأسبوع</span></div>
+      <div class="fact"><b data-i18n="fact2b">توصيل واستلام</b><span data-i18n="fact2s">الطلب بيتجهّز هنا</span></div>
+      <div class="fact"><b data-i18n="fact3b">سماش أنجوس</b><span data-i18n="fact3s">بيتسمش عند الطلب</span></div>
+    </div>
+  </div>
 
   <section class="menu" id="menu">
-    <div class="menu-top">
-      <h2><span class="ar">المنيو</span><span class="en">MENU</span></h2>
-      <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دور على صنف…" aria-label="بحث"></label>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="menuEyebrow">المنيو</p>
+        <h2 data-i18n="menuH2">كل حاجة على الصاج</h2>
+        <p class="sec-sub" data-i18n="menuSub">٢١ صنف بأسعار المحل المعلنة. دوس + اللي جنب أي صنف يضيفه للسلة.</p>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="أقسام المنيو"></div>
+      <div class="mbody" id="menuBody"></div>
     </div>
-    <nav class="tabs" id="chips"></nav>
-    <div id="sections"></div>
+  </section>
+
+  <section class="band">
+    <img src="media/band.webp" alt="علب تشالنج برجر البرتقالية وبرجر سماش" width="1400" height="787" loading="lazy">
+    <div class="wrap band-in">
+      <p data-i18n="bandCap">علب برتقالي، برجر سماش، وبطاطس سخنة — كل الطلبات بتتغلّف كده.</p>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="wrap vid-in">
+      <div class="vid-card">
+        <div class="vid-frame">
+          <video id="shopVideo" controls preload="metadata" playsinline poster="media/vposter.jpg">
+            <source src="video/shop-clip.mp4" type="video/mp4">
+          </video>
+          <span class="vid-tag" data-i18n="vidTag">فيديو تجريبي للعرض</span>
+        </div>
+        <p class="vid-cap" data-i18n="vidCap">١٥ ثانية من المطبخ — الفيديو بيتغيّر بفيديو المحل وقت التسليم.</p>
+      </div>
+      <div class="vid-txt">
+        <p class="eyebrow" data-i18n="vidEyebrow">فيديوهات المحل</p>
+        <h2 data-i18n="vidH2">شوف البرجر بيتعمل</h2>
+        <p class="sec-sub" data-i18n="vidSub">هنا يتحط فيديو المحل نفسه: الباتي وهو بيتحط على الصاج، وقت الطلب، وتجميع البرجر.</p>
+        <ol class="steps">
+          <li><span>01</span><div><b data-i18n="st1b">بنسمّش اللحمة على الصاج</b><i data-i18n="st1s">باتي أنجوس بيتكبس على صاج سخن عشان ياخد القشرة المكرملة.</i></div></li>
+          <li><span>02</span><div><b data-i18n="st2b">بنجمّع الساندوتش</b><i data-i18n="st2s">جبنة بتسيح على الباتي، مخلل وبصل، وعيش بريوش بيتحمّص بالزبدة.</i></div></li>
+          <li><span>03</span><div><b data-i18n="st3b">بيتغلّف ويسلّم سخن</b><i data-i18n="st3s">ورق مقوّى وعلبة برتقالي، وبيتسلّم على طول.</i></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="sec-head rev-head">
+        <p class="eyebrow" data-i18n="revEyebrow">آراء العملاء</p>
+        <h2 data-i18n="revH2">بيقولوا إيه</h2>
+        <span class="pill" data-i18n="revPill">آراء تجريبية للعرض — مش آراء ناس حقيقية</span>
+      </div>
+      <div class="rev-grid">
+        <figure class="rev rev-big">
+          <div class="stars" aria-label="٥ من ٥">★★★★★</div>
+          <blockquote data-i18n="rev1">«أحلى دبل تشيز جربته في القاهرة الجديدة. اللحمة طرية والجبنة بتسيح، والبطاطس مقرمشة لآخر لقمة.»</blockquote>
+          <figcaption><span class="av">أ</span><b data-i18n="rev1n">أحمد م.</b></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="٥ من ٥">★★★★★</div>
+          <blockquote data-i18n="rev2">«الطلب وصل سخن والعلب متغلّفة كويس. الترافل مشروم حكايته حكاية.»</blockquote>
+          <figcaption><span class="av">م</span><b data-i18n="rev2n">منة ع.</b></figcaption>
+        </figure>
+        <figure class="rev">
+          <div class="stars" aria-label="٥ من ٥">★★★★★</div>
+          <blockquote data-i18n="rev3">«الأسعار واضحة في المنيو، والكمية مظبوطة. هطلب تاني أكيد.»</blockquote>
+          <figcaption><span class="av">ك</span><b data-i18n="rev3n">كريم س.</b></figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section class="visit" id="visit">
-    <div class="visit-in">
-      <h2><span class="ar">فروعنا</span><span class="en">Find us</span></h2>
-      <p class="ar">تشالنج برجر (فيول أب) — التجمع الخامس، القاهرة الجديدة. اتصل بالمحل وأكد معاهم مواعيد العمل والتوصيل.</p>
-      <p class="en">Challenge Burger (Fuel Up) — Fifth Settlement, New Cairo. Call the shop to confirm hours and delivery.</p>
-      <div class="visit-btns">
-        <a class="btn lime" href="tel:+201500900552" dir="ltr">0150 090 0552</a>
-        <a class="btn out" target="_blank" rel="noopener" href="https://maps.google.com/?q=Challenge+Burger+Fuel+Up+Fifth+Settlement+New+Cairo">خريطة / Map</a>
+    <div class="wrap visit-in">
+      <div class="visit-info">
+        <p class="eyebrow" data-i18n="visitEyebrow">المكان</p>
+        <h2 data-i18n="visitH2">تعالى عندنا</h2>
+        <p class="addr" data-i18n="addr">التجمع الأول — محور مصطفى كامل، آخر سور أكاديمية الشرطة، القاهرة الجديدة.</p>
+        <dl class="info">
+          <div><dt data-i18n="iAddr">العنوان</dt><dd data-i18n="iAddrV">محور مصطفى كامل، آخر سور أكاديمية الشرطة، القاهرة الجديدة</dd></div>
+          <div><dt data-i18n="iPhone">التليفون</dt><dd><a href="tel:+201500900552" dir="ltr">0150 090 0552</a></dd></div>
+          <div><dt data-i18n="iHours">المواعيد</dt><dd data-i18n="iHoursV">كل يوم من ١٢ الضهر لحد ٣ الفجر</dd></div>
+        </dl>
+        <div class="visit-cta">
+          <a class="btn btn-p" href="tel:+201500900552" data-i18n="ctaCall">اتصل بالمحل</a>
+          <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&amp;query=30.049014,31.4417439" target="_blank" rel="noopener" data-i18n="ctaMap">افتح في الخرائط</a>
+        </div>
       </div>
-    </div>
-    <div class="visit-side">
-      <h4 class="ar">الطلب إزاي؟</h4><h4 class="en">How it works</h4>
-      <ol class="ar"><li>اختار أصنافك من المنيو.</li><li>السلة تجمع الإجمالي وتحسب كل حاجة.</li><li>اكتب اسمك وعنوانك، واتصل أو انسخ الملخص.</li></ol>
-      <ol class="en"><li>Pick your items.</li><li>The cart totals them.</li><li>Add your details, call or copy.</li></ol>
+      <figure class="map-card">
+        <img src="media/map.jpg" alt="خريطة موقع تشالنج برجر في القاهرة الجديدة" width="768" height="480" loading="lazy">
+        <span class="map-pin" data-i18n="mapPin">تشالنج برجر</span>
+        <figcaption data-i18n="mapCap">© OpenStreetMap</figcaption>
+      </figure>
     </div>
   </section>
 </main>
 
 <footer class="ft">
-  <span class="logo-mark sm">CB</span>
-  <p><span class="ar">تشالنج برجر (فيول أب) — سماش برجر، التجمع الخامس.</span><span class="en">Challenge Burger (Fuel Up) — smash burgers, New Cairo.</span></p>
-  <a href="tel:+201500900552" dir="ltr">0150 090 0552</a>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <img src="media/logo.png" alt="شعار تشالنج برجر" width="54" height="54">
+        <p data-i18n="ftDesc">سماش برجر أنجوس وفرايد تشيكن في القاهرة الجديدة. منيو كامل بأسعاره على الصفحة، والطلب على التليفون أو من الفرع.</p>
+      </div>
+      <nav class="ft-col" aria-label="المنيو">
+        <h4 data-i18n="ftMenu">المنيو</h4>
+        <a href="#menu" data-i18n="ftL1">سيجنتشر برجر</a>
+        <a href="#menu" data-i18n="ftL2">ترافل مشروم</a>
+        <a href="#menu" data-i18n="ftL3">برجر فراخ</a>
+        <a href="#menu" data-i18n="ftL4">بطاطس وصوصات</a>
+      </nav>
+      <nav class="ft-col" aria-label="الصفحة">
+        <h4 data-i18n="ftMore">الصفحة</h4>
+        <a href="#videos" data-i18n="navVideos">فيديوهات</a>
+        <a href="#reviews" data-i18n="navReviews">آراء</a>
+        <a href="#visit" data-i18n="navVisit">المكان</a>
+      </nav>
+      <div class="ft-col">
+        <h4 data-i18n="ftContact">تواصل</h4>
+        <a href="tel:+201500900552" dir="ltr">0150 090 0552</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=30.049014,31.4417439" target="_blank" rel="noopener" data-i18n="ctaMap">افتح في الخرائط</a>
+        <span data-i18n="iHoursV">كل يوم من ١٢ الضهر لحد ٣ الفجر</span>
+      </div>
+    </div>
+    <p class="ft-note" data-i18n="ftNote">الصور والفيديو والآراء في الصفحة دي نماذج توضيحية للعرض — بتتبدّل بصور المحل وآراء عملائه الحقيقية وقت التسليم.</p>
+    <div class="ft-bar">
+      <span data-i18n="ftCopy">© ٢٠٢٦ تشالنج برجر (فيول أب) — كل الحقوق محفوظة</span>
+      <a href="#top" class="to-top" aria-label="لأعلى"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+    </div>
+  </div>
+  <div class="ft-mark" aria-hidden="true">CHALLENGE</div>
 </footer>
 
-<aside class="panel" id="panel" aria-hidden="true">
-  <div class="panel-head">
-    <h3><span class="ar">طلبك</span><span class="en">Your order</span></h3>
-    <button class="cls" id="closePanel" type="button" aria-label="إغلاق">✕</button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="السلة" aria-hidden="true">
+  <div class="dw-head">
+    <h3 data-i18n="cart">السلة</h3>
+    <button class="ico" id="closeCart" type="button" aria-label="إغلاق">✕</button>
   </div>
-  <div class="panel-body">
-    <div id="lines" class="lines"></div>
-    <p id="empty" class="empty ar">السلة فاضية — اختار من المنيو.</p>
-    <form id="order" class="form">
-      <label><span class="ar">الاسم</span><span class="en">Name</span><input name="name" required></label>
-      <label><span class="ar">الموبايل</span><span class="en">Phone</span><input name="phone" inputmode="tel" required dir="ltr"></label>
-      <label class="wide"><span class="ar">العنوان</span><span class="en">Address</span><input name="addr" required></label>
-      <label class="wide"><span class="ar">ملاحظات</span><span class="en">Notes</span><input name="notes" placeholder="من غير مخلل، صوص زيادة…"></label>
+  <div class="dw-body" id="cartBody"></div>
+  <div class="dw-foot">
+    <div class="dw-total"><span data-i18n="total">الإجمالي</span><b id="total">0</b></div>
+    <p class="dw-note" data-i18n="dwNote">مفيش دفع أونلاين. بتجهّز الطلب هنا، وبتبعتّه للمحل على التليفون وبيتأكد معاك.</p>
+    <button class="btn btn-p w100" id="toForm" type="button" data-i18n="toForm">كمّل بيانات الطلب</button>
+    <form class="oform" id="orderForm" hidden novalidate>
+      <label><span data-i18n="fName">الاسم</span><input id="fName" type="text" autocomplete="name" required></label>
+      <label><span data-i18n="fPhone">التليفون</span><input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required></label>
+      <div class="seg" role="radiogroup" aria-label="طريقة الاستلام">
+        <button type="button" class="seg-b on" data-mode="pickup" data-i18n="fPickup">استلام من الفرع</button>
+        <button type="button" class="seg-b" data-mode="delivery" data-i18n="fDelivery">توصيل</button>
+      </div>
+      <label id="addrWrap" hidden><span data-i18n="fAddr">العنوان</span><input id="fAddr" type="text" autocomplete="street-address"></label>
+      <label><span data-i18n="fNotes">ملاحظات (اختياري)</span><input id="fNotes" type="text" placeholder=""></label>
+      <p class="ferr" id="fErr" hidden></p>
+      <button class="btn btn-p w100" id="makeOrder" type="submit" data-i18n="makeOrder">جهّز ملخص الطلب</button>
     </form>
-  </div>
-  <div class="panel-foot">
-    <div class="tot"><span class="ar">الإجمالي</span><span class="en">Total</span><b id="total" dir="ltr">0 ج.م</b></div>
-    <a class="btn lime wide" id="callBtn" href="tel:+201500900552"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="ar">اتصل بالمحل</span><span class="en">Call the shop</span></a>
-    <button class="btn out wide" id="copyBtn" type="button"><span class="ar">انسخ الملخص</span><span class="en">Copy summary</span></button>
+    <div class="osum" id="summaryBox" hidden>
+      <textarea id="summaryTxt" readonly rows="8"></textarea>
+      <div class="row2">
+        <button class="btn btn-g" id="copyBtn" type="button" data-i18n="copy">انسخ الطلب</button>
+        <a class="btn btn-p" href="tel:+201500900552" data-i18n="callSend">اتصل وابعته</a>
+      </div>
+      <button class="linkbtn" id="backCart" type="button" data-i18n="backCart">رجوع للسلة</button>
+    </div>
   </div>
 </aside>
-<div class="scrim" id="scrim"></div>
 
-<div class="dock" id="dock">
-  <span><b id="dockCount">0</b> <span class="ar">أصناف</span><span class="en">items</span></span>
-  <b id="dockTotal" dir="ltr">0 ج.م</b>
-  <button class="btn lime sm" id="dockOpen" type="button"><span class="ar">افتح السلة</span><span class="en">Open cart</span></button>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="script.js"></script>
 </body>
 </html>
