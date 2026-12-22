@@ -313,3 +313,47 @@ body:has(.bar.show) .ft-bar{padding-bottom:82px}
   .ft-in{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
   .ft{padding:64px 24px 0}
 }
+
+/* ---------- videos ---------- */
+.videos{max-width:1180px;margin:0 auto;padding:16px 24px 56px}
+.videos-in{display:grid;grid-template-columns:352px minmax(0,1fr);gap:46px;align-items:center}
+.vid-card{margin:0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:var(--shadow)}
+.vid-card video{width:100%;height:auto;display:block;border-radius:18px;background:#0b0b0a;aspect-ratio:9/16;object-fit:cover}
+.vid-tag{position:absolute;inset-block-start:18px;inset-inline-start:18px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink2);font-size:11.5px;border-radius:999px;padding:6px 12px;line-height:1.2}
+.vid-copy h2{margin:0 0 16px;font-weight:400;font-size:clamp(23px,3.2vw,32px)}
+.vid-copy p{color:var(--ink2);margin:0 0 20px;line-height:2;max-width:48ch}
+.vid-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.vid-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2);display:flex;gap:10px;align-items:baseline}
+.vid-list li:first-child{border-top:1px solid var(--line)}
+.vid-list li::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--accent2);flex:0 0 auto;transform:translateY(-2px)}
+
+/* ---------- reviews ---------- */
+.reviews{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+.rev-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.rev-head h2{margin:0;font-weight:400;font-size:clamp(23px,3.2vw,32px)}
+.rev-label{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;line-height:1.4}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.rev-stars{color:var(--accent2);font-size:13px;letter-spacing:2px;line-height:1}
+.rev-card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.95}
+.rev-who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.rev-av{width:30px;height:30px;border-radius:999px;background:var(--soft);color:var(--accent2);display:grid;place-items:center;font-size:13px}
+.rev-who b{font-weight:500;font-size:13.5px}
+
+/* ---------- footer extras ---------- */
+.ft-brand .ft-links{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0}
+.ft-brand .ft-links a{color:rgba(255,255,255,.8);font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:1px;transition:color .3s,border-color .3s}
+.ft-brand .ft-links a:hover{color:#fff;border-bottom-color:#fff}
+.ft-note{max-width:1080px;margin:34px auto 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;line-height:1.9;color:rgba(255,255,255,.45)}
+
+@media(max-width:980px){
+  .videos-in{grid-template-columns:1fr;gap:26px}
+  .vid-card{max-width:330px;margin:0 auto}
+  .rev-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .videos,.reviews{padding-inline:16px}
+  .videos{padding-bottom:40px}
+  .reviews{padding-bottom:46px}
+  .vid-card{max-width:290px}
+}
