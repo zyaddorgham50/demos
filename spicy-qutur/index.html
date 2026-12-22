@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Alexandria:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8412c'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffc247'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="script.js?v=6" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"سبايسي قطور","alternateName":"Spicy Qutur",
 "image":"media/hero.webp","servesCuisine":["Crepes","Sandwiches","Fast Food"],"priceRange":"$",
@@ -63,7 +63,8 @@
     </div>
     <div class="hero-copy">
       <p class="kick reveal"><span class="ar">كريب · ساندوتشات · وجبات</span><span class="en">Crepes · Sandwiches · Meals</span></p>
-      <h1 class="reveal"><span class="ar">سبايسي<br><em>قطور</em></span><span class="en">Spicy<br><em>Qutur</em></span></h1>
+      <h1 class="reveal"><span class="ar">سبايسي</span><span class="en">Spicy</span></h1>
+      <p class="hero-sub reveal"><span class="ar">قطور</span><span class="en">Qutur</span></p>
       <p class="lede reveal"><span class="ar">٢٠ سنة بنعمل كريب وساندوتشات على أصولها في قطور. عجينة طازة، حشوات على مزاجك، وساندوتشات سخنة تطلع من الإيد للسفرة — والتوصيل لحد باب البيت.</span><span class="en">Twenty years of crepes and sandwiches in Qutur. Fresh batter, fillings to order, and hot sandwiches from our hands to your table — with delivery to your door.</span></p>
       <div class="hero-cta reveal">
         <a class="btn hot" href="#menu"><span class="ar">اطلب من المنيو</span><span class="en">Order from the menu</span></a>
@@ -211,6 +212,28 @@
           <div class="dish-actions"><button class="add" type="button"><span class="ar">ضيف للسلة</span><span class="en">Add to cart</span></button><span class="ask-note"><span class="ar">السعر على الواتساب</span><span class="en">Price on WhatsApp</span></span></div>
         </div>
       </article>
+    </div>
+  </section>
+
+
+  <section class="slider-sec" id="slider">
+    <div class="slider-head">
+      <h2><span class="ar">جولة على المنيو</span><span class="en">A look at the menu</span></h2>
+      <p><span class="ar">اسحب بإيدك أو استخدم الأسهم — والصور بتتغيّر لوحدها.</span><span class="en">Swipe, use the arrows, or let it play.</span></p>
+    </div>
+    <div class="slider" id="sliderBox">
+      <div class="slider-track" id="sliderTrack">
+        <figure class="slide"><img src="media/m-crepe.webp" alt="كريب بالفراخ" width="900" height="1125" loading="lazy"><figcaption><b><span class="ar">كريب بالفراخ</span><span class="en">Chicken crepe</span></b><span class="ar">فراخ وجبنة وصوص على مزاجك</span><span class="en">Chicken, cheese and your sauce</span></figcaption></figure>
+        <figure class="slide"><img src="media/m-choc.webp" alt="كريب شوكولاتة" width="900" height="1125" loading="lazy"><figcaption><b><span class="ar">كريب شوكولاتة</span><span class="en">Chocolate crepe</span></b><span class="ar">شوكولاتة سايحة ومكسرات</span><span class="en">Melted chocolate and nuts</span></figcaption></figure>
+        <figure class="slide"><img src="media/m-burger.webp" alt="برجر لحم" width="900" height="1125" loading="lazy"><figcaption><b><span class="ar">برجر لحم</span><span class="en">Beef burger</span></b><span class="ar">على الصاج مع جبنة وصوص</span><span class="en">Griddled with cheese and sauce</span></figcaption></figure>
+        <figure class="slide"><img src="media/m-honey.webp" alt="كريب بالعسل" width="900" height="1125" loading="lazy"><figcaption><b><span class="ar">كريب بالعسل</span><span class="en">Honey crepe</span></b><span class="ar">عسل وجبنة أو عسل ومكسرات</span><span class="en">Honey with cheese or nuts</span></figcaption></figure>
+        <figure class="slide"><img src="media/m-chicken.webp" alt="ساندوتش فراخ" width="900" height="1125" loading="lazy"><figcaption><b><span class="ar">ساندوتش فراخ</span><span class="en">Chicken sandwich</span></b><span class="ar">مقرمش أو مشوي مع الصوص</span><span class="en">Crispy or grilled with sauce</span></figcaption></figure>
+        <figure class="slide"><img src="media/m-fries.webp" alt="بطاطس" width="900" height="1125" loading="lazy"><figcaption><b><span class="ar">بطاطس</span><span class="en">Fries</span></b><span class="ar">طازة ومقرمشة</span><span class="en">Fresh and crisp</span></figcaption></figure>
+      </div>
+      <button class="slider-arrow prev" id="slPrev" type="button" aria-label="السابق"><span aria-hidden="true">‹</span></button>
+      <button class="slider-arrow next" id="slNext" type="button" aria-label="التالي"><span aria-hidden="true">›</span></button>
+      <div class="slider-dots" id="sliderDots" role="tablist" aria-label="اختيار الصورة"></div>
+      <div class="slider-bar"><i id="sliderBar"></i></div>
     </div>
   </section>
 

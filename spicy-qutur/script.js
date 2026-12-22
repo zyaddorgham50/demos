@@ -4,6 +4,7 @@
   var LANG_KEY = 'spicy-lang';
   var CART_KEY = 'spicy-cart-v1';
   var SHOP_WA = '201034369106';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- theme ---------- */
   try { var t = localStorage.getItem(THEME_KEY); if (t) root.setAttribute('data-theme', t); } catch (e) {}
@@ -40,6 +41,7 @@
       try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
       syncLang();
       renderCart();
+      goSlide(index, true);
     });
   }
 
@@ -53,24 +55,9 @@
     onScroll();
   }
 
-  /* ---------- menu tabs ---------- */
-  var tabs = document.querySelectorAll('.tab');
-  var panels = document.querySelectorAll('.menu-panel');
-  function show(cat) {
-    tabs.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-cat') === cat); });
-    panels.forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-panel') === cat); });
-  }
-  tabs.forEach(function (x) { x.addEventListener('click', function () { show(x.getAttribute('data-cat')); }); });
-  document.querySelectorAll('[data-cat-link]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var c = a.getAttribute('data-cat-link');
-      if (c) setTimeout(function () { show(c); }, 60);
-    });
-  });
-
   /* ---------- reveal ---------- */
   var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en, i) {
         if (en.isIntersecting) {
@@ -83,13 +70,170 @@
     items.forEach(function (el) { io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add('is-in'); }); }
 
+  /* ---------- card stagger ---------- */
+  var cards = document.querySelectorAll('.menu-panel .dish, .picks-grid .pick, .why-grid .why-card, .rev-grid .rev-card, .gal-grid figure, .story-num');
+  function showCards(list) {
+    list.forEach(function (el, i) {
+      if (reduce) { el.classList.add('is-in'); return; }
+      setTimeout(function () { el.classList.add('is-in'); }, i * 70);
+    });
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io2.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    cards.forEach(function (el) { io2.observe(el); });
+  } else { cards.forEach(function (el) { el.classList.add('is-in'); }); }
+
+  /* ---------- count-up ---------- */
+  var nums = document.querySelectorAll('.hero-facts b, .story-stats b');
+  function countUp(el) {
+    var raw = (el.textContent || '').trim();
+    if (!/^\d+$/.test(raw)) return;
+    var target = parseInt(raw, 10);
+    if (reduce || target === 0) return;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 900, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = String(target);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io3 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); io3.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) { io3.observe(el); });
+  }
+
+  /* ---------- menu tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.menu-panel');
+  function show(cat) {
+    tabs.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-cat') === cat); });
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-panel') === cat;
+      p.classList.toggle('is-on', on);
+      if (on) showCards([].slice.call(p.querySelectorAll('.dish')));
+    });
+  }
+  tabs.forEach(function (x) { x.addEventListener('click', function () { show(x.getAttribute('data-cat')); }); });
+  document.querySelectorAll('[data-cat-link]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var c = a.getAttribute('data-cat-link');
+      if (c) setTimeout(function () { show(c); }, 60);
+    });
+  });
+
   /* ---------- hero parallax ---------- */
   var heroImg = document.getElementById('heroImg');
-  if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (heroImg && !reduce) {
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
-      if (y < 900) heroImg.style.transform = 'translateY(' + (y * 0.08) + 'px) scale(1.04)';
+      if (y < 900) heroImg.style.transform = 'translateY(' + (y * 0.07) + 'px) scale(1.04)';
     }, { passive: true });
+  }
+
+  /* ---------- slider ---------- */
+  var track = document.getElementById('sliderTrack');
+  var box = document.getElementById('sliderBox');
+  var slides = track ? [].slice.call(track.querySelectorAll('.slide')) : [];
+  var dotsWrap = document.getElementById('sliderDots');
+  var bar = document.getElementById('sliderBar');
+  var index = 0, timer = null, playing = !reduce;
+  var DELAY = 5000;
+
+  function rtl() { return root.getAttribute('dir') !== 'ltr'; }
+
+  function goSlide(i, instant) {
+    if (!track || !slides.length) return;
+    index = (i + slides.length) % slides.length;
+    var factor = rtl() ? 1 : -1;
+    if (instant) track.style.transition = 'none';
+    track.style.transform = 'translateX(' + (index * 100 * factor) + '%)';
+    if (instant) { void track.offsetWidth; track.style.transition = ''; }
+    slides.forEach(function (s, n) { s.classList.toggle('is-on', n === index); });
+    if (dotsWrap) {
+      [].slice.call(dotsWrap.children).forEach(function (d, n) {
+        d.classList.toggle('on', n === index);
+        d.setAttribute('aria-selected', n === index ? 'true' : 'false');
+      });
+    }
+    restartBar();
+  }
+
+  function restartBar() {
+    if (!bar) return;
+    bar.classList.remove('run');
+    void bar.offsetWidth;
+    if (playing) bar.classList.add('run');
+  }
+
+  function play() {
+    if (!playing) return;
+    clearInterval(timer);
+    timer = setInterval(function () { goSlide(index + 1); }, DELAY);
+    restartBar();
+  }
+  function pause() { clearInterval(timer); if (bar) bar.classList.remove('run'); }
+
+  if (track && slides.length) {
+    if (dotsWrap) {
+      slides.forEach(function (s, n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', (n + 1) + '');
+        b.addEventListener('click', function () { goSlide(n); play(); });
+        dotsWrap.appendChild(b);
+      });
+    }
+    var prev = document.getElementById('slPrev');
+    var next = document.getElementById('slNext');
+    if (prev) prev.addEventListener('click', function () { goSlide(index - 1); play(); });
+    if (next) next.addEventListener('click', function () { goSlide(index + 1); play(); });
+
+    if (box) {
+      box.addEventListener('mouseenter', pause);
+      box.addEventListener('mouseleave', play);
+      box.addEventListener('focusin', pause);
+      box.addEventListener('focusout', play);
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!box || document.activeElement === document.body) return;
+      if (!box.contains(document.activeElement)) return;
+      if (e.key === 'ArrowRight') { goSlide(rtl() ? index - 1 : index + 1); }
+      if (e.key === 'ArrowLeft') { goSlide(rtl() ? index + 1 : index - 1); }
+    });
+
+    /* swipe / drag */
+    var sx = 0, sy = 0, dragging = false;
+    box.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.slider-arrow, .slider-dots')) return;
+      dragging = true; sx = e.clientX; sy = e.clientY; pause();
+    });
+    box.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goSlide(index + 1); else goSlide(index - 1);
+      }
+      play();
+    });
+    box.addEventListener('pointercancel', function () { dragging = false; play(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pause(); else play();
+    });
+
+    goSlide(0, true);
+    play();
   }
 
   /* ---------- cart ---------- */
@@ -105,9 +249,7 @@
   var errEl = document.getElementById('cartErr');
 
   function save() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
-  function totalQty() {
-    var n = 0; Object.keys(cart).forEach(function (k) { n += cart[k].qty; }); return n;
-  }
+  function totalQty() { var n = 0; Object.keys(cart).forEach(function (k) { n += cart[k].qty; }); return n; }
   function esc(s) { return String(s).replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }); }
 
   function renderCart() {
@@ -127,10 +269,9 @@
       return '<div class="ci" data-k="' + esc(k) + '">' +
         '<div><div class="ci-name">' + esc(name) + '</div><div class="ci-sub">' +
         (lang() === 'en' ? 'price confirmed on WhatsApp' : 'السعر يتأكد على الواتساب') + '</div></div>' +
-        '<div class="qty"><button type="button" data-act="minus">−</button><b>' + it.qty + '</b>' +
-        '<button type="button" data-act="plus">+</button></div>' +
-        '<button class="ci-del" type="button" data-act="del">' +
-        (lang() === 'en' ? 'remove' : 'امسح') + '</button></div>';
+        '<div class="qty"><button type="button" data-act="minus" aria-label="أقل">−</button><b>' + it.qty + '</b>' +
+        '<button type="button" data-act="plus" aria-label="أكتر">+</button></div>' +
+        '<button class="ci-del" type="button" data-act="del">' + (lang() === 'en' ? 'remove' : 'امسح') + '</button></div>';
     }).join('');
   }
 
@@ -146,14 +287,11 @@
     if (!btn) return;
     btn.addEventListener('click', function () {
       addItem(card.getAttribute('data-id'), card.getAttribute('data-ar'), card.getAttribute('data-en'));
-      var old = btn.getAttribute('data-old') || btn.innerHTML;
-      btn.setAttribute('data-old', old);
+      if (btn.classList.contains('done')) return;
+      var old = btn.innerHTML;
       btn.classList.add('done');
       btn.innerHTML = '<span class="ar">تمت الإضافة ✓</span><span class="en">Added ✓</span>';
-      setTimeout(function () {
-        btn.classList.remove('done');
-        btn.innerHTML = old;
-      }, 1200);
+      setTimeout(function () { btn.classList.remove('done'); btn.innerHTML = old; }, 1200);
     });
   });
 
@@ -177,12 +315,14 @@
     cartEl.classList.add('on');
     if (overlay) overlay.classList.add('on');
     document.body.style.overflow = 'hidden';
+    pause();
   }
   function closeCart() {
     if (!cartEl) return;
     cartEl.classList.remove('on');
     if (overlay) overlay.classList.remove('on');
     document.body.style.overflow = '';
+    play();
   }
   if (cartBtn) cartBtn.addEventListener('click', openCart);
   var mbOpen = document.getElementById('mbOpen');
@@ -195,41 +335,32 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
 
   var clearBtn = document.getElementById('clearCart');
-  if (clearBtn) clearBtn.addEventListener('click', function () {
-    cart = {}; save(); renderCart();
-  });
+  if (clearBtn) clearBtn.addEventListener('click', function () { cart = {}; save(); renderCart(); });
 
   /* ---------- send order ---------- */
   var sendBtn = document.getElementById('sendOrder');
   if (sendBtn) sendBtn.addEventListener('click', function () {
-    var name = (document.getElementById('fName') || {}).value || '';
-    var phone = (document.getElementById('fPhone') || {}).value || '';
-    var addr = (document.getElementById('fAddr') || {}).value || '';
-    var note = (document.getElementById('fNote') || {}).value || '';
-    name = name.trim(); phone = phone.trim(); addr = addr.trim(); note = note.trim();
-
+    var nameEl = document.getElementById('fName'), phoneEl = document.getElementById('fPhone'),
+        addrEl = document.getElementById('fAddr'), noteEl = document.getElementById('fNote');
+    var name = (nameEl && nameEl.value || '').trim();
+    var phone = (phoneEl && phoneEl.value || '').trim();
+    var addr = (addrEl && addrEl.value || '').trim();
+    var note = (noteEl && noteEl.value || '').trim();
     var keys = Object.keys(cart);
     function bad(el, on) { if (el) el.classList.toggle('bad', on); }
     var errs = [];
     if (!keys.length) errs.push(lang() === 'en' ? 'Your cart is empty.' : 'السلة فاضية — ضيف أصناف الأول.');
-    if (name.length < 2) { errs.push(lang() === 'en' ? 'Write your name.' : 'اكتب اسمك.'); bad(document.getElementById('fName'), true); }
-    else bad(document.getElementById('fName'), false);
+    if (name.length < 2) { errs.push(lang() === 'en' ? 'Write your name.' : 'اكتب اسمك.'); bad(nameEl, true); } else bad(nameEl, false);
     var digits = phone.replace(/[^0-9]/g, '');
-    if (digits.length < 8) { errs.push(lang() === 'en' ? 'Write a correct phone number.' : 'اكتب رقم تليفون صح.'); bad(document.getElementById('fPhone'), true); }
-    else bad(document.getElementById('fPhone'), false);
-    if (addr.length < 4) { errs.push(lang() === 'en' ? 'Write your address.' : 'اكتب عنوانك.'); bad(document.getElementById('fAddr'), true); }
-    else bad(document.getElementById('fAddr'), false);
-
+    if (digits.length < 8) { errs.push(lang() === 'en' ? 'Write a correct phone number.' : 'اكتب رقم تليفون صح.'); bad(phoneEl, true); } else bad(phoneEl, false);
+    if (addr.length < 4) { errs.push(lang() === 'en' ? 'Write your address.' : 'اكتب عنوانك.'); bad(addrEl, true); } else bad(addrEl, false);
     if (errs.length) { if (errEl) errEl.textContent = errs.join(' '); return; }
     if (errEl) errEl.textContent = '';
 
     var lines = [];
     lines.push(lang() === 'en' ? 'New order from the Spicy Qutur website' : 'طلب جديد من موقع سبايسي قطور');
     lines.push('');
-    keys.forEach(function (k) {
-      var it = cart[k];
-      lines.push('• ' + it.ar + ' × ' + it.qty);
-    });
+    keys.forEach(function (k) { lines.push('• ' + cart[k].ar + ' × ' + cart[k].qty); });
     lines.push('');
     lines.push((lang() === 'en' ? 'Items: ' : 'عدد الأصناف: ') + totalQty());
     lines.push(lang() === 'en' ? 'Price: to be confirmed on WhatsApp' : 'السعر: يتأكد على الواتساب');
@@ -238,9 +369,7 @@
     lines.push((lang() === 'en' ? 'Phone: ' : 'التليفون: ') + phone);
     lines.push((lang() === 'en' ? 'Address: ' : 'العنوان: ') + addr);
     if (note) lines.push((lang() === 'en' ? 'Notes: ' : 'ملاحظات: ') + note);
-
-    var url = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(lines.join('\n'));
-    window.open(url, '_blank');
+    window.open('https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   });
 
   renderCart();
