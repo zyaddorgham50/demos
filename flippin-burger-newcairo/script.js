@@ -197,6 +197,11 @@ document.addEventListener("DOMContentLoaded", () => {
   onScroll();
 
   $("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); renderMenu(); });
+
+  /* footer category links */
+  $$("[data-cat-link]").forEach(a => a.addEventListener("click", () => {
+    cat = a.dataset.catLink; renderChips(); renderMenu();
+  }));
   $("#cartBtn").addEventListener("click", openDrawer);
   $("#barOpen").addEventListener("click", openDrawer);
   $("#closeCart").addEventListener("click", closeDrawer);
