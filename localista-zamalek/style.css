@@ -23,7 +23,7 @@ header .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;h
 /* hero */
 .hero{position:relative;display:block}
 .hero figure{margin:0;height:88vh;min-height:520px;overflow:hidden;background:var(--line)}
-.hero img{width:100%;height:100%;object-fit:cover}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .hero .cap{padding:clamp(28px,5vw,64px) 0 0}
 .hero h1{font-size:clamp(38px,7.4vw,104px);line-height:.94}
 .hero p{color:var(--mut);max-width:46ch;margin:18px 0 0;font-size:clamp(15px,1.4vw,18px)}
@@ -127,6 +127,7 @@ html.noanim .reveal{animation:none!important;opacity:1!important}
  .hero.overlay .cta{color:var(--ink);border-color:var(--ink)}
  .grid3,.gal,.vids,.revs{grid-template-columns:repeat(2,1fr)}
  .story,.visit,.fx-in{grid-template-columns:1fr}
+ .story img,.visit img{height:min(46vh,380px);min-height:240px;object-fit:cover;object-position:center 55%}
  .blist .row{grid-template-columns:1fr;gap:6px}
  .sec-head{flex-direction:column;gap:10px;align-items:flex-start}
 }
