@@ -122,3 +122,6 @@ html.noanim .reveal{opacity:1!important;transform:none!important}
   .nav{display:none}
 }
 @media(max-width:560px){.grid{grid-template-columns:1fr}.vslots{grid-template-columns:repeat(3,1fr)}}
+
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink2);font-family:var(--body);font-size:11.5px;letter-spacing:.04em;padding:6px 10px;border-radius:99px;cursor:pointer;min-width:34px}
+.lang:hover{color:var(--ink);border-color:var(--ink2)}
