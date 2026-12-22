@@ -42,7 +42,11 @@ const MENU = [
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lang = () => document.documentElement.dataset.lang;
-const money = n => new Intl.NumberFormat("en-US").format(n) + (lang() === "ar" ? " ج.م" : " EGP");
+const arD = v => String(v).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const money = n => {
+  const v = new Intl.NumberFormat("en-US").format(n);
+  return (lang() === "ar" ? arD(v) : v) + (lang() === "ar" ? " ج.م" : " EGP");
+};
 const find = id => { for (const s of MENU) { const i = s.items.find(x => x.id === id); if (i) return i; } return null; };
 const unit = (it, size) => (it.sizes ? it.sizes[size][1] : it.price);
 
@@ -70,7 +74,7 @@ function renderMenu() {
       const right = it.sizes
         ? `<div class="sizes">${it.sizes.map((s, i) => `<button type="button" data-s="${i}" class="${i === sizeIdx ? "on" : ""}">${s[0]}</button>`).join("")}</div>
            <button class="add" type="button" aria-label="أضف">+</button>`
-        : `<span class="amt" dir="ltr">${it.price}<small> ${lang() === "ar" ? "ج.م" : "EGP"}</small></span>
+        : `<span class="amt" dir="ltr">${lang() === "ar" ? arD(it.price) : it.price}<small> ${lang() === "ar" ? "ج.م" : "EGP"}</small></span>
            <button class="add" type="button" aria-label="أضف">+</button>`;
       row.innerHTML = `
         <div><h4>${lang() === "ar" ? it.ar : it.en}</h4><div class="lat">${lang() === "ar" ? it.en : it.ar}</div>${it.d ? `<p>${it.d}</p>` : ""}</div>
@@ -125,7 +129,7 @@ function paint() {
     if (!it) return;
     const row = document.createElement("div");
     row.className = "line";
-    row.innerHTML = `<div><div class="nm">${lang() === "ar" ? it.ar : it.en}</div><div class="sz" dir="ltr">${unit(it, l.size)} ${lang() === "ar" ? "ج.م" : "EGP"}</div></div>
+    row.innerHTML = `<div><div class="nm">${lang() === "ar" ? it.ar : it.en}</div><div class="sz" dir="ltr">${lang() === "ar" ? arD(unit(it, l.size)) : unit(it, l.size)} ${lang() === "ar" ? "ج.م" : "EGP"}</div></div>
       <div class="rt"><div class="qty"><button type="button" data-a="m">−</button><b>${l.qty}</b><button type="button" data-a="p">+</button></div>
       <button class="rm" type="button" data-a="r">${lang() === "ar" ? "شيل" : "remove"}</button></div>`;
     $("[data-a=m]", row).addEventListener("click", () => { l.qty--; if (l.qty <= 0) cart = cart.filter(x => x !== l); save(); });
@@ -162,7 +166,7 @@ function summary() {
   const ar = lang() === "ar";
   const rows = cart.map(l => { const it = find(l.id); return `• ${ar ? it.ar : it.en} × ${l.qty} = ${unit(it, l.size) * l.qty}`; });
   const out = [ar ? "طلب فليبن برجر" : "Flippin Burger order", ...rows,
-    `${ar ? "الإجمالي" : "Total"}: ${total()} ${ar ? "ج.م" : "EGP"}`, ""];
+    `${ar ? "الإجمالي" : "Total"}: ${ar ? arD(total()) : total()} ${ar ? "ج.م" : "EGP"}`, ""];
   const add = (k, label) => { const v = (f.get(k) || "").toString().trim(); if (v) out.push(`${label}: ${v}`); };
   add("name", ar ? "الاسم" : "Name");
   add("phone", ar ? "الموبايل" : "Phone");
