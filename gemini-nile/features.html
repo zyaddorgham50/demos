@@ -1,0 +1,70 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Tajawal',sans-serif;color:#eaf2f8;background:#080f18;-webkit-print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:15mm;position:relative;page-break-after:always;display:flex;flex-direction:column;background:#080f18}
+.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:7mm}
+.brand{font-family:'Outfit',sans-serif;font-size:24pt;line-height:1;color:#fff}
+.brand i{color:#f5a524;font-style:normal}
+.brand small{display:block;font-family:'Tajawal';font-size:7.5pt;letter-spacing:.3em;color:#8fa5b8;margin-top:3mm}
+.meta{text-align:left;font-size:8.5pt;color:#8fa5b8;line-height:1.8}
+h1{font-size:21pt;line-height:1.35;margin:10mm 0 4mm;letter-spacing:-.02em;font-weight:700}
+h1 em{color:#f5a524;font-style:normal}
+.lead{font-size:10.5pt;color:#b6c8d6;line-height:1.9;max-width:150mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:8mm}
+.box{border:1px solid rgba(255,255,255,.16);border-radius:4mm;padding:6mm;background:#0f1b28}
+.box h3{font-size:11pt;margin-bottom:3mm;color:#f5a524}
+.box p{font-size:9pt;color:#a8bdcc;line-height:1.8}
+.num{font-family:'Outfit',sans-serif;font-size:8.5pt;color:#3fd0c9;letter-spacing:.22em;display:block;margin-bottom:2mm}
+.list{list-style:none;margin-top:6mm;display:grid;gap:3mm}
+.list li{font-size:9.5pt;line-height:1.75;padding-right:7mm;position:relative;color:#cfdee9}
+.list li::before{content:"";position:absolute;right:0;top:2mm;width:2.5mm;height:2.5mm;background:#f5a524;border-radius:1mm}
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:auto;margin-bottom:5mm}
+.strip img{width:100%;height:48mm;object-fit:cover;border-radius:3mm}
+.foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:4mm;display:flex;justify-content:space-between;font-size:8pt;color:#7d93a5}
+.big{font-family:'Outfit',sans-serif;font-size:30pt;color:#f5a524;line-height:1.05;margin-top:8mm;letter-spacing:-.03em}
+</style></head><body>
+
+<div class="page">
+  <div class="top">
+    <div class="brand">GEMINI<i>.</i><small>RESTAURANT &amp; CAFÉ</small></div>
+    <div class="meta">ممشى أهل مصر — كورنيش النيل<br>01111156944<br>★ ٤.٨ على جوجل · ٤٨٧٢ تقييم</div>
+  </div>
+  <h1>منيو بأسعار حقيقية<br><em>وقايمة أوردر بتوصلك واتساب</em></h1>
+  <p class="lead">الموقع مش كتالوج. الزبون بيشوف السندوتشات بأسعارها، يختار، ويبعتلك القايمة على واتساب في ضغطة — من غير ما يسأل على رقمك ولا يكتب حاجة.</p>
+  <div class="grid">
+    <div class="box"><span class="num">01</span><h3>منيو بأسعار</h3><p>السندوتشات بأسعارها زي ما هي على الحيطة، وباقي الأقسام مكتوب "اسأل عن السعر" لحد ما تحددها إنت.</p></div>
+    <div class="box"><span class="num">02</span><h3>قايمة أوردر</h3><p>كل صنف فيه زرار "ضيف". القايمة بتتجمّع فوق، ولما يبعتها بتوصلك رسالة واتساب فيها الأصناف بالاسم.</p></div>
+    <div class="box"><span class="num">03</span><h3>مفتوح على الموبايل</h3><p>الصفحة معمولة للموبايل الأول، بتفتح بسرعة والزرار تحت الإيد مش محتاج تدوير.</p></div>
+    <div class="box"><span class="num">04</span><h3>بتظهر على جوجل</h3><p>الاسم والعنوان والمواعيد والتقييم متسجلين بطريقة بتخلي جوجل يفهمها ويفتكرها.</p></div>
+  </div>
+  <div class="strip">
+    <img src="media/terrace.jpg"><img src="media/nile.jpg"><img src="media/food.jpg">
+  </div>
+  <div class="foot"><span>Gemini Restaurant &amp; Café — ممشى أهل مصر</span><span>نموذج تجريبي</span></div>
+</div>
+
+<div class="page">
+  <div class="top">
+    <div class="brand">GEMINI<i>.</i><small>اللي جوه الموقع</small></div>
+    <div class="meta">كل حاجة جاهزة<br>وبتتظبط على مكانك</div>
+  </div>
+  <h1>اللي بياخده الزبون<br><em>من أول ثانية</em></h1>
+  <ul class="list">
+    <li>صفحة أولى بصورة النيل واسم المكان وتقييمه — يعرف إنه في المكان الصح.</li>
+    <li>حكاية المكان بالمصري: قهوة الصبح، مشويات بعد المغرب، شيشة بالليل.</li>
+    <li>المنيو مقسّم ٦ أقسام: سندوتشات، مشويات، مقبلات، قهوة، شيشة، حلويات.</li>
+    <li>أسعار السندوتشات مكتوبة من المنيو الحقيقي، والباقي بيتأكد على واتساب.</li>
+    <li>قسم "بالليل" بيقول للزبون إن المكان فاتح لحد ٣ الصبح — أحسن إعلان مجاني.</li>
+    <li>صور المكان في شريط بيتقلب بالسحب، وصور كبيرة في القسم الأول.</li>
+    <li>المواعيد لكل أيام الأسبوع، واليوم اللي إحنا فيه متلوّن.</li>
+    <li>أسئلة الزباين المتكررة (شيشة، حجز، دليفري، أسعار) متجاوبة قبل ما يسألوا.</li>
+    <li>زرار واتساب ثابت في كل صفحة.</li>
+    <li>فوتر كامل: الاسم، العنوان، المواعيد، التليفون، الخريطة، والتقييمات.</li>
+  </ul>
+  <div class="big">قعدة على النيل،<br>لحد ٣ الصبح.</div>
+  <div class="foot"><span>01111156944</span><span>ممشى أهل مصر — كورنيش النيل</span></div>
+</div>
+</body></html>
