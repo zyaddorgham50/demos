@@ -262,6 +262,19 @@ $("#copyBtn").addEventListener("click", async () => {
   setTimeout(() => { $("#copied").textContent = ""; }, 4000);
 });
 
+
+/* ---------- theme ---------- */
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  const b = $("#themeBtn");
+  if (b) b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+  try { localStorage.setItem("momoTheme", t); } catch (e) {}
+}
+$("#themeBtn").addEventListener("click", () => {
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
 /* ---------- init ---------- */
 let saved = "ar";
 try { saved = localStorage.getItem("momoLang") || "ar"; } catch (e) {}

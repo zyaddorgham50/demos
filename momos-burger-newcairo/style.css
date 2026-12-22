@@ -4,6 +4,19 @@
   --r:12px; --r-lg:18px;
   --shadow:0 18px 44px -26px rgba(20,17,16,.35);
 }
+/* ---------- dark theme ---------- */
+html[data-theme="dark"]{
+  --paper:#141110; --card:#1D1815; --ink:#F7F2EB; --ink2:#DED4C9; --muted:#A79B90;
+  --line:#2B2522; --line2:#3B332D; --acc:#E63A41; --acc-d:#C62A31; --sand:#1F1A17;
+  --shadow:0 18px 44px -26px rgba(0,0,0,.8);
+}
+html[data-theme="dark"] .ft{background:#0C0A09;color:#EFEAE3}
+html[data-theme="dark"] .item-p.ask{background:rgba(230,58,65,.16);color:#FF9AA0}
+html[data-theme="dark"] .drawer-bd{background:rgba(0,0,0,.66)}
+html[data-theme="dark"] .visit-fig img{filter:brightness(.9) contrast(1.03)}
+html[data-theme="dark"] .brand-logo{box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+html[data-theme="dark"] .hero-fig img{filter:brightness(.96)}
+body,.hdr,.rev-c,.how-l li,.ft,.reviews,.drawer-p{transition:background-color .3s,color .3s,border-color .3s}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);
@@ -46,6 +59,11 @@ section{scroll-margin-top:88px}
 .ico{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:transparent;
   display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.04em;transition:.25s}
 .ico:hover{border-color:var(--ink);background:var(--sand)}
+.ico{display:grid;place-items:center;padding:0}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico .i-sun{display:none}
+html[data-theme="dark"] .ico .i-moon{display:none}
+html[data-theme="dark"] .ico .i-sun{display:block}
 .cart-btn{display:flex;align-items:center;gap:8px;border:0;border-radius:10px;background:var(--acc);color:#fff;
   padding:11px 16px;font-size:14px;font-weight:700;transition:.25s}
 .cart-btn:hover{background:var(--acc-d)}
