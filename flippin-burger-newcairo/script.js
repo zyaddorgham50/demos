@@ -67,25 +67,27 @@ function renderMenu() {
     if (!items.length) return;
     const box = document.createElement("section");
     box.className = "sec";
-    box.innerHTML = `${SECPHOTO[sec.id] ? `<figure class="sec-photo"><img src="${SECPHOTO[sec.id]}" alt="" loading="lazy"></figure>` : ""}<h3>${lang() === "ar" ? sec.ar : sec.en}</h3>`;
+    box.innerHTML = `<h3>${lang() === "ar" ? sec.ar : sec.en}</h3>`;
     items.forEach(it => {
       const row = document.createElement("article");
       row.className = "row";
       const sizeIdx = chosen[it.id] || 0;
-      const right = it.sizes
-        ? `<div class="sizes">${it.sizes.map((s, i) => `<button type="button" data-s="${i}" class="${i === sizeIdx ? "on" : ""}">${s[0]}</button>`).join("")}</div>
-           <button class="add" type="button" aria-label="أضف">+</button>`
-        : `<span class="amt" dir="auto">${lang() === "ar" ? arD(it.price) : it.price}<small> ${lang() === "ar" ? CUR : "EGP"}</small></span>
-           <button class="add" type="button" aria-label="أضف">+</button>`;
+      const priceAt = i => (it.sizes ? it.sizes[i][1] : it.price);
+      const label = i => (lang() === "ar" ? arD(priceAt(i)) : priceAt(i)) + " " + (lang() === "ar" ? CUR : "EGP");
+      const sizesHtml = it.sizes
+        ? `<div class="sizes">${it.sizes.map((sz, i) => `<button type="button" data-s="${i}" class="${i === sizeIdx ? "on" : ""}">${lang() === "ar" ? arD(sz[0]) : sz[0]}</button>`).join("")}</div>`
+        : "";
       row.innerHTML = `
         <div><h4>${lang() === "ar" ? it.ar : it.en}</h4><div class="lat">${lang() === "ar" ? it.en : it.ar}</div>${it.d ? `<p>${it.d}</p>` : ""}</div>
-        <div class="right">${right}</div>`;
+        <div class="right">${sizesHtml}<button class="addbtn" type="button"><span class="ar">أضف</span><span class="en">Add</span><b data-price>${label(sizeIdx)}</b></button></div>`;
       $$(".sizes button", row).forEach(b => b.addEventListener("click", () => {
-        chosen[it.id] = Number(b.dataset.s);
+        const i = Number(b.dataset.s);
+        chosen[it.id] = i;
         $$(".sizes button", row).forEach(x => x.classList.remove("on"));
         b.classList.add("on");
+        $("[data-price]", row).textContent = label(i);
       }));
-      $(".add", row).addEventListener("click", () => add(it, chosen[it.id] || 0));
+      $(".addbtn", row).addEventListener("click", () => add(it, chosen[it.id] || 0));
       box.appendChild(row);
       n++;
     });
@@ -116,7 +118,7 @@ function add(it, size) {
   const key = it.id + ":" + size;
   const l = cart.find(x => x.key === key);
   if (l) l.qty++; else cart.push({ key, id: it.id, size, qty: 1 });
-  save(); openDrawer();
+  save();
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(cart)); paint(); }
 const total = () => cart.reduce((s, l) => { const it = find(l.id); return it ? s + unit(it, l.size) * l.qty : s; }, 0);

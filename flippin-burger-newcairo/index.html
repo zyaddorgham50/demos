@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فليبن برجر | سماش برجر — القاهرة الجديدة</title>
 <meta name="description" content="فليبن برجر — سماش برجر أنجوس وفرايد تشيكن في القاهرة الجديدة. منيو كامل بأسعاره، سلة طلب تحسب الإجمالي، وملخص طلب جاهز.">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#f7f5ef">
 <meta property="og:title" content="فليبن برجر — سماش برجر، القاهرة الجديدة">
 <meta property="og:description" content="منيو كامل، سلة طلب، وملخص طلب جاهز.">
 <meta property="og:image" content="media/p1.jpg">
@@ -40,8 +40,11 @@
     <a href="#visit"><span class="ar">المكان</span><span class="en">Visit</span></a>
   </nav>
   <div class="hdr-actions">
-    <button class="ghost" id="langBtn" type="button">EN</button>
-    <button class="ghost" id="themeBtn" type="button" aria-label="الوضع الليلي"><span class="i-moon">☾</span><span class="i-sun">☀</span></button>
+    <button class="icon-btn txt" id="langBtn" type="button">EN</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+    </button>
     <button class="cart-btn" id="cartBtn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.4 3.6H3"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
       <span id="cartCount">0</span>
@@ -52,43 +55,33 @@
 <main id="top">
 
   <section class="hero">
-    <div class="hero-bg reveal">
-      <img src="media/p1.jpg" alt="برجر فلپن برجر" width="600" height="400">
-      <span class="hero-veil"></span>
-    </div>
-    <div class="hero-copy reveal">
-      <p class="kicker"><span class="ar">سماش برجر · القاهرة الجديدة</span><span class="en">Smash burgers · New Cairo</span></p>
-      <h1><span class="ar">فليبن برجر</span><span class="en">Flippin Burger</span></h1>
-      <p class="lede ar">باتي أنجوس بيتسمّش على الصاج وقت الطلب، جبنة سايحة، عيش بطاطس طازة، وفرايد تشيكن مقرمش. المنيو كامل بأسعاره، والسلة بتحسب الإجمالي وتجهّزلك ملخص طلبك — تختار، وتتصل، وتستلم.</p>
-      <p class="lede en">Angus patties smashed to order, melted cheese, a fresh potato bun, and crispy fried chicken. The full menu with prices, a cart that does the math, and a ready order summary.</p>
-      <div class="hero-cta">
+    <div class="hero-in">
+      <p class="badge reveal"><i></i><span class="ar">سماش برجر · القاهرة الجديدة</span><span class="en">Smash burgers · New Cairo</span></p>
+      <h1 class="reveal"><span class="ar">فليبن برجر</span><span class="en">Flippin Burger</span></h1>
+      <p class="lede reveal ar">باتي أنجوس بيتسمّش على الصاج وقت الطلب، جبنة سايحة، عيش بطاطس طازة، وفرايد تشيكن مقرمش. المنيو كامل بأسعاره، والسلة بتحسب الإجمالي وتجهّزلك ملخص طلبك.</p>
+      <p class="lede reveal en">Angus patties smashed to order, melted cheese, a fresh potato bun and crispy fried chicken. Full menu with prices, a cart that does the math, and a ready order summary.</p>
+      <div class="hero-cta reveal">
         <a class="btn solid" href="#menu"><span class="ar">شوف المنيو</span><span class="en">See the menu</span></a>
         <a class="btn quiet" href="tel:+201126061711"><span class="ar">اتصل بالمحل</span><span class="en">Call the shop</span></a>
       </div>
     </div>
-    <ul class="hero-facts reveal">
-      <li><b>22</b><span class="ar">صنف</span><span class="en">items</span></li>
-      <li><b dir="ltr">4.9</b><span class="ar">تقييم</span><span class="en">rating</span></li>
-      <li><b dir="ltr">10–23</b><span class="ar">يوميًا</span><span class="en">daily</span></li>
+    <div class="hero-bg reveal">
+      <img src="media/p1.jpg" alt="برجر فليبن برجر" width="600" height="400">
+    </div>
+    <ul class="hero-stats reveal">
+      <li><b dir="ltr">22</b><span class="ar">صنف في المنيو</span><span class="en">items on the menu</span></li>
+      <li><b dir="ltr">6</b><span class="ar">أقسام</span><span class="en">sections</span></li>
+      <li><b dir="ltr">10–23</b><span class="ar">مفتوح كل يوم</span><span class="en">open daily</span></li>
+      <li><b><span class="ar">توصيل</span><span class="en">Delivery</span></b><span class="ar">من المحل</span><span class="en">by the shop</span></li>
     </ul>
   </section>
 
   <section class="catstrip reveal">
     <div class="catstrip-in">
-      <a href="#menu" class="ct"><img src="media/p2.jpg" alt=""><span class="ar">برجر لحمة</span><span class="en">Beef</span></a>
-      <a href="#menu" class="ct"><img src="media/p3.jpg" alt=""><span class="ar">برجر فراخ</span><span class="en">Chicken</span></a>
-      <a href="#menu" class="ct"><img src="media/p5.jpg" alt=""><span class="ar">بطاطس</span><span class="en">Fries</span></a>
-      <a href="#menu" class="ct"><img src="media/p4.jpg" alt=""><span class="ar">أطباق جانبية</span><span class="en">Sides</span></a>
-      <a href="#menu" class="ct"><img src="media/p6.jpg" alt=""><span class="ar">من المنيو</span><span class="en">More</span></a>
-    </div>
-  </section>
-
-  <section class="strip reveal">
-    <div class="strip-in">
-      <div><b>22</b><span class="ar">صنف في المنيو</span><span class="en">items on the menu</span></div>
-      <div><b>6</b><span class="ar">أقسام</span><span class="en">sections</span></div>
-      <div><b dir="ltr">4.9</b><span class="ar">تقييم العملاء</span><span class="en">customer rating</span></div>
-      <div><b dir="ltr">10–23</b><span class="ar">كل يوم</span><span class="en">every day</span></div>
+      <a href="#menu" class="ct"><span class="thumb"><img src="media/p2.jpg" alt=""></span><span class="ar">برجر لحمة</span><span class="en">Beef</span></a>
+      <a href="#menu" class="ct"><span class="thumb"><img src="media/p4.jpg" alt=""></span><span class="ar">برجر فراخ</span><span class="en">Chicken</span></a>
+      <a href="#menu" class="ct"><span class="thumb"><img src="media/p5.jpg" alt=""></span><span class="ar">بطاطس</span><span class="en">Fries</span></a>
+      <a href="#menu" class="ct"><span class="thumb"><img src="media/p1.jpg" alt=""></span><span class="ar">أطباق كاملة</span><span class="en">Meals</span></a>
     </div>
   </section>
 
@@ -102,24 +95,24 @@
     </div>
   </section>
 
-    <section class="feature reveal">
+  <section class="feature reveal">
     <div class="feature-in">
       <div class="feature-copy">
         <h2><span class="ar">تلاتة من المنيو</span><span class="en">Three from the menu</span></h2>
         <ul class="picks">
-          <li><b class="ar">كاراميلايزد كرايم برجر</b><b class="en">Caramelized Crime Burger</b><span class="ar">بصل كراميل، بيكون، جبنة سايحة وصوص باربكيو مدخّن.</span><span class="en">Caramelised onion, bacon, melted cheese, smoked BBQ.</span><i dir="ltr">250 – 350</i></li>
-          <li><b class="ar">تشيزي تويست برجر</b><b class="en">Cheesy Twist Burger</b><span class="ar">صوص Big Tasty، شيتوس مجروش وجبنة في عيش بطاطس مقرمش.</span><span class="en">Big Tasty sauce, crushed Cheetos, cheese, crisp potato bun.</span><i dir="ltr">230 – 330</i></li>
-          <li><b class="ar">فينجر ليكين برجر</b><b class="en">Finger Lickin Burger</b><span class="ar">فراخ مقلي مقرمش مع رانتش وباربكيو وسلطة طازة.</span><span class="en">Crispy fried chicken with ranch, BBQ and fresh salad.</span><i dir="ltr">230 – 330</i></li>
+          <li><b class="ar">كاراميلايزد كرايم برجر</b><b class="en">Caramelized Crime Burger</b><span class="ar">بصل كراميل، بيكون، جبنة سايحة وصوص باربكيو مدخّن.</span><span class="en">Caramelised onion, bacon, melted cheese, smoked BBQ.</span><i dir="auto">٢٥٠ – ٣٥٠ ج.م</i></li>
+          <li><b class="ar">تشيزي تويست برجر</b><b class="en">Cheesy Twist Burger</b><span class="ar">صوص Big Tasty، شيتوس مجروش وجبنة في عيش بطاطس مقرمش.</span><span class="en">Big Tasty sauce, crushed Cheetos, cheese, crisp potato bun.</span><i dir="auto">٢٣٠ – ٣٣٠ ج.م</i></li>
+          <li><b class="ar">فينجر ليكين برجر</b><b class="en">Finger Lickin Burger</b><span class="ar">فراخ مقلي مقرمش مع رانتش وباربكيو وسلطة طازة.</span><span class="en">Crispy fried chicken with ranch, BBQ and fresh salad.</span><i dir="auto">٢٣٠ – ٣٣٠ ج.م</i></li>
         </ul>
       </div>
       <div class="feature-pics">
-        <figure><img src="media/p2.jpg" alt="تشيزي تويست برجر" width="600" height="400"></figure>
-        <figure><img src="media/p3.jpg" alt="برجر فراخ" width="600" height="400"></figure>
+        <figure><img src="media/p1.jpg" alt="برجر لحمة" width="600" height="400"></figure>
+        <figure><img src="media/p4.jpg" alt="برجر فراخ" width="600" height="400"></figure>
       </div>
     </div>
   </section>
 
-<section class="menu" id="menu">
+  <section class="menu" id="menu">
     <div class="menu-head reveal">
       <h2><span class="ar">المنيو</span><span class="en">Menu</span></h2>
       <label class="search">
@@ -143,12 +136,10 @@
   <section class="gallery reveal">
     <h2><span class="ar">من المطبخ</span><span class="en">From the kitchen</span></h2>
     <div class="gal-grid">
-      <img src="media/p1.jpg" alt="برجر" width="600" height="400">
-      <img src="media/p3.jpg" alt="برجر فراخ" width="600" height="400">
-      <img src="media/p2.jpg" alt="تشيزي برجر" width="600" height="400">
-      <img src="media/p4.jpg" alt="وجبة" width="600" height="400">
-      <img src="media/p5.jpg" alt="بطاطس" width="600" height="400">
-      <img src="media/p6.jpg" alt="منيو المحل" width="600" height="400">
+      <figure><img src="media/p1.jpg" alt="برجر" width="600" height="400"></figure>
+      <figure><img src="media/p4.jpg" alt="برجر فراخ" width="600" height="400"></figure>
+      <figure><img src="media/p2.jpg" alt="تشيزي برجر" width="600" height="400"></figure>
+      <figure><img src="media/p5.jpg" alt="بطاطس" width="600" height="400"></figure>
     </div>
   </section>
 
@@ -159,7 +150,7 @@
       <p class="en">Golden Square Mall, Al Nasr Street, New Cairo. Open daily 10:00–23:00 — call ahead for large orders.</p>
       <div class="visit-btns">
         <a class="btn solid" href="tel:+201126061711" dir="ltr">0112 606 1711</a>
-        <a class="btn quiet" target="_blank" rel="noopener" href="https://maps.google.com/?q=Flippin+Burger+Golden+Square+Mall+New+Cairo">خريطة / Map</a>
+        <a class="btn quiet" target="_blank" rel="noopener" href="https://maps.google.com/?q=Flippin+Burger+Golden+Square+Mall+New+Cairo"><span class="ar">افتح الخريطة</span><span class="en">Open the map</span></a>
       </div>
     </div>
   </section>
@@ -180,14 +171,14 @@
     <div id="lines"></div>
     <p id="empty" class="empty ar">السلة فاضية — اختار من المنيو.</p>
     <form id="order" class="form">
-      <label><span class="ar">الاسم</span><span class="en">Name</span><input name="name" required></label>
-      <label><span class="ar">الموبايل</span><span class="en">Phone</span><input name="phone" inputmode="tel" required dir="ltr"></label>
-      <label class="wide"><span class="ar">العنوان</span><span class="en">Address</span><input name="addr" required></label>
+      <label><span class="ar">الاسم</span><span class="en">Name</span><input name="name" placeholder="اسمك" required></label>
+      <label><span class="ar">الموبايل</span><span class="en">Phone</span><input name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required dir="ltr"></label>
+      <label class="wide"><span class="ar">العنوان</span><span class="en">Address</span><input name="addr" placeholder="الشارع، رقم العمارة، الدور" required></label>
       <label class="wide"><span class="ar">ملاحظات</span><span class="en">Notes</span><input name="notes" placeholder="من غير بصل، صوص زيادة…"></label>
     </form>
   </div>
   <div class="drawer-foot">
-    <div class="total"><span class="ar">الإجمالي</span><span class="en">Total</span><b id="total" dir="ltr">0 ج.م</b></div>
+    <div class="total"><span class="ar">الإجمالي</span><span class="en">Total</span><b id="total" dir="auto">0 ج.م</b></div>
     <a class="btn solid wide" id="callBtn" href="tel:+201126061711"><span class="ar">اتصل بالمحل</span><span class="en">Call the shop</span></a>
     <button class="btn quiet wide" id="copyBtn" type="button"><span class="ar">انسخ الملخص</span><span class="en">Copy summary</span></button>
   </div>
@@ -196,7 +187,7 @@
 
 <div class="bar" id="bar">
   <span><b id="barCount">0</b> <span class="ar">أصناف</span><span class="en">items</span></span>
-  <b id="barTotal" dir="ltr">0 ج.م</b>
+  <b id="barTotal" dir="auto">0 ج.م</b>
   <button class="btn solid sm" id="barOpen" type="button"><span class="ar">السلة</span><span class="en">Cart</span></button>
 </div>
 
