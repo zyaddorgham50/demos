@@ -31,7 +31,7 @@ const MENU = [
     { id: "a5", ar: "هالابينو", en: "Jalapeno", arD: "", enD: "", price: 30 },
     { id: "a6", ar: "تشيز صوص", en: "Cheese Sauce", arD: "", enD: "", price: 25 }
   ]},
-  { id: "sides", chipAr: "بطاطس", chipEn: "Fries", img: "media/s6.webp", imgAlt: "بطاطس مقلية في كوب برتقالي", ar: "بطاطس ومشروبات", en: "Sides & Drinks", items: [
+  { id: "sides", chipAr: "بطاطس", chipEn: "Fries", img: "media/s6b.webp", imgAlt: "بطاطس مقلية في علبة كرتون بسيطة", ar: "بطاطس ومشروبات", en: "Sides & Drinks", items: [
     { id: "d1", ar: "فرايز", en: "Fries", arD: "بطاطس مقرمشة.", enD: "Crispy fries.", price: 50 },
     { id: "d2", ar: "درينك", en: "Soft Drink", arD: "مشروب غازي.", enD: "Soft drink.", price: 25 },
     { id: "d3", ar: "مياه", en: "Water", arD: "مياه معدنية.", enD: "Mineral water.", price: 15 },

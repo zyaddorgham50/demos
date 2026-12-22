@@ -48,8 +48,7 @@ svg{fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stro
 
 /* ---------- header ---------- */
 .hdr{position:fixed; inset-inline:0; top:0; height:var(--hdr); z-index:90;
-  background:color-mix(in srgb, var(--bg) 78%, transparent);
-  -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);
+  background:var(--bg);
   border-bottom:1px solid transparent; transition:border-color .3s, background .3s}
 .hdr.stuck{border-bottom-color:var(--line)}
 .hdr-in{height:100%; display:flex; align-items:center; gap:18px}
