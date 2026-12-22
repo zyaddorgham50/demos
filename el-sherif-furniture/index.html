@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="script.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="script.js?v=3" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"الشريف للأثاث","telephone":"+201005239635",
 "address":{"@type":"PostalAddress","streetAddress":"قرية كتامة — المدخل الرئيسي من طريق القناة السادسة، عطف أبو جندي","addressLocality":"مركز قطور","addressRegion":"الغربية","addressCountry":"EG"},
@@ -31,6 +31,7 @@
     </nav>
     <div class="hdr__r">
       <button class="lang" id="lang">EN</button>
+      <button class="cartbtn" id="cartbtn" type="button" aria-label="قايمة القطع"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H7.2L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="cartn" id="cartn">0</span></button>
       <a class="wa" data-wa="head" href="#" aria-label="واتساب">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/><path d="M8.6 8.6c0 3.8 2.9 6.8 6.8 6.8.8 0 1.4-.6 1.4-1.4l-1.9-1-1 1c-1.4-.5-2.4-1.5-2.9-2.9l1-1-1-1.9c-.8 0-1.4.6-1.4 1.4Z"/></svg>
         <span class="ar">واتساب</span><span class="en">WhatsApp</span>
@@ -118,6 +119,60 @@
   </div>
 </section>
 
+
+<section class="sec sec--bone" id="pieces">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <p class="kicker ar">قايمة القطع</p><p class="kicker en">The piece list</p>
+      <h2 class="ar">اختار اللي عاجبك، والقايمة تروح واتساب</h2><h2 class="en">Pick what you like; the list goes to WhatsApp</h2>
+      <p class="sub ar">ضيف القطع في القايمة، والمعرض يرد عليك بالمقاس والخام والسعر. مفيش دفع أونلاين.</p>
+      <p class="sub en">Add pieces to the list and the showroom replies with size, wood and price. No online payment.</p>
+    </div>
+    <div class="chips" id="pchips">
+      <button class="chip is-on" data-f="all"><span class="ar">الكل</span><span class="en">All</span></button>
+      <button class="chip" data-f="bed"><span class="ar">غرف نوم</span><span class="en">Bedrooms</span></button>
+      <button class="chip" data-f="store"><span class="ar">دواليب وتخزين</span><span class="en">Wardrobes</span></button>
+      <button class="chip" data-f="sit"><span class="ar">سفرة وركنات</span><span class="en">Dining &amp; corners</span></button>
+    </div>
+    <div class="plist" id="grid"></div>
+    <p class="empty" id="empty" hidden><span class="ar">مفيش قطع في القسم ده دلوقتي — كلّمنا ونقولك الموجود في الورشة.</span><span class="en">Nothing in that section right now — message us for what's in the workshop.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="wood">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <p class="kicker ar">الخام والتشطيب</p><p class="kicker en">Wood &amp; finish</p>
+      <h2 class="ar">إيه اللي بيفضل بعد سنين</h2><h2 class="en">What's still there years later</h2>
+      <p class="sub ar">الشكل بياخد العين أول شهر. الخام والتشطيب هما اللي بيحددوا القطعة تعيش قد إيه.</p>
+      <p class="sub en">Looks catch the eye the first month. Wood and finish decide how long the piece lives.</p>
+    </div>
+    <div class="mats">
+      <div class="mat reveal"><span class="mat__n">٠١</span><h3 class="ar">الخشب</h3><h3 class="en">The wood</h3><p class="ar">زان وأرو وكونتر — بنوريك القطعة والقطاع نفسه، مش صورة.</p><p class="en">Beech, oak and ply — you see the piece and its section, not a photo.</p></div>
+      <div class="mat reveal"><span class="mat__n">٠٢</span><h3 class="ar">التشطيب</h3><h3 class="en">The finish</h3><p class="ar">مط ولمعة وطبيعي، وبنقولك أنهي واحد أنسب لبيت فيه عيال.</p><p class="en">Matte, gloss, natural — and which suits a house with kids.</p></div>
+      <div class="mat reveal"><span class="mat__n">٠٣</span><h3 class="ar">المفصلات والمجرى</h3><h3 class="en">Hinges &amp; runners</h3><p class="ar">أول حاجة بتبوظ في الدولاب — بنستخدم نوع بيتحمل الفتح والقفل اليومي.</p><p class="en">The first thing to fail in a wardrobe — we use ones that take daily use.</p></div>
+      <div class="mat reveal"><span class="mat__n">٠٤</span><h3 class="ar">المقاس</h3><h3 class="en">The size</h3><p class="ar">بنصنّع على مقاس الحائط، فالقطعة بتقعد مظبوطة مش سايبة فراغ.</p><p class="en">Made to the wall, so the piece sits right instead of leaving a gap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark" id="shots">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <p class="kicker ar">صور</p><p class="kicker en">Photos</p>
+      <h2 class="ar">من المعرض والورشة</h2><h2 class="en">From the showroom and workshop</h2>
+    </div>
+    <div class="strip">
+      <figure class="reveal"><img src="media/wardrobe.jpg" alt="دولاب"><figcaption class="ar">دولاب بمرايا</figcaption><figcaption class="en">Mirrored wardrobe</figcaption></figure>
+      <figure class="reveal"><img src="media/dining.jpg" alt="سفرة"><figcaption class="ar">سفرة خشب زان</figcaption><figcaption class="en">Beech dining set</figcaption></figure>
+      <figure class="reveal"><img src="media/sofa.jpg" alt="ركنة"><figcaption class="ar">ركنة قماش فاتح</figcaption><figcaption class="en">Light-fabric corner</figcaption></figure>
+      <figure class="reveal"><img src="media/bed2.jpg" alt="سرير"><figcaption class="ar">سرير مودرن</figcaption><figcaption class="en">Modern bed</figcaption></figure>
+      <figure class="reveal"><img src="media/cabinet.jpg" alt="دولاب"><figcaption class="ar">دولاب باب مفصلي</figcaption><figcaption class="en">Hinged wardrobe</figcaption></figure>
+      <figure class="reveal"><img src="media/living.jpg" alt="جلسة"><figcaption class="ar">جلسة عائلية</figcaption><figcaption class="en">Family seating</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec--dark" id="visit">
   <div class="wrap visit">
     <div class="reveal">
@@ -137,7 +192,7 @@
         <a class="btn btn--line" href="https://maps.google.com/?q=El+Sherif+Furniture+Kotama+Qutur" target="_blank" rel="noopener"><span class="ar">الخريطة</span><span class="en">Map</span></a>
       </div>
     </div>
-    <figure class="visit__pic reveal"><img src="media/dining.jpg" alt="سفرة في المعرض"></figure>
+    <div class="visit__right reveal"><figure class="visit__pic"><img src="media/dining.jpg" alt="سفرة في المعرض"></figure><div class="visit__map"><iframe title="خريطة المعرض" src="https://maps.google.com/maps?q=El%20Sherif%20Furniture%20Kotama%20Qutur&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
   </div>
 </section>
 
@@ -187,28 +242,35 @@
   </div>
 </footer>
 
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__hd"><strong class="ar">قايمة القطع</strong><strong class="en">Your pieces</strong><button id="closecart" aria-label="إغلاق">✕</button></div>
+  <div class="drawer__body" id="cartlist"></div>
+  <div class="drawer__ft">
+    <p class="ar">القايمة بتروح واتساب والمعرض يرد بالمقاس والخام والسعر.</p>
+    <p class="en">The list goes to WhatsApp; the showroom replies with size, wood and price.</p>
+    <a class="btn-cart" id="sendcart" href="#"><span class="ar">ابعت القايمة على واتساب</span><span class="en">Send on WhatsApp</span></a>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
 <div class="lightbox" id="lb" aria-hidden="true"><img id="lbimg" alt=""><button id="lbx" aria-label="إغلاق">✕</button></div>
 
 <script>
-window.SHOP = {
-  wa: "201005239635",
-  work: [
-    {id:"w1", cat:"bed", ar:"غرفة نوم — دولاب بمرايا", en:"Bedroom — mirrored wardrobe", img:"media/wardrobe.jpg", meta_ar:"خام أرو · مقاس على الأوضة", meta_en:"Beech · sized to the room"},
-    {id:"w2", cat:"store", ar:"دولاب — باب مفصلي وتخزين", en:"Wardrobe — hinged doors", img:"media/cabinet.jpg", meta_ar:"تشطيب طبيعي", meta_en:"Natural finish"},
-    {id:"w3", cat:"sit", ar:"سفرة — طاولة و٦ كراسي", en:"Dining — table and six chairs", img:"media/dining.jpg", meta_ar:"خشب زان", meta_en:"Beech wood"},
-    {id:"w4", cat:"sit", ar:"ركنة — قماش فاتح", en:"Corner sofa — light fabric", img:"media/sofa.jpg", meta_ar:"مقاس ٣×٢", meta_en:"3×2 m"},
-    {id:"w5", cat:"bed", ar:"سرير — موديل مودرن", en:"Bed — modern model", img:"media/bed.jpg", meta_ar:"١٦٠×٢٠٠", meta_en:"160×200"},
-    {id:"w6", cat:"bed", ar:"غرفة نوم — كاملة", en:"Bedroom — full set", img:"media/bedroom.jpg", meta_ar:"سرير + تسريحة + دولاب", meta_en:"Bed + dresser + wardrobe"},
-    {id:"w7", cat:"sit", ar:"ركنة — جلسة عائلية", en:"Corner — family seating", img:"media/living.jpg", meta_ar:"قماش بيج", meta_en:"Beige fabric"},
-    {id:"w8", cat:"store", ar:"تسريحة بمرايا — خام طبيعي", en:"Dresser with mirror", img:"media/dresser.jpg", meta_ar:"تشطيب مط", meta_en:"Matte finish"}
-  ],
-  msgs: {
-    head:["السلام عليكم، جاي من موقع الشريف للأثاث — عايز أستفسر عن الأثاث.", "Hello, I'm on the El Sherif Furniture website — I'd like to ask about furniture."],
-    hero:["السلام عليكم، عايز غرفة نوم/سفرة على المقاس — أقدر أبعت المقاسات؟", "Hello, I want a bedroom/dining set to measure — can I send the measurements?"],
-    foot:["السلام عليكم، جاي من موقع الشريف للأثاث — عايز أستفسر عن الأثاث.", "Hello, I am on the El Sherif website — I would like to ask about furniture."],
-    visit:["السلام عليكم، عايز أزور المعرض في كتامة — ممكن تبعتلي اللوكيشن والطريق؟", "Hello, I'd like to visit the showroom in Kotama — could you send the location and directions?"]
-  }
-};
+window.SHOP = {wa:"201005239635", products:[
+  {id:"q1", cat:"bed", ar:"غرفة نوم — دولاب بمرايا", en:"Bedroom — mirrored wardrobe", img:"media/wardrobe.jpg", meta_ar:"خام أرو · على مقاس الأوضة", meta_en:"Beech · sized to the room"},
+  {id:"q2", cat:"store", ar:"دولاب — باب مفصلي", en:"Wardrobe — hinged doors", img:"media/cabinet.jpg", meta_ar:"تشطيب طبيعي", meta_en:"Natural finish"},
+  {id:"q3", cat:"sit", ar:"سفرة — طاولة و٦ كراسي", en:"Dining — table & six chairs", img:"media/dining.jpg", meta_ar:"خشب زان", meta_en:"Beech wood"},
+  {id:"q4", cat:"sit", ar:"ركنة — قماش فاتح", en:"Corner — light fabric", img:"media/sofa.jpg", meta_ar:"مقاس ٣×٢", meta_en:"3×2 m"},
+  {id:"q5", cat:"bed", ar:"سرير مودرن", en:"Modern bed", img:"media/bed.jpg", meta_ar:"١٦٠×٢٠٠", meta_en:"160×200"},
+  {id:"q6", cat:"bed", ar:"غرفة نوم كاملة", en:"Full bedroom set", img:"media/bedroom.jpg", meta_ar:"سرير + تسريحة + دولاب", meta_en:"Bed + dresser + wardrobe"},
+  {id:"q7", cat:"sit", ar:"ركنة عائلية", en:"Family corner", img:"media/living.jpg", meta_ar:"قماش بيج", meta_en:"Beige fabric"},
+  {id:"q8", cat:"store", ar:"تسريحة بمرايا", en:"Dresser with mirror", img:"media/dresser.jpg", meta_ar:"تشطيب مط", meta_en:"Matte finish"}
+], msgs:{
+  head:["السلام عليكم، جاي من موقع الشريف للأثاث — عايز أستفسر عن الأثاث.", "Hello, I'm on the El Sherif Furniture website — I'd like to ask about furniture."],
+  hero:["السلام عليكم، عايز غرفة نوم/سفرة على المقاس — أقدر أبعت المقاسات؟", "Hello, I want a bedroom/dining set to measure — can I send the measurements?"],
+  visit:["السلام عليكم، عايز أزور المعرض في كتامة — ممكن تبعتلي اللوكيشن والطريق؟", "Hello, I'd like to visit the showroom in Kotama — could you send the location and directions?"],
+  foot:["السلام عليكم، جاي من موقع الشريف للأثاث — عايز أستفسر عن الأثاث.", "Hello, I am on the El Sherif website — I would like to ask about furniture."]
+}};
 </script>
 </body>
 </html>

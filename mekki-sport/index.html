@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="script.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="script.js?v=3" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportingGoodsStore","name":"محل مكي للملابس الرياضية","alternateName":"Mekki Sport","telephone":"+201273309207",
 "address":{"@type":"PostalAddress","streetAddress":"شارع نعمان الاعصر","addressLocality":"المحلة الكبرى","addressRegion":"الغربية","addressCountry":"EG"},
@@ -30,12 +30,15 @@
       <small class="ar">مكي سبورت — المحلة</small><small class="en">Mekki Sport — Mahalla</small>
     </a>
     <nav>
-      <a href="#sections" class="ar">الأقسام</a><a href="#shelf" class="ar">من الرف</a><a href="#brands" class="ar">البراندات</a><a href="#visit" class="ar">المحل</a>
-      <a href="#sections" class="en">Sections</a><a href="#shelf" class="en">Shelf</a><a href="#brands" class="en">Brands</a><a href="#visit" class="en">Store</a>
+      <a href="#sections" class="ar">الأقسام</a><a href="#new" class="ar">وصل حديثًا</a><a href="#shelf" class="ar">من الرف</a><a href="#guide" class="ar">المقاسات</a><a href="#visit" class="ar">المحل</a>
+      <a href="#sections" class="en">Sections</a><a href="#new" class="en">New in</a><a href="#shelf" class="en">Shelf</a><a href="#guide" class="en">Sizes</a><a href="#visit" class="en">Store</a>
     </nav>
     <div class="hdr__r">
       <button class="lang" id="lang">EN</button>
-      <a class="hdr__wa" data-wa="head" href="#"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+      <button class="cartbtn" id="cartbtn" type="button" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H7.2L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="cartn" id="cartn">0</span>
+      </button>
     </div>
   </div>
 </header>
@@ -52,12 +55,13 @@
       <p class="lead ar">أحذية كرة، جيرسيات أندية، كابات وترنجات — نايك وأديداس وبوما، بمقاسات حقيقية تجربها في المحل قبل ما تدفع.</p>
       <p class="lead en">Football boots, club jerseys, caps and tracksuits — Nike, adidas and Puma, in real sizes you can try on before you pay.</p>
       <div class="hero__cta">
-        <a class="link-a" href="#sections"><span class="ar">اتفرج على الأقسام</span><span class="en">Browse sections</span><i>←</i></a>
+        <a class="link-a" href="#new"><span class="ar">شوف اللي وصل</span><span class="en">See what's new</span><i>←</i></a>
         <a class="link-a link-a--wa" data-wa="hero" href="#"><span class="ar">كلّمنا على واتساب</span><span class="en">Message us</span><i>←</i></a>
       </div>
       <ul class="mini">
         <li><b>4.1</b><span class="ar">تقييم جوجل · ٥٣ مراجعة</span><span class="en">Google · 53 reviews</span></li>
         <li><b>24h</b><span class="ar">مفتوح على مدار اليوم</span><span class="en">open around the clock</span></li>
+        <li><b>6</b><span class="ar">أقسام في محل واحد</span><span class="en">sections in one shop</span></li>
       </ul>
     </div>
     <figure class="hero__pic">
@@ -72,78 +76,125 @@
   <div class="wrap">
     <div class="sec__hd reveal">
       <p class="eyebrow ar">الأقسام</p><p class="eyebrow en">Sections</p>
-      <h2 class="ar">أربع حاجات بنبيعها صح</h2><h2 class="en">Four things we do properly</h2>
+      <h2 class="ar">ستة أقسام، وكل واحد ليه رفّ</h2><h2 class="en">Six sections, six shelves</h2>
+      <p class="sub ar">مش محل أحذية بس — من الكاب لحد طقم التدريب الكامل.</p>
+      <p class="sub en">Not just boots — from the cap down to the full training set.</p>
     </div>
     <div class="listwrap">
       <ol class="biglist" id="biglist">
-        <li class="reveal" data-img="media/cleats.jpg">
-          <span class="n">01</span>
-          <span class="t ar">أحذية كرة وأحذية جري</span><span class="t en">Football &amp; running boots</span>
-          <span class="s ar">مقاسات ٤٠–٤٥ · أرضية ناعمة وصلبة</span><span class="s en">Sizes 40–45 · FG &amp; turf</span>
-        </li>
-        <li class="reveal" data-img="media/adidas.jpg">
-          <span class="n">02</span>
-          <span class="t ar">جيرسيات وملابس أندية</span><span class="t en">Club jerseys &amp; kits</span>
-          <span class="s ar">أندية أوروبية وعربية · S–XXL</span><span class="s en">European &amp; Arab clubs · S–XXL</span>
-        </li>
-        <li class="reveal" data-img="media/cap.jpg">
-          <span class="n">03</span>
-          <span class="t ar">كابات وشنط</span><span class="t en">Caps &amp; bags</span>
-          <span class="s ar">سناب باك وكابات تدريب</span><span class="s en">Snapbacks &amp; training caps</span>
-        </li>
-        <li class="reveal" data-img="media/jersey.jpg">
-          <span class="n">04</span>
-          <span class="t ar">ترنجات وملابس تمرين</span><span class="t en">Tracksuits &amp; training wear</span>
-          <span class="s ar">قطن وليكرا · للجيم والشغل</span><span class="s en">Cotton &amp; lycra · gym and everyday</span>
-        </li>
+        <li class="reveal" data-img="media/cleats.jpg"><span class="n">01</span><span class="t ar">أحذية كرة</span><span class="t en">Football boots</span><span class="s ar">مقاسات ٤٠–٤٥ · FG وTF</span><span class="s en">Sizes 40–45 · FG &amp; TF</span></li>
+        <li class="reveal" data-img="media/adidas-a.jpg"><span class="n">02</span><span class="t ar">جيرسيات أندية</span><span class="t en">Club jerseys</span><span class="s ar">أوروبي وعربي · S–XXL</span><span class="s en">European &amp; Arab · S–XXL</span></li>
+        <li class="reveal" data-img="media/adidas-b.jpg"><span class="n">03</span><span class="t ar">تيشيرتات وبولو</span><span class="t en">Tees &amp; polos</span><span class="s ar">قطن وأديداس دراي</span><span class="s en">Cotton &amp; adidas dry</span></li>
+        <li class="reveal" data-img="media/cap.jpg"><span class="n">04</span><span class="t ar">كابات</span><span class="t en">Caps</span><span class="s ar">سناب باك وكابات تدريب</span><span class="s en">Snapbacks &amp; training caps</span></li>
+        <li class="reveal" data-img="media/adidas-c.jpg"><span class="n">05</span><span class="t ar">ترنجات وطقم تدريب</span><span class="t en">Tracksuits &amp; sets</span><span class="s ar">S–XXL · للجيم والملعب</span><span class="s en">S–XXL · gym and pitch</span></li>
+        <li class="reveal" data-img="media/storefront.jpg"><span class="n">06</span><span class="t ar">أحذية جري وكاجوال</span><span class="t en">Running &amp; casual</span><span class="s ar">نايك وميزونو</span><span class="s en">Nike &amp; Mizuno</span></li>
       </ol>
       <div class="peek" aria-hidden="true"><img id="peekimg" src="media/cleats.jpg" alt=""></div>
     </div>
   </div>
 </section>
 
-<section class="sec sec--dark" id="shelf">
+<section class="sec sec--dark" id="new">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <p class="eyebrow ar">وصل حديثًا</p><p class="eyebrow en">New in</p>
+      <h2 class="ar">اللي على الرفّ دلوقتي</h2><h2 class="en">On the shelf right now</h2>
+      <p class="sub ar">صور من المحل. ضيف اللي عاجبك، والقايمة تروحلك على واتساب بأسماء الأصناف.</p>
+      <p class="sub en">Photos from the shop. Add what you like and the list goes to WhatsApp with the item names.</p>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip is-on" data-f="all"><span class="ar">الكل</span><span class="en">All</span></button>
+      <button class="chip" data-f="boots"><span class="ar">أحذية</span><span class="en">Boots</span></button>
+      <button class="chip" data-f="jersey"><span class="ar">جيرسيات</span><span class="en">Jerseys</span></button>
+      <button class="chip" data-f="wear"><span class="ar">ملابس</span><span class="en">Apparel</span></button>
+      <button class="chip" data-f="cap"><span class="ar">كابات</span><span class="en">Caps</span></button>
+    </div>
+    <div class="plist" id="grid"></div>
+    <p class="empty" id="empty" hidden><span class="ar">مفيش حاجة في القسم ده دلوقتي — كلّمنا ونجيبهالك.</span><span class="en">Nothing in that section right now — message us and we'll get it.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="shelf">
   <div class="wrap">
     <div class="sec__hd reveal">
       <p class="eyebrow ar">من الرف</p><p class="eyebrow en">From the shelf</p>
-      <h2 class="ar">اللي موجود دلوقتي</h2><h2 class="en">What’s in stock</h2>
-      <p class="sub ar">صور من المحل. السعر والمقاس على واتساب — بنبعتلك صورة الصنف نفسه.</p>
-      <p class="sub en">Photos from the shop. Price and size on WhatsApp — we send the exact item.</p>
+      <h2 class="ar">المحل بعينك</h2><h2 class="en">The shop, as it is</h2>
+      <p class="sub ar">رفوف المحل زي ما هي — الأديداس على الحيطة، والأحذية على الاستاند.</p>
+      <p class="sub en">The shelves as they stand — adidas on the wall, boots on the stands.</p>
     </div>
     <div class="shelf">
-      <article class="sh reveal"><img src="media/cleats.jpg" alt="أحذية كرة"><div><h3 class="ar">أحذية كرة — ألوان جديدة</h3><h3 class="en">Football boots — new colours</h3><p class="ar">مقاسات ٤٠–٤٥</p><p class="en">Sizes 40–45</p><a data-wa="p1" href="#"><span class="ar">اسأل عن السعر</span><span class="en">Ask price</span></a></div></article>
-      <article class="sh reveal"><img src="media/adidas.jpg" alt="رف أديداس"><div><h3 class="ar">رف أديداس — تيشيرتات وبولو</h3><h3 class="en">adidas wall — tees &amp; polos</h3><p class="ar">S–XXL</p><p class="en">S–XXL</p><a data-wa="p2" href="#"><span class="ar">اسأل عن السعر</span><span class="en">Ask price</span></a></div></article>
-      <article class="sh reveal"><img src="media/jersey.jpg" alt="جيرسي ريال مدريد"><div><h3 class="ar">جيرسي ريال مدريد — أبيض</h3><h3 class="en">Real Madrid jersey — white</h3><p class="ar">S–XXL</p><p class="en">S–XXL</p><a data-wa="p3" href="#"><span class="ar">اسأل عن السعر</span><span class="en">Ask price</span></a></div></article>
-      <article class="sh reveal"><img src="media/cap.jpg" alt="كاب نايك"><div><h3 class="ar">كابات — سناب باك</h3><h3 class="en">Caps — snapback</h3><p class="ar">مقاس واحد</p><p class="en">One size</p><a data-wa="p4" href="#"><span class="ar">اسأل عن السعر</span><span class="en">Ask price</span></a></div></article>
+      <article class="sh reveal"><img src="media/storefront.jpg" alt="واجهة المحل من الشارع"><div><h3 class="ar">الواجهة من الشارع</h3><h3 class="en">The front from the street</h3><p class="ar">شارع نعمان الاعصر</p><p class="en">Naaman El-Asr St</p></div></article>
+      <article class="sh reveal"><img src="media/adidas.jpg" alt="رف أديداس"><div><h3 class="ar">حيطة أديداس</h3><h3 class="en">The adidas wall</h3><p class="ar">تيشيرتات وبولو</p><p class="en">Tees &amp; polos</p></div></article>
+      <article class="sh reveal"><img src="media/store-detail.jpg" alt="تفاصيل الرف"><div><h3 class="ar">رف الأحذية</h3><h3 class="en">The boot shelf</h3><p class="ar">نايك وإديداس</p><p class="en">Nike &amp; adidas</p></div></article>
+      <article class="sh reveal"><img src="media/cap.jpg" alt="كابات"><div><h3 class="ar">الكابات</h3><h3 class="en">Caps</h3><p class="ar">سناب باك</p><p class="en">Snapback</p></div></article>
     </div>
   </div>
 </section>
 
-<section class="sec" id="brands">
+<section class="sec sec--band" id="guide">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <p class="eyebrow ar">المقاسات</p><p class="eyebrow en">Sizes</p>
+      <h2 class="ar">قبل ما تسأل: مقاسك إيه؟</h2><h2 class="en">Before you ask: what's your size?</h2>
+      <p class="sub ar">الجدول ده للتقريب — والأدق إنك تقيس في المحل، ولو مقاسك مش موجود بنجيبه بالطلب في يومين.</p>
+      <p class="sub en">A guide, not gospel — measuring in the shop is exact, and if your size is out we order it in two days.</p>
+    </div>
+    <div class="sizes">
+      <table class="size">
+        <thead><tr><th class="ar">مقاسك في الكوتشي العادي</th><th class="en">Your normal shoe</th><th class="ar">مقاس حذاء الكرة</th><th class="en">Boot size</th></tr></thead>
+        <tbody>
+          <tr><td>40</td><td>40</td></tr><tr><td>41</td><td>41</td></tr><tr><td>42</td><td>42</td></tr><tr><td>43</td><td>43</td></tr><tr><td>44</td><td>44</td></tr><tr><td>45</td><td>45</td></tr>
+        </tbody>
+      </table>
+      <div class="sizes__note">
+        <h3 class="ar">الملابس</h3><h3 class="en">Apparel</h3>
+        <p class="ar">الجيرسيات مقاسها حقيقي — خد مقاسك العادي. التيشيرتات الأديداس بتيجي مليانة شوية، فلو بتحب اللبس الواسع خد مقاس فوق.</p>
+        <p class="en">Jerseys are true to size — take your usual. adidas tees run slightly full, so size up if you like it loose.</p>
+        <a class="link-a link-a--wa" data-wa="size" href="#"><span class="ar">اسأل عن مقاس معين</span><span class="en">Ask about a size</span><i>←</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pitch">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <p class="eyebrow ar">أرضية الملعب</p><p class="eyebrow en">The pitch</p>
+      <h2 class="ar">إزاي تختار نعل الحذاء</h2><h2 class="en">How to pick the sole</h2>
+    </div>
+    <div class="cols cols--three">
+      <div class="col reveal"><h3 class="ar">FG — نجيل طبيعي</h3><h3 class="en">FG — natural grass</h3><p class="ar">استاندات طويلة، للنجيل الحقيقي الجاف. مش بينفع على الأرضية الصناعية.</p><p class="en">Long studs for dry natural grass. Not for artificial turf.</p></div>
+      <div class="col reveal"><h3 class="ar">TF — نجيل صناعي</h3><h3 class="en">TF — artificial turf</h3><p class="ar">استاندات قصيرة كتير، ده اللي بيلعب في الملاعب الصناعية في المحلة.</p><p class="en">Many short studs — the one for the artificial pitches around Mahalla.</p></div>
+      <div class="col reveal"><h3 class="ar">IC — صالة</h3><h3 class="en">IC — indoor</h3><p class="ar">نعل أملس، للصالات والأرضيات الخشبية.</p><p class="en">Flat sole for indoor courts and wood floors.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark" id="brands">
   <div class="wrap">
     <div class="sec__hd reveal">
       <p class="eyebrow ar">البراندات</p><p class="eyebrow en">Brands</p>
       <h2 class="ar">بنشتغل على اللي بيعيش</h2><h2 class="en">We stock what lasts</h2>
     </div>
-    <div class="brands reveal">
+    <div class="brands brands--dark reveal">
       <span>NIKE</span><span>adidas</span><span>PUMA</span><span>NEW BALANCE</span><span>MIZUNO</span><span>UMBRO</span>
     </div>
-    <div class="cols">
-      <div class="col reveal">
-        <h3 class="ar">مقاسات بتتظبط</h3><h3 class="en">Sizes that fit</h3>
-        <p class="ar">بتقيس في المحل قبل ما تدفع. الأحذية من ٤٠ لـ ٤٥، والملابس من S لـ XXL، ولو مقاسك مش موجود بنجيبه بالطلب في يومين.</p>
-        <p class="en">Try before you pay. Shoes 40–45, clothing S–XXL. If your size is out, we order it in two days.</p>
-      </div>
-      <div class="col reveal">
-        <h3 class="ar">أسعار بتتقال بصراحة</h3><h3 class="en">Straight prices</h3>
-        <p class="ar">السعر بيتغير مع كل شحنة، فبنبعته على واتساب للحاجة اللي عايزها بدل رقم قديم على الموقع.</p>
-        <p class="en">Prices move with each shipment, so we send the exact number on WhatsApp instead of a stale one here.</p>
-      </div>
-      <div class="col reveal">
-        <h3 class="ar">استبدال</h3><h3 class="en">Exchanges</h3>
-        <p class="ar">حاجة مش على مقاسك؟ بتتستبدل طالما التاج لسه عليها.</p>
-        <p class="en">Wrong size? Exchange it as long as the tag is on.</p>
-      </div>
+    <div class="cols cols--three cols--dark">
+      <div class="col reveal"><h3 class="ar">مقاسات بتتظبط</h3><h3 class="en">Sizes that fit</h3><p class="ar">بتقيس في المحل قبل ما تدفع. الأحذية من ٤٠ لـ ٤٥، والملابس من S لـ XXL، ولو مقاسك مش موجود بنجيبه بالطلب في يومين.</p><p class="en">Try before you pay. Shoes 40–45, clothing S–XXL. Out of your size? Ordered in two days.</p></div>
+      <div class="col reveal"><h3 class="ar">أسعار بتتقال بصراحة</h3><h3 class="en">Straight prices</h3><p class="ar">السعر بيتغير مع كل شحنة، فبنبعته على واتساب للحاجة اللي عايزها بدل رقم قديم على الموقع.</p><p class="en">Prices move with each shipment, so we send the exact number on WhatsApp.</p></div>
+      <div class="col reveal"><h3 class="ar">استبدال</h3><h3 class="en">Exchanges</h3><p class="ar">حاجة مش على مقاسك؟ بتتستبدل طالما التاج لسه عليها.</p><p class="en">Wrong size? Exchange it while the tag is on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="sec__hd reveal"><p class="eyebrow ar">أسئلة</p><p class="eyebrow en">FAQ</p><h2 class="ar">قبل ما تيجي</h2><h2 class="en">Before you come</h2></div>
+    <div class="acc">
+      <details class="reveal"><summary><span class="ar">المحل فاتح دلوقتي؟</span><span class="en">Is the shop open now?</span></summary><p class="ar">مفتوح ٢٤ ساعة، ٧ أيام. لو جاي من بره المحلة كلّمنا الأول ونتأكد إن المقاس موجود.</p><p class="en">Open 24 hours, 7 days. Coming from out of town? Message first and we'll check the size.</p></details>
+      <details class="reveal"><summary><span class="ar">بتبيعوا أصلي؟</span><span class="en">Is it original?</span></summary><p class="ar">بنبيع نايك وأديداس وبوما من موردين معروفين، ومفيش حاجة بتيجي من غير ما تتشاف الأول.</p><p class="en">Nike, adidas and Puma from known suppliers; nothing comes in without being checked.</p></details>
+      <details class="reveal"><summary><span class="ar">بتوصلوا لحد البيت؟</span><span class="en">Do you deliver?</span></summary><p class="ar">الأساس استلام من المحل. لو محتاج توصيل داخل المحلة كلّمنا ونتفق.</p><p class="en">Pickup is the default. For delivery inside Mahalla, message us.</p></details>
+      <details class="reveal"><summary><span class="ar">أقدر أدفع كاش بس؟</span><span class="en">Cash only?</span></summary><p class="ar">أيوه، الدفع كاش في المحل.</p><p class="en">Yes — cash in store.</p></details>
     </div>
   </div>
 </section>
@@ -156,8 +207,7 @@
       <p class="sub ar">المحلة الكبرى قسم ٢ — المحل مفتوح على مدار اليوم، تقدر تعدي في أي وقت.</p>
       <p class="sub en">Mahalla El-Kubra, Qism 2 — open around the clock, come by whenever.</p>
       <table class="hours">
-        <tr><th class="ar">السبت – الخميس</th><th class="en">Sat – Thu</th><td class="ar">مفتوح ٢٤ ساعة</td><td class="en">Open 24 hours</td></tr>
-        <tr><th class="ar">الجمعة</th><th class="en">Friday</th><td class="ar">مفتوح ٢٤ ساعة</td><td class="en">Open 24 hours</td></tr>
+        <tr><th class="ar">السبت – الجمعة</th><th class="en">Sat – Fri</th><td class="ar">مفتوح ٢٤ ساعة</td><td class="en">Open 24 hours</td></tr>
       </table>
       <ul class="contact">
         <li><span class="ar">تليفون / واتساب</span><span class="en">Phone / WhatsApp</span><b dir="ltr"><a href="tel:+201273309207">0127 330 9207</a></b></li>
@@ -168,7 +218,10 @@
         <a class="link-a" href="https://maps.google.com/?q=Mekki+Sport+Naaman+El-Asr+Mahalla" target="_blank" rel="noopener"><span class="ar">الخريطة</span><span class="en">Map</span><i>←</i></a>
       </div>
     </div>
-    <figure class="visit__pic reveal"><img src="media/boot.jpg" alt="حذاء كرة"></figure>
+    <div class="visit__right reveal">
+      <figure class="visit__pic"><img src="media/boot.jpg" alt="حذاء كرة"></figure>
+      <div class="visit__map"><iframe title="خريطة المحل" src="https://maps.google.com/maps?q=Mekki%20Sport%20Naaman%20El-Asr%20Mahalla&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
   </div>
 </section>
 </main>
@@ -184,9 +237,9 @@
     <div class="ftr__col">
       <h4 class="ar">الأقسام</h4><h4 class="en">Sections</h4>
       <a href="#sections" class="ar">كل الأقسام</a><a href="#sections" class="en">All sections</a>
-      <a href="#shelf" class="ar">من الرف</a><a href="#shelf" class="en">From the shelf</a>
-      <a href="#brands" class="ar">البراندات</a><a href="#brands" class="en">Brands</a>
-      <a href="#visit" class="ar">المحل</a><a href="#visit" class="en">Store</a>
+      <a href="#new" class="ar">وصل حديثًا</a><a href="#new" class="en">New in</a>
+      <a href="#guide" class="ar">المقاسات</a><a href="#guide" class="en">Sizes</a>
+      <a href="#faq" class="ar">أسئلة</a><a href="#faq" class="en">FAQ</a>
     </div>
     <div class="ftr__col">
       <h4 class="ar">تواصل</h4><h4 class="en">Contact</h4>
@@ -203,22 +256,40 @@
   </div>
   <div class="wrap ftr__bottom">
     <span class="ar">© 2026 مكي سبورت — كل الحقوق محفوظة.</span><span class="en">© 2026 Mekki Sport — all rights reserved.</span>
-    <span class="ar">نموذج توضيحي معمول للمحل — الصور من المحل نفسه.</span><span class="en">A demo website made for the shop — photos are the shop’s own.</span>
+    <span class="ar">نموذج توضيحي معمول للمحل — الصور من المحل نفسه.</span><span class="en">A demo website made for the shop — photos are the shop's own.</span>
   </div>
 </footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__hd"><strong class="ar">قايمة الطلب</strong><strong class="en">Your list</strong><button id="closecart" aria-label="إغلاق">✕</button></div>
+  <div class="drawer__body" id="cartlist"></div>
+  <div class="drawer__ft">
+    <p class="ar">مفيش دفع أونلاين — القايمة بتروح واتساب والمحل يأكد المقاس والسعر.</p>
+    <p class="en">No online payment — the list goes to WhatsApp and the shop confirms size and price.</p>
+    <a class="btn-cart" id="sendcart" href="#"><span class="ar">ابعت القايمة على واتساب</span><span class="en">Send on WhatsApp</span></a>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
 
 <script>
 window.SHOP = {
   wa: "201273309207",
+  products: [
+    {id:"b1", cat:"boots", ar:"حذاء كرة نايك — أحمر", en:"Nike boots — red", img:"media/cleats-a.jpg", meta_ar:"مقاسات ٤٠–٤٥ · TF", meta_en:"40–45 · TF"},
+    {id:"b2", cat:"boots", ar:"حذاء نايك — أسود/أحمر", en:"Nike boot — black/red", img:"media/boot.jpg", meta_ar:"مقاسات ٤٠–٤٥", meta_en:"40–45"},
+    {id:"j1", cat:"jersey", ar:"جيرسي ريال مدريد — أبيض", en:"Real Madrid jersey — white", img:"media/jersey.jpg", meta_ar:"S – XXL", meta_en:"S – XXL"},
+    {id:"w1", cat:"wear", ar:"تيشيرت أديداس — أبيض", en:"adidas tee — white", img:"media/adidas-a.jpg", meta_ar:"S – XXL", meta_en:"S – XXL"},
+    {id:"w2", cat:"wear", ar:"بولو أديداس — أسود", en:"adidas polo — black", img:"media/adidas-b.jpg", meta_ar:"S – XXL", meta_en:"S – XXL"},
+    {id:"w3", cat:"wear", ar:"طقم تدريب أديداس", en:"adidas training set", img:"media/adidas-c.jpg", meta_ar:"S – XXL", meta_en:"S – XXL"},
+    {id:"c1", cat:"cap", ar:"كاب نايك سناب باك", en:"Nike snapback cap", img:"media/cap.jpg", meta_ar:"مقاس واحد", meta_en:"One size"},
+    {id:"b3", cat:"boots", ar:"حذاء كرة — أرضية صلبة", en:"Boot — firm ground", img:"media/cleats-b.jpg", meta_ar:"مقاسات ٤٠–٤٥ · FG", meta_en:"40–45 · FG"}
+  ],
   msgs: {
     head:  ["السلام عليكم، جاي من موقع مكي سبورت — عايز أعرف إيه اللي موجود جديد.", "Hello, I'm on the Mekki Sport website — what's new in stock?"],
     hero:  ["السلام عليكم، عايز أستفسر عن أحذية كرة ومقاساتها.", "Hello, I'd like to ask about football boots and sizes."],
     visit: ["السلام عليكم، المحل فاتح دلوقتي؟", "Hello, is the shop open now?"],
-    foot:  ["السلام عليكم، جاي من موقع مكي سبورت — عايز أعرف المتاح دلوقتي.", "Hello, I am on the Mekki Sport website — what do you have in stock?"],
-    p1:    ["السلام عليكم، مهتم بأحذية الكرة — عايز أعرف المقاسات المتاحة والسعر.", "Hello, interested in the football boots — sizes and price please."],
-    p2:    ["السلام عليكم، مهتم بتيشيرتات أديداس — عايز أعرف المقاسات والسعر.", "Hello, interested in the adidas tees — sizes and price please."],
-    p3:    ["السلام عليكم، مهتم بجيرسي ريال مدريد الأبيض — المقاسات والسعر؟", "Hello, interested in the white Real Madrid jersey — sizes and price?"],
-    p4:    ["السلام عليكم، مهتم بالكابات — الألوان المتاحة والسعر؟", "Hello, interested in the caps — colours and price?"]
+    size:  ["السلام عليكم، عايز أعرف مقاس معين متوفر ولا لأ.", "Hello, I want to check if a size is in stock."],
+    foot:  ["السلام عليكم، جاي من موقع مكي سبورت — عايز أعرف المتاح دلوقتي.", "Hello, I am on the Mekki Sport website — what do you have in stock?"]
   }
 };
 </script>
