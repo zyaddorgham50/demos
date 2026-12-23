@@ -184,7 +184,7 @@ function renderMedicine(med) {
       '<div class="status-line">' +
         (phs.length
           ? '<span class="count-badge">' + toAr(phs.length) + '</span><span class="ok">صيدلية في قطور علّمت إن عندها ' + esc(med.ar) + '</span>'
-          : '<span class="count-badge zero">٠</span><span class="no">مفيش صيدلية علّمت إنها عندها ' + esc(med.ar) + ' لسه</span>') +
+          : '<span class="no-dot"></span><span class="no">مفيش صيدلية علّمت إنها عندها ' + esc(med.ar) + ' لسه</span>') +
       '</div>';
 
   if (phs.length) {
