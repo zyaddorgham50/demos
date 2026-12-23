@@ -27,6 +27,7 @@ h3{font-size:clamp(1.02rem,2vw,1.15rem)}
 .lead{font-size:clamp(.95rem,1.9vw,1.1rem);color:var(--ink2);max-width:56ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:0 1.25rem;border-radius:var(--r-btn);font-weight:700;font-size:clamp(.88rem,1.6vw,.95rem);border:1.5px solid transparent;cursor:pointer;font-family:inherit;line-height:1;white-space:nowrap;max-width:100%}
 .btn-wa{background:var(--wa);color:#fff}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .btn-solid{background:var(--accent);color:var(--on-accent)}
 .btn-line{border-color:var(--line2);color:var(--ink);background:transparent}
 .btn-row{display:flex;flex-wrap:wrap;gap:.6rem}
@@ -184,7 +185,7 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacin
       <p class="lead">Griffin كافيه في شارع البحر بالمحلة. بنحمّص ونعمل القهوة طلب طلب، وفيه فطار وحلويات معمولة في نفس اليوم.</p>
       <div class="btn-row">
         <a class="btn btn-wa" href="#" data-book>اطلب على واتساب</a>
-        <a class="btn btn-line" href="tel:+201096900081">0109 690 0081</a>
+        <a class="btn btn-line" href="tel:+201096900081"><span class="num">01096900081</span></a>
       </div>
     </div>
     <div class="hero-img"><img src="media/p1.jpg" alt="Griffin Coffee" width="900" height="1100"></div>
@@ -197,7 +198,7 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacin
   </div></div>
 
   <section class="section" id="services"><div class="wrap">
-    <div class="eyebrow">Services</div>
+    <div class="eyebrow">Menu</div>
     <h2 style="margin-block:.5rem 1.2rem">المنيو</h2>
     <p class="lead" style="margin-bottom:clamp(18px,3vw,28px)">كل صنف بصورة — ضيف اللي عايزه للسلة والطلب بيوصل جاهز على واتساب.</p>
     <div class="grid g-svc"><article class="svc" data-id="coffee-hot">
@@ -286,7 +287,7 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacin
     <div class="eyebrow">Booking</div>
     <h2 style="margin-block:.5rem 1.4rem">اطلب في ٣ خطوات</h2>
     <div class="grid g-3">
-      <div class="card"><b>١. اختار الخدمة</b><p>من قايمة الخدمات فوق — تقدر تختار أكتر من خدمة.</p></div>
+      <div class="card"><b>١. اختار من المنيو</b><p>من المنيو فوق — تقدر تختار أكتر من صنف.</p></div>
       <div class="card"><b>٢. ابعت على واتساب</b><p>الرسالة بتتفتح جاهزة وفيها الخدمات اللي اخترتها.</p></div>
       <div class="card"><b>٣. نتفق على المعاد</b><p>بنرد بتأكيد المعاد، وبنفكرك قبل الميعاد.</p></div>
     </div>
@@ -309,8 +310,8 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacin
     <div class="grid g-2">
       <div class="card">
         <div class="cline"><span class="k">📍</span><span>شارع البحر، أمام البنك الأهلي — المحلة الكبرى</span></div>
-        <div class="cline"><span class="k">☎</span><a href="tel:+201096900081">0109 690 0081</a></div>
-        <div class="cline"><span class="k">💬</span><a href="https://wa.me/201096900081" target="_blank" rel="noopener">واتساب العيادة</a></div>
+        <div class="cline"><span class="k">☎</span><a href="tel:+201096900081"><span class="num">01096900081</span></a></div>
+        <div class="cline"><span class="k">💬</span><a href="https://wa.me/201096900081" target="_blank" rel="noopener">واتساب</a></div>
         <div class="cline"><span class="k">⭐</span><span>4.5 على خرائط جوجل — 115 تقييم</span></div>
         <div style="margin-top:1rem"><a class="btn btn-wa" href="#" data-book>اطلب على واتساب</a></div>
       </div>
@@ -343,14 +344,14 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacin
     <div><h4>الموقع</h4><ul><li><a href="#services">المنيو</a></li><li><a href="#steps">إزاي تطلب</a></li><li><a href="#about">عن المكان</a></li><li><a href="#gallery">الصور</a></li><li><a href="#order">الطلب</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#contact">العنوان</a></li></ul></div>
     <div><h4>خدمات</h4><ul><li><a href="#services">كابتشينو</a></li><li><a href="#services">لاتيه</a></li><li><a href="#services">آيس كوفي</a></li><li><a href="#services">إسبريسو</a></li><li><a href="#services">كرواسون</a></li></ul></div>
     <div><h4>تواصل</h4><ul>
-      <li><a href="tel:+201096900081">0109 690 0081</a></li>
+      <li><a href="tel:+201096900081"><span class="num">01096900081</span></a></li>
       <li><a href="https://wa.me/201096900081" target="_blank" rel="noopener">واتساب</a></li>
       <li><a href="https://www.google.com/maps/search/?api=1&query=Griffin+coffee+El+Mahalla+El+Kubra" target="_blank" rel="noopener">الخريطة</a></li>
       <li>شارع البحر، أمام البنك الأهلي — المحلة الكبرى</li>
     </ul></div>
   </div>
   <div class="note"><span>© 2026 Griffin Coffee — كل الحقوق محفوظة.</span>
-    <span>نسخة تجريبية من Instinct — البيانات من صفحة العيادة العامة، والأسعار بتتحدد بعد الفحص.</span></div>
+    <span>نسخة تجريبية من Instinct — البيانات من جوجل مابس وصفحات المشروع.</span></div>
 </div></footer>
 
 <div class="toast" id="toast">✓ اتضاف للسلة</div>
