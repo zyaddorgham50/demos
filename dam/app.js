@@ -1099,7 +1099,14 @@
         toast('مش قادر أحدّث دلوقتي — جرب تاني');
       });
     } else if (action === 'remove-donor') {
-      if (!confirm('تحذف تسجيلك من قايمة المتبرعين؟')) return;
+      if (el.getAttribute('data-confirm') !== '1') {
+        el.setAttribute('data-confirm', '1');
+        el.textContent = 'متأكد؟ اضغط تاني';
+        setTimeout(function () {
+          if (el.isConnected) { el.removeAttribute('data-confirm'); el.textContent = 'حذف تسجيلي'; }
+        }, 5000);
+        return;
+      }
       var meX = read(K_ME, null);
       api('rpc/donor_delete', { method: 'POST', body: { p_token: (meX && meX.token) || '' } }).then(function (ok) {
         if (ok === false) {
