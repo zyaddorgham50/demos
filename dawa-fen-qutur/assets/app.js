@@ -112,12 +112,12 @@ function renderCoverage() {
   coverageEl.innerHTML =
     '<div class="cov">' +
       '<div class="cov-main">' +
-        '<span class="cov-n">' + toAr(total) + '</span>' +
+        '<span class="cov-n">' + total + '</span>' +
         '<span class="cov-t">صيدلية مسجلة في قطور</span>' +
       '</div>' +
       '<div class="cov-sep"></div>' +
       '<div class="cov-main">' +
-        '<span class="cov-n' + (marked ? '' : ' zero') + '">' + toAr(marked) + '</span>' +
+        '<span class="cov-n' + (marked ? '' : ' zero') + '">' + marked + '</span>' +
         '<span class="cov-t">' + (marked ? 'علّمت مخزونها' : 'لسه محدش علّم مخزونه') + '</span>' +
       '</div>' +
     '</div>' +
