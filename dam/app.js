@@ -273,8 +273,13 @@
         '</div>' +
       '</section>' +
 
+      '<section class="section">' +
+        '<div class="section-head"><h2>طلبات محتاجة فصيلتك</h2><a href="#/donors">المتبرعين</a></div>' +
+        '<div class="stack" id="my-reqs"><div class="card card--tight tiny muted">بنجهز الطلبات…</div></div>' +
+      '</section>' +
+
       '<section class="section" id="open-reqs">' +
-        '<div class="section-head"><h2>طلبات محتاجة دم</h2><a href="#/how">إزاي تنشر</a></div>' +
+        '<div class="section-head"><h2 id="all-reqs">كل الطلبات المفتوحة</h2><a href="#/how">إزاي تنشر</a></div>' +
         '<div class="stack" id="open-reqs-list"><div class="card card--tight tiny muted">بنجيب الطلبات…</div></div>' +
       '</section>' +
 
@@ -314,6 +319,43 @@
       var rEl = document.getElementById('stat-reqs');
       if (dEl) dEl.textContent = donors.length;
       if (rEl) rEl.textContent = reqsList.length;
+      var me = read(K_ME, null);
+      var mine = (me && me.blood_type)
+        ? reqsList.filter(function (r) { return (CAN_GIVE_TO[r.blood_type] || []).indexOf(me.blood_type) !== -1; })
+        : [];
+      mine.sort(function (a, b) {
+        var ag = (a.address || '').indexOf(me ? me.governorate : '') !== -1 ? 0 : 1;
+        var bg = (b.address || '').indexOf(me ? me.governorate : '') !== -1 ? 0 : 1;
+        if (ag !== bg) return ag - bg;
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+
+      var mineBox = document.getElementById('my-reqs');
+      if (mineBox) {
+        if (!me || !me.blood_type) {
+          mineBox.innerHTML = '<div class="note">' +
+            '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>' +
+            '<p>سجل فصيلتك وهنوريك الطلبات اللي ينفع تتبرع لها أول ما تفتح التطبيق. <a href="#/donor" style="color:var(--red-deep);font-weight:800">سجل دلوقتي</a></p></div>';
+        } else if (!mine.length) {
+          mineBox.innerHTML = '<div class="empty"><h3>مفيش طلبات محتاجة فصيلتك دلوقتي</h3>' +
+            '<p>هنوريك هنا أول ما حد ينشر طلب فصيلتك تنفع له.</p>' +
+            '<a class="btn btn--ghost" href="#all-reqs" style="margin-top:14px">شوف كل الطلبات</a></div>';
+        } else {
+          mineBox.innerHTML = mine.slice(0, 6).map(function (r) {
+            return '<a class="card card--tight" href="#/q/' + esc(r.id) + '" style="text-decoration:none;display:block;border-color:rgba(207,31,49,.22)">' +
+                '<div class="row" style="align-items:center;gap:12px">' +
+                  '<span class="' + typeClass(r.blood_type) + '">' + esc(r.blood_type) + '</span>' +
+                  '<div style="flex:1;min-width:0">' +
+                    '<strong style="display:block;font-size:14px;font-weight:800">' + esc(r.hospital) + '</strong>' +
+                    '<span class="tiny muted">' + esc(r.units) + ' كيس · ' + esc(r.address || '') + ' · ' + timeAgo(r.created_at) + '</span>' +
+                  '</div>' +
+                  '<span class="pill pill--ok" style="margin:0">ينفع لك</span>' +
+                '</div>' +
+              '</a>';
+          }).join('');
+        }
+      }
+
       var box = document.getElementById('open-reqs-list');
       if (!box) return;
       if (!reqsList.length) {
@@ -609,6 +651,10 @@
           '</button>' +
         '</div>' +
         '<button class="btn btn--soft" data-action="copy-current-group">انسخ رسالة الطلب للجروبات</button>' +
+        '<button class="btn btn--ghost" data-action="save-image">' +
+          '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.4" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5l4.2-3.6 3.4 2.9 2.7-2.2 4.7 4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>' +
+          'احفظ الطلب كصورة' +
+        '</button>' +
         (mine && fromServer ? '<button class="btn btn--ghost" data-action="close-req" data-id="' + esc(r.id) + '">الطلب اتغطى — اقفله</button>' : '') +
       '</section>') +
 
@@ -740,27 +786,19 @@
       btn.disabled = true;
       btn.textContent = 'بنسجل…';
 
-      var body = {
-        name: name, blood_type: chosen, governorate: gov, area: area,
-        phone: digits(phone), last_donation_date: last || null
-      };
-
       var mine = read(K_ME, null);
-      var step = (mine && mine.id)
-        ? api('donors?id=eq.' + encodeURIComponent(mine.id) + '&select=id', { method: 'PATCH', prefer: 'return=representation', body: body })
-            .then(function (out) { return (out && out[0]) || null; })
-            .catch(function () { return null; })
-        : Promise.resolve(null);
-      step
+      api('rpc/donor_register', {
+        method: 'POST',
+        body: {
+          p_name: name, p_type: chosen, p_gov: gov, p_area: area,
+          p_phone: digits(phone), p_last: last || null,
+          p_token: (mine && mine.token) || null
+        }
+      })
         .then(function (row) {
-          if (row) return row;
-          return api('donors?select=id', { method: 'POST', prefer: 'return=representation', body: body })
-            .then(function (out) { return out && out[0]; });
-        })
-        .then(function (row) {
-          if (!row || !row.id) throw new Error('no row');
+          if (!row || !row.id || !row.token) throw new Error('no row');
           write(K_ME, {
-            id: row.id, name: name, blood_type: chosen,
+            id: row.id, token: row.token, name: name, blood_type: chosen,
             governorate: gov, area: area
           });
           toast('تم التسجيل — شكرًا إنك متبرع');
@@ -856,6 +894,136 @@
     });
   }
 
+
+  /* ---------- صورة الطلب ---------- */
+  function wrapText(ctx, text, maxWidth) {
+    var words = String(text).split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines.slice(0, 3);
+  }
+
+  function requestImageBlob(r, cb) {
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var url = requestURL(r.id);
+
+    function draw() {
+      x.fillStyle = '#faf6f5'; x.fillRect(0, 0, W, H);
+
+      var g = x.createLinearGradient(0, 0, W, 430);
+      g.addColorStop(0, '#d9253a'); g.addColorStop(.6, '#a8121f'); g.addColorStop(1, '#820c17');
+      x.fillStyle = g; x.fillRect(0, 0, W, 430);
+
+      x.textAlign = 'right'; x.direction = 'rtl';
+      x.fillStyle = 'rgba(255,255,255,.92)';
+      x.font = '700 38px Cairo, system-ui, sans-serif';
+      x.fillText('طلب دم', W - 70, 92);
+
+      x.fillStyle = '#ffffff';
+      x.font = '800 170px Cairo, system-ui, sans-serif';
+      x.fillText(r.blood_type, W - 70, 285);
+
+      x.font = '700 42px Cairo, system-ui, sans-serif';
+      x.fillStyle = 'rgba(255,255,255,.95)';
+      x.fillText(r.units + ' كيس', W - 70, 372);
+
+      // white card
+      x.fillStyle = '#ffffff';
+      x.beginPath();
+      var cx = 60, cy = 470, cw = W - 120, ch = 380, rr = 34;
+      x.moveTo(cx + rr, cy);
+      x.arcTo(cx + cw, cy, cx + cw, cy + ch, rr);
+      x.arcTo(cx + cw, cy + ch, cx, cy + ch, rr);
+      x.arcTo(cx, cy + ch, cx, cy, rr);
+      x.arcTo(cx, cy, cx + cw, cy, rr);
+      x.closePath(); x.fill();
+
+      x.fillStyle = '#7a6b70';
+      x.font = '600 30px Cairo, system-ui, sans-serif';
+      x.fillText('المستشفى', W - 110, 545);
+
+      x.fillStyle = '#1b1114';
+      x.font = '800 46px Cairo, system-ui, sans-serif';
+      var lines = wrapText(x, r.hospital, W - 220);
+      var ty = 605;
+      for (var i = 0; i < lines.length; i++) { x.fillText(lines[i], W - 110, ty); ty += 58; }
+
+      if (r.address) {
+        x.fillStyle = '#7a6b70';
+        x.font = '500 32px Cairo, system-ui, sans-serif';
+        var al = wrapText(x, r.address, W - 220);
+        for (var j = 0; j < al.length; j++) { x.fillText(al[j], W - 110, ty + 6); ty += 44; }
+      }
+
+      x.fillStyle = '#7a6b70';
+      x.font = '600 30px Cairo, system-ui, sans-serif';
+      x.fillText('للتواصل', W - 110, 800);
+      x.fillStyle = '#a8121f';
+      x.font = '800 52px Cairo, system-ui, sans-serif';
+      x.direction = 'ltr'; x.textAlign = 'right';
+      x.fillText(prettyPhone(r.contact_phone), W - 110, 862);
+      x.direction = 'rtl';
+
+      // QR
+      var qrSize = 300, qx = 70, qy = 930;
+      try {
+        var q = qrcode(0, 'M');
+        q.addData(url);
+        q.make();
+        var n = q.getModuleCount();
+        var pad = 18, cell = (qrSize - pad * 2) / n;
+        x.fillStyle = '#ffffff';
+        x.fillRect(qx, qy, qrSize, qrSize);
+        x.fillStyle = '#1b1114';
+        for (var row = 0; row < n; row++) {
+          for (var col = 0; col < n; col++) {
+            if (q.isDark(row, col)) x.fillRect(qx + pad + col * cell, qy + pad + row * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      } catch (e) {}
+
+      // link + caption
+      x.fillStyle = '#1b1114';
+      x.textAlign = 'right'; x.direction = 'rtl';
+      x.font = '700 34px Cairo, system-ui, sans-serif';
+      x.fillText('امسح الكود أو افتح اللينك', W - 70 - 320, 1000);
+      x.fillStyle = '#3d2f33';
+      x.font = '500 26px Cairo, system-ui, sans-serif';
+      var urlLines = wrapText(x, url, W - 470);
+      var uy = 1060;
+      for (var k = 0; k < urlLines.length; k++) {
+        x.direction = 'ltr'; x.textAlign = 'left';
+        x.fillText(urlLines[k], W - 400, uy);
+        uy += 36;
+      }
+      x.direction = 'rtl'; x.textAlign = 'right';
+
+      x.fillStyle = '#1b1114';
+      x.font = '700 34px Cairo, system-ui, sans-serif';
+      x.fillText('اللي فصيلته تنفع يتبرع', W - 400, 1140);
+
+      x.fillStyle = '#a3979a';
+      x.font = '600 26px Cairo, system-ui, sans-serif';
+      x.fillText('دم — طلبات الدم والمتبرعين', W - 70, 1280);
+
+      c.toBlob(function (b) { cb(b); }, 'image/png');
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { setTimeout(draw, 30); });
+    } else {
+      draw();
+    }
+  }
+
   /* ================= إزاي تنشر ================= */
   function renderHow() {
     mount('' +
@@ -925,8 +1093,9 @@
       if (currentReq) copyText(groupMessage(currentReq), 'رسالة الطلب اتنسخت');
     } else if (action === 'donated') {
       el.disabled = true;
-      api('donors?id=eq.' + encodeURIComponent(id) + '&select=id', {
-        method: 'PATCH', prefer: 'return=representation', body: { last_donation_date: todayISO() }
+      var meD = read(K_ME, null);
+      api('rpc/donor_update_last', {
+        method: 'POST', body: { p_token: (meD && meD.token) || '', p_date: todayISO() }
       }).then(function () {
         toast('ربنا يبارك فيك — التبرع الجاي بعد 3 شهور');
         renderDonors();
@@ -936,12 +1105,31 @@
       });
     } else if (action === 'remove-donor') {
       if (!confirm('تحذف تسجيلك من قايمة المتبرعين؟')) return;
-      api('donors?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }).then(function () {
+      var meX = read(K_ME, null);
+      api('rpc/donor_delete', { method: 'POST', body: { p_token: (meX && meX.token) || '' } }).then(function () {
         var me = read(K_ME, null);
         if (me && String(me.id) === String(id)) write(K_ME, null);
         toast('اتحذف');
         renderDonors();
       }).catch(function () { toast('مش قادر أحذف دلوقتي — جرب تاني'); });
+    } else if (action === 'save-image') {
+      if (!currentReq) return;
+      toast('بنجهز الصورة…');
+      requestImageBlob(currentReq, function (blob) {
+        if (!blob) { toast('مش قادر أطلع الصورة على المتصفح ده'); return; }
+        var file = null;
+        try { file = new File([blob], 'طلب-دم.png', { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'طلب دم', text: groupMessage(currentReq) }).catch(function () {});
+          return;
+        }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'طلب-دم-' + currentReq.id + '.png';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+        toast('الصورة اتنزلت — ابعتها في الجروبات');
+      });
     } else if (action === 'close-req') {
       api('requests?id=eq.' + encodeURIComponent(id), {
         method: 'PATCH', prefer: 'return=representation', body: { status: 'closed' }
