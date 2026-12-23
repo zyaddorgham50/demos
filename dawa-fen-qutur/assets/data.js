@@ -1,20 +1,20 @@
 /* بيانات «الدوا فين — قطور»
    الأدوية: أسماء تجارية مصرية وموادها الفعالة، مراجعة على دليل الأدوية المصري adwya.org.
    الصيدليات: أسماء وعناوين وأرقام حقيقية في قطور (الغربية) من دليلين عامين:
-   دليل عنواني (3enwany.com) و دواء جيت (dawaagate.com) — الأرشيف تحت في حقل src.
+   دليل عنواني (3enwany.com)، دواء جيت (dawaagate.com) و healtheg.com — الأرشيف تحت في حقل src.
    المخزون بيبدأ فاضي: كل صيدلية بتعلّم اللي عندها بنفسها من لوحة الصيدلي. */
 
 const PHARMACIES = [
-  { id: 'p1', name: 'صيدلية الشفاء الجديدة', area: 'ميدان قطور', open24: true, from: null, to: null, phone: '0402760807', code: '7101', src: 'دواء جيت + عنواني' },
-  { id: 'p2', name: 'صيدلية عسكر', area: 'مركز قطور', open24: true, from: null, to: null, phone: '0402752008', code: '7102', src: 'دواء جيت' },
-  { id: 'p3', name: 'صيدلية د. عبدالفتاح عثمان', area: 'خلف الله — قطور', open24: true, from: null, to: null, phone: '01008600480', code: '7103', src: 'دواء جيت' },
-  { id: 'p4', name: 'صيدلية د. سناء أبوعيشة', area: 'شبرا بلولا — قطور', open24: true, from: null, to: null, phone: '0402764627', code: '7104', src: 'دواء جيت' },
-  { id: 'p5', name: 'صيدلية د. محمود إبراهيم الحلواني', area: 'مدينة قطور', open24: false, from: '09:00', to: '23:30', phone: '01002223373', code: '7105', src: 'دواء جيت' },
-  { id: 'p6', name: 'صيدلية الأمل الجديدة', area: 'خلف صيدناوي — قطور', open24: false, from: null, to: null, phone: '0402760598', code: '7106', src: 'دواء جيت + عنواني' },
-  { id: 'p7', name: 'صيدلية الحياة الجديدة', area: 'مدينة قطور', open24: false, from: null, to: null, phone: '0402760532', code: '7107', src: 'دواء جيت' },
-  { id: 'p8', name: 'صيدلية د. أحمد عوض', area: 'قطور البلد', open24: false, from: null, to: null, phone: '0402766775', code: '7108', src: 'دواء جيت + healtheg' },
-  { id: 'p9', name: 'صيدلية الشريف', area: 'قطور', open24: false, from: null, to: null, phone: '0402761926', code: '7109', src: 'عنواني + healtheg' },
-  { id: 'p10', name: 'صيدلية المدينة المنورة', area: 'قطور', open24: false, from: null, to: null, phone: '0402760871', code: '7110', src: 'عنواني + healtheg' }
+  { id: 'p1', name: 'صيدلية الشفاء الجديدة', area: 'شارع الجيش — قطور', open24: true, from: null, to: null, phone: '0402760807', phone2: null, code: '7101', src: 'دواء جيت + healtheg + عنواني' },
+  { id: 'p2', name: 'صيدلية عسكر', area: 'مركز قطور', open24: true, from: null, to: null, phone: '0402752008', phone2: null, code: '7102', src: 'دواء جيت' },
+  { id: 'p3', name: 'صيدلية د. عبدالفتاح عثمان', area: 'بجوار مستشفى قطور — امتداد شارع الجيش', open24: true, from: null, to: null, phone: '01008600480', phone2: '01008972573', code: '7103', src: 'دواء جيت + Paijes' },
+  { id: 'p4', name: 'صيدلية د. سناء أبوعيشة', area: 'شبرا بلولا — قطور', open24: true, from: null, to: null, phone: '0402764627', phone2: null, code: '7104', src: 'دواء جيت' },
+  { id: 'p5', name: 'صيدلية د. محمود إبراهيم الحلواني', area: 'مدينة قطور', open24: false, from: '09:00', to: '23:30', phone: '01002223373', phone2: null, code: '7105', src: 'دواء جيت' },
+  { id: 'p6', name: 'صيدلية الأمل الجديدة', area: 'خلف صيدناوي — قطور', open24: false, from: null, to: null, phone: '0402760598', phone2: null, code: '7106', src: 'دواء جيت + healtheg + عنواني' },
+  { id: 'p7', name: 'صيدلية الحياة الجديدة', area: 'طريق الشين — قطور', open24: false, from: null, to: null, phone: '0402760532', phone2: null, code: '7107', src: 'دواء جيت + healtheg' },
+  { id: 'p8', name: 'صيدلية د. أحمد عوض', area: 'قطور البلد', open24: false, from: null, to: null, phone: '0402750990', phone2: '01006150306', code: '7108', src: 'healtheg + دواء جيت' },
+  { id: 'p9', name: 'صيدلية الشريف', area: 'شارع الجيش — قطور', open24: false, from: null, to: null, phone: '0402761926', phone2: '01007717515', code: '7109', src: 'healtheg + عنواني' },
+  { id: 'p10', name: 'صيدلية المدينة المنورة', area: 'شارع الفرن الآلي — قطور', open24: false, from: null, to: null, phone: '0402760871', phone2: null, code: '7110', src: 'healtheg + عنواني' }
 ];
 
 const MEDS = [
