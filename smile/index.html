@@ -258,15 +258,16 @@ const picked=new Set();
 const grid=document.getElementById('svcGrid');
 SVC.forEach((s,i)=>{
   const el=document.createElement('article');
-  el.className='card-svc';
+  el.className='card-svc'; el.dataset.id=s.id;
   el.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${s.n}</h3><p>${s.d}</p><button type="button" class="pick">＋ اختار</button>`;
-  el.querySelector('.pick').addEventListener('click',()=>{
-    const b=el.querySelector('.pick');
-    if(picked.has(s.id)){picked.delete(s.id);el.classList.remove('on');b.textContent='＋ اختار';}
-    else{picked.add(s.id);el.classList.add('on');b.textContent='✓ متختارة';}
-    toast('✓ تم اختيار الخدمة'); sync();
-  });
   grid.appendChild(el);
+});
+grid.addEventListener('click',function(ev){
+  const btn=ev.target.closest('.pick'); if(!btn) return;
+  const card=btn.closest('.card-svc'); const id=card.dataset.id;
+  if(picked.has(id)){picked.delete(id);card.classList.remove('on');btn.textContent='＋ اختار';}
+  else{picked.add(id);card.classList.add('on');btn.textContent='✓ متختارة';toast('✓ تم اختيار الخدمة');}
+  sync();
 });
 function msg(){
   const l=[...picked].map(id=>SVC.find(x=>x.id===id).n);
