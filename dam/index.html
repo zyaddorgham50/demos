@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دم — طلبات الدم والمتبرعين</title>
+<meta name="description" content="اعمل طلب دم في دقيقة، وابعته في جروبات الواتساب. أو سجل نفسك متبرع عشان اللي محتاج يلاقيك.">
+<meta name="theme-color" content="#cf1f31">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/cairo.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" fill="currentColor"/><path d="M12 10.6v6M9 13.6h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>دم</strong>
+      <small>تبرع بالدم</small>
+    </span>
+  </a>
+  <a class="topbar-link" href="#/donors">المتبرعين</a>
+</header>
+
+<main id="app" class="app"></main>
+
+<footer class="site-footer">
+  <p>دم — طلبات الدم والمتبرعين. أرقام المتبرعين مخفية ومش بتظهر لأي حد، والمتبرع هو اللي بيقرر يكلم مين.</p>
+</footer>
+
+<nav class="tabbar" aria-label="التنقل">
+  <a href="#/" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19v-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a href="#/request" data-tab="request">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>محتاج دم</span>
+  </a>
+  <a href="#/donor" data-tab="donor">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>أنا متبرع</span>
+  </a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
