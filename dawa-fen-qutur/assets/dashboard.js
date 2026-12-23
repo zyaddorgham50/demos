@@ -76,7 +76,7 @@ $('#rHours').addEventListener('change', () => {
   $('#timeRow').hidden = $('#rHours').value !== 'day';
 });
 
-$('#regForm').addEventListener('submit', e => {
+$('#regForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('#rName').value.trim();
   const area = $('#rArea').value.trim();
@@ -95,14 +95,29 @@ $('#regForm').addEventListener('submit', e => {
   }
   regErrEl.textContent = '';
 
-  const ph = addCustomPharmacy({
-    name: name,
-    area: area,
-    phone: phone,
-    open24: mode === '24',
-    from: mode === 'day' ? $('#rFrom').value : null,
-    to: mode === 'day' ? $('#rTo').value : null
-  });
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  const btnLabel = submitBtn.textContent;
+  submitBtn.textContent = 'بنسجّل…';
+
+  let ph;
+  try {
+    ph = await addCustomPharmacy({
+      name: name,
+      area: area,
+      phone: phone,
+      open24: mode === '24',
+      from: mode === 'day' ? $('#rFrom').value : null,
+      to: mode === 'day' ? $('#rTo').value : null
+    });
+  } catch (err) {
+    regErrEl.textContent = 'مش قادر أسجّل على السيرفر دلوقتي — جرّب تاني بعد لحظة.';
+    submitBtn.disabled = false;
+    submitBtn.textContent = btnLabel;
+    return;
+  }
+  submitBtn.disabled = false;
+  submitBtn.textContent = btnLabel;
 
   try { localStorage.setItem(SESSION_KEY, ph.id); } catch (err) {}
   renderCodeChips();
