@@ -922,23 +922,25 @@
       g.addColorStop(0, '#d9253a'); g.addColorStop(.6, '#a8121f'); g.addColorStop(1, '#820c17');
       x.fillStyle = g; x.fillRect(0, 0, W, 430);
 
-      x.textAlign = 'right'; x.direction = 'rtl';
+      x.direction = 'rtl'; x.textAlign = 'right';
       x.fillStyle = 'rgba(255,255,255,.92)';
       x.font = '700 38px Cairo, system-ui, sans-serif';
       x.fillText('طلب دم', W - 70, 92);
 
+      x.direction = 'ltr'; x.textAlign = 'right';
       x.fillStyle = '#ffffff';
       x.font = '800 170px Cairo, system-ui, sans-serif';
-      x.fillText(r.blood_type, W - 70, 285);
+      x.fillText(r.blood_type, W - 70, 300);
 
-      x.font = '700 42px Cairo, system-ui, sans-serif';
+      x.direction = 'rtl';
+      x.font = '700 44px Cairo, system-ui, sans-serif';
       x.fillStyle = 'rgba(255,255,255,.95)';
-      x.fillText(r.units + ' كيس', W - 70, 372);
+      x.fillText(r.units + ' كيس', W - 70, 385);
 
       // white card
       x.fillStyle = '#ffffff';
       x.beginPath();
-      var cx = 60, cy = 470, cw = W - 120, ch = 380, rr = 34;
+      var cx = 60, cy = 460, cw = W - 120, ch = 440, rr = 36;
       x.moveTo(cx + rr, cy);
       x.arcTo(cx + cw, cy, cx + cw, cy + ch, rr);
       x.arcTo(cx + cw, cy + ch, cx, cy + ch, rr);
@@ -946,42 +948,44 @@
       x.arcTo(cx, cy, cx + cw, cy, rr);
       x.closePath(); x.fill();
 
-      x.fillStyle = '#7a6b70';
-      x.font = '600 30px Cairo, system-ui, sans-serif';
-      x.fillText('المستشفى', W - 110, 545);
+      x.direction = 'rtl'; x.textAlign = 'right';
+      x.fillStyle = '#8a7c80';
+      x.font = '600 28px Cairo, system-ui, sans-serif';
+      x.fillText('المستشفى', W - 110, 528);
 
       x.fillStyle = '#1b1114';
       x.font = '800 46px Cairo, system-ui, sans-serif';
       var lines = wrapText(x, r.hospital, W - 220);
-      var ty = 605;
-      for (var i = 0; i < lines.length; i++) { x.fillText(lines[i], W - 110, ty); ty += 58; }
+      var ty = 592;
+      for (var i = 0; i < lines.length; i++) { x.fillText(lines[i], W - 110, ty); ty += 60; }
 
       if (r.address) {
-        x.fillStyle = '#7a6b70';
+        x.fillStyle = '#6f6266';
         x.font = '500 32px Cairo, system-ui, sans-serif';
         var al = wrapText(x, r.address, W - 220);
-        for (var j = 0; j < al.length; j++) { x.fillText(al[j], W - 110, ty + 6); ty += 44; }
+        for (var j = 0; j < al.length; j++) { x.fillText(al[j], W - 110, ty + 4); ty += 44; }
       }
 
-      x.fillStyle = '#7a6b70';
-      x.font = '600 30px Cairo, system-ui, sans-serif';
-      x.fillText('للتواصل', W - 110, 800);
-      x.fillStyle = '#a8121f';
-      x.font = '800 52px Cairo, system-ui, sans-serif';
+      x.fillStyle = '#8a7c80';
+      x.font = '600 28px Cairo, system-ui, sans-serif';
+      x.fillText('للتواصل', W - 110, 812);
+
       x.direction = 'ltr'; x.textAlign = 'right';
-      x.fillText(prettyPhone(r.contact_phone), W - 110, 862);
+      x.fillStyle = '#a8121f';
+      x.font = '800 54px Cairo, system-ui, sans-serif';
+      x.fillText(prettyPhone(r.contact_phone), W - 110, 872);
       x.direction = 'rtl';
 
-      // QR
-      var qrSize = 300, qx = 70, qy = 930;
+      // QR centered
+      var qrSize = 300, qx = (W - qrSize) / 2, qy = 940;
       try {
         var q = qrcode(0, 'M');
         q.addData(url);
         q.make();
         var n = q.getModuleCount();
-        var pad = 18, cell = (qrSize - pad * 2) / n;
+        var pad = 16, cell = (qrSize - pad * 2) / n;
         x.fillStyle = '#ffffff';
-        x.fillRect(qx, qy, qrSize, qrSize);
+        x.fillRect(qx - 8, qy - 8, qrSize + 16, qrSize + 16);
         x.fillStyle = '#1b1114';
         for (var row = 0; row < n; row++) {
           for (var col = 0; col < n; col++) {
@@ -990,29 +994,21 @@
         }
       } catch (e) {}
 
-      // link + caption
+      x.direction = 'rtl'; x.textAlign = 'center';
       x.fillStyle = '#1b1114';
-      x.textAlign = 'right'; x.direction = 'rtl';
-      x.font = '700 34px Cairo, system-ui, sans-serif';
-      x.fillText('امسح الكود أو افتح اللينك', W - 70 - 320, 1000);
+      x.font = '700 32px Cairo, system-ui, sans-serif';
+      x.fillText('امسح الكود أو افتح اللينك', W / 2, 1290);
+
+      x.direction = 'ltr'; x.textAlign = 'center';
       x.fillStyle = '#3d2f33';
-      x.font = '500 26px Cairo, system-ui, sans-serif';
-      var urlLines = wrapText(x, url, W - 470);
-      var uy = 1060;
-      for (var k = 0; k < urlLines.length; k++) {
-        x.direction = 'ltr'; x.textAlign = 'left';
-        x.fillText(urlLines[k], W - 400, uy);
-        uy += 36;
-      }
-      x.direction = 'rtl'; x.textAlign = 'right';
+      x.font = '500 24px Cairo, system-ui, sans-serif';
+      var shortUrl = url.length > 62 ? url.slice(0, 59) + '…' : url;
+      x.fillText(shortUrl, W / 2, 1330);
 
-      x.fillStyle = '#1b1114';
-      x.font = '700 34px Cairo, system-ui, sans-serif';
-      x.fillText('اللي فصيلته تنفع يتبرع', W - 400, 1140);
-
-      x.fillStyle = '#a3979a';
-      x.font = '600 26px Cairo, system-ui, sans-serif';
-      x.fillText('دم — طلبات الدم والمتبرعين', W - 70, 1280);
+      x.direction = 'rtl'; x.textAlign = 'center';
+      x.fillStyle = '#b3a6a9';
+      x.font = '600 22px Cairo, system-ui, sans-serif';
+      x.fillText('دم — طلبات الدم والمتبرعين', W / 2, 1360);
 
       c.toBlob(function (b) { cb(b); }, 'image/png');
     }
