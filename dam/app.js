@@ -786,13 +786,11 @@
       btn.disabled = true;
       btn.textContent = 'بنسجل…';
 
-      var mine = read(K_ME, null);
       api('rpc/donor_register', {
         method: 'POST',
         body: {
-          p_name: name, p_type: chosen, p_gov: gov, p_area: area,
-          p_phone: digits(phone), p_last: last || null,
-          p_token: (mine && mine.token) || null
+          p_phone: digits(phone), p_name: name, p_type: chosen,
+          p_gov: gov, p_area: area, p_last: last || null
         }
       })
         .then(function (row) {
@@ -1092,7 +1090,8 @@
       var meD = read(K_ME, null);
       api('rpc/donor_update_last', {
         method: 'POST', body: { p_token: (meD && meD.token) || '', p_date: todayISO() }
-      }).then(function () {
+      }).then(function (ok) {
+        if (ok === false) { el.disabled = false; toast('سجل بياناتك تاني عشان أحدّث التبرع'); return; }
         toast('ربنا يبارك فيك — التبرع الجاي بعد 3 شهور');
         renderDonors();
       }).catch(function () {
@@ -1102,10 +1101,13 @@
     } else if (action === 'remove-donor') {
       if (!confirm('تحذف تسجيلك من قايمة المتبرعين؟')) return;
       var meX = read(K_ME, null);
-      api('rpc/donor_delete', { method: 'POST', body: { p_token: (meX && meX.token) || '' } }).then(function () {
-        var me = read(K_ME, null);
-        if (me && String(me.id) === String(id)) write(K_ME, null);
-        toast('اتحذف');
+      api('rpc/donor_delete', { method: 'POST', body: { p_token: (meX && meX.token) || '' } }).then(function (ok) {
+        if (ok === false) {
+          toast('مش لاقي تسجيلك على السيرفر — سجل تاني وبعدها اقدر أحذفه');
+          return;
+        }
+        write(K_ME, null);
+        toast('اتحذف تسجيلك');
         renderDonors();
       }).catch(function () { toast('مش قادر أحذف دلوقتي — جرب تاني'); });
     } else if (action === 'save-image') {
