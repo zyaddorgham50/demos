@@ -21,7 +21,7 @@
   };
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  apply(saved || S.defaultTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   $('#theme')?.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
   /* ---------- header ---------- */
@@ -79,6 +79,7 @@
     const items = S.products.filter((p) => filter === 'all' || p.cat === filter);
     grid.innerHTML = items.map((p) => `
       <article class="dish reveal">
+        ${p.pic === false ? '' : `<div class="dish__pic"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>`}
         <div class="dish__top"><div><h3>${p.name}</h3><div class="dish__en">${p.en}</div></div></div>
         <p>${p.desc}</p>
         <div class="dish__foot">
