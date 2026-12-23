@@ -749,6 +749,7 @@
       var step = (mine && mine.id)
         ? api('donors?id=eq.' + encodeURIComponent(mine.id) + '&select=id', { method: 'PATCH', prefer: 'return=representation', body: body })
             .then(function (out) { return (out && out[0]) || null; })
+            .catch(function () { return null; })
         : Promise.resolve(null);
       step
         .then(function (row) {
