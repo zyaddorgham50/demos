@@ -283,8 +283,8 @@ input:focus,textarea:focus{border-color:rgba(207,31,49,.55); box-shadow:0 0 0 4p
 }
 .req-meta strong{display:block; font-size:16px; font-weight:800}
 .req-meta span{display:block; font-size:13px; color:rgba(255,255,255,.82); margin-top:3px}
-.req-bags{
-  display:inline-flex; align-items:center; gap:6px; margin-top:9px;
+.req-meta .req-bags{
+  display:inline-flex; width:auto; align-items:center; gap:6px; margin-top:9px;
   font-size:12.5px; font-weight:700; background:rgba(0,0,0,.16);
   padding:5px 11px; border-radius:999px;
 }
