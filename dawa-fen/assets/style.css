@@ -141,12 +141,13 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
 .med-en { font-size: 13px; color: var(--ink-soft); margin: 1px 0 0; direction: ltr; text-align: start; unicode-bidi: plaintext; }
 .med-ing {
   margin-top: 10px; display: flex; align-items: flex-start; gap: 7px;
-  text-align: start; line-height: 1.55;
+  text-align: start; line-height: 1.6; font-size: 13.5px;
   background: var(--brand-soft); color: var(--brand-dark);
   border-radius: 12px; padding: 7px 11px; font-size: 13.5px; font-weight: 600;
 }
 .med-ing svg { width: 16px; height: 16px; flex: none; margin-top: 4px; }
-.med-ing span.dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--brand); opacity: .55; margin: 0 7px 2px; vertical-align: middle; }
+.med-ing .ing-wrap { display: block; min-width: 0; }
+.med-ing .ing-en { display: block; direction: ltr; text-align: right; font-size: 12px; font-weight: 600; opacity: .75; margin-top: 1px; }
 .tag {
   font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
   background: #eef4f2; color: var(--ink-soft); white-space: nowrap;

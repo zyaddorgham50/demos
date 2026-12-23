@@ -109,7 +109,8 @@ function renderMedicine(med) {
         '<span class="tag">' + esc(med.cat) + '</span>' +
       '</div>' +
       '<div class="med-ing">' + icon('info') +
-        '<span>المادة الفعالة: <b>' + esc(med.ingAr) + '</b><span class="dot"></span>' + esc(med.ing) + '</span>' +
+        '<span class="ing-wrap"><span>المادة الفعالة: <b>' + esc(med.ingAr) + '</b></span>' +
+        '<span class="ing-en" dir="ltr">' + esc(med.ing) + '</span></span>' +
       '</div>' +
       '<div class="status-line">' +
         (phs.length
