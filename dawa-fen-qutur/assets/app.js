@@ -80,7 +80,7 @@ function openBadge(p) {
 
 function phRow(med, p, index, opts) {
   const o = opts || {};
-  const upd = getUpdated(p.id);
+  const upd = getUpdated(p);
   const metaBits = [esc(p.area), esc(hoursText(p))];
   if (upd) metaBits.push('آخر تحديث: ' + esc(fmtWhen(upd)));
   else if (!o.plain) metaBits.push('لسه محدش علّم من عندها');
@@ -316,6 +316,7 @@ chipsEl.addEventListener('click', e => {
 
 function show(med) {
   if (!med) return;
+  currentMed = med;
   qEl.value = med.ar;
   clearEl.classList.add('show');
   suggestEl.hidden = true;
@@ -330,6 +331,8 @@ function show(med) {
 
 /* ---------- بدء ---------- */
 
+let currentMed = null;
+
 chipsEl.innerHTML = POPULAR
   .map(id => MEDS.find(m => m.id === id))
   .filter(Boolean)
@@ -339,16 +342,27 @@ chipsEl.innerHTML = POPULAR
 renderCoverage();
 renderDirectory();
 
+async function sync() {
+  try { await refreshPharmacies(); } catch (e) { /* جدول الصيدليات مش موجود — التسجيل محلي */ }
+  try { await refreshStock(); } catch (e) { return; }
+  renderCoverage();
+  renderDirectory();
+  if (currentMed) renderMedicine(currentMed);
+}
+
+sync();
+
 const params = new URLSearchParams(location.search);
 const deep = params.get('m');
 if (deep) {
   const med = MEDS.find(m => m.id === deep);
-  if (med) { qEl.value = med.ar; clearEl.classList.add('show'); renderMedicine(med); }
+  if (med) { currentMed = med; qEl.value = med.ar; clearEl.classList.add('show'); renderMedicine(med); }
 } else if (params.get('q')) {
   const list = findMeds(params.get('q'));
-  if (list.length) { qEl.value = list[0].ar; clearEl.classList.add('show'); renderMedicine(list[0]); }
+  if (list.length) { currentMed = list[0]; qEl.value = list[0].ar; clearEl.classList.add('show'); renderMedicine(list[0]); }
 }
 
 /* لو رجع من لوحة الصيدلي في تاب تاني، التغطية تتحدّث */
 window.addEventListener('storage', () => { renderCoverage(); renderDirectory(); });
-window.addEventListener('focus', () => { renderCoverage(); renderDirectory(); });
+window.addEventListener('focus', () => { sync(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
