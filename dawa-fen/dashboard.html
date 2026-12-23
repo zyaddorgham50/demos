@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f7f5">
+<title>لوحة الصيدلي — الدوا فين</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M16 8a5 5 0 0 1 5 5c0 4-5 11-5 11S11 17 11 13a5 5 0 0 1 5-5z' fill='%23fff'/%3E%3Ccircle cx='16' cy='13' r='1.9' fill='%230f766e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 4.3-5.5 11.5-5.5 11.5S6.5 13.3 6.5 9A5.5 5.5 0 0 1 12 3.5Z" fill="#fff"/><circle cx="12" cy="9" r="2.1" fill="#0f766e"/></svg>
+    </span>
+    <span>الدوا فين<small>لوحة الصيدلي</small></span>
+  </div>
+  <a class="pill-link" href="index.html">صفحة المريض</a>
+</header>
+
+<main class="wrap">
+  <section id="login" hidden>
+    <div class="card login-card rise">
+      <h1>دخول الصيدلية</h1>
+      <p>اكتب كود الصيدلية، وبعدها علّم على الأدوية اللي عندك في نص دقيقة.</p>
+      <form id="loginForm">
+        <input class="code-input" id="code" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="كود الصيدلية">
+        <div class="err" id="loginErr"></div>
+        <button class="btn primary block" type="submit" style="padding:13px;font-size:15px">دخول</button>
+      </form>
+      <div class="code-hint">
+        أكواد تجريبية:
+        <div class="chips" id="codeChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="dash-head">
+      <div>
+        <h1 id="phName">—</h1>
+        <div class="sub" id="phArea">—</div>
+      </div>
+      <button class="pill-link" id="logout" type="button">خروج</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statOn">0</b><span>دوا موجود عندك</span></div>
+      <div class="stat"><b id="statTotal">0</b><span>إجمالي القايمة</span></div>
+      <div class="stat"><b id="statCat">0</b><span>أقسام</span></div>
+    </div>
+    <div class="sub" id="savedLine" style="font-size:12.5px;margin:-6px 2px 14px">آخر حفظ: —</div>
+
+    <div class="search-field" style="box-shadow:none;background:#fff">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="filter" type="search" placeholder="دوّر في القايمة…" aria-label="بحث في قايمة الأدوية">
+    </div>
+
+    <div class="filters" id="cats"></div>
+
+    <div class="card list-card" id="list"></div>
+
+    <div class="hint" style="margin-top:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
+      <span>كل ضغطة بتتحفظ على طول، وأي حد بيدوّر في صفحة المريض بيشوف التحديث.</span>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <span class="demo-line">نسخة تجريبية — البيانات وهمية</span>
+  <p>الكود مجرد اختيار للصيدلية في النسخة التجريبية، مش نظام أمان.</p>
+</footer>
+
+<div class="toast" id="toast">اتحفظ</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>
