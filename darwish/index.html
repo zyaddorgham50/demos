@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة د. علاء درويش — زراعة وتقويم وتجميل الأسنان | طنطا</title>
+<meta name="description" content="عيادة د. علاء درويش لزراعة وتقويم وتجميل الأسنان في طنطا — شارع البحر، أمام السنترال الرئيسي. احجز موعدك على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --bg2:#efeae0; --card:#ffffff; --ink:#12312e; --ink2:#4a625f;
+  --line:#dcd4c6; --accent:#0f6b62; --accent2:#0b544d; --gold:#bf9a3f; --wa:#25d366;
+  --shadow:0 10px 30px rgba(18,49,46,.08); --r:22px;
+}
+html[data-theme="dark"]{
+  --bg:#0d1a1c; --bg2:#122528; --card:#13262a; --ink:#eef6f3; --ink2:#9fb9b4;
+  --line:#24444a; --accent:#3fb8a6; --accent2:#2b9c8c; --gold:#d9b45f;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;font-size:1rem;border:1.5px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-o{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn-o:hover{background:var(--accent);color:#fff}
+.btn-wa{background:var(--wa);color:#06301a}
+.topbar{background:var(--accent);color:#fff;font-size:.86rem;padding:.45rem 0}
+html[data-theme="dark"] .topbar{background:#0a3f3a}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.topbar a{opacity:.95}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.05rem;line-height:1.2}
+.brand .mark{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.25rem}
+.brand small{display:block;font-weight:400;font-size:.72rem;color:var(--ink2);letter-spacing:.06em}
+.nav ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0;font-size:.95rem;font-weight:500}
+.nav ul a:hover{color:var(--accent)}
+.nav .actions{display:flex;align-items:center;gap:.55rem}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:1.1rem}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:860px){.nav ul{display:none}.nav .btn-wa{display:none}.brand{font-size:.92rem}.brand .mark{width:38px;height:38px;border-radius:11px;font-size:1.05rem}.icon-btn{width:38px;height:38px}}
+.hero{padding:clamp(2rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);background:
+  radial-gradient(900px 380px at 85% -10%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 70%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);padding:.4rem .9rem;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:1rem}
+h1{font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.25;margin:0 0 1rem;letter-spacing:-.01em}
+h1 span{color:var(--accent)}
+.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink2);margin:0 0 1.6rem;max-width:46ch}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.trust{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.88rem;color:var(--ink2)}
+.trust b{display:block;color:var(--ink);font-size:1.05rem}
+.hero-media{position:relative}
+.hero-media .main{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3.4}
+.hero-media .main img{width:100%;height:100%;object-fit:cover}
+.hero-media .float{position:absolute;inset-inline-start:-14px;bottom:-18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.75rem 1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:700}
+.hero-media .float .dot{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--gold) 22%,transparent);display:grid;place-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media .float{inset-inline-start:8px}}
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:62ch;margin-bottom:2rem}
+.sec-head .kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.35rem 0 .6rem;line-height:1.3}
+.sec-head p{color:var(--ink2);margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;box-shadow:var(--shadow)}
+.stats div{text-align:center}
+.stats b{display:block;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--accent);line-height:1.2}
+.stats span{font-size:.85rem;color:var(--ink2)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.grid-s{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;transition:.22s;display:flex;flex-direction:column;gap:.55rem}
+.svc:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.svc .ic{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);display:grid;place-items:center;font-size:1.3rem}
+.svc h3{margin:0;font-size:1.05rem}
+.svc p{margin:0;color:var(--ink2);font-size:.9rem;line-height:1.7}
+.svc .pick{margin-top:auto;border:none;background:transparent;color:var(--accent);font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;padding:.3rem 0;text-align:start}
+.svc.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+@media(max-width:980px){.grid-s{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid-s{grid-template-columns:1fr}}
+.why{background:var(--bg2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.why-item{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:1.3rem}
+.why-item b{display:block;font-size:1.02rem;margin-bottom:.3rem}
+.why-item p{margin:0;color:var(--ink2);font-size:.92rem}
+.why-item .n{font-family:inherit;color:var(--gold);font-weight:800;font-size:.85rem;letter-spacing:.1em}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+.doc{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.doc-img{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1/1.1}
+.doc-img img{width:100%;height:100%;object-fit:cover}
+.doc h2{margin-top:.2rem}
+.doc ul{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}
+.doc li{display:flex;gap:.6rem;align-items:flex-start;color:var(--ink2)}
+.doc li::before{content:"✓";color:var(--accent);font-weight:800}
+@media(max-width:860px){.doc{grid-template-columns:1fr}}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tech figure{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.tech img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.tech figcaption{padding:.8rem 1rem;font-size:.9rem;color:var(--ink2)}
+@media(max-width:860px){.tech{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.gal img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%;transition:.25s}
+.gal img:hover{transform:scale(1.02)}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:1}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}.gal img:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;inset-inline-start:1.2rem;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.step b{display:block;margin:.6rem 0 .3rem}
+.step p{margin:0;color:var(--ink2);font-size:.92rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.reviews{background:var(--bg2)}
+.rate-card{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}
+.rate-big{text-align:center;padding-inline-end:2rem;border-inline-end:1px solid var(--line)}
+.rate-big b{font-size:3rem;line-height:1;color:var(--accent);display:block}
+.stars{color:var(--gold);letter-spacing:.15em;font-size:1.1rem}
+.rate-card p{margin:.4rem 0 0;color:var(--ink2)}
+@media(max-width:700px){.rate-card{grid-template-columns:1fr}.rate-big{border:0;padding:0 0 .8rem;border-bottom:1px solid var(--line)}}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:.7rem}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;color:var(--ink2);font-size:.94rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+.cbox h3{margin:0 0 .8rem;font-size:1.1rem}
+.cbox .row{display:flex;gap:.7rem;padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.cbox .row:last-child{border:0}
+.cbox .row .i{color:var(--accent)}
+.map-embed{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:260px;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:2rem}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.cta-band{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:26px;padding:clamp(1.6rem,4vw,2.6rem);display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.cta-band h2{margin:0;color:#fff}
+.cta-band p{margin:.3rem 0 0;opacity:.9}
+footer.site{background:#0a2624;color:#cfe3df;padding:3rem 0 1.5rem;margin-top:2rem}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+footer.site h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer.site a:hover{color:#fff}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.92rem}
+footer.site .note{margin-top:2rem;padding-top:1.2rem;border-top:1px solid #1c4441;font-size:.82rem;opacity:.75;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:860px){footer.site .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){footer.site .cols{grid-template-columns:1fr}}
+.bookbar{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:.6rem 0;box-shadow:0 -8px 24px rgba(0,0,0,.08);transform:translateY(120%);transition:.3s}
+.bookbar.show{transform:translateY(0)}
+.bookbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.bookbar .cnt{font-size:.9rem;color:var(--ink2)}
+.bookbar .cnt b{color:var(--ink)}
+body{padding-bottom:0}
+.toast{position:fixed;bottom:80px;inset-inline-start:50%;transform:translate(50%,20px);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+html[data-theme="dark"] .toast{background:#eef6f3;color:#0d1a1c}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.badge-wa{position:fixed;inset-inline-end:16px;bottom:16px;z-index:55;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.4)}
+.badge-wa svg{width:30px;height:30px;fill:#06301a}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>📍 شارع البحر، أمام السنترال الرئيسي — طنطا</span>
+  <span><a href="tel:+201062899655">☎ 0106 289 9655</a></span>
+</div></div>
+
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="#top">
+    <span class="mark">🦷</span>
+    <span>د. علاء درويش<small>DARWISH DENTAL CLINIC</small></span>
+  </a>
+  <ul>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#about">عن العيادة</a></li>
+    <li><a href="#tech">الأجهزة</a></li>
+    <li><a href="#gallery">الصور</a></li>
+    <li><a href="#faq">أسئلة</a></li>
+    <li><a href="#contact">العنوان</a></li>
+  </ul>
+  <div class="actions">
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙</button>
+    <a class="btn btn-wa" href="#" data-book>احجز موعد</a>
+  </div>
+</div></header>
+
+<main id="top">
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">⭐ 5.0 على خرائط جوجل — 30 تقييم</span>
+    <h1>أسنانك تستاهل <span>إيد شغالة بضمير</span> في طنطا</h1>
+    <p class="lead">عيادة د. علاء درويش لزراعة وتقويم وتجميل الأسنان. فحص كامل، خطة علاج واضحة، وشغل مريح من أول الزيارة لحد آخر جلسة.</p>
+    <div class="hero-cta">
+      <a class="btn btn-p" href="#" data-book>احجز موعدك على واتساب</a>
+      <a class="btn btn-o" href="tel:+201062899655">اتصل بالعيادة</a>
+    </div>
+    <div class="trust">
+      <div><b>5.0 / 5</b>تقييم جوجل</div>
+      <div><b>زراعة</b>وتقويم وتجميل</div>
+      <div><b>طنطا</b>شارع البحر</div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <div class="main"><img src="media/d1.jpg" alt="غرفة علاج في عيادة د. علاء درويش" loading="eager"></div>
+    <div class="float"><span class="dot">⭐</span> 5.0 من 30 تقييم على جوجل</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="stats">
+    <div><b>5.0</b><span>تقييم خرائط جوجل</span></div>
+    <div><b>30</b><span>تقييم من المرضى</span></div>
+    <div><b>8</b><span>تخصصات تحت سقف واحد</span></div>
+    <div><b>طنطا</b><span>شارع البحر — أمام السنترال</span></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head">
+    <div class="kicker">خدماتنا</div>
+    <h2>كل حاجة أسنانك محتاجاها في مكان واحد</h2>
+    <p>اختار الخدمة اللي تهمك، وهنبعتلك على واتساب نحدد معاد يناسبك.</p>
+  </div>
+  <div class="grid-s" id="svcGrid"></div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div class="sec-head"><div class="kicker">ليه عندنا</div><h2>اللي بيفرق فعلًا في تجربة العيادة</h2></div>
+  <div class="why-grid">
+    <div class="why-item"><span class="n">01</span><b>خطة علاج مكتوبة</b><p>بتعرف إيه المشكلة، وإيه الخطوات، وإيه البدائل — قبل ما نبدأ أي حاجة.</p></div>
+    <div class="why-item"><span class="n">02</span><b>تعقيم على أعلى مستوى</b><p>أدوات معقّمة لكل مريض، وبروتوكول تعقيم ثابت لكل جلسة.</p></div>
+    <div class="why-item"><span class="n">03</span><b>سكانر رقمي داخل الفم</b><p>بناخد مقاسات دقيقة من غير الطبعات المزعجة، وبنشرح النتيجة على الشاشة.</p></div>
+    <div class="why-item"><span class="n">04</span><b>شغل بدون ألم</b><p>تخدير كافي ووقت كافي — الجلسة بتخلص وإنت مرتاح مش مستعجل.</p></div>
+    <div class="why-item"><span class="n">05</span><b>متابعة بعد الجلسة</b><p>بنطمن عليك بعد الزراعة أو التقويم على واتساب، وأي طارئ بنرد.</p></div>
+    <div class="why-item"><span class="n">06</span><b>مواعيد محترمة</b><p>بنحجز بمعاد، فمش هتقعد تستنى ساعات في الاستقبال.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap doc">
+  <div class="doc-img"><img src="media/d5.jpg" alt="مكتب استقبال العيادة" loading="lazy"></div>
+  <div>
+    <div class="kicker" style="color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.08em">عن الطبيب</div>
+    <h2>د. علاء درويش</h2>
+    <p style="color:var(--ink2);margin:.4rem 0 0">عيادة متخصصة في زراعة وتقويم وتجميل الأسنان في قلب طنطا. الشغل هنا مبني على تشخيص دقيق وشرح واضح، وعلى إن المريض يخرج فاهم حالته ومطمن للخطوة الجاية.</p>
+    <ul>
+      <li>زراعة الأسنان والتركيبات على implants</li>
+      <li>تقويم ثابت ومتحرك للأطفال والكبار</li>
+      <li>تجميل الأسنان: فينير وهوليوود سمايل</li>
+      <li>علاج جذور (عصب) وحشو تجميلي</li>
+      <li>جراحة الفم والأسنان والخلع الجراحي</li>
+      <li>تنظيف وتلميع وعلاج التهابات اللثة</li>
+    </ul>
+    <div style="margin-top:1.5rem"><a class="btn btn-p" href="#" data-book>احجز استشارة</a></div>
+  </div>
+</div></section>
+
+<section class="why" id="tech"><div class="wrap">
+  <div class="sec-head"><div class="kicker">الأجهزة</div><h2>بنشتغل بأجهزة بتوفر وقت ومجهود عليك</h2><p>السكانر الرقمي بيوفر جلسة طبعات كاملة، والأشعة بتورينا اللي مش باين بالعين.</p></div>
+  <div class="tech">
+    <figure><img src="media/d9.jpg" alt="سكانر رقمي داخل الفم" loading="lazy"><figcaption>سكانر رقمي داخل الفم — مقاسات دقيقة من غير طبعات</figcaption></figure>
+    <figure><img src="media/d6.jpg" alt="كرسي ووحدة علاج" loading="lazy"><figcaption>وحدات علاج مجهزة لكل تخصص</figcaption></figure>
+    <figure><img src="media/d3.jpg" alt="صالة انتظار العيادة" loading="lazy"><figcaption>صالة انتظار مريحة وهادية</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="sec-head"><div class="kicker">صور من العيادة</div><h2>شوف المكان قبل ما تيجي</h2></div>
+  <div class="gal">
+    <img src="media/d1.jpg" alt="غرفة العلاج الرئيسية" loading="lazy">
+    <img src="media/d2.jpg" alt="وحدة علاج" loading="lazy">
+    <img src="media/d8.jpg" alt="مدخل العيادة" loading="lazy">
+    <img src="media/d5.jpg" alt="مكتب الاستقبال" loading="lazy">
+    <img src="media/d10.jpg" alt="مدخل العيادة بالليل" loading="lazy">
+    <img src="media/d3.jpg" alt="صالة الانتظار" loading="lazy">
+    <img src="media/d6.jpg" alt="كرسي الأسنان" loading="lazy">
+    <img src="media/d9.jpg" alt="أجهزة العيادة" loading="lazy">
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div class="sec-head"><div class="kicker">الحجز</div><h2>٣ خطوات وتكون محجوز</h2></div>
+  <div class="steps">
+    <div class="step"><b>اختار الخدمة</b><p>دوس «اختار» على الخدمة اللي محتاجها فوق — ممكن تختار أكتر من واحدة.</p></div>
+    <div class="step"><b>ابعت على واتساب</b><p>هيفتحلك واتساب برسالة جاهزة فيها الخدمات اللي اخترتها.</p></div>
+    <div class="step"><b>نتفق على المعاد</b><p>بنرد عليك ونحدد معاد يناسبك، وبنبعتلك تأكيد قبل الميعاد.</p></div>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="rate-card">
+    <div class="rate-big"><b>5.0</b><div class="stars">★★★★★</div><small style="color:var(--ink2)">30 تقييم</small></div>
+    <div>
+      <h2 style="margin:0 0 .4rem">تقييم المرضى على خرائط جوجل</h2>
+      <p>العيادة بتقييم كامل 5 من 5 على جوجل من 30 تقييم. تقدر تقرا التقييمات كلها على صفحة العيادة على الخرائط.</p>
+      <div style="margin-top:1rem"><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=Darwish+Dental+Clinic+Tanta" target="_blank" rel="noopener">شوف التقييمات على جوجل</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <div class="sec-head"><div class="kicker">أسئلة متكررة</div><h2>اللي بيتسأل أكتر</h2></div>
+  <details><summary>الزراعة بتاخد قد إيه؟</summary><p>الزراعة نفسها جلسة واحدة قصيرة، لكن المدة الكاملة بتعتمد على حالة العضم. بنحدد ده بعد الفحص والأشعة، وبنقولك الجدول الزمني المتوقع قبل ما نبدأ.</p></details>
+  <details><summary>هل التقويم للكبار بس؟</summary><p>لأ، التقويم للأطفال والكبار. في أنواع ثابتة ومتحركة، وبنختار النوع حسب الحالة والسن.</p></details>
+  <details><summary>بتشتغلوا إيه في تجميل الأسنان؟</summary><p>فينير، تبييض، هوليوود سمايل، وإعادة تشكيل الأسنان. بنشرح الفرق بين كل حل والنتيجة المتوقعة قبل أي شغل.</p></details>
+  <details><summary>السعر إيه؟</summary><p>السعر بيتحدد بعد الفحص، لأن كل حالة مختلفة. بنقولك التكلفة بالتفصيل قبل بداية العلاج، ومفيش مفاجآت في النص.</p></details>
+  <details><summary>أحتاج أحجز قبل ما أجي؟</summary><p>أيوه، الحجز المسبق بيوفر عليك وقت الانتظار. ابعتلنا على واتساب وهنحدد معاد.</p></details>
+  <details><summary>العيادة فين بالظبط؟</summary><p>شارع البحر، أمام السنترال الرئيسي، فوق قباني للأثاث — طنطا.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sec-head"><div class="kicker">العنوان والتواصل</div><h2>تعالى أو كلمنا</h2></div>
+  <div class="contact">
+    <div class="cbox">
+      <h3>بيانات العيادة</h3>
+      <div class="row"><span class="i">📍</span><span>شارع البحر، أمام السنترال الرئيسي، فوق قباني للأثاث — طنطا، الغربية</span></div>
+      <div class="row"><span class="i">☎</span><a href="tel:+201062899655">0106 289 9655</a></div>
+      <div class="row"><span class="i">💬</span><a href="https://wa.me/201062899655" target="_blank" rel="noopener">واتساب العيادة</a></div>
+      <div class="row"><span class="i">🕐</span><span>المواعيد محدّثة على خرائط جوجل — العيادة بتفتح 1:00 م</span></div>
+      <div class="row"><span class="i">🗺️</span><a href="https://www.google.com/maps/search/?api=1&query=Darwish+Dental+Clinic+Tanta" target="_blank" rel="noopener">الموقع على الخريطة</a></div>
+    </div>
+    <div class="map-embed">
+      <div>
+        <div style="font-size:2rem">🗺️</div>
+        <b>عيادة د. علاء درويش — طنطا</b>
+        <p style="color:var(--ink2);font-size:.92rem">شارع البحر، أمام السنترال الرئيسي، فوق قباني للأثاث</p>
+        <a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&query=Darwish+Dental+Clinic+Tanta" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta-band">
+    <div><h2>محتاج تحجز أو تسأل؟</h2><p>ابعتلنا على واتساب وهنرد عليك في أسرع وقت.</p></div>
+    <a class="btn" style="background:#fff;color:var(--accent)" href="#" data-book>احجز على واتساب</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>عيادة د. علاء درويش</h4>
+      <p style="font-size:.92rem;opacity:.85;margin:0 0 .8rem">Darwish Dental Clinic — زراعة وتقويم وتجميل الأسنان في طنطا.</p>
+      <div style="font-size:.9rem;opacity:.85">⭐ 5.0 على خرائط جوجل (30 تقييم)</div>
+    </div>
+    <div>
+      <h4>أقسام الموقع</h4>
+      <ul>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#about">عن العيادة</a></li>
+        <li><a href="#tech">الأجهزة</a></li>
+        <li><a href="#gallery">الصور</a></li>
+        <li><a href="#faq">أسئلة متكررة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>خدمات</h4>
+      <ul>
+        <li><a href="#services">زراعة الأسنان</a></li>
+        <li><a href="#services">تقويم الأسنان</a></li>
+        <li><a href="#services">تجميل وفينير</a></li>
+        <li><a href="#services">علاج العصب</a></li>
+        <li><a href="#services">تنظيف اللثة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تواصل</h4>
+      <ul>
+        <li><a href="tel:+201062899655">0106 289 9655</a></li>
+        <li><a href="https://wa.me/201062899655" target="_blank" rel="noopener">واتساب</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Darwish+Dental+Clinic+Tanta" target="_blank" rel="noopener">الموقع على الخريطة</a></li>
+        <li>شارع البحر، أمام السنترال الرئيسي — طنطا</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <span>© 2026 عيادة د. علاء درويش — كل الحقوق محفوظة.</span>
+    <span>نسخة تجريبية من Instinct — البيانات من صفحة العيادة العامة، والأسعار بتتحدد بعد الفحص.</span>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast">تم اختيار الخدمة</div>
+<div class="bookbar" id="bookbar"><div class="wrap">
+  <div class="cnt">اخترت <b id="cnt">0</b> خدمة</div>
+  <a class="btn btn-wa" href="#" id="barBook">احجز على واتساب</a>
+</div></div>
+<a class="badge-wa" href="#" data-book aria-label="احجز على واتساب"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.5 8.6 3.5 15.5c0 2.4.7 4.7 1.9 6.7L4 29l7-1.8c1.9 1 4 1.6 6.2 1.6h.1C24 28.8 29 23.2 29 16.3 29 9.3 23.4 3 16 3zm0 23.2c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4-.3-.4a11.7 11.7 0 0 1-1.8-6.2C4.8 9.7 9.8 4.8 16 4.8c5 0 9.5 3.9 9.5 9.4 0 5.9-5 12-9.5 12zm5.5-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+const WA = "201062899655";
+const SERVICES = [
+  {id:"implant", n:"زراعة الأسنان", d:"زراعة فورية ومتأخرة بأنظمة معروفة، مع خطة واضحة للتعويض.", i:"🦷"},
+  {id:"ortho", n:"تقويم الأسنان", d:"تقويم ثابت ومتحرك لترتيب الأسنان وتحسين العضة.", i:"🪥"},
+  {id:"cosmetic", n:"تجميل وفينير", d:"فينير وهوليوود سمايل وتبييض — نتيجة طبيعية مش مصطنعة.", i:"✨"},
+  {id:"rct", n:"علاج العصب", d:"علاج جذور دقيق بيوقف الألم ويحافظ على الضرس.", i:"🩺"},
+  {id:"filling", n:"حشو تجميلي", d:"حشو بلون السن، من غير أي أثر ظاهر.", i:"🧩"},
+  {id:"clean", n:"تنظيف وتلميع", d:"إزالة الجير والتلميع وعلاج التهابات اللثة.", i:"💧"},
+  {id:"prosth", n:"تركيبات", d:"تركيبات ثابتة ومتحركة بمعايير مقاسات دقيقة.", i:"🦿"},
+  {id:"surgery", n:"جراحة الفم", d:"خلع جراحي وجراحات الفم والأسنان.", i:"🩹"}
+];
+const picked = new Set();
+const grid = document.getElementById('svcGrid');
+SERVICES.forEach(s=>{
+  const el = document.createElement('article');
+  el.className='svc'; el.dataset.id=s.id;
+  el.innerHTML = `<div class="ic">${s.i}</div><h3>${s.n}</h3><p>${s.d}</p><button class="pick" type="button">＋ اختار</button>`;
+  el.querySelector('.pick').addEventListener('click',()=>{
+    if(picked.has(s.id)){picked.delete(s.id); el.classList.remove('selected'); el.querySelector('.pick').textContent='＋ اختار';}
+    else{picked.add(s.id); el.classList.add('selected'); el.querySelector('.pick').textContent='✓ متختارة';}
+    update();
+  });
+  grid.appendChild(el);
+});
+function msg(){
+  const list=[...picked].map(id=>SERVICES.find(s=>s.id===id).n);
+  let t = "السلام عليكم، عايز أحجز موعد في عيادة د. علاء درويش.";
+  if(list.length) t += "\nالخدمات: " + list.join("، ") + ".";
+  t += "\nممكن أعرف المواعيد المتاحة؟";
+  return t;
+}
+function update(){
+  document.getElementById('cnt').textContent = picked.size;
+  document.getElementById('bookbar').classList.toggle('show', picked.size>0);
+  const u = "https://wa.me/"+WA+"?text="+encodeURIComponent(msg());
+  document.querySelectorAll('[data-book],#barBook').forEach(a=>a.href=u);
+}
+document.querySelectorAll('[data-book],#barBook').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("السلام عليكم، عايز أحجز موعد في عيادة د. علاء درويش.\nممكن أعرف المواعيد المتاحة؟"));
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',e=>{
+  if(picked.size){/* already updated */}
+}));
+update();
+
+/* theme */
+const root=document.documentElement, tBtn=document.getElementById('themeBtn'), KEY='theme-darwish';
+function apply(t){root.setAttribute('data-theme',t); tBtn.textContent = t==='dark' ? '☀️':'🌙'; localStorage.setItem(KEY,t);}
+apply(localStorage.getItem(KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'));
+tBtn.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+/* toast on pick */
+const toast=document.getElementById('toast'); let tt;
+document.getElementById('svcGrid').addEventListener('click',e=>{
+  if(!e.target.closest('.pick'))return;
+  toast.textContent='✓ تم اختيار الخدمة';
+  toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove('show'),1800);
+});
+</script>
+</body>
+</html>

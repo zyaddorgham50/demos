@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxury Dental Clinic — عيادة د. مصطفى المصري | طنطا</title>
+<meta name="description" content="عيادة د. مصطفى المصري لطب الأسنان — Luxury Dental Clinic، شارع المتحف، طنطا. زراعة وتجميل وتقويم. احجز على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef; --bg2:#efe9df; --card:#fffdf9; --ink:#171514; --ink2:#6b645c;
+  --line:#e2d9c9; --gold:#b08d3f; --gold2:#8f6f28; --wa:#1faa54; --dark:#0f0e0d;
+}
+html[data-theme="dark"]{
+  --bg:#0f0e0d; --bg2:#151312; --card:#191716; --ink:#f5efe4; --ink2:#a79e90;
+  --line:#2c2825; --gold:#d4b062; --gold2:#e2c47c; --wa:#25d366;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+h1,h2,h3{font-family:'Amiri',serif;font-weight:700;line-height:1.3;margin:0}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;font-weight:700;font-size:.95rem;border:1px solid var(--gold);cursor:pointer;font-family:'Cairo',sans-serif;transition:.2s;letter-spacing:.01em}
+.btn-gold{background:var(--gold);color:#0f0e0d}
+.btn-gold:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-ghost{color:var(--gold);background:transparent}
+.btn-ghost:hover{background:var(--gold);color:#0f0e0d}
+.btn-wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+.btn-wa:hover{filter:brightness(1.08)}
+header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-family:'Amiri',serif;font-size:1.35rem;letter-spacing:.01em}
+.brand span{font-size:.68rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:600}
+.nav ul a{position:relative;padding-bottom:3px}
+.nav ul a:hover{color:var(--gold)}
+.nav .right{display:flex;align-items:center;gap:.6rem}
+.tbtn{width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1rem;display:grid;place-items:center}
+.tbtn:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:900px){.nav ul{display:none}.brand b{font-size:1.15rem}.nav .btn-gold{display:none}.brand span{font-size:.6rem;letter-spacing:.2em}}
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-end:-10%;top:-20%;width:55%;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 18%,transparent),transparent);pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative}
+.tagline{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.tagline::before{content:"";width:38px;height:1px;background:var(--gold)}
+h1{font-size:clamp(2.1rem,5.2vw,3.9rem);line-height:1.2}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--ink2);font-size:clamp(1rem,1.5vw,1.1rem);max-width:44ch;margin:1.1rem 0 1.8rem}
+.hero .cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:.8rem;margin-top:2rem;font-size:.9rem;color:var(--ink2)}
+.rating b{font-size:1.6rem;font-family:'Amiri',serif;color:var(--ink)}
+.rating .stars{color:var(--gold);letter-spacing:.1em}
+.hero .shot{position:relative}
+.hero .shot img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border:1px solid var(--line)}
+.hero .shot .cap{position:absolute;bottom:0;inset-inline:0;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;padding:2.4rem 1.2rem 1.1rem;font-size:.85rem;letter-spacing:.04em}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero .shot img{aspect-ratio:4/3}}
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip .row{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .cell{padding:1.5rem 1rem;text-align:center;border-inline-start:1px solid var(--line)}
+.strip .cell:first-child{border:0}
+.strip b{display:block;font-family:'Amiri',serif;font-size:1.5rem;color:var(--gold)}
+.strip span{font-size:.8rem;color:var(--ink2)}
+@media(max-width:760px){.strip .row{grid-template-columns:repeat(2,1fr)}.strip .cell:nth-child(3){border-inline-start:0}}
+section{padding:clamp(2.6rem,5vw,4.4rem) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.2rem;flex-wrap:wrap}
+.head h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.head .kick{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.head p{color:var(--ink2);margin:.4rem 0 0;max-width:52ch;font-size:.95rem}
+.rows{border-top:1px solid var(--line)}
+.row-item{display:grid;grid-template-columns:52px 1fr auto;gap:1.2rem;align-items:center;padding:1.15rem .4rem;border-bottom:1px solid var(--line);transition:.2s}
+.row-item:hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.row-item .num{font-family:'Amiri',serif;color:var(--gold);font-size:1.1rem}
+.row-item h3{font-size:1.15rem}
+.row-item p{margin:.15rem 0 0;color:var(--ink2);font-size:.88rem;font-family:'Cairo',sans-serif;line-height:1.7}
+.row-item button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:.45rem 1rem;font-size:.82rem;font-family:'Cairo',sans-serif;cursor:pointer;transition:.2s;font-weight:600}
+.row-item button:hover{border-color:var(--gold);color:var(--gold)}
+.row-item.on{background:color-mix(in srgb,var(--gold) 11%,transparent)}
+.row-item.on button{background:var(--gold);border-color:var(--gold);color:#0f0e0d}
+@media(max-width:700px){.row-item{grid-template-columns:38px 1fr;gap:.7rem}.row-item button{grid-column:2;justify-self:start;margin-top:.5rem}}
+.dark-sec{background:var(--dark);color:#f5efe4}
+html[data-theme="dark"] .dark-sec{background:#080807}
+.dark-sec .head p{color:#b9b0a2}
+.dark-sec .head .kick{color:#d4b062}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2a2622}
+.feat .f{background:var(--dark);padding:1.6rem 1.3rem}
+html[data-theme="dark"] .feat .f{background:#080807}
+.feat .f b{display:block;font-family:'Amiri',serif;font-size:1.2rem;margin-bottom:.4rem;color:#f5efe4}
+.feat .f p{margin:0;color:#a79e90;font-size:.88rem}
+.feat .f .n{color:#d4b062;font-size:.72rem;letter-spacing:.2em}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+.doc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.doc img{border:1px solid var(--line);aspect-ratio:1/1.15;object-fit:cover}
+.doc h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.6rem}
+.doc p{color:var(--ink2);margin:0 0 1rem}
+.doc .list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.doc .list li{display:flex;gap:.6rem;font-size:.93rem;color:var(--ink2)}
+.doc .list li::before{content:"—";color:var(--gold)}
+@media(max-width:860px){.doc{grid-template-columns:1fr}}
+.strip-gal{display:flex;gap:.8rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x mandatory}
+.strip-gal img{height:clamp(220px,32vw,340px);width:auto;object-fit:cover;border:1px solid var(--line);scroll-snap-align:start;flex:0 0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.st{border:1px solid var(--line);padding:1.4rem;background:var(--card)}
+.st .n{font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);line-height:1}
+.st b{display:block;margin:.6rem 0 .3rem;font-size:1rem}
+.st p{margin:0;color:var(--ink2);font-size:.88rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line);padding:1.05rem .2rem}
+.faq summary{display:flex;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;font-weight:600;font-size:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;color:var(--ink2);font-size:.92rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cbox .line{display:flex;gap:.9rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.cbox .line .k{color:var(--gold);min-width:20px}
+.mapbox{border:1px solid var(--line);min-height:280px;display:grid;place-items:center;text-align:center;padding:2rem;background:var(--bg2)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.band{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#0f0e0d;padding:clamp(1.8rem,4vw,2.8rem);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.band h2{font-size:clamp(1.4rem,3vw,2rem)}
+.band p{margin:.4rem 0 0;font-size:.92rem;opacity:.85}
+footer.site{background:#0b0a09;color:#b9b0a2;padding:3.2rem 0 1.4rem}
+footer.site .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:2rem}
+footer.site h4{color:#f5efe4;font-family:'Amiri',serif;font-size:1.1rem;margin:0 0 .8rem}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+footer.site a:hover{color:#d4b062}
+footer.site .note{margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid #24211f;font-size:.78rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.8}
+@media(max-width:860px){footer.site .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){footer.site .cols{grid-template-columns:1fr}}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--card);border-top:1px solid var(--gold);padding:.65rem 0;transform:translateY(130%);transition:.3s}
+.bar.show{transform:translateY(0)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.bar .t{font-size:.88rem;color:var(--ink2)}
+.bar .t b{color:var(--ink)}
+.toast{position:fixed;bottom:86px;inset-inline-start:50%;transform:translate(50%,18px);background:var(--gold);color:#0f0e0d;padding:.6rem 1.2rem;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.fab{position:fixed;inset-inline-end:16px;bottom:18px;width:54px;height:54px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:65}
+.fab svg{width:28px;height:28px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="#top"><b>Luxury Dental</b><span>Dr. Mostafa El Masry</span></a>
+  <ul>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#about">عن العيادة</a></li>
+    <li><a href="#gallery">الصور</a></li>
+    <li><a href="#book">الحجز</a></li>
+    <li><a href="#faq">أسئلة</a></li>
+    <li><a href="#contact">العنوان</a></li>
+  </ul>
+  <div class="right">
+    <button class="tbtn" id="themeBtn" aria-label="تبديل الوضع">☀️</button>
+    <a class="btn btn-gold" href="#" data-book>احجز موعد</a>
+  </div>
+</div></header>
+
+<main id="top">
+
+<section class="hero"><div class="wrap grid">
+  <div>
+    <div class="tagline">Tanta · شارع المتحف</div>
+    <h1>طب أسنان <em>بمقاس</em> اللي بتدور عليه</h1>
+    <p>عيادة د. مصطفى المصري — Luxury Dental Clinic. زراعة، تجميل، وتقويم، بأجهزة حديثة وشغل هادي من أول الفحص لحد آخر جلسة.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#" data-book>احجز على واتساب</a>
+      <a class="btn btn-ghost" href="tel:+201032946286">0103 294 6286</a>
+    </div>
+    <div class="rating">
+      <b>4.9</b>
+      <div><div class="stars">★★★★★</div><div>142 تقييم على خرائط جوجل</div></div>
+    </div>
+  </div>
+  <div class="shot">
+    <img src="media/l6.jpg" alt="Luxury Dental Clinic — استقبال العيادة" loading="eager">
+    <div class="cap">Luxury Dental Clinic — طنطا</div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap"><div class="row">
+  <div class="cell"><b>4.9</b><span>تقييم جوجل</span></div>
+  <div class="cell"><b>142</b><span>تقييم من المرضى</span></div>
+  <div class="cell"><b>+10</b><span>خدمات علاجية وتجميلية</span></div>
+  <div class="cell"><b>طنطا</b><span>شارع المتحف</span></div>
+</div></div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kick">Services</div>
+      <h2>الخدمات</h2>
+      <p>اختار اللي محتاجه — الرسالة بتتبعت جاهزة على واتساب العيادة.</p>
+    </div>
+    <a class="btn btn-ghost" href="#" data-book>احجز على واتساب</a>
+  </div>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="dark-sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Why Luxury</div><h2>التفاصيل اللي بتحس بيها</h2><p>مش بس أجهزة — التجربة كلها من أول ما تدخل.</p></div></div>
+  <div class="feat">
+    <div class="f"><span class="n">01</span><b>تشخيص بالصور</b><p>بتشوف سنك على الشاشة، وتفهم المشكلة قبل أي قرار.</p></div>
+    <div class="f"><span class="n">02</span><b>خطة علاج واضحة</b><p>خطوات وبدائل وتوقيت — مكتوبة ومتفق عليها معاك.</p></div>
+    <div class="f"><span class="n">03</span><b>تعقيم صارم</b><p>أدوات معقّمة لكل مريض، وبروتوكول ثابت لكل جلسة.</p></div>
+    <div class="f"><span class="n">04</span><b>راحة أولًا</b><p>تخدير كافي ووقت كافي، وشغل هادي بدون استعجال.</p></div>
+    <div class="f"><span class="n">05</span><b>متابعة على واتساب</b><p>بنسأل عليك بعد الجلسة، وبنرد على أي استفسار.</p></div>
+    <div class="f"><span class="n">06</span><b>خصوصية</b><p>كل مريض في وقته، من غير زحمة في الانتظار.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap doc">
+  <img src="media/l1.jpg" alt="داخل عيادة Luxury Dental Clinic" loading="lazy">
+  <div>
+    <div class="kick" style="font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem">The Clinic</div>
+    <h2>عيادة د. مصطفى المصري</h2>
+    <p>عيادة أسنان في طنطا بتركيز على الشغل التجميلي والزراعة. الفكرة بسيطة: مريض فاهم حالته، وشغل نضيف، ونتيجة بتعيش.</p>
+    <ul class="list">
+      <li>زراعة الأسنان — حلول فردية وحالات متعددة</li>
+      <li>تجميل: فينير، هوليوود سمايل، تبييض</li>
+      <li>تقويم أسنان ثابت ومتحرك</li>
+      <li>علاج عصب وحشو تجميلي</li>
+      <li>تركيبات زيركون وسيراميك</li>
+      <li>طب أسنان وقائي وتنظيف دوري</li>
+    </ul>
+    <div style="margin-top:1.6rem"><a class="btn btn-gold" href="#" data-book>احجز استشارة</a></div>
+  </div>
+</div></section>
+
+<section id="gallery" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><div><div class="kick">Gallery</div><h2>جولة في العيادة</h2><p>اسحب وشوف الغرف والاستقبال والأجهزة.</p></div></div>
+  <div class="strip-gal">
+    <img src="media/l3.jpg" alt="استقبال العيادة" loading="lazy">
+    <img src="media/l2.jpg" alt="غرفة علاج" loading="lazy">
+    <img src="media/l4.jpg" alt="واجهة العيادة" loading="lazy">
+    <img src="media/l5.jpg" alt="حالة تجميل أسنان" loading="lazy">
+    <img src="media/l7.jpg" alt="تفاصيل تجميل الأسنان" loading="lazy">
+    <img src="media/l10.jpg" alt="تركيبة زراعة" loading="lazy">
+    <img src="media/l9.jpg" alt="أشعة زراعة" loading="lazy">
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="head"><div><div class="kick">Booking</div><h2>احجز في ٣ خطوات</h2></div></div>
+  <div class="steps">
+    <div class="st"><div class="n">01</div><b>اختار الخدمة</b><p>من قايمة الخدمات فوق — تقدر تختار أكتر من خدمة.</p></div>
+    <div class="st"><div class="n">02</div><b>ابعت على واتساب</b><p>الرسالة بتتفتح جاهزة فيها الخدمات اللي اخترتها.</p></div>
+    <div class="st"><div class="n">03</div><b>نتفق على المعاد</b><p>بنرد بتأكيد المعاد، وبنفكرك قبل الميعاد.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><div><div class="kick">FAQ</div><h2>أسئلة بتتكرر</h2></div></div>
+  <details><summary>الزراعة محتاجة كام جلسة؟</summary><p>بتختلف حسب حالة العضم. بعد الفحص والأشعة بنقولك عدد الجلسات والمدة المتوقعة بالظبط.</p></details>
+  <details><summary>الفينير بيغيّر شكل السن؟</summary><p>بيحسّن اللون والشكل والترتيب، وبنحافظ على مظهر طبيعي. بنشرح الفرق بين الفينير والتبييض قبل ما تختار.</p></details>
+  <details><summary>التقويم الشفاف متاح؟</summary><p>بنستخدم حلول تقويم متحركة وثابتة حسب الحالة. بنحدد الأنسب بعد الفحص.</p></details>
+  <details><summary>السعر بيتحدد إمتى؟</summary><p>بعد الفحص، لأن كل حالة ليها تفاصيلها. بنقولك التكلفة كاملة قبل بدء العلاج.</p></details>
+  <details><summary>العيادة فين؟</summary><p>شارع المتحف، أعلى هاي لايف للأثاث — طنطا.</p></details>
+  <details><summary>أقدر أحجز في نفس اليوم؟</summary><p>لو في معاد فاضي، أيوه. ابعت على واتساب وهنرد عليك بأقرب معاد متاح.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="head"><div><div class="kick">Contact</div><h2>العنوان والتواصل</h2></div></div>
+  <div class="contact">
+    <div class="cbox">
+      <div class="line"><span class="k">📍</span><span>شارع المتحف، أعلى هاي لايف للأثاث — طنطا، الغربية</span></div>
+      <div class="line"><span class="k">☎</span><a href="tel:+201032946286">0103 294 6286</a></div>
+      <div class="line"><span class="k">💬</span><a href="https://wa.me/201032946286" target="_blank" rel="noopener">واتساب العيادة</a></div>
+      <div class="line"><span class="k">⭐</span><span>4.9 على خرائط جوجل — 142 تقييم</span></div>
+      <div class="line"><span class="k">🗺️</span><a href="https://www.google.com/maps/search/?api=1&query=Luxury+Dental+Clinic+Tanta" target="_blank" rel="noopener">افتح على الخريطة</a></div>
+      <div style="margin-top:1.4rem"><a class="btn btn-wa" href="#" data-book>احجز على واتساب</a></div>
+    </div>
+    <div class="mapbox">
+      <div>
+        <div style="font-size:1.8rem">📍</div>
+        <b style="font-family:'Amiri',serif;font-size:1.2rem">Luxury Dental Clinic</b>
+        <p style="color:var(--ink2);font-size:.9rem">شارع المتحف، أعلى هاي لايف للأثاث — طنطا</p>
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Luxury+Dental+Clinic+Tanta" target="_blank" rel="noopener">خرائط جوجل</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="band">
+    <div><h2>عايز تحجز أو تسأل؟</h2><p>ابعتلنا على واتساب وهنرد عليك بسرعة.</p></div>
+    <a class="btn btn-wa" href="#" data-book>احجز على واتساب</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Luxury Dental Clinic</h4>
+      <p style="font-size:.9rem;opacity:.85;margin:0 0 .7rem">عيادة د. مصطفى المصري لطب الأسنان — زراعة وتجميل وتقويم، طنطا.</p>
+      <div style="font-size:.85rem;opacity:.8">⭐ 4.9 على خرائط جوجل (142 تقييم)</div>
+    </div>
+    <div><h4>الموقع</h4><ul>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#about">عن العيادة</a></li>
+      <li><a href="#gallery">الصور</a></li>
+      <li><a href="#book">الحجز</a></li>
+      <li><a href="#faq">أسئلة</a></li>
+    </ul></div>
+    <div><h4>خدمات</h4><ul>
+      <li><a href="#services">زراعة الأسنان</a></li>
+      <li><a href="#services">فينير وتجميل</a></li>
+      <li><a href="#services">تقويم الأسنان</a></li>
+      <li><a href="#services">علاج العصب</a></li>
+      <li><a href="#services">تنظيف وتلميع</a></li>
+    </ul></div>
+    <div><h4>تواصل</h4><ul>
+      <li><a href="tel:+201032946286">0103 294 6286</a></li>
+      <li><a href="https://wa.me/201032946286" target="_blank" rel="noopener">واتساب</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Luxury+Dental+Clinic+Tanta" target="_blank" rel="noopener">الخريطة</a></li>
+      <li>شارع المتحف، أعلى هاي لايف للأثاث — طنطا</li>
+    </ul></div>
+  </div>
+  <div class="note">
+    <span>© 2026 Luxury Dental Clinic — كل الحقوق محفوظة.</span>
+    <span>نسخة تجريبية من Instinct — البيانات من صفحة العيادة العامة، والأسعار بتتحدد بعد الفحص.</span>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast">✓ تم اختيار الخدمة</div>
+<div class="bar" id="bar"><div class="wrap">
+  <div class="t">اخترت <b id="cnt">0</b> خدمة</div>
+  <a class="btn btn-wa" href="#" id="barBook">احجز على واتساب</a>
+</div></div>
+<a class="fab" href="#" data-book aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.5 8.6 3.5 15.5c0 2.4.7 4.7 1.9 6.7L4 29l7-1.8c1.9 1 4 1.6 6.2 1.6h.1C24 28.8 29 23.2 29 16.3 29 9.3 23.4 3 16 3zm5.5 18.3c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+const WA="201032946286";
+const S=[
+  {id:"implant",n:"زراعة الأسنان",d:"زراعة فردية وحالات متعددة، بخطة واضحة ومتابعة بعد الزرع."},
+  {id:"veneer",n:"فينير وهوليوود سمايل",d:"تصميم ابتسامة طبيعي — لون وشكل وترتيب متوازن."},
+  {id:"whiten",n:"تبييض الأسنان",d:"تبييض في العيادة بنتيجة ملحوظة من أول جلسة."},
+  {id:"ortho",n:"تقويم الأسنان",d:"تقويم ثابت ومتحرك للكبار والصغار."},
+  {id:"rct",n:"علاج العصب",d:"علاج جذور دقيق بيحافظ على الضرس ويوقف الألم."},
+  {id:"fill",n:"حشو تجميلي",d:"حشو بلون السن من غير أثر ظاهر."},
+  {id:"crown",n:"تركيبات زيركون",d:"تلبيسات زيركون وسيراميك بمقاسات دقيقة."},
+  {id:"clean",n:"تنظيف وتلميع",d:"إزالة الجير والتلميع وعلاج التهابات اللثة."},
+  {id:"kids",n:"أسنان الأطفال",d:"تعامل هادي مع الأطفال ووقاية من التسوس."},
+  {id:"check",n:"فحص واستشارة",d:"فحص كامل وخطة علاج مكتوبة قبل أي شغل."}
+];
+const picked=new Set(), rows=document.getElementById('rows');
+S.forEach((s,i)=>{
+  const el=document.createElement('div'); el.className='row-item';
+  el.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><div><h3>${s.n}</h3><p>${s.d}</p></div><button type="button">اختار</button>`;
+  el.querySelector('button').addEventListener('click',()=>{
+    const b=el.querySelector('button');
+    if(picked.has(s.id)){picked.delete(s.id); el.classList.remove('on'); b.textContent='اختار';}
+    else{picked.add(s.id); el.classList.add('on'); b.textContent='✓ متختارة';}
+    const t=document.getElementById('toast'); t.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove('show'),1700);
+    sync();
+  });
+  rows.appendChild(el);
+});
+function msg(){
+  const l=[...picked].map(id=>S.find(x=>x.id===id).n);
+  let t="السلام عليكم، عايز أحجز موعد في Luxury Dental Clinic (د. مصطفى المصري).";
+  if(l.length) t+="\nالخدمات: "+l.join("، ")+".";
+  t+="\nممكن أعرف المواعيد المتاحة؟";
+  return t;
+}
+function sync(){
+  document.getElementById('cnt').textContent=picked.size;
+  document.getElementById('bar').classList.toggle('show',picked.size>0);
+  const u="https://wa.me/"+WA+"?text="+encodeURIComponent(msg());
+  document.querySelectorAll('[data-book],#barBook').forEach(a=>a.href=u);
+}
+sync();
+const root=document.documentElement, tb=document.getElementById('themeBtn'), K='theme-luxury';
+function apply(t){root.setAttribute('data-theme',t); tb.textContent=t==='dark'?'☀️':'🌙'; localStorage.setItem(K,t);}
+apply(localStorage.getItem(K)||'dark');
+tb.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+</script>
+</body>
+</html>
