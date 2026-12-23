@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=1">
-<script src="shop.js?v=1" defer></script>
+<script src="shop2.js?v=1" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"صاحب السعادة — فرع التجمع","telephone":"+201278861071","servesCuisine":["مشويات","مأكولات شرقية","مندي"],
 "address":{"@type":"PostalAddress","streetAddress":"مول 106، التسعين الشمالي","addressLocality":"التجمع الخامس، القاهرة الجديدة","addressRegion":"القاهرة","addressCountry":"EG"},
@@ -227,25 +227,25 @@ window.SHOP = {
     demo: "شفت موقع صاحب السعادة وعاجبني — عايز أعرف تفاصيل الموقع."
   },
   products: [
-    {id:"g1",cat:"مشويات",name:"كفتة مشوية",en:"Grilled Kofta",desc:"كفتة لحمة على الفحم مع أرز وسلطة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s1.jpg",pic:false},
-    {id:"g2",cat:"مشويات",name:"كباب",en:"Kebab",desc:"كباب لحمة على الفحم مع خضار.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s1.jpg",pic:false},
-    {id:"g3",cat:"مشويات",name:"شيش طاووق",en:"Shish Tawook",desc:"قطع دجاج متبلة على الفحم مع تومية.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s2.jpg",pic:false},
-    {id:"g4",cat:"مشويات",name:"مشاوي مشكلة",en:"Mixed Grill",desc:"كفتة وكباب وشيش — طبق للمشاركة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s2.jpg",pic:false},
-    {id:"g5",cat:"مشويات",name:"ريش ضاني",en:"Lamb Chops",desc:"ريش على الفحم مع بطاطس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s3.jpg",pic:false},
-    {id:"e1",cat:"شرقي",name:"طاجن كفتة بالطماطم",en:"Kofta Tagine",desc:"كفتة في طاجن طماطم وفلفل — بتقدم سخنة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s3.jpg",pic:false},
-    {id:"e2",cat:"شرقي",name:"طاجن بطاطس باللحمة",en:"Potato & Beef Tagine",desc:"بطاطس وقطع لحمة في طاجن.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s4.jpg",pic:false},
-    {id:"e3",cat:"شرقي",name:"مسقعة",en:"Moussaka",desc:"باذنجان وطماطم ومفروم في طاجن.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s4.jpg",pic:false},
-    {id:"e4",cat:"شرقي",name:"ملوخية بالفراخ",en:"Molokhia",desc:"ملوخية خضرا مع فراخ وأرز.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s4.jpg",pic:false},
-    {id:"m1",cat:"مندي",name:"مندي فراخ",en:"Chicken Mandi",desc:"فرخة مندي على رز بسمتي بالبهارات.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s5.jpg",pic:false},
-    {id:"m2",cat:"مندي",name:"مندي لحم",en:"Lamb Mandi",desc:"لحم مندي مع رز وصوص.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s5.jpg",pic:false},
-    {id:"m3",cat:"مندي",name:"رز بالمكسرات",en:"Rice with Nuts",desc:"رز بسمتي بالمكسرات — للمشاركة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s5.jpg",pic:false},
-    {id:"s1",cat:"مقبلات",name:"سلطة بلدي",en:"Baladi Salad",desc:"طماطم وخيار وبصل وبقدونس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s6.jpg",pic:false},
-    {id:"s2",cat:"مقبلات",name:"طحينة",en:"Tahini",desc:"طحينة بالليمون مع عيش.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s6.jpg",pic:false},
-    {id:"s3",cat:"مقبلات",name:"بابا غنوج",en:"Baba Ghanoush",desc:"باذنجان مشوي بالطحينة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s6.jpg",pic:false},
-    {id:"s4",cat:"مقبلات",name:"شوربة لسان عصفور",en:"Orzo Soup",desc:"شوربة فراخ بلسان العصفور.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s6.jpg",pic:false},
-    {id:"d1",cat:"حلويات",name:"أم علي",en:"Om Ali",desc:"أم علي بالمكسرات — تكفي اتنين.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s0.jpg",pic:false},
-    {id:"d2",cat:"حلويات",name:"رز بلبن",en:"Rice Pudding",desc:"رز بلبن بارد بالقرفة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s0.jpg",pic:false},
-    {id:"d3",cat:"حلويات",name:"شاي بالنعناع",en:"Mint Tea",desc:"شاي مصري بالنعناع.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/s0.jpg",pic:false}
+    {id:"g1",cat:"مشويات",name:"كفتة مشوية",en:"Grilled Kofta",desc:"كفتة لحمة على الفحم مع أرز وسلطة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/g1.jpg"},
+    {id:"g2",cat:"مشويات",name:"كباب",en:"Kebab",desc:"كباب لحمة على الفحم مع خضار.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/g2.jpg"},
+    {id:"g3",cat:"مشويات",name:"شيش طاووق",en:"Shish Tawook",desc:"قطع دجاج متبلة على الفحم مع تومية.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/g3.jpg"},
+    {id:"g4",cat:"مشويات",name:"مشاوي مشكلة",en:"Mixed Grill",desc:"كفتة وكباب وشيش — طبق للمشاركة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/g4.jpg"},
+    {id:"g5",cat:"مشويات",name:"ريش ضاني",en:"Lamb Chops",desc:"ريش على الفحم مع بطاطس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/g5.jpg"},
+    {id:"e1",cat:"شرقي",name:"طاجن كفتة بالطماطم",en:"Kofta Tagine",desc:"كفتة في طاجن طماطم وفلفل — بتقدم سخنة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/e1.jpg"},
+    {id:"e2",cat:"شرقي",name:"طاجن بطاطس باللحمة",en:"Potato & Beef Tagine",desc:"بطاطس وقطع لحمة في طاجن.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/e2.jpg"},
+    {id:"e3",cat:"شرقي",name:"مسقعة",en:"Moussaka",desc:"باذنجان وطماطم ومفروم في طاجن.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/e3.jpg"},
+    {id:"e4",cat:"شرقي",name:"ملوخية بالفراخ",en:"Molokhia",desc:"ملوخية خضرا مع فراخ وأرز.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/e4.jpg"},
+    {id:"m1",cat:"مندي",name:"مندي فراخ",en:"Chicken Mandi",desc:"فرخة مندي على رز بسمتي بالبهارات.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/m1.jpg"},
+    {id:"m2",cat:"مندي",name:"مندي لحم",en:"Lamb Mandi",desc:"لحم مندي مع رز وصوص.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/m2.jpg"},
+    {id:"m3",cat:"مندي",name:"رز بالمكسرات",en:"Rice with Nuts",desc:"رز بسمتي بالمكسرات — للمشاركة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/m3.jpg"},
+    {id:"s1",cat:"مقبلات",name:"سلطة بلدي",en:"Baladi Salad",desc:"طماطم وخيار وبصل وبقدونس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s1.jpg"},
+    {id:"s2",cat:"مقبلات",name:"طحينة",en:"Tahini",desc:"طحينة بالليمون مع عيش.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s2.jpg"},
+    {id:"s3",cat:"مقبلات",name:"بابا غنوج",en:"Baba Ghanoush",desc:"باذنجان مشوي بالطحينة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s3.jpg"},
+    {id:"s4",cat:"مقبلات",name:"شوربة لسان عصفور",en:"Orzo Soup",desc:"شوربة فراخ بلسان العصفور.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s4.jpg"},
+    {id:"d1",cat:"حلويات",name:"أم علي",en:"Om Ali",desc:"أم علي بالمكسرات — تكفي اتنين.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/d1.jpg"},
+    {id:"d2",cat:"حلويات",name:"رز بلبن",en:"Rice Pudding",desc:"رز بلبن بارد بالقرفة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/d2.jpg"},
+    {id:"d3",cat:"حلويات",name:"شاي بالنعناع",en:"Mint Tea",desc:"شاي مصري بالنعناع.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/d3.jpg"}
   ]
 };
 </script>

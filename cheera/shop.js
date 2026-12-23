@@ -21,7 +21,7 @@
   };
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  apply(saved || S.defaultTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   $('#theme')?.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
   /* ---------- header ---------- */
@@ -37,6 +37,8 @@
   const cart = new Map();
   const drawer = $('#drawer'), scrim = $('#scrim');
   const openCart = (on) => {
+    const tt = document.getElementById('toast');
+    if (on && tt) { tt.style.opacity = '0'; }
     drawer?.classList.toggle('is-open', on);
     scrim?.classList.toggle('is-on', on);
     drawer?.setAttribute('aria-hidden', String(!on));
@@ -57,9 +59,17 @@
       list.innerHTML = [...cart.entries()].map(([id, q]) => {
         const p = S.products.find((x) => x.id === id);
         return `<div class="citem"><img src="${p.img}" alt="">
-          <div><strong>${p.name}</strong><small>${p.cat} × ${q}</small></div>
-          <button data-rm="${id}" aria-label="حذف">✕</button></div>`;
+          <div><strong>${p.name}</strong><small>${p.cat}</small>
+            <div class="qty" style="display:inline-flex;align-items:center;gap:8px;margin-top:6px">
+              <button data-dec="${id}" aria-label="تقليل" style="width:26px;height:26px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:7px;font-size:15px;line-height:1;cursor:pointer">−</button>
+              <b style="min-width:16px;text-align:center;font-size:13px">${q}</b>
+              <button data-inc="${id}" aria-label="زيادة" style="width:26px;height:26px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:7px;font-size:15px;line-height:1;cursor:pointer">+</button>
+            </div>
+          </div>
+          <button data-rm="${id}" aria-label="حذف" style="font-size:13px">✕</button></div>`;
       }).join('');
+      $$('[data-inc]', list).forEach((b) => b.addEventListener('click', () => { const id=b.dataset.inc; cart.set(id,(cart.get(id)||0)+1); paintCart(); }));
+      $$('[data-dec]', list).forEach((b) => b.addEventListener('click', () => { const id=b.dataset.dec; const q=(cart.get(id)||0)-1; if(q<=0) cart.delete(id); else cart.set(id,q); paintCart(); }));
       $$('[data-rm]', list).forEach((b) => b.addEventListener('click', () => { cart.delete(b.dataset.rm); paintCart(); }));
     }
     const items = [...cart.entries()].map(([id, q]) => {
@@ -69,7 +79,24 @@
     const send = $('#sendcart');
     if (send) send.href = cart.size ? wa(`${S.cartIntro || 'السلام عليكم، جاي من الموقع. عايز أستفسر عن:'}\n${items}\n\n${S.cartOutro || 'السعر والطلب؟'}`) : wa(S.msgs.head);
   }
-  const addToCart = (id) => { cart.set(id, (cart.get(id) || 0) + 1); paintCart(); openCart(true); };
+  const toast = (msg) => {
+    let t = document.getElementById('toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%) translateY(12px);bottom:84px;z-index:120;background:#14201c;color:#fff;padding:11px 18px;border-radius:99px;font:700 13.5px/1.2 Cairo,sans-serif;box-shadow:0 12px 26px -14px rgba(0,0,0,.6);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;display:flex;align-items:center;gap:7px';
+      document.body.appendChild(t);
+    }
+    t.innerHTML = '✓ ' + msg;
+    requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)'; });
+    clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(12px)'; }, 1600);
+  };
+  const addToCart = (id) => {
+    cart.set(id, (cart.get(id) || 0) + 1);
+    paintCart();
+    toast(S.addedMsg || 'تمت الإضافة للقايمة');
+  };
 
   /* ---------- products ---------- */
   let filter = 'all';

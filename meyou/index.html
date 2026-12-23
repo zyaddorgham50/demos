@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=1">
-<script src="shop.js?v=1" defer></script>
+<script src="shop2.js?v=1" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Me & You Restaurant & Cafe","telephone":"+201018285502","servesCuisine":["كافيه","بيتزا","مشويات"],
 "address":{"@type":"PostalAddress","streetAddress":"٤٥ شارع رمسيس، روكسي","addressLocality":"مصر الجديدة، القاهرة","addressRegion":"القاهرة","addressCountry":"EG"},
@@ -228,26 +228,26 @@ window.SHOP = {
     demo: "شفت موقع Me & You وعاجبني — عايز أعرف تفاصيل الموقع."
   },
   products: [
-    {id:"f1",cat:"فطار",name:"فطار Me & You",en:"Me & You Breakfast",desc:"بيض وجبنة وتوست وسلطة — مع قهوة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m1.jpg",pic:false},
-    {id:"f2",cat:"فطار",name:"أومليت بالجبنة",en:"Cheese Omelette",desc:"أومليت بيض بالجبنة مع توست.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m1.jpg",pic:false},
-    {id:"f3",cat:"فطار",name:"بان كيك",en:"Pancakes",desc:"بان كيك مع عسل وزبدة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m1.jpg",pic:false},
-    {id:"s1",cat:"ساندوتشات",name:"كلوب ساندوتش",en:"Club Sandwich",desc:"دجاج وبيض وجبنة مع بطاطس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m2.jpg",pic:false},
-    {id:"s2",cat:"ساندوتشات",name:"ساندوتش دجاج",en:"Chicken Sandwich",desc:"دجاج مشوي مع خس ومايونيز.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m2.jpg",pic:false},
-    {id:"s3",cat:"ساندوتشات",name:"برجر",en:"Burger",desc:"برجر لحمة مع جبنة وصوص خاص.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m2.jpg",pic:false},
-    {id:"p1",cat:"بيتزا وباستا",name:"بيتزا مارجريتا",en:"Margherita",desc:"صوص طماطم وموتزاريلا وريحان.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m3.jpg",pic:false},
-    {id:"p2",cat:"بيتزا وباستا",name:"بيتزا دجاج",en:"Chicken Pizza",desc:"دجاج وفلفل ألوان وموتزاريلا.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m3.jpg",pic:false},
-    {id:"p3",cat:"بيتزا وباستا",name:"باستا ألفريدو",en:"Alfredo Pasta",desc:"باستا بصوص كريمة ومشروم.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m3.jpg",pic:false},
-    {id:"p4",cat:"بيتزا وباستا",name:"باستا أرابياتا",en:"Arrabbiata",desc:"باستا بصوص طماطم حار.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m3.jpg",pic:false},
-    {id:"m1",cat:"رئيسية",name:"مشاوي مشكلة",en:"Mixed Grill",desc:"كفتة وشيش وكباب مع أرز.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m4.jpg",pic:false},
-    {id:"m2",cat:"رئيسية",name:"جريلد تشيكن",en:"Grilled Chicken",desc:"صدور دجاج مشوية مع خضار.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m4.jpg",pic:false},
-    {id:"m3",cat:"رئيسية",name:"ستيك",en:"Steak",desc:"ستيك لحمة مع صوص وبطاطس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m4.jpg",pic:false},
-    {id:"d1",cat:"حلويات",name:"تشيز كيك",en:"Cheesecake",desc:"قطعة تشيز كيك مع صوص.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m5.jpg",pic:false},
-    {id:"d2",cat:"حلويات",name:"مولتن كيك",en:"Molten Cake",desc:"كيكة شوكولاتة سخنة مع آيس كريم.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m5.jpg",pic:false},
-    {id:"d3",cat:"حلويات",name:"وافل",en:"Waffle",desc:"وافل مع نوتيلا ومكسرات.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m5.jpg",pic:false},
-    {id:"c1",cat:"قهوة",name:"كابتشينو",en:"Cappuccino",desc:"إسبريسو مع حليب مبخّر.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m6.jpg",pic:false},
-    {id:"c2",cat:"قهوة",name:"آيس لاتيه",en:"Iced Latte",desc:"إسبريسو بارد مع حليب وتلج.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m6.jpg",pic:false},
-    {id:"c3",cat:"قهوة",name:"شاي بالنعناع",en:"Mint Tea",desc:"شاي مصري بالنعناع.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m6.jpg",pic:false},
-    {id:"c4",cat:"قهوة",name:"ميلك شيك",en:"Milkshake",desc:"ميلك شيك شوكولاتة أو فانيليا.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/m6.jpg",pic:false}
+    {id:"f1",cat:"فطار",name:"فطار Me & You",en:"Me & You Breakfast",desc:"بيض وجبنة وتوست وسلطة — مع قهوة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/f1.jpg"},
+    {id:"f2",cat:"فطار",name:"أومليت بالجبنة",en:"Cheese Omelette",desc:"أومليت بيض بالجبنة مع توست.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/f2.jpg"},
+    {id:"f3",cat:"فطار",name:"بان كيك",en:"Pancakes",desc:"بان كيك مع عسل وزبدة.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/f3.jpg"},
+    {id:"s1",cat:"ساندوتشات",name:"كلوب ساندوتش",en:"Club Sandwich",desc:"دجاج وبيض وجبنة مع بطاطس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s1.jpg"},
+    {id:"s2",cat:"ساندوتشات",name:"ساندوتش دجاج",en:"Chicken Sandwich",desc:"دجاج مشوي مع خس ومايونيز.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s2.jpg"},
+    {id:"s3",cat:"ساندوتشات",name:"برجر",en:"Burger",desc:"برجر لحمة مع جبنة وصوص خاص.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/s3.jpg"},
+    {id:"p1",cat:"بيتزا وباستا",name:"بيتزا مارجريتا",en:"Margherita",desc:"صوص طماطم وموتزاريلا وريحان.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/p1.jpg"},
+    {id:"p2",cat:"بيتزا وباستا",name:"بيتزا دجاج",en:"Chicken Pizza",desc:"دجاج وفلفل ألوان وموتزاريلا.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/p2.jpg"},
+    {id:"p3",cat:"بيتزا وباستا",name:"باستا ألفريدو",en:"Alfredo Pasta",desc:"باستا بصوص كريمة ومشروم.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/p3.jpg"},
+    {id:"p4",cat:"بيتزا وباستا",name:"باستا أرابياتا",en:"Arrabbiata",desc:"باستا بصوص طماطم حار.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/p4.jpg"},
+    {id:"m1",cat:"رئيسية",name:"مشاوي مشكلة",en:"Mixed Grill",desc:"كفتة وشيش وكباب مع أرز.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/m1.jpg"},
+    {id:"m2",cat:"رئيسية",name:"جريلد تشيكن",en:"Grilled Chicken",desc:"صدور دجاج مشوية مع خضار.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/m2.jpg"},
+    {id:"m3",cat:"رئيسية",name:"ستيك",en:"Steak",desc:"ستيك لحمة مع صوص وبطاطس.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/m3.jpg"},
+    {id:"d1",cat:"حلويات",name:"تشيز كيك",en:"Cheesecake",desc:"قطعة تشيز كيك مع صوص.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/d1.jpg"},
+    {id:"d2",cat:"حلويات",name:"مولتن كيك",en:"Molten Cake",desc:"كيكة شوكولاتة سخنة مع آيس كريم.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/d2.jpg"},
+    {id:"d3",cat:"حلويات",name:"وافل",en:"Waffle",desc:"وافل مع نوتيلا ومكسرات.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/d3.jpg"},
+    {id:"c1",cat:"قهوة",name:"كابتشينو",en:"Cappuccino",desc:"إسبريسو مع حليب مبخّر.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/c1.jpg"},
+    {id:"c2",cat:"قهوة",name:"آيس لاتيه",en:"Iced Latte",desc:"إسبريسو بارد مع حليب وتلج.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/c2.jpg"},
+    {id:"c3",cat:"قهوة",name:"شاي بالنعناع",en:"Mint Tea",desc:"شاي مصري بالنعناع.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/c3.jpg"},
+    {id:"c4",cat:"قهوة",name:"ميلك شيك",en:"Milkshake",desc:"ميلك شيك شوكولاتة أو فانيليا.",price:"اسأل عن السعر",priceNote:"على واتساب",img:"media/dish/c4.jpg"}
   ]
 };
 </script>
