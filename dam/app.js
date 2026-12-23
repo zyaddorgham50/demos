@@ -909,7 +909,7 @@
   }
 
   function requestImageBlob(r, cb) {
-    var W = 1080, H = 1350;
+    var W = 1080, H = 1400;
     var c = document.createElement('canvas');
     c.width = W; c.height = H;
     var x = c.getContext('2d');
@@ -1008,7 +1008,7 @@
       x.direction = 'rtl'; x.textAlign = 'center';
       x.fillStyle = '#b3a6a9';
       x.font = '600 22px Cairo, system-ui, sans-serif';
-      x.fillText('دم — طلبات الدم والمتبرعين', W / 2, 1360);
+      x.fillText("دم — طلبات الدم والمتبرعين", W / 2, 1372);
 
       c.toBlob(function (b) { cb(b); }, 'image/png');
     }
