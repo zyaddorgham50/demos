@@ -38,7 +38,8 @@ function getServerPharmacies() {
 function allPharmacies() {
   const seen = {};
   const out = [];
-  PHARMACIES.concat(getServerPharmacies(), getCustomPharmacies()).forEach(p => {
+  /* السيرفر الأول (هو المصدر)، وبعده القايمة المدمجة كنسخة احتياطية لو السيرفر وقع */
+  getServerPharmacies().concat(PHARMACIES, getCustomPharmacies()).forEach(p => {
     if (p && p.code && !seen[p.code]) { seen[p.code] = true; out.push(p); }
   });
   return out;
@@ -52,8 +53,8 @@ function getPharmacyByCode(code) {
   return allPharmacies().find(p => String(p.code) === String(code)) || null;
 }
 
-function addCustomPharmacy(data) {
-  const list = getCustomPharmacies();
+/* التسجيل بيروح للسيرفر الأول. لو السيرفر رفض، بنرمي الخطأ عشان الصفحة تقول للصيدلي إنها ما اتسجلتش */
+async function addCustomPharmacy(data) {
   const ph = {
     id: 'c' + Date.now(),
     name: data.name,
@@ -66,9 +67,10 @@ function addCustomPharmacy(data) {
     custom: true,
     createdAt: new Date().toISOString()
   };
+  await savePharmacyToServer(ph);
+  const list = getCustomPharmacies();
   list.push(ph);
   writeJSON(CUSTOM_KEY, list);
-  savePharmacyToServer(ph).catch(() => {});
   return ph;
 }
 
@@ -216,7 +218,7 @@ async function refreshPharmacies() {
     open24: !!r.open24,
     from: r.from_time || null,
     to: r.to_time || null,
-    custom: true,
+    custom: Number(r.code) >= 7200,
     createdAt: r.created_at || null
   }));
   writeJSON(PHARMACIES_KEY, list);
