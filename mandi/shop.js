@@ -37,6 +37,8 @@
   const cart = new Map();
   const drawer = $('#drawer'), scrim = $('#scrim');
   const openCart = (on) => {
+    const tt = document.getElementById('toast');
+    if (on && tt) { tt.style.opacity = '0'; }
     drawer?.classList.toggle('is-open', on);
     scrim?.classList.toggle('is-on', on);
     drawer?.setAttribute('aria-hidden', String(!on));
