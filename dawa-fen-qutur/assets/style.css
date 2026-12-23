@@ -416,3 +416,7 @@ footer.site p { margin: 6px 0 0; }
 }
 .status-line .no { flex: 1; min-width: 0; }
 .status-line .ok { flex: 1; min-width: 0; }
+
+/* رقم إضافي */
+.alt-phone { font-size: 12px; color: var(--ink-soft); margin-top: 7px; }
+.alt-phone a { color: var(--brand-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; direction: ltr; display: inline-block; }
