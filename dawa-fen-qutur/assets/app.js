@@ -96,6 +96,9 @@ function phRow(med, p, index, opts) {
             ? '<a class="btn wa" href="' + waLink(med || { ar: 'الدوا' }, p) + '" target="_blank" rel="noopener">' + icon('wa') + ' واتساب</a>'
             : '') +
         '</div>' +
+        (p.phone2
+          ? '<div class="alt-phone">رقم تاني: <a href="tel:' + esc(digits(p.phone2)) + '">' + esc(p.phone2) + '</a></div>'
+          : '') +
       '</div>' +
     '</div>'
   );
