@@ -192,9 +192,9 @@ function renderList() {
       }).join('')
     : '<div class="med-row"><div class="info"><div class="s">مفيش دوا بالاسم ده في القايمة.</div></div></div>';
 
-  $('#statOn').textContent = toAr(mine.length);
-  $('#statTotal').textContent = toAr(MEDS.length);
-  $('#statCat').textContent = toAr(new Set(MEDS.map(m => m.cat)).size);
+  $('#statOn').textContent = mine.length;
+  $('#statTotal').textContent = MEDS.length;
+  $('#statCat').textContent = new Set(MEDS.map(m => m.cat)).size;
   emptyHintEl.hidden = mine.length > 0;
 
   const upd = getUpdated(pharmacy);
@@ -213,7 +213,7 @@ listEl.addEventListener('click', async e => {
   const row = sw.closest('.med-row');
   if (row) row.classList.toggle('on', next);
   const mine = stockOf(pharmacy);
-  $('#statOn').textContent = toAr(next ? mine.length + (mine.indexOf(id) === -1 ? 1 : 0) : Math.max(0, mine.length - 1));
+  $('#statOn').textContent = next ? mine.length + (mine.indexOf(id) === -1 ? 1 : 0) : Math.max(0, mine.length - 1);
 
   try {
     await setStock(pharmacy, id, next);
