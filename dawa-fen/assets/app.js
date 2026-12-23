@@ -256,7 +256,7 @@ function show(med) {
   suggestEl.hidden = true;
   renderMedicine(med);
   if (history.replaceState) history.replaceState(null, '', '?m=' + med.id);
-  window.scrollTo({ top: Math.max(0, resultsEl.offsetTop - 76), behavior: 'smooth' });
+  window.scrollTo({ top: Math.max(0, resultsEl.offsetTop - 88), behavior: 'smooth' });
 }
 
 chipsEl.innerHTML = POPULAR
