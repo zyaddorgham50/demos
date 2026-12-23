@@ -217,7 +217,7 @@
   var REQ_FIELDS = 'select=id,blood_type,units,hospital,address,contact_phone,note,status,created_at';
 
   function fetchDonors() {
-    return api('donors?' + DONOR_FIELDS).then(function (rows) { return rows || []; });
+    return api('donors_public?' + DONOR_FIELDS).then(function (rows) { return rows || []; });
   }
   function fetchOpenRequests() {
     return api('requests?' + REQ_FIELDS + '&status=eq.open&order=created_at.desc&limit=30')
@@ -745,14 +745,15 @@
         phone: digits(phone), last_donation_date: last || null
       };
 
-      api('donors?select=id&phone=eq.' + encodeURIComponent(digits(phone)) + '&limit=1')
-        .then(function (rows) {
-          if (rows && rows.length) {
-            var id = rows[0].id;
-            return api('donors?id=eq.' + id, { method: 'PATCH', prefer: 'return=representation', body: body })
-              .then(function (out) { return (out && out[0]) || { id: id }; });
-          }
-          return api('donors', { method: 'POST', prefer: 'return=representation', body: body })
+      var mine = read(K_ME, null);
+      var step = (mine && mine.id)
+        ? api('donors?id=eq.' + encodeURIComponent(mine.id) + '&select=id', { method: 'PATCH', prefer: 'return=representation', body: body })
+            .then(function (out) { return (out && out[0]) || null; })
+        : Promise.resolve(null);
+      step
+        .then(function (row) {
+          if (row) return row;
+          return api('donors?select=id', { method: 'POST', prefer: 'return=representation', body: body })
             .then(function (out) { return out && out[0]; });
         })
         .then(function (row) {
@@ -923,7 +924,7 @@
       if (currentReq) copyText(groupMessage(currentReq), 'رسالة الطلب اتنسخت');
     } else if (action === 'donated') {
       el.disabled = true;
-      api('donors?id=eq.' + encodeURIComponent(id), {
+      api('donors?id=eq.' + encodeURIComponent(id) + '&select=id', {
         method: 'PATCH', prefer: 'return=representation', body: { last_donation_date: todayISO() }
       }).then(function () {
         toast('ربنا يبارك فيك — التبرع الجاي بعد 3 شهور');
