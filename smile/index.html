@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr.smile — عيادة أسنان في طنطا | تجميل وزراعة وتقويم</title>
+<meta name="description" content="Dr.smile — عيادة أسنان في طنطا، أول طريق شوبر. تجميل وزراعة وتقويم. احجز على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#ffffff;--bg2:#f2f5ff;--card:#fff;--ink:#0a1024;--ink2:#5a6480;--line:#e2e8f8;--accent:#1f4fff;--accent2:#0a37c4;--cyan:#00c2d1;--wa:#1faa54}
+html[data-theme="dark"]{--bg:#070b18;--bg2:#0c1226;--card:#101a33;--ink:#eef3ff;--ink2:#9aa8c7;--line:#1e2b4d;--accent:#5f86ff;--accent2:#8aa8ff;--cyan:#31e0ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;cursor:pointer;border:0;font-family:'Cairo',sans-serif}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-o{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.15rem}
+.brand .dot{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#fff;font-size:1rem}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:600}
+.nav ul a:hover{color:var(--accent)}
+.nav .r{display:flex;gap:.5rem;align-items:center}
+.tbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+@media(max-width:900px){.nav ul{display:none}.nav .btn{display:none}}
+.hero{padding:clamp(2rem,5vw,4rem) 0 2rem;background:radial-gradient(700px 340px at 20% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%)}
+.hero .top{text-align:center;max-width:760px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:.5rem;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);padding:.4rem 1rem;border-radius:999px;font-size:.8rem;font-weight:800;margin-bottom:1rem}
+h1{font-size:clamp(2.1rem,5.6vw,3.9rem)}
+h1 span{background:linear-gradient(120deg,var(--accent),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink2);max-width:52ch;margin:1rem auto 1.6rem}
+.hero .cta{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.collage{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:.7rem;margin-top:2.4rem;align-items:start}
+.collage img{border-radius:22px;object-fit:cover;height:clamp(150px,26vw,290px);width:100%}
+.collage img:nth-child(2){margin-top:1.6rem}
+@media(max-width:760px){.collage{grid-template-columns:1fr 1fr}.collage img:nth-child(3){display:none}.collage img:nth-child(2){margin-top:0}}
+.band{background:var(--accent);color:#fff;border-radius:26px;margin-top:-1rem;padding:1.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.band b{display:block;font-size:1.6rem;font-weight:900}
+.band span{font-size:.8rem;opacity:.85}
+@media(max-width:700px){.band{grid-template-columns:repeat(2,1fr)}}
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.head{text-align:center;max-width:60ch;margin:0 auto 2rem}
+.head .k{color:var(--accent);font-weight:900;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.head h2{font-size:clamp(1.5rem,3.4vw,2.4rem);margin:.3rem 0 .5rem}
+.head p{color:var(--ink2);margin:0;font-size:.95rem}
+#svcGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.card-svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.3rem;transition:.2s}
+.card-svc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,79,255,.1)}
+.card-svc .idx{font-size:.75rem;font-weight:900;color:var(--accent);letter-spacing:.12em}
+.card-svc h3{font-size:1.02rem;margin:.35rem 0 .35rem}
+.card-svc p{margin:0 0 .8rem;color:var(--ink2);font-size:.88rem}
+.card-svc .pick{background:var(--bg2);border:0;color:var(--accent);padding:.5rem 1rem;border-radius:999px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:'Cairo',sans-serif}
+.card-svc.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.card-svc.on .pick{background:var(--accent);color:#fff}
+@media(max-width:900px){#svcGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#svcGrid{grid-template-columns:1fr}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ba figure{margin:0;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.ba img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.ba figcaption{position:absolute;bottom:.8rem;inset-inline-start:.8rem;background:rgba(10,16,36,.75);color:#fff;padding:.3rem .8rem;border-radius:999px;font-size:.78rem;font-weight:700}
+@media(max-width:700px){.ba{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.w{background:var(--bg2);border-radius:22px;padding:1.3rem}
+.w b{display:block;margin-bottom:.3rem}
+.w p{margin:0;color:var(--ink2);font-size:.88rem}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.st{border:1px dashed var(--line);border-radius:22px;padding:1.3rem}
+.st .n{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--cyan));color:#fff;display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.st b{display:block;margin:.7rem 0 .3rem}
+.st p{margin:0;color:var(--ink2);font-size:.88rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;margin-bottom:.6rem}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:800}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:900}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.6rem 0 0;color:var(--ink2);font-size:.9rem}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+.cbox{background:var(--bg2);border-radius:24px;padding:1.5rem}
+.cbox .ln{display:flex;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.cbox .ln:last-of-type{border:0}
+.map{border-radius:24px;border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:2rem;min-height:250px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+footer.site{background:#050a17;color:#a9b6d4;padding:3rem 0 1.4rem;margin-top:2rem}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+footer.site h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.88rem}
+footer.site a:hover{color:#fff}
+footer.site .note{margin-top:2rem;padding-top:1rem;border-top:1px solid #1a2540;font-size:.78rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;opacity:.8}
+@media(max-width:860px){footer.site .cols{grid-template-columns:1fr 1fr}}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--card);border-top:1px solid var(--line);padding:.6rem 0;transform:translateY(130%);transition:.3s;box-shadow:0 -8px 24px rgba(10,16,36,.08)}
+.bar.show{transform:translateY(0)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.bar .t{font-size:.88rem;color:var(--ink2)}.bar .t b{color:var(--ink)}
+.toast{position:fixed;bottom:84px;inset-inline-start:50%;transform:translate(50%,16px);background:var(--accent);color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.fab{position:fixed;inset-inline-end:16px;bottom:18px;width:54px;height:54px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:65}
+.fab svg{width:28px;height:28px;fill:#fff}
+
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="#top"><span class="dot">✦</span>Dr.smile</a>
+  <ul><li><a href="#services">الخدمات</a></li><li><a href="#results">النتائج</a></li><li><a href="#why">ليه إحنا</a></li><li><a href="#book">الحجز</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#contact">العنوان</a></li></ul>
+  <div class="r"><button class="tbtn" id="themeBtn" aria-label="الوضع"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg></button><a class="btn btn-wa" href="#" data-book>احجز موعد</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="top">
+    <span class="pill">⭐ 4.8 على خرائط جوجل · 189 تقييم</span>
+    <h1>ابتسامتك <span>لوحة</span><br>وإحنا بنرسمها</h1>
+    <p>عيادة د. سمايل في طنطا — تجميل وزراعة وتقويم أسنان. تصميم ابتسامة، تبييض، وكل حاجة بتخلي ضحكتك تبان أحلى.</p>
+    <div class="cta"><a class="btn btn-wa" href="#" data-book>احجز على واتساب</a><a class="btn btn-o" href="tel:+201112136693">0111 213 6693</a></div>
+  </div>
+  <div class="collage">
+    <img src="media/p3.jpg" alt="ابتسامة بعد التجميل">
+    <img src="media/p2.jpg" alt="حالة قبل وبعد">
+    <img src="media/p9.jpg" alt="نتيجة تجميل ابتسامة">
+  </div>
+  <div class="band">
+    <div><b>4.8</b><span>تقييم جوجل</span></div>
+    <div><b>189</b><span>تقييم من المرضى</span></div>
+    <div><b>+9</b><span>خدمات علاجية وتجميلية</span></div>
+    <div><b>طنطا</b><span>أول طريق شوبر</span></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="head"><span class="k">Services</span><h2>خدماتنا</h2><p>اختار الخدمة، وهنبعتلك على واتساب نحدد المعاد.</p></div>
+  <div id="svcGrid"></div>
+</div></section>
+
+<section id="results" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><span class="k">Before / After</span><h2>الفرق واضح</h2><p>صور حقيقية من حالات العيادة.</p></div>
+  <div class="ba">
+    <figure><img src="media/p2.jpg" alt="حالة قبل وبعد"><figcaption>قبل وبعد — تجميل</figcaption></figure>
+    <figure><img src="media/p9.jpg" alt="حالة قبل وبعد"><figcaption>قبل وبعد — ابتسامة</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="head"><span class="k">Why us</span><h2>ليه د. سمايل</h2></div>
+  <div class="why">
+    <div class="w"><b>تصميم ابتسامة</b><p>بنصمم الشكل قبل ما نبدأ، وبتشوف النتيجة المتوقعة على شاشتك.</p></div>
+    <div class="w"><b>شغل بدون ألم</b><p>تخدير كافي ووقت كافي — الجلسة بتخلص وإنت مرتاح.</p></div>
+    <div class="w"><b>تعقيم كامل</b><p>أدوات معقّمة لكل مريض، وبروتوكول ثابت.</p></div>
+    <div class="w"><b>خطة واضحة</b><p>خطوات وتكلفة معروفة قبل بداية العلاج.</p></div>
+    <div class="w"><b>متابعة</b><p>بنطمن عليك بعد الجلسة على واتساب.</p></div>
+    <div class="w"><b>مواعيد محترمة</b><p>حجز مسبق، من غير انتظار طويل.</p></div>
+  </div>
+</div></section>
+
+<section id="book" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><span class="k">Booking</span><h2>٣ خطوات وتحجز</h2></div>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><b>اختار الخدمة</b><p>من القايمة فوق، وممكن تختار أكتر من خدمة.</p></div>
+    <div class="st"><div class="n">2</div><b>ابعت واتساب</b><p>الرسالة جاهزة وفيها الخدمات اللي اخترتها.</p></div>
+    <div class="st"><div class="n">3</div><b>نتفق على المعاد</b><p>بنرد بتأكيد المعاد، وبنفكرك قبله.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <div class="head"><span class="k">FAQ</span><h2>أسئلة شائعة</h2></div>
+  <details><summary>الفينير بيغير شكل السن؟</summary><p>بيحسّن اللون والشكل والترتيب مع الحفاظ على مظهر طبيعي. بنشرح الفرق بينه وبين التبييض قبل الاختيار.</p></details>
+  <details><summary>التبييض نتيجته بتفضل قد إيه؟</summary><p>بتعتمد على الأكل والشرب والتدخين. بنقولك إزاي تحافظ على النتيجة أطول فترة.</p></details>
+  <details><summary>السعر بيتحدد إمتى؟</summary><p>بعد الفحص، لأن كل حالة مختلفة. بنقولك التكلفة كاملة قبل بداية العلاج.</p></details>
+  <details><summary>بتشتغلوا تقويم شفاف؟</summary><p>بنستخدم حلول تقويم متحركة وثابتة حسب الحالة. بنحدد الأنسب بعد الفحص.</p></details>
+  <details><summary>أقدر أحجز في نفس اليوم؟</summary><p>لو في معاد فاضي، أيوه. ابعت على واتساب وهنرد بأقرب معاد.</p></details>
+  <details><summary>العيادة فين؟</summary><p>أول طريق شوبر، بجوار حديقة الطفل — طنطا</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="head"><span class="k">Contact</span><h2>العنوان والتواصل</h2></div>
+  <div class="contact">
+    <div class="cbox">
+      <div class="ln"><span>📍</span><span>أول طريق شوبر، بجوار حديقة الطفل — طنطا</span></div>
+      <div class="ln"><span>☎</span><a href="tel:+201112136693">0111 213 6693</a></div>
+      <div class="ln"><span>💬</span><a href="https://wa.me/201112136693" target="_blank" rel="noopener">واتساب العيادة</a></div>
+      <div class="ln"><span>⭐</span><span>4.8 على خرائط جوجل — 189 تقييم</span></div>
+      <div style="margin-top:1.2rem"><a class="btn btn-wa" href="#" data-book>احجز على واتساب</a></div>
+    </div>
+    <div class="map"><div><div style="font-size:1.6rem">📍</div><b>Dr.smile</b><p style="color:var(--ink2);font-size:.9rem">أول طريق شوبر، بجوار حديقة الطفل — طنطا</p>
+      <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=Dr.smile+Tanta" target="_blank" rel="noopener">افتح الخريطة</a></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="k">Smile design</span><h2>إزاي بنصمم الابتسامة</h2><p>أربع خطوات من أول الفحص لحد النتيجة.</p></div>
+  <div class="steps" style="grid-template-columns:repeat(4,1fr)">
+    <div class="st"><div class="n">1</div><b>فحص وصور</b><p>بناخد صور ومقاسات ونشوف وضع الأسنان.</p></div>
+    <div class="st"><div class="n">2</div><b>تصميم</b><p>بنرسم الشكل المتوقع على شاشتك.</p></div>
+    <div class="st"><div class="n">3</div><b>تجربة</b><p>بتشوف الشكل قبل التنفيذ وتقول رأيك.</p></div>
+    <div class="st"><div class="n">4</div><b>التنفيذ</b><p>بننفذ على مراحل، وكل مرحلة بنطمن عليها.</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><span class="k">Gallery</span><h2>من شغل العيادة</h2></div>
+  <div class="ba" style="grid-template-columns:repeat(3,1fr)">
+    <figure><img src="media/p1.jpg" alt="فريق العيادة"><figcaption>الفريق</figcaption></figure>
+    <figure><img src="media/p7.jpg" alt="نتائج"><figcaption>نتائج</figcaption></figure>
+    <figure><img src="media/p8.jpg" alt="الهوية"><figcaption>العيادة</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div style="background:linear-gradient(120deg,var(--accent),var(--cyan));color:#fff;border-radius:26px;padding:clamp(1.6rem,4vw,2.6rem);display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap">
+    <div><h2 style="font-size:clamp(1.3rem,3vw,1.9rem);margin:0">جاهز تبدأ؟</h2>
+      <p style="margin:.4rem 0 0;opacity:.9;font-size:.92rem">ابعتلنا على واتساب، وهنرد عليك بأقرب معاد.</p></div>
+    <a class="btn" style="background:#fff;color:#0a1024" href="#" data-book>احجز على واتساب</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h4>د. سمايل — عيادة أسنان</h4><p style="opacity:.85;font-size:.9rem;margin:.3rem 0 .8rem">Dr.smile</p>
+      <div style="font-size:.86rem;opacity:.8">⭐ 4.8 على خرائط جوجل</div></div>
+    <div><h4>الموقع</h4><ul>
+      <li><a href="#services">الخدمات</a></li><li><a href="#about">عن العيادة</a></li>
+      <li><a href="#gallery">الصور</a></li><li><a href="#book">الحجز</a></li><li><a href="#faq">أسئلة</a></li>
+    </ul></div>
+    <div><h4>خدمات</h4><ul>
+      <li><a href="#services">زراعة الأسنان</a></li><li><a href="#services">تقويم الأسنان</a></li>
+      <li><a href="#services">تجميل وفينير</a></li><li><a href="#services">علاج العصب</a></li><li><a href="#services">تنظيف وتلميع</a></li>
+    </ul></div>
+    <div><h4>تواصل</h4><ul>
+      <li><a href="tel:+201112136693">0111 213 6693</a></li>
+      <li><a href="https://wa.me/201112136693" target="_blank" rel="noopener">واتساب</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Dr.smile+Tanta" target="_blank" rel="noopener">الخريطة</a></li>
+      <li>أول طريق شوبر، بجوار حديقة الطفل — طنطا</li>
+    </ul></div>
+  </div>
+  <div class="note"><span>© 2026 د. سمايل — عيادة أسنان — كل الحقوق محفوظة.</span>
+    <span>نسخة تجريبية من Instinct — البيانات من صفحة العيادة العامة، والأسعار بتتحدد بعد الفحص.</span></div>
+</div></footer>
+<div class="toast" id="toast">✓ تم اختيار الخدمة</div>
+<div class="bar" id="bar"><div class="wrap">
+  <div class="t">اخترت <b id="cnt">0</b> خدمة</div>
+  <a class="btn-wa" id="barBook" href="#" data-book>احجز على واتساب</a>
+</div></div>
+<a class="fab" href="#" data-book aria-label="واتساب"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.5 8.6 3.5 15.5c0 2.4.7 4.7 1.9 6.7L4 29l7-1.8c1.9 1 4 1.6 6.2 1.6h.1C24 28.8 29 23.2 29 16.3 29 9.3 23.4 3 16 3zm5.5 18.3c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+const WA="201112136693";
+const SVC=[{"id": "veneer", "n": "فينير وهوليوود سمايل", "d": "تصميم ابتسامة على مقاس وشك، بنتيجة طبيعية."}, {"id": "whiten", "n": "تبييض الأسنان", "d": "تبييض في العيادة بنتيجة من أول جلسة."}, {"id": "implant", "n": "زراعة الأسنان", "d": "زراعة فردية وحالات متعددة بخطة واضحة."}, {"id": "ortho", "n": "تقويم الأسنان", "d": "تقويم ثابت ومتحرك لترتيب الأسنان."}, {"id": "rct", "n": "علاج العصب", "d": "علاج جذور بيوقف الألم ويحافظ على الضرس."}, {"id": "fill", "n": "حشو تجميلي", "d": "حشو بلون السن من غير أثر ظاهر."}, {"id": "crown", "n": "تركيبات زيركون", "d": "تلبيسات زيركون بمقاسات دقيقة."}, {"id": "clean", "n": "تنظيف وتلميع", "d": "إزالة الجير وعلاج التهابات اللثة."}, {"id": "check", "n": "فحص واستشارة", "d": "فحص كامل وخطة علاج قبل أي شغل."}];
+const NAME="Dr.smile";
+const picked=new Set();
+const grid=document.getElementById('svcGrid');
+SVC.forEach((s,i)=>{
+  const el=document.createElement('article');
+  el.className='card-svc';
+  el.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><h3>${s.n}</h3><p>${s.d}</p><button type="button" class="pick">＋ اختار</button>`;
+  el.querySelector('.pick').addEventListener('click',()=>{
+    const b=el.querySelector('.pick');
+    if(picked.has(s.id)){picked.delete(s.id);el.classList.remove('on');b.textContent='＋ اختار';}
+    else{picked.add(s.id);el.classList.add('on');b.textContent='✓ متختارة';}
+    toast('✓ تم اختيار الخدمة'); sync();
+  });
+  grid.appendChild(el);
+});
+function msg(){
+  const l=[...picked].map(id=>SVC.find(x=>x.id===id).n);
+  let t="السلام عليكم، عايز أحجز موعد في "+NAME+".";
+  if(l.length) t+="\nالخدمات: "+l.join("، ")+".";
+  t+="\nممكن أعرف المواعيد المتاحة؟";
+  return t;
+}
+function sync(){
+  document.getElementById('cnt').textContent=picked.size;
+  document.getElementById('bar').classList.toggle('show',picked.size>0);
+  const u="https://wa.me/"+WA+"?text="+encodeURIComponent(msg());
+  document.querySelectorAll('[data-book],#barBook').forEach(a=>a.href=u);
+}
+sync();
+const root=document.documentElement,tb=document.getElementById('themeBtn'),K='theme-201112136693';
+const ICON_SUN="<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>",ICON_MOON="<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>";
+function apply(t){root.setAttribute('data-theme',t);tb.innerHTML=t==='dark'?ICON_SUN:ICON_MOON;localStorage.setItem(K,t);}
+apply(localStorage.getItem(K)||'light');
+tb.addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+let _tt;const tEl=document.getElementById('toast');
+function toast(m){tEl.textContent=m;tEl.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>tEl.classList.remove('show'),1700);}
+</script>
+</body>
+</html>
