@@ -1,4 +1,4 @@
-/* لوحة الصيدلي — دخول بكود، تسجيل صيدلية جديدة، تعليم الأدوية، حفظ فوري */
+/* لوحة الصيدلي — دخول بكود، تسجيل صيدلية جديدة، تعليم الأدوية، حفظ فوري على السيرفر */
 
 const $ = sel => document.querySelector(sel);
 const loginEl = $('#login');
@@ -31,7 +31,7 @@ function toast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
 }
 
 function showOnly(section) {
@@ -57,7 +57,7 @@ $('#codeChips').addEventListener('click', e => {
 $('#loginForm').addEventListener('submit', e => {
   e.preventDefault();
   const code = digits(codeEl.value);
-  const found = allPharmacies().find(p => String(p.code) === code);
+  const found = getPharmacyByCode(code);
   if (!found) {
     errEl.textContent = 'الكود مش صح. جرّب واحد من أكواد الصيدليات تحت، أو سجّل صيدليتك.';
     return;
@@ -125,6 +125,16 @@ function enter(p) {
   filterEl.value = '';
   buildCats();
   renderList();
+  syncMine();
+}
+
+async function syncMine() {
+  try {
+    await refreshStock();
+    renderList();
+  } catch (e) {
+    $('#savedLine').textContent = 'مش قادر أوصل للسيرفر دلوقتي — القايمة اللي شايفها آخر نسخة محفوظة على الجهاز.';
+  }
 }
 
 $('#logout').addEventListener('click', () => {
@@ -165,7 +175,7 @@ function visibleMeds() {
 }
 
 function renderList() {
-  const mine = stockOf(pharmacy.id);
+  const mine = stockOf(pharmacy);
   const meds = visibleMeds();
 
   listEl.innerHTML = meds.length
@@ -187,27 +197,36 @@ function renderList() {
   $('#statCat').textContent = toAr(new Set(MEDS.map(m => m.cat)).size);
   emptyHintEl.hidden = mine.length > 0;
 
-  const upd = getUpdated(pharmacy.id);
+  const upd = getUpdated(pharmacy);
   $('#savedLine').textContent = upd ? 'آخر تحديث لقايمتك: ' + fmtWhen(upd) : 'لسه محدش علّم حاجة من صيدليتك';
 }
 
-listEl.addEventListener('click', e => {
+listEl.addEventListener('click', async e => {
   const sw = e.target.closest('.switch');
   if (!sw) return;
   const id = sw.dataset.med;
   const med = MEDS.find(m => m.id === id);
   const next = sw.getAttribute('aria-checked') !== 'true';
 
-  setStock(pharmacy.id, id, next);
+  /* الشكل بيتغيّر على طول، والحفظ بيروح للسيرفر */
   sw.setAttribute('aria-checked', String(next));
   const row = sw.closest('.med-row');
   if (row) row.classList.toggle('on', next);
+  const mine = stockOf(pharmacy);
+  $('#statOn').textContent = toAr(next ? mine.length + (mine.indexOf(id) === -1 ? 1 : 0) : Math.max(0, mine.length - 1));
 
-  const mine = stockOf(pharmacy.id);
-  $('#statOn').textContent = toAr(mine.length);
-  $('#savedLine').textContent = 'آخر تحديث لقايمتك: النهاردة ' + timeNow();
-  emptyHintEl.hidden = mine.length > 0;
-  toast(next ? 'اتحفظ: ' + med.ar + ' موجود' : 'اتحفظ: ' + med.ar + ' مش موجود');
+  try {
+    await setStock(pharmacy, id, next);
+    renderList();
+    $('#savedLine').textContent = 'آخر تحديث لقايمتك: النهاردة ' + timeNow() + ' — اتحفظ على السيرفر';
+    toast(next ? 'اتحفظ: ' + med.ar + ' موجود' : 'اتحفظ: ' + med.ar + ' مش موجود');
+  } catch (err) {
+    /* رجّع الشكل زي ما كان، وقول للصيدلي إن الحفظ ماحصلش */
+    sw.setAttribute('aria-checked', String(!next));
+    if (row) row.classList.toggle('on', !next);
+    renderList();
+    toast('مش قادر أحفظ على السيرفر — جرّب تاني');
+  }
 });
 
 /* ---------- بدء ---------- */
@@ -226,3 +245,6 @@ if (params.get('register')) {
 } else {
   showOnly(loginEl);
 }
+
+/* صيدليات سجّلها ناس من أجهزة تانية تظهر في القايمة */
+refreshPharmacies().then(renderCodeChips).catch(() => {});
