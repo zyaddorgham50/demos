@@ -77,14 +77,31 @@
       '<a class="cart-go" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>' +
       '<small>الطلب يوصلنا على واتساب للتأكيد والتوصيل.</small></div>' +
     '</div>';
+  drawer.style.zIndex = '9999';
   document.body.appendChild(drawer);
 
   var float = document.createElement('button');
   float.type = 'button';
   float.className = 'cart-float show';
+  float.style.cssText = 'position:fixed;z-index:9998;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));display:inline-flex;align-items:center;gap:8px;';
   float.setAttribute('aria-label', 'افتح سلة الطلب');
   float.innerHTML = '<span class="cart-ico">' + CART_SVG + '</span><span class="cart-lbl">سلة الطلب</span><b class="cart-n">0</b>';
   document.body.appendChild(float);
+
+  /* header cart button: visible from the very first pixel */
+  var headBar = document.querySelector('header.site .bar') || document.querySelector('header .bar') || document.querySelector('.bar');
+  if (headBar) {
+    var hb = document.createElement('button');
+    hb.type = 'button';
+    hb.className = 'cart-head-btn';
+    hb.setAttribute('aria-label', 'سلة الطلب');
+    hb.style.cssText = 'position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;padding:0;';
+    hb.innerHTML = CART_SVG + '<b class="cart-n2" style="position:absolute;top:-3px;inset-inline-end:-3px;min-width:19px;height:19px;border-radius:10px;background:#d94f2b;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;font-family:Cairo,sans-serif;line-height:1">0</b>';
+    var burger = headBar.querySelector('.burger');
+    if (burger && burger.parentNode) burger.parentNode.insertBefore(hb, burger);
+    else headBar.appendChild(hb);
+    hb.addEventListener('click', function (e) { e.preventDefault(); openCart(); });
+  }
 
   function money(n) { return n.toLocaleString('ar-EG') + ' ج.م'; }
   function count() { var t = 0; for (var k in cart) t += cart[k].q; return t; }
@@ -106,6 +123,8 @@
     var total = keys.reduce(function (s, k) { return s + cart[k].price * cart[k].q; }, 0);
     drawer.querySelector('.cart-sum').textContent = keys.length ? 'الإجمالي: ' + money(total) : 'مفيش أصناف في السلة';
     float.querySelector('.cart-n').textContent = count();
+    var n2 = document.querySelector('.cart-n2');
+    if (n2) n2.textContent = count();
     float.classList.toggle('pulse', count() > 0);
 
     var lines = ['طلب من ' + BRAND + ':'];

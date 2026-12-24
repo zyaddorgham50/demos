@@ -37,8 +37,8 @@ nav.links a:hover{color:var(--wood)}
 .burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:1.1rem}
 
 .hero{position:relative;padding:2.6rem 0 0}
-.hero-img{position:relative;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:21/9;min-height:420px}
-.hero-img img{width:100%;height:100%;object-fit:cover;animation:slow 24s ease-in-out infinite alternate}
+.hero-img{position:relative;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);height:clamp(300px,46vw,520px);max-width:100%}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block;animation:slow 24s ease-in-out infinite alternate}
 @keyframes slow{from{transform:scale(1)}to{transform:scale(1.07)}}
 .hero-card{position:relative;margin-top:-5rem;margin-inline-start:auto;margin-inline-end:4vw;width:min(520px,90%);background:#fff;padding:2.2rem;box-shadow:var(--shadow);border-top:4px solid var(--wood)}
 .hero-card .k{font-size:.76rem;letter-spacing:.22em;color:var(--sage);font-weight:800;margin-bottom:.7rem}
@@ -380,7 +380,7 @@ footer.site{background:#1a1510;color:#a89c8c;padding:2.6rem 0 1.4rem;font-size:.
   </div>
 </footer>
 
-<script src="../_shared/site.js"></script>
+<script src="../_shared/site.js?v=3"></script>
 <script>
 document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
 document.querySelectorAll('.chip').forEach(function(c){
