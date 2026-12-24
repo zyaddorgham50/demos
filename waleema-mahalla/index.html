@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوليمة للأكل البيتي — المحلة الكبرى | أكل بيتي ٢٤ ساعة</title>
+<meta name="description" content="الوليمة للأكل البيتي — ميدان الزراعة، المحلة الكبرى. رقاق وفطير وطواجن وحلويات شرقية على أصولها، مفتوح ٢٤ ساعة. اطلب على واتساب 01016745606.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1310; --bg2:#0e1a16; --panel:#112019; --panel2:#16291f;
+  --line:rgba(216,178,92,.22); --gold:#d8b25c; --gold-d:#b8913f;
+  --mint:#86bfa3; --txt:#f0ece1; --mut:#a9b6ae; --r:18px;
+  --shadow:0 26px 60px -30px rgba(0,0,0,.9);
+}
+html[data-theme="light"]{
+  --bg:#f6f3ea; --bg2:#efe9db; --panel:#fffdf6; --panel2:#f3eddd;
+  --line:rgba(24,52,40,.18); --gold:#9c7326; --gold-d:#7d5a17;
+  --mint:#2f6b52; --txt:#15221c; --mut:#5d6b63;
+  --shadow:0 26px 60px -34px rgba(30,40,30,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Almarai',system-ui,sans-serif;line-height:1.85;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(600px 300px at 85% 5%, rgba(216,178,92,.10), transparent 70%),
+  radial-gradient(500px 260px at 10% 40%, rgba(134,191,163,.08), transparent 70%);}
+h1,h2,h3,h4{font-family:'Reem Kufi',serif;margin:0;line-height:1.3;font-weight:600}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto;position:relative;z-index:1}
+section{padding:clamp(56px,7vw,104px) 0;position:relative}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:700}
+
+/* head */
+.head{position:fixed;inset-inline:0;top:0;z-index:80;transition:.35s;padding:14px 0}
+.head.solid{background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 0}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .o{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Reem Kufi';color:var(--gold);font-size:1.15rem}
+.logo b{font-family:'Reem Kufi';font-size:1.22rem;display:block;line-height:1.1}
+.logo small{font-size:.66rem;color:var(--mut);letter-spacing:.08em}
+.hnav{display:flex;gap:22px;font-size:.9rem;color:var(--mut)}
+.hnav a:hover{color:var(--gold)}
+.hact{display:flex;align-items:center;gap:10px}
+.tgl{background:none;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:.76rem;cursor:pointer}
+.tgl:hover{border-color:var(--gold);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#141008;padding:11px 20px;border-radius:999px;font-weight:800;font-size:.86rem;transition:.3s;border:1px solid transparent}
+.btn:hover{background:var(--gold-d);transform:translateY(-2px)}
+.btn.line{background:none;border:1px solid var(--line);color:var(--txt)}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:900px){.hnav{display:none}}
+
+/* hero */
+.hero{min-height:min(100svh,860px);display:flex;align-items:flex-end;padding:120px 0 60px;position:relative;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;z-index:0}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.05)}
+html[data-theme="light"] .hero .bgimg img{filter:brightness(.72)}
+.hero .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%, rgba(10,19,16,.72) 45%, rgba(10,19,16,.35))}
+.hero .wrap{z-index:2}
+.hero .kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.76rem;color:var(--gold);background:rgba(10,19,16,.45);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(2.7rem,7vw,5.6rem);margin:18px 0 0;letter-spacing:-1px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:56ch;color:#dfe6e0;font-size:clamp(.96rem,1.4vw,1.1rem);margin:16px 0 26px}
+html[data-theme="light"] .hero p{color:#e9efe9}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:20px}
+.hero .meta div b{display:block;font-family:'Reem Kufi';font-size:1.45rem;color:var(--gold)}
+.hero .meta div span{font-size:.76rem;color:#c6d0c8}
+
+/* rail dots */
+.rail{position:fixed;inset-inline-start:16px;top:50%;transform:translateY(-50%);z-index:70;display:grid;gap:12px}
+.rail a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s;position:relative}
+.rail a:hover,.rail a.on{background:var(--gold);transform:scale(1.45)}
+@media(max-width:1100px){.rail{display:none}}
+
+/* section title */
+.st{display:flex;align-items:flex-start;gap:18px;margin-bottom:36px}
+.st .num{font-family:'Reem Kufi';font-size:clamp(2.2rem,4vw,3.4rem);color:var(--gold);opacity:.55;line-height:1}
+.st h2{font-size:clamp(1.7rem,3.2vw,2.7rem)}
+.st p{margin:6px 0 0;color:var(--mut);font-size:.94rem;max-width:52ch}
+
+/* tabs menu */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--mut);padding:9px 20px;border-radius:999px;font-family:inherit;font-size:.86rem;cursor:pointer;transition:.3s}
+.tab.on{background:var(--gold);color:#141008;border-color:var(--gold);font-weight:800}
+.panels .p{display:none;animation:fade .5s ease}
+.panels .p.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+.item{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.item img{width:78px;height:78px;border-radius:14px;object-fit:cover;flex:0 0 78px}
+.item .t{flex:1}
+.item h4{font-size:1.06rem;font-family:'Almarai';font-weight:800}
+.item p{margin:2px 0 0;font-size:.8rem;color:var(--mut)}
+.item .pr{font-family:'Reem Kufi';color:var(--gold);font-size:1rem;white-space:nowrap}
+.item button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:6px 12px;font-family:inherit;font-size:.76rem;cursor:pointer;transition:.25s}
+.item button:hover{background:var(--gold);color:#141008;border-color:var(--gold)}
+@media(max-width:820px){.mlist{grid-template-columns:1fr}}
+
+/* feature */
+.feat{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,54px);align-items:center}
+.feat .imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat .imgs img{border-radius:16px;object-fit:cover;width:100%;height:100%}
+.feat .imgs .a{grid-row:span 2;aspect-ratio:3/4.4}
+.feat .imgs .b,.feat .imgs .c{aspect-ratio:3/2.6}
+.feat h2{font-size:clamp(1.8rem,3.4vw,2.9rem);margin-bottom:12px}
+.feat p{color:var(--mut);font-size:.95rem}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.78rem;color:var(--mint)}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+
+/* counters */
+.counters{border-block:1px solid var(--line);background:var(--bg2)}
+.counters .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:44px 0}
+.cnt b{display:block;font-family:'Reem Kufi';font-size:clamp(1.9rem,4vw,3rem);color:var(--gold)}
+.cnt span{font-size:.82rem;color:var(--mut)}
+@media(max-width:760px){.counters .wrap{grid-template-columns:1fr 1fr}}
+
+/* why */
+.whys{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;transition:.4s}
+.why:hover{transform:translateY(-6px);border-color:var(--gold)}
+.why .ic{width:44px;height:44px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:1.2rem;margin-bottom:14px;border:1px solid var(--line)}
+.why h4{font-size:1.08rem;margin-bottom:6px}
+.why p{margin:0;font-size:.86rem;color:var(--mut)}
+@media(max-width:860px){.whys{grid-template-columns:1fr}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:f}
+.fstep{position:relative;padding:24px 20px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),transparent)}
+.fstep::before{counter-increment:f;content:"0" counter(f);font-family:'Reem Kufi';color:var(--gold);opacity:.5;font-size:.9rem;letter-spacing:.2em}
+.fstep h4{margin:8px 0 6px;font-size:1rem}
+.fstep p{margin:0;font-size:.82rem;color:var(--mut)}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal img{aspect-ratio:1/1;object-fit:cover;border-radius:14px;transition:.6s;filter:saturate(1.02)}
+.gal img:hover{transform:scale(1.04);filter:none}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+@media(max-width:820px){.gal{grid-template-columns:1fr 1fr}}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.qbig{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.qbig p{font-family:'Reem Kufi';font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.7;margin:0 0 20px;color:var(--txt)}
+.qbig .who{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--mut)}
+.qbig .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#141008;display:grid;place-items:center;font-weight:800}
+.qs{display:grid;gap:14px}
+.qs .q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.qs .q p{margin:0 0 8px;font-size:.88rem;color:var(--mut)}
+.qs .q span{font-size:.76rem;color:var(--gold)}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* faq */
+.faq .q2{border-bottom:1px solid var(--line)}
+.faq .q2 button{width:100%;background:none;border:0;color:var(--txt);padding:18px 0;font-family:inherit;font-size:.98rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;text-align:start}
+.faq .a2{max-height:0;overflow:hidden;opacity:0;transition:.4s;color:var(--mut);font-size:.88rem}
+.faq .q2.on .a2{max-height:240px;opacity:1;padding-bottom:16px}
+.faq .pl{color:var(--gold);font-size:1.2rem;transition:.3s}
+.faq .q2.on .pl{transform:rotate(45deg)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--panel)}
+.visit .l{padding:clamp(26px,4vw,46px)}
+.visit h2{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:10px}
+.visit .rows{display:grid;gap:14px;margin-top:20px}
+.visit .rows div{display:flex;gap:12px;font-size:.9rem;color:var(--mut);align-items:flex-start}
+.visit .rows b{color:var(--txt)}
+.visit .rows i{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-style:normal;border:1px solid var(--line)}
+.visit .r{background:var(--panel2);display:grid;place-items:center;padding:30px;text-align:center;min-height:260px}
+.visit .r a{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:.84rem;margin-top:10px;display:inline-block;color:var(--gold)}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:46px 0 28px;color:var(--mut);font-size:.84rem}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px;margin-bottom:24px}
+footer h4{color:var(--txt);font-size:1.05rem;margin-bottom:10px}
+footer a:hover{color:var(--gold)}
+footer .bt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line);font-size:.76rem}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr}}
+
+/* order bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:90;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 0;transform:translateY(110%);transition:.4s}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .n{font-size:.84rem;color:var(--mut)}
+.bar .n b{color:var(--gold)}
+.bar button{background:var(--gold);color:#141008;border:0;border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal .bd{position:absolute;inset:0;background:rgba(4,10,8,.72);backdrop-filter:blur(4px)}
+.modal .box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;width:min(460px,96vw);max-height:88svh;overflow:auto;box-shadow:var(--shadow)}
+.modal h3{font-size:1.4rem;margin-bottom:14px}
+.modal .ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.modal .ci img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.modal .ci .t{flex:1}
+.modal .ci .qty{display:flex;align-items:center;gap:7px}
+.modal .ci .qty button{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--txt);cursor:pointer}
+.modal .tt{display:flex;justify-content:space-between;padding:14px 0;font-weight:800}
+.modal .go{width:100%;background:#25d366;color:#062514;border:0;border-radius:14px;padding:14px;font-family:inherit;font-weight:900;cursor:pointer}
+.modal .x{position:absolute;inset-inline-end:16px;top:12px;background:none;border:0;color:var(--mut);font-size:1.5rem;cursor:pointer}
+.em{text-align:center;color:var(--mut);font-size:.86rem;padding:24px 0}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="head" id="head">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="o">و</span><span><b>الوليمة</b><small>أكل بيتي — المحلة الكبرى</small></span></a>
+    <nav class="hnav">
+      <a href="#menu">المنيو</a>
+      <a href="#feat">طبق الوليمة</a>
+      <a href="#why">ليه إحنا</a>
+      <a href="#flow">الطلب</a>
+      <a href="#visit">العنوان</a>
+    </nav>
+    <div class="hact">
+      <button class="tgl" id="tgl">نهاري</button>
+      <a class="btn" href="#menu">اطلب دلوقتي</a>
+    </div>
+  </div>
+</div>
+
+<nav class="rail" aria-label="تنقل سريع">
+  <a href="#top" class="on"></a><a href="#menu"></a><a href="#feat"></a><a href="#why"></a><a href="#gal"></a><a href="#visit"></a>
+</nav>
+
+<section class="hero" id="top">
+  <div class="bgimg"><img src="assets/meshaltet.jpg" alt="فطير مشلتت على السفرة"></div>
+  <div class="wrap">
+    <span class="kicker">🕒 مفتوح ٢٤ ساعة — ميدان الزراعة، المحلة</span>
+    <h1>الأكل البيتي<br><span>اللي بيفضل في البال</span></h1>
+    <p>رقاق باللحمة، فطير مشلتت، طواجن على نار هادية، وحلويات شرقية بتتعمل بإيد البيت. من ميدان الزراعة في المحلة الكبرى — للفطار ولا للغدا ولا لآخر الليل.</p>
+    <div class="row">
+      <a class="btn" href="#menu">شوف المنيو</a>
+      <a class="btn line" href="https://wa.me/201016745606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D9%85%D8%A9" target="_blank" rel="noopener">كلمنا واتساب</a>
+    </div>
+    <div class="meta">
+      <div><b>٢٤ ساعة</b><span>المطبخ مفتوح طول اليوم</span></div>
+      <div><b>٢٥+</b><span>طبق بيتي</span></div>
+      <div><b>01016745606</b><span>للطلب والحجز</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="st rv">
+      <span class="num">01</span>
+      <div><span class="eyebrow">المنيو</span><h2>اللي بنعمله كل يوم</h2><p>اختار القسم، ودوس «أضف» على اللي يعجبك — الطلب بيتبعت لنا واتساب جاهز بالاسم والكمية.</p></div>
+    </div>
+
+    <div class="tabs rv">
+      <button class="tab on" data-tab="g">غدا وطواجن</button>
+      <button class="tab" data-tab="r">رقاق وفطير</button>
+      <button class="tab" data-tab="s">حلويات شرقية</button>
+    </div>
+
+    <div class="panels">
+      <div class="p on" id="p-g">
+        <div class="mlist">
+          <div class="item"><img src="assets/mahshi.jpg" alt="محشي"><div class="t"><h4>محشي مشكل</h4><p>ورق عنب وكوسة وفلفل — صينية جاهزة</p></div><span class="pr">١٢٠ ج</span><button data-add="محشي مشكل|120">أضف</button></div>
+          <div class="item"><img src="assets/sausage.jpg" alt="سجق شرقي"><div class="t"><h4>سجق شرقي بالطماطم</h4><p>سجق بلدي متبل في طاجن</p></div><span class="pr">٩٥ ج</span><button data-add="سجق شرقي|95">أضف</button></div>
+          <div class="item"><img src="assets/tagen.jpg" alt="طاجن"><div class="t"><h4>طاجن بطاطس باللحمة</h4><p>لحمة بتدخل الفرن مع البطاطس</p></div><span class="pr">١٦٠ ج</span><button data-add="طاجن بطاطس باللحمة|160">أضف</button></div>
+          <div class="item"><img src="assets/sufra1.jpg" alt="سفرة بيتي"><div class="t"><h4>سفرة بيتي كاملة</h4><p>طبقين + أرز + سلطة — تكفي ٢</p></div><span class="pr">٢١٠ ج</span><button data-add="سفرة بيتي كاملة|210">أضف</button></div>
+          <div class="item"><img src="assets/sufra2.jpg" alt="وجبة بيتي"><div class="t"><h4>وجبة بيتي اليومية</h4><p>طبق متغير كل يوم مع أرز وسلطة</p></div><span class="pr">١١٠ ج</span><button data-add="وجبة بيتي اليومية|110">أضف</button></div>
+          <div class="item"><img src="assets/meshaltet.jpg" alt="عيش بلدي"><div class="t"><h4>عيش بلدي طازة</h4><p>بيتخبز في المطبخ كل يوم</p></div><span class="pr">١٥ ج</span><button data-add="عيش بلدي|15">أضف</button></div>
+        </div>
+      </div>
+
+      <div class="p" id="p-r">
+        <div class="mlist">
+          <div class="item"><img src="assets/reqaq1.jpg" alt="رقاق باللحمة"><div class="t"><h4>رقاق باللحمة</h4><p>رقاق بيتي بين طبقات لحمة مفرومة</p></div><span class="pr">١٤٠ ج</span><button data-add="رقاق باللحمة|140">أضف</button></div>
+          <div class="item"><img src="assets/reqaq2.jpg" alt="رقاق"><div class="t"><h4>رقاق سادة</h4><p>يتقدم مع الشوربة أو الطواجن</p></div><span class="pr">٦٠ ج</span><button data-add="رقاق سادة|60">أضف</button></div>
+          <div class="item"><img src="assets/reqaq3.jpg" alt="رقاق بالبشاميل"><div class="t"><h4>رقاق بالبشاميل</h4><p>طبقات رقاق وبشاميل وفرمة</p></div><span class="pr">١٢٠ ج</span><button data-add="رقاق بالبشاميل|120">أضف</button></div>
+          <div class="item"><img src="assets/feteer1.jpg" alt="فطير"><div class="t"><h4>فطير مشلتت</h4><p>بالسمن البلدي، بيتعمل على الطلب</p></div><span class="pr">٨٠ ج</span><button data-add="فطير مشلتت|80">أضف</button></div>
+          <div class="item"><img src="assets/feteer2.jpg" alt="فطير باللحمة"><div class="t"><h4>فطير باللحمة المفرومة</h4><p>فطير محشو ومخبوز في الفرن</p></div><span class="pr">١٢٥ ج</span><button data-add="فطير باللحمة|125">أضف</button></div>
+          <div class="item"><img src="assets/rolls.jpg" alt="رقاق رول"><div class="t"><h4>رقاق رول بالجبنة</h4><p>أصابع رقاق مقرمشة — طبق مشترك</p></div><span class="pr">٧٥ ج</span><button data-add="رقاق رول بالجبنة|75">أضف</button></div>
+          <div class="item"><img src="assets/reqaq4.jpg" alt="رقاق"><div class="t"><h4>رقاق بالخضار</h4><p>طبقات رقاق وخضار موسمية</p></div><span class="pr">٨٥ ج</span><button data-add="رقاق بالخضار|85">أضف</button></div>
+          <div class="item"><img src="assets/feteer3.jpg" alt="فطير"><div class="t"><h4>فطير بالعسل</h4><p>فطير سخن مع عسل نحل طبيعي</p></div><span class="pr">٩٠ ج</span><button data-add="فطير بالعسل|90">أضف</button></div>
+        </div>
+      </div>
+
+      <div class="p" id="p-s">
+        <div class="mlist">
+          <div class="item"><img src="assets/kunafa.jpg" alt="كنافة"><div class="t"><h4>كنافة بالكريمة</h4><p>كنافة بتتعمل يوم بيوم</p></div><span class="pr">١٠٠ ج</span><button data-add="كنافة بالكريمة|100">أضف</button></div>
+          <div class="item"><img src="assets/basbousa.jpg" alt="بسبوسة"><div class="t"><h4>بسبوسة بالسمن البلدي</h4><p>صينية بسبوسة طازة</p></div><span class="pr">٨٠ ج</span><button data-add="بسبوسة|80">أضف</button></div>
+          <div class="item"><img src="assets/sweet1.jpg" alt="حلويات"><div class="t"><h4>طبق حلويات مشكل</h4><p>تشكيلة للعزومات والمناسبات</p></div><span class="pr">١٥٠ ج</span><button data-add="طبق حلويات مشكل|150">أضف</button></div>
+          <div class="item"><img src="assets/feteer4.jpg" alt="حلو فطير"><div class="t"><h4>فطير حلو بالمكسرات</h4><p>للعزومات والزيارات</p></div><span class="pr">١١٠ ج</span><button data-add="فطير حلو بالمكسرات|110">أضف</button></div>
+          <div class="item"><img src="assets/reqaq5.jpg" alt="رقاق حلو"><div class="t"><h4>رقاق حلو باللبن</h4><p>طبق حلو دافي على الطريقة البلدية</p></div><span class="pr">٩٥ ج</span><button data-add="رقاق حلو باللبن|95">أضف</button></div>
+          <div class="item"><img src="assets/reqaq6.jpg" alt="حلويات شرقية"><div class="t"><h4>تشكيلة مناسبات</h4><p>بتتفق على العدد والكمية</p></div><span class="pr">على الطلب</span><button data-add="تشكيلة مناسبات|0">أضف</button></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--mut);margin-top:18px">الأسعار تقديرية وقابلة للتغيير — بنأكد السعر النهائي على واتساب قبل التحضير.</p>
+  </div>
+</section>
+
+<section id="feat">
+  <div class="wrap feat">
+    <div class="imgs rv">
+      <img class="a" src="assets/reqaq1.jpg" alt="رقاق باللحمة">
+      <img class="b" src="assets/reqaq3.jpg" alt="رقاق بالبشاميل">
+      <img class="c" src="assets/kunafa.jpg" alt="كنافة">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">طبق الوليمة</span>
+      <h2>رقاق باللحمة<br>على أصوله</h2>
+      <p>الرقاق عندنا مش حاجة بنعملها بسرعة. بنفرد العجين، وبنحشي طبقة بطبقة لحمة مفرومة متبلة، وبيدخل الفرن لحد ما الوش يبقى دهبي والسمنة تسيح في كل طبقة. الطبق اللي بيتعمل في البيت مرة في الأسبوع — عندنا كل يوم.</p>
+      <p>ومعاه بنقدم فطير مشلتت سخن، وسلطة بلدي، وشوربة. ولو عايز حلو بعد الأكل، الكنافة والبسبوسة بيتعملوا في نفس اليوم.</p>
+      <div class="chips">
+        <span class="chip">عجين بيتي</span>
+        <span class="chip">سمن بلدي</span>
+        <span class="chip">لحمة طازة يوميًا</span>
+        <span class="chip">تجهيز عزومات</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="counters">
+  <div class="wrap">
+    <div class="cnt rv"><b data-c="24">٠</b><span>ساعة المطبخ شغال</span></div>
+    <div class="cnt rv"><b data-c="25">٠</b><span>طبق في المنيو</span></div>
+    <div class="cnt rv"><b data-c="18">٠</b><span>سنة خبرة في الأكل البيتي</span></div>
+    <div class="cnt rv"><b data-c="100">٠</b><span>% تحضير يومي</span></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="st rv"><span class="num">02</span><div><span class="eyebrow">ليه الوليمة</span><h2>حاجات بنخلي بالنا منها</h2></div></div>
+    <div class="whys">
+      <div class="why rv"><div class="ic">🕒</div><h4>٢٤ ساعة</h4><p>فطار بدري ولا عشا متأخر — المطبخ مفتوح، والطلب بيتبعت في أي وقت.</p></div>
+      <div class="why rv"><div class="ic">🍲</div><h4>طبخ على نار هادية</h4><p>الطواجن والرقاق بياخدوا وقتهم، مش بنستعجل على حساب الطعم.</p></div>
+      <div class="why rv"><div class="ic">🧺</div><h4>تحضير يومي</h4><p>بنحضّر الكمية اللي هتتبيع، ولو صنف خلص بنقولك بصراحة.</p></div>
+      <div class="why rv"><div class="ic">🎉</div><h4>عزومات ومناسبات</h4><p>بتتفق على العدد والميزانية، وبنبعتلك عرض بالكميات قبل ما نبدأ.</p></div>
+      <div class="why rv"><div class="ic">📦</div><h4>تغليف نضيف</h4><p>صواني وعلب مقفولة بتوصل زي ما خرجت من المطبخ.</p></div>
+      <div class="why rv"><div class="ic">📞</div><h4>تأكيد قبل التحضير</h4><p>مفيش أوردر بيمشي من غير ما نتكلم ونأكد السعر والميعاد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="st rv"><span class="num">03</span><div><span class="eyebrow">الطلب</span><h2>٤ خطوات وطلبك عندنا</h2></div></div>
+    <div class="flow">
+      <div class="fstep rv"><h4>اختار</h4><p>من المنيو، ودوس أضف على كل حاجة عايزها.</p></div>
+      <div class="fstep rv"><h4>ابعت</h4><p>من السلة، الطلب بيوصلنا واتساب فيه الأصناف والكميات.</p></div>
+      <div class="fstep rv"><h4>أكد</h4><p>بنرد بالسعر النهائي والميعاد، وبنحدد التوصيل أو الاستلام.</p></div>
+      <div class="fstep rv"><h4>استلم</h4><p>المطبخ يحضّر، والطلب يوصلك سخن أو تستلمه من المكان.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gal">
+  <div class="wrap">
+    <div class="st rv"><span class="num">04</span><div><span class="eyebrow">من المطبخ</span><h2>صور من شغلنا</h2><p>أطباق من نفس النوع اللي بنقدمه — لحد ما نضيف صور المطبخ الحقيقية.</p></div></div>
+    <div class="gal rv">
+      <img src="assets/reqaq1.jpg" alt="رقاق">
+      <img src="assets/kunafa.jpg" alt="كنافة">
+      <img src="assets/mahshi.jpg" alt="محشي">
+      <img src="assets/feteer1.jpg" alt="فطير">
+      <img src="assets/basbousa.jpg" alt="بسبوسة">
+      <img src="assets/sausage.jpg" alt="سجق">
+      <img src="assets/tagen.jpg" alt="طاجن">
+      <img src="assets/sufra1.jpg" alt="سفرة">
+      <img src="assets/rolls.jpg" alt="رقاق رول">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="st rv"><span class="num">05</span><div><span class="eyebrow">كلام الناس</span><h2>اللي جربوا الوليمة</h2></div></div>
+    <div class="quotes">
+      <div class="qbig rv">
+        <p>«الرقاق باللحمة هنا طعمه زي بيت أمي بالظبط. طلبت صينية لعزومة ١٥ فرد، والكل سأل منين الأكل.»</p>
+        <div class="who"><span class="av">ن</span><span>نهى — المحلة الكبرى</span></div>
+      </div>
+      <div class="qs">
+        <div class="q rv"><p>«بنطلب فطار من عندهم قبل الشغل، سريعين والأكل سخن.»</p><span>مصطفى — المحلة</span></div>
+        <div class="q rv"><p>«الكنافة والبسبوسة تحفة، بقيت بطلبها في المناسبات كلها.»</p><span>هبة — سمنود</span></div>
+        <div class="q rv"><p>«مفتوحين لآخر الليل، ده اللي خلاني أطلب منهم أول مرة.»</p><span>كريم — المحلة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="st rv"><span class="num">06</span><div><span class="eyebrow">أسئلة</span><h2>اللي بيتسأل كتير</h2></div></div>
+    <div class="rv">
+      <div class="q2"><button>بتفتحوا فعلاً ٢٤ ساعة؟<span class="pl">+</span></button><div class="a2">المطبخ شغال على مدار اليوم. بعض الأصناف بتبقى متوفرة حسب الكمية، فالأفضل تبعتلنا الأول قبل ما تيجي.</div></div>
+      <div class="q2"><button>بتوصلوا لحد فين؟<span class="pl">+</span></button><div class="a2">التوصيل داخل المحلة الكبرى والمناطق القريبة، وبيتفق عليه حسب الكمية والمسافة في الواتساب.</div></div>
+      <div class="q2"><button>بتجهزوا عزومات ومناسبات؟<span class="pl">+</span></button><div class="a2">أيوه، بالكمية اللي تحتاجها. قولنا العدد والصنف والميزانية وبنبعتلك عرض قبل التحضير.</div></div>
+      <div class="q2"><button>الأكل بيتحضّر إمتى؟<span class="pl">+</span></button><div class="a2">الطلب بيتحضّر بعد التأكيد. الرقاق والطواجن محتاجين وقت، والحلويات بتحضّر في نفس اليوم.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="visit rv">
+      <div class="l">
+        <span class="eyebrow">العنوان</span>
+        <h2>تعالى لنا ميدان الزراعة</h2>
+        <p style="color:var(--mut);font-size:.92rem">الوليمة للأكل البيتي — ميدان الزراعة، المحلة الكبرى، الغربية. الطلبات بالحجز مقدمًا والاستلام من المكان أو توصيل.</p>
+        <div class="rows">
+          <div><i>📍</i><span><b>العنوان:</b> ميدان الزراعة، المحلة الكبرى (قسم ٢)، الغربية</span></div>
+          <div><i>📞</i><span><b>الطلب:</b> 0101 674 5606 — واتساب على نفس الرقم</span></div>
+          <div><i>🕒</i><span><b>المواعيد:</b> مفتوح ٢٤ ساعة</span></div>
+        </div>
+      </div>
+      <div class="r">
+        <div>
+          <strong>نوصلك ولا تستلم؟</strong>
+          <p style="color:var(--mut);font-size:.86rem;margin:8px 0 0">كلمنا واتساب وحدد الطريقة</p>
+          <a href="https://wa.me/201016745606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener">كلمنا واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>الوليمة للأكل البيتي</h4>
+        <p style="margin:0">مطبخ بيتي في المحلة الكبرى — رقاق، فطير، طواجن، وحلويات شرقية. مفتوح ٢٤ ساعة.</p>
+        <p style="margin:10px 0 0"><a href="tel:+201016745606">0101 674 5606</a></p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <p style="margin:0;display:grid;gap:6px"><a href="#menu">المنيو</a><a href="#feat">طبق الوليمة</a><a href="#why">ليه إحنا</a><a href="#visit">العنوان</a></p>
+      </div>
+      <div>
+        <h4>ملاحظة</h4>
+        <p style="margin:0">الأسعار تقديرية وبتتأكد على واتساب. الصور توضيحية لأطباق من نفس النوع.</p>
+      </div>
+    </div>
+    <div class="bt">
+      <span>© <span id="yr">2026</span> الوليمة للأكل البيتي — المحلة الكبرى</span>
+      <span>صفحة تجريبية من تصميم زياد إبراهيم</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <span class="n">السلة: <b id="barcnt">0</b> صنف — <b id="bartot">0</b> جنيه</span>
+    <button id="baropen">راجع الطلب وابعته</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="bd" data-x></div>
+  <div class="box">
+    <button class="x" data-x>×</button>
+    <h3>طلبك</h3>
+    <div id="items"><p class="em">لسه مفيش حاجة في السلة.</p></div>
+    <div class="tt"><span>الإجمالي التقديري</span><span id="tot">0 جنيه</span></div>
+    <button class="go" id="go">ابعت الطلب على واتساب</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, tgl=document.getElementById('tgl');
+  try{var t=localStorage.getItem('wl-theme'); if(t==='light'){root.setAttribute('data-theme','light'); tgl.textContent='ليلي';}}catch(e){}
+  tgl.addEventListener('click',function(){
+    var light=root.getAttribute('data-theme')==='light';
+    if(light){root.removeAttribute('data-theme'); tgl.textContent='نهاري';}else{root.setAttribute('data-theme','light'); tgl.textContent='ليلي';}
+    try{localStorage.setItem('wl-theme', light?'dark':'light')}catch(e){}
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var head=document.getElementById('head');
+  addEventListener('scroll',function(){ head.classList.toggle('solid', scrollY>40); bar.classList.toggle('on', scrollY>500); },{passive:true});
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panels .p').forEach(function(p){p.classList.remove('on')});
+      b.classList.add('on'); document.getElementById('p-'+b.dataset.tab).classList.add('on');
+    });
+  });
+
+  // faq
+  document.querySelectorAll('.q2 button').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('on')})});
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.3)el.classList.add('in')})},800);
+  setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){el.classList.add('in')})},2500);
+
+  // counters
+  var counted=false;
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&!counted){counted=true;
+    document.querySelectorAll('.cnt b').forEach(function(b){ var to=+b.dataset.c, n=0; var st=setInterval(function(){ n+=Math.max(1,Math.round(to/28)); if(n>=to){n=to;clearInterval(st)} b.textContent=n.toLocaleString('ar-EG'); },34); });
+  }})},{threshold:.4});
+  var cw=document.querySelector('.counters'); if(cw) cio.observe(cw);
+
+  // cart
+  var cart={}; try{cart=JSON.parse(localStorage.getItem('wl-cart')||'{}')}catch(e){}
+  var items=document.getElementById('items'), tot=document.getElementById('tot'), barcnt=document.getElementById('barcnt'), bartot=document.getElementById('bartot');
+  var bar=document.getElementById('bar');
+  function save(){try{localStorage.setItem('wl-cart',JSON.stringify(cart))}catch(e){}}
+  function render(){
+    var k=Object.keys(cart), sum=0, q=0, h='';
+    k.forEach(function(id){ var it=cart[id]; sum+=it.price*it.qty; q+=it.qty; });
+    if(!k.length){ items.innerHTML='<p class="em">لسه مفيش حاجة في السلة.<br>اختار من المنيو.</p>'; }
+    else{ k.forEach(function(id){ var it=cart[id];
+      h+='<div class="ci"><div class="t"><b>'+it.name+'</b><br><span style="color:var(--mut);font-size:.78rem">'+it.price+' جنيه × '+it.qty+'</span></div>'+
+      '<div class="qty"><button data-d="'+id+'">−</button><span>'+it.qty+'</span><button data-i="'+id+'">+</button></div></div>'; });
+      items.innerHTML=h;
+    }
+    barcnt.textContent=q; bartot.textContent=sum.toLocaleString('ar-EG'); tot.textContent=sum.toLocaleString('ar-EG')+' جنيه';
+    save();
+  }
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var p=b.dataset.add.split('|'), name=p[0], price=+p[1];
+      if(!cart[name]) cart[name]={name:name,price:price,qty:0};
+      cart[name].qty++; render();
+      b.textContent='اتضاف ✓'; setTimeout(function(){b.textContent='أضف'},1100);
+    });
+  });
+  items.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    var id=b.dataset.i||b.dataset.d; if(!cart[id])return;
+    if(b.dataset.i)cart[id].qty++; else cart[id].qty--;
+    if(cart[id].qty<=0) delete cart[id];
+    render();
+  });
+  var modal=document.getElementById('modal');
+  document.getElementById('baropen').addEventListener('click',function(){modal.classList.add('on')});
+  modal.addEventListener('click',function(e){ if(e.target.hasAttribute('data-x')) modal.classList.remove('on'); });
+  document.getElementById('go').addEventListener('click',function(){
+    var k=Object.keys(cart); if(!k.length) return;
+    var lines=['السلام عليكم، عايز أطلب من الوليمة:',''], sum=0;
+    k.forEach(function(id){var it=cart[id]; sum+=it.price*it.qty; lines.push('• '+it.name+' × '+it.qty+' = '+(it.price*it.qty)+' جنيه');});
+    lines.push('','الإجمالي التقديري: '+sum+' جنيه','','الاسم: ','العنوان / الاستلام: ','الميعاد: ');
+    window.open('https://wa.me/201016745606?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  });
+  render();
+
+  // rail
+  var secs=['#top','#menu','#feat','#why','#gal','#visit'];
+  var dots=document.querySelectorAll('.rail a');
+  addEventListener('scroll',function(){
+    var y=scrollY+innerHeight*.35, idx=0;
+    secs.forEach(function(s,i){ var el=document.querySelector(s); if(el && el.offsetTop<=y) idx=i; });
+    dots.forEach(function(d,i){ d.classList.toggle('on', i===idx); });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
