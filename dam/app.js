@@ -1165,6 +1165,7 @@
   }
   function showInstallBar() {
     if (isStandalone()) return;
+    if (window.innerWidth > 820 && !('ontouchstart' in window)) return;
     try { if (localStorage.getItem('dam.install.dismissed') === '1') return; } catch (e) {}
     var bar = document.getElementById('install-bar');
     if (!bar) return;
