@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز د. طلعت قنديل لطب الأسنان | المحلة الكبرى</title>
+<meta name="description" content="مركز دكتور طلعت قنديل لطب الأسنان — زراعة، تقويم، تجميل الأسنان وعلاج العصب. شارع نعمان الأعصر، المحلة الكبرى. احجز موعدك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#fbfdfd; --mist:#eaf4f4; --teal:#0f6b6b; --teal-d:#0a4f4f; --deep:#0e2c33;
+  --mint:#d8ecea; --ink:#14262b; --muted:#5d757b; --line:rgba(14,44,51,.1); --shadow:0 30px 60px -34px rgba(10,60,66,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Tajawal,Cairo,sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.4}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.9rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:.3s;cursor:pointer;border:1px solid transparent;font-family:Tajawal}
+.btn-solid{background:var(--teal);color:#fff;box-shadow:0 18px 34px -20px rgba(15,107,107,.9)}
+.btn-solid:hover{background:var(--teal-d);transform:translateY(-2px)}
+.btn-line{border-color:var(--teal);color:var(--teal)}
+.btn-line:hover{background:var(--teal);color:#fff}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(251,253,253,.9);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.site.stuck{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.05rem;line-height:1.3}
+.logo i{width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:1.1rem}
+.logo small{display:block;font-size:.68rem;color:var(--muted);font-weight:500}
+nav.links{display:flex;gap:1.6rem;font-size:.92rem;font-weight:500;color:#37535a}
+nav.links a:hover{color:var(--teal)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer}
+
+.hero{padding:3rem 0 4rem;background:radial-gradient(1000px 500px at 80% 0%,var(--mist),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--mint);color:var(--teal-d);border-radius:999px;padding:.4rem 1rem;font-size:.8rem;font-weight:700}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);margin:1.1rem 0 1rem}
+.hero p.lead{color:var(--muted);font-size:1.02rem;max-width:48ch}
+.hero .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero .trust{display:flex;gap:1.8rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero .trust b{display:block;font-size:1.5rem;color:var(--teal)}
+.hero .trust span{font-size:.8rem;color:var(--muted)}
+.hero-img{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img .float{position:absolute;inset-inline-start:1rem;bottom:1rem;background:#fff;border-radius:16px;padding:.85rem 1.1rem;box-shadow:var(--shadow);font-size:.84rem;font-weight:700;display:flex;gap:.6rem;align-items:center}
+.hero-img .float i{width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-style:normal}
+
+section{padding:5rem 0}
+.sec-head{text-align:center;max-width:60ch;margin:0 auto 2.8rem}
+.sec-head .k{font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:700;margin-bottom:.6rem}
+.sec-head h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.sec-head p{color:var(--muted);margin-top:.6rem}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.srv{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.9rem 1.5rem;transition:.35s;position:relative;overflow:hidden}
+.srv::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--mist);transition:.4s}
+.srv:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.srv:hover::after{transform:scale(1.4)}
+.srv i{position:relative;z-index:1;width:48px;height:48px;border-radius:16px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:1.2rem;margin-bottom:1rem}
+.srv h3{position:relative;z-index:1;font-size:1.06rem;margin-bottom:.4rem}
+.srv p{position:relative;z-index:1;font-size:.88rem;color:var(--muted)}
+
+.about{background:var(--mist)}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.about .ph{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:1rem}
+.about p{color:#415c62;font-size:.96rem;margin-bottom:.9rem}
+.about ul{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.6rem}
+.about li{display:flex;gap:.6rem;font-size:.92rem}
+.about li::before{content:"✓";color:var(--teal);font-weight:800}
+
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.case{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.case .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.case .pair div{position:relative;aspect-ratio:1}
+.case .pair img{width:100%;height:100%;object-fit:cover}
+.case .pair span{position:absolute;top:.6rem;inset-inline-start:.6rem;background:rgba(14,44,51,.75);color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:6px}
+.case .in{padding:1.1rem 1.2rem;font-size:.9rem}
+.case .in b{display:block;margin-bottom:.2rem}
+.case .in span{color:var(--muted);font-size:.84rem}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.6rem 1.3rem;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;inset-inline-start:1.2rem;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.steps b{display:block;margin:.6rem 0 .3rem;font-size:.98rem}
+.steps span{font-size:.85rem;color:var(--muted)}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rev{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.6rem 1.4rem}
+.rev .st{color:#e0a92b;letter-spacing:2px;margin-bottom:.5rem;font-size:.9rem}
+.rev p{font-size:.9rem;color:#3f5a60}
+.rev b{display:block;margin-top:.9rem;font-size:.85rem;color:var(--teal)}
+
+.book{background:var(--deep);color:#e8f4f4}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.book h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:.8rem}
+.book p{color:#b6d2d4;font-size:.94rem}
+.book .row{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem}
+.book .row b{flex:0 0 96px;color:#7fd3d3;font-size:.82rem;letter-spacing:.08em}
+form{display:grid;gap:.8rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:1.6rem;border-radius:22px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:.8rem 1rem;color:#fff;font-family:Tajawal;font-size:.9rem}
+input::placeholder,textarea::placeholder{color:#93b6b9}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#7fd3d3}
+select option{color:#14262b}
+textarea{min-height:90px;resize:vertical}
+.book .btn{justify-content:center;background:#7fd3d3;color:#0e2c33}
+.faq{max-width:820px;margin-inline:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.faq summary{cursor:pointer;font-weight:700;font-size:.96rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);font-size:.9rem;margin-top:.6rem}
+
+footer.site{background:#0b2228;color:#9fbcc0;padding:2.8rem 0 1.4rem;font-size:.85rem}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.f-top b{color:#e8f4f4;display:block;margin-bottom:.6rem}
+.f-top a{display:block;padding:.15rem 0}
+.f-bot{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:#6d8d92}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .hero-grid,.about .wrap,.book .wrap{grid-template-columns:1fr}
+  .services,.revs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .cases{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:64px;inset-inline:0;background:#fff;flex-direction:column;padding:1.2rem;display:none;border-bottom:1px solid var(--line);gap:.9rem}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .services,.revs,.steps{grid-template-columns:1fr}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body data-brand="مركز د. طلعت قنديل">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>🦷</i><span>د. طلعت قنديل<small>مركز طب الأسنان — المحلة الكبرى</small></span></a>
+    <nav class="links">
+      <a href="#services">الخدمات</a>
+      <a href="#about">عن المركز</a>
+      <a href="#cases">حالات</a>
+      <a href="#book">احجز</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a class="btn btn-solid" style="padding:.6rem 1.3rem;font-size:.85rem" href="#book">احجز موعد</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">● المركز مفتوح للاستقبال والحجز</span>
+        <h1>ابتسامتك تستاهل إيد مضمونة</h1>
+        <p class="lead">مركز دكتور طلعت قنديل لطب الأسنان في شارع نعمان الأعصر بالمحلة الكبرى. زراعة، تقويم، تجميل، وعلاج عصب — بأجهزة حديثة وتشخيص واضح قبل أي خطوة.</p>
+        <div class="acts">
+          <a class="btn btn-solid" href="#book">احجز موعدك</a>
+          <a class="btn btn-line" href="tel:+20402444414">اتصل بالمركز</a>
+        </div>
+        <div class="trust">
+          <div><b data-count="15" data-suffix="+">٠</b><span>سنة خبرة</span></div>
+          <div><b data-count="6" data-suffix=" تخصصات">٠</b><span>خدمات متكاملة</span></div>
+          <div><b data-count="4" data-suffix=".9">٠</b><span>تقييم العملاء</span></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="media/m01.jpg" alt="مركز أسنان">
+        <div class="float"><i>✓</i> تعقيم كامل لكل أداة قبل الاستخدام</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k">OUR SERVICES</div>
+        <h2>خدمات المركز</h2>
+        <p>من الفحص الأول لحد المتابعة بعد العلاج، كل خطوة بتتشرح لك قبل ما تبدأ.</p>
+      </div>
+      <div class="services">
+        <div class="srv reveal"><i>🦷</i><h3>زراعة الأسنان</h3><p>زراعة فورية ومتأخرة بغرسات معتمدة، مع خطة علاج واضحة ومتابعة بعد الزرع.</p></div>
+        <div class="srv reveal d1"><i>😁</i><h3>تقويم الأسنان</h3><p>تقويم معدني وشفاف للكبار والصغار، بخطة مدة وسعر معروفة من الأول.</p></div>
+        <div class="srv reveal d2"><i>✨</i><h3>تجميل وتبييض</h3><p>تبييض بالليزر، فينير، وحشوات تجميلية بلون السن.</p></div>
+        <div class="srv reveal"><i>🔧</i><h3>علاج العصب</h3><p>علاج جذور بدقة وبنج موضعي، للتخلص من الألم والحفاظ على السن.</p></div>
+        <div class="srv reveal d1"><i>🧒</i><h3>أسنان الأطفال</h3><p>تعامل هادي مع الأطفال، حشوات وقائي وفلورايد ومتابعة نمو الأسنان.</p></div>
+        <div class="srv reveal d2"><i>🩺</i><h3>علاج اللثة</h3><p>تنظيف جير عميق، علاج التهاب اللثة، ومتابعة دورية للحفاظ على النتائج.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="ph reveal"><img src="media/m02.jpg" alt="داخل المركز"></div>
+      <div class="reveal d1">
+        <div class="sec-head" style="text-align:start;margin-bottom:1rem">
+          <div class="k">ABOUT</div>
+          <h2>مركز بيشرح قبل ما يعالج</h2>
+        </div>
+        <p>دكتور طلعت قنديل متخصص في جراحة الفم والأسنان، وبيشتغل مع فريق متكامل في مركز مجهز بأجهزة أشعة حديثة. الفكرة عندنا بسيطة: المريض لازم يفهم حالته وخيارات العلاج والتكلفة قبل ما يبدأ.</p>
+        <p>بنشرح لك البدائل، وبنقولك إيه الضروري وإيه اللي ممكن يستنى، وبنسيب القرار لك في الآخر.</p>
+        <ul>
+          <li>أشعة وتشخيص في نفس الزيارة</li>
+          <li>تعقيم فردي لكل أداة</li>
+          <li>خطة علاج مكتوبة بالمدة والتكلفة</li>
+          <li>متابعة بعد العلاج ومكالمة تذكير بالموعد</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k">BEFORE & AFTER</div>
+        <h2>نتائج من المركز</h2>
+        <p>حالات حقيقية بموافقة أصحابها — النتائج بتختلف من حالة لحالة.</p>
+      </div>
+      <div class="cases">
+        <div class="case reveal">
+          <div class="pair"><div><img src="media/m03.jpg" alt="قبل"><span>قبل</span></div><div><img src="media/m04.jpg" alt="بعد"><span>بعد</span></div></div>
+          <div class="in"><b>تبييض وتجميل أمامي</b><span>٤ جلسات — تغير واضح في اللون وشكل الأسنان الأمامية.</span></div>
+        </div>
+        <div class="case reveal d1">
+          <div class="pair"><div><img src="media/m05.jpg" alt="قبل"><span>قبل</span></div><div><img src="media/m06.jpg" alt="بعد"><span>بعد</span></div></div>
+          <div class="in"><b>زراعة ضرس</b><span>زراعة واحدة بمتابعة ٣ شهور — رجوع المضغ الطبيعي.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">HOW IT WORKS</div><h2>زيارتك خطوة بخطوة</h2></div>
+      <div class="steps">
+        <div class="reveal"><b>الحجز</b><span>كلمنا على واتساب أو ابعت النموذج واختار الوقت اللي يناسبك.</span></div>
+        <div class="reveal d1"><b>الفحص والأشعة</b><span>فحص كامل وأشعة لتشخيص الحالة بدقة.</span></div>
+        <div class="reveal d2"><b>خطة العلاج</b><span>بنشرح الخيارات والمدة والتكلفة قبل أي إجراء.</span></div>
+        <div class="reveal d3"><b>المتابعة</b><span>متابعة بعد الجلسة وتذكير بالمواعيد الجاية.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">REVIEWS</div><h2>كلام المرضى</h2></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>الدكتور شرح لي كل حاجة قبل الزراعة، والجلسة كانت مريحة أكتر ما توقعت.</p><b>أحمد س. — المحلة</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★★</div><p>المركز نضيف جدًا والتعقيم واضح، وبنتي ما خافتش خالص من زيارة الأسنان.</p><b>منى ع. — سمنود</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★★</div><p>عملت تقويم والحمد لله النتيجة أحسن من الصور اللي شوفتها. متابعة كل شهر بانتظام.</p><b>كريم م. — المحلة الكبرى</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="k" style="font-size:.78rem;letter-spacing:.2em;color:#7fd3d3;font-weight:700;margin-bottom:.6rem">BOOK</div>
+        <h2>احجز موعدك في دقيقة</h2>
+        <p>ابعت اسمك ورقمك والخدمة اللي محتاجها، وهنكلمك لتأكيد الميعاد. لو الحالة مستعجلة كلمنا على المركز مباشرة.</p>
+        <div style="margin-top:1.4rem">
+          <div class="row"><b>العنوان</b><span>شارع نعمان الأعصر، المحلة الكبرى، الغربية</span></div>
+          <div class="row"><b>التليفون</b><span>0402444414</span></div>
+          <div class="row"><b>المواعيد</b><span>يوميًا من ٢ م إلى ١٠ م — الجمعة بموعد</span></div>
+          <div class="row"><b>الدفع</b><span>كاش / فيزا — وتقسيط على خطط العلاج الطويلة</span></div>
+        </div>
+      </div>
+      <form id="bookForm" class="reveal d1">
+        <input name="name" placeholder="الاسم بالكامل" required>
+        <input name="phone" placeholder="رقم الموبايل" required>
+        <select name="service">
+          <option>فحص واستشارة</option><option>زراعة أسنان</option><option>تقويم</option>
+          <option>تبييض وتجميل</option><option>علاج عصب</option><option>أسنان أطفال</option><option>علاج لثة</option>
+        </select>
+        <input name="when" placeholder="الوقت المناسب ليك (مثال: بعد العصر)">
+        <textarea name="note" placeholder="ملاحظات عن الحالة (اختياري)"></textarea>
+        <button class="btn" type="submit">ابعت طلب الحجز</button>
+        <small style="color:#93b6b9;font-size:.75rem;text-align:center">الحجز بيتأكد بمكالمة من المركز على 0402444414.</small>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">FAQ</div><h2>أسئلة بتتكرر</h2></div>
+      <div class="faq">
+        <details class="reveal" open><summary>هل الزراعة مؤلمة؟</summary><p>بتتعمل تحت بنج موضعي، وأغلب المرضى بيوصفوا الإحساس بالضغط مش الألم. بعد الجلسة بنوصف مسكن مناسب.</p></details>
+        <details class="reveal"><summary>كم مدة التقويم؟</summary><p>بتختلف حسب الحالة، غالبًا بين سنة وسنتين، وبنحدد المدة المتوقعة بعد الفحص والأشعة.</p></details>
+        <details class="reveal"><summary>هل المركز بيستقبل حالات طوارئ؟</summary><p>بنحاول نستقبل حالات الألم الحاد في نفس اليوم حسب توفر المواعيد — كلمنا على المركز الأول.</p></details>
+        <details class="reveal"><summary>هل في تقسيط؟</summary><p>خطط العلاج الطويلة زي الزراعة والتقويم بتتقسم على جلسات، وبنوضح الجدول قبل البدء.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>مركز د. طلعت قنديل</b><span>مركز طب وجراحة الفم والأسنان — شارع نعمان الأعصر، المحلة الكبرى.</span></div>
+      <div><b>روابط</b><a href="#services">الخدمات</a><a href="#cases">حالات</a><a href="#book">حجز موعد</a></div>
+      <div><b>تواصل</b><a href="tel:+20402444414">0402444414</a><a href="#book">نموذج الحجز</a></div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> مركز د. طلعت قنديل لطب الأسنان.</span><span>الصور توضيحية لحين تزويدنا بصور المركز.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js"></script>
+<script>
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+var bf=document.getElementById('bookForm');
+if(bf){bf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(bf);
+  alert('شكرًا '+d.get('name')+'. طلب الحجز اتسجل — هنكلمك على '+d.get('phone')+' لتأكيد الميعاد. لو مستعجل كلمنا على 0402444414.');
+  location.href='tel:+20402444414';
+});}
+</script>
+</body>
+</html>

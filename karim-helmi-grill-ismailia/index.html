@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشويات كريم حلمى | الإسماعيلية</title>
+<meta name="description" content="مشويات كريم حلمى — كباب وكفتة وفراخ على الفحم في الإسماعيلية. أسعار واضحة، صواني للعزائم، وطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parch:#f4e9d6; --parch2:#e9dac1; --red:#8a1f11; --red-d:#6b160c; --gold:#e9b44c;
+  --board:#241a12; --ink:#2a1d14; --muted:#7a6650; --line:rgba(42,29,20,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parch);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Amiri,Cairo,serif;margin:0;line-height:1.3;font-weight:700}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:4px;font-weight:700;font-size:.95rem;transition:.3s;cursor:pointer;border:1px solid transparent;font-family:Cairo}
+.btn-solid{background:var(--red);color:#fdf3e3}
+.btn-solid:hover{background:var(--red-d);transform:translateY(-2px)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--parch)}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(244,233,214,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.site.stuck{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:Amiri;font-size:1.35rem}
+.logo i{width:40px;height:40px;border-radius:50%;background:var(--red);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:1rem}
+nav.links{display:flex;gap:1.6rem;font-size:.92rem;font-weight:600;color:#5b4736}
+nav.links a:hover{color:var(--red)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+
+.hero{padding:2.4rem 0 0}
+.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:2.6rem;align-items:center}
+.hero .k{font-size:.76rem;letter-spacing:.24em;color:var(--red);font-weight:700;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1}
+.hero h1 span{color:var(--red)}
+.hero p{margin-top:1.2rem;color:var(--muted);font-size:1rem;max-width:44ch}
+.hero .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+.hero .rate{display:flex;align-items:center;gap:.7rem;margin-top:1.8rem;font-size:.85rem;color:var(--muted)}
+.hero .rate b{font-family:Amiri;font-size:1.6rem;color:var(--ink)}
+.hero .rate .st{color:var(--gold);letter-spacing:2px}
+.hero-img{position:relative;border-radius:200px 200px 8px 8px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -34px rgba(60,20,10,.6)}
+.hero-img img{width:100%;height:100%;object-fit:cover;animation:sz 20s ease-in-out infinite alternate}
+@keyframes sz{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-img .stamp{position:absolute;inset-inline-start:1rem;bottom:1rem;background:var(--gold);color:#3a2408;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;font-family:Amiri;font-size:.9rem;line-height:1.3;box-shadow:0 10px 24px -12px #000;transform:rotate(-8deg)}
+
+.band{background:var(--red);color:#f7e9d2;margin-top:3rem}
+.band .wrap{display:flex;justify-content:space-between;gap:1.4rem;padding:1rem 0;font-size:.86rem;flex-wrap:wrap}
+.band span{display:inline-flex;gap:.5rem;align-items:center}
+
+section{padding:5rem 0}
+.sec-head{max-width:56ch;margin-bottom:2.4rem}
+.sec-head .k{font-size:.74rem;letter-spacing:.24em;color:var(--red);font-weight:700;margin-bottom:.5rem}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.sec-head p{color:var(--muted);margin-top:.6rem;font-size:.94rem}
+
+/* board menu */
+.board{background:var(--board);color:#f3e5cd;border-radius:10px;padding:clamp(1.4rem,3.5vw,3rem);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border:10px solid #3a2a1c;position:relative}
+.board::before{content:"قائمة الأسعار";position:absolute;top:-.9rem;inset-inline-start:50%;transform:translateX(50%);background:var(--gold);color:#2a1d14;font-family:Amiri;padding:.2rem 1.2rem;border-radius:4px;font-size:.95rem;white-space:nowrap}
+.bcols{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.bg-h{font-family:Amiri;color:var(--gold);font-size:1.2rem;margin-bottom:.6rem;border-bottom:1px dashed rgba(233,180,76,.35);padding-bottom:.4rem}
+.brow{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0;font-size:.94rem}
+.brow .nm small{display:block;color:#b8a58a;font-size:.74rem}
+.brow .dots{flex:1;border-bottom:1px dotted rgba(243,229,205,.3);transform:translateY(-4px)}
+.brow .pr{color:var(--gold);font-weight:700;white-space:nowrap}
+.brow .add{border:1px solid var(--gold);background:none;color:var(--gold);border-radius:4px;padding:.1rem .5rem;font-size:.7rem;font-family:Cairo;cursor:pointer;transition:.2s}
+.brow .add:hover{background:var(--gold);color:#2a1d14}
+.board-note{margin-top:1.4rem;font-size:.76rem;color:#a89478}
+
+/* offers */
+.offers{background:var(--parch2);border-block:1px solid var(--line)}
+.of-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.of{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.6rem 1.4rem;position:relative;overflow:hidden}
+.of::before{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:110px;height:110px;border-radius:50%;background:rgba(138,31,17,.07)}
+.of b{display:block;font-family:Amiri;font-size:1.25rem;margin-bottom:.4rem}
+.of span{font-size:.86rem;color:var(--muted)}
+.of .pr{display:block;margin-top:1rem;font-weight:800;color:var(--red)}
+
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.story .ph{border-radius:8px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 50px -30px rgba(60,20,10,.5)}
+.story .ph img{width:100%;height:100%;object-fit:cover}
+.story h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:1rem}
+.story p{color:#5d4835;font-size:.96rem;margin-bottom:.9rem}
+.story ul{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.6rem}
+.story li{display:flex;gap:.6rem;font-size:.92rem}
+.story li::before{content:"✦";color:var(--red);font-size:.8rem;line-height:2.2}
+
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.gal figure{margin:0;overflow:hidden;border-radius:6px;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.gal figure:hover img{transform:scale(1.07)}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rev{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.5rem}
+.rev .st{color:var(--gold);letter-spacing:2px;margin-bottom:.4rem}
+.rev p{font-size:.9rem;color:#5d4835}
+.rev b{display:block;margin-top:.8rem;font-size:.84rem}
+
+.contact{background:#fff;border-top:1px solid var(--line)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.c-grid h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:1rem}
+.c-row{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.c-row b{flex:0 0 96px;color:var(--red);font-size:.78rem;letter-spacing:.08em}
+.map{border-radius:8px;overflow:hidden;position:relative;min-height:280px;border:1px solid var(--line);margin-top:1.2rem}
+.map img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.map a{position:absolute;inset-inline:0;bottom:0;background:rgba(42,29,20,.88);color:#f3e5cd;text-align:center;padding:.85rem;font-size:.85rem;font-weight:700}
+
+footer.site{background:var(--board);color:#b8a58a;padding:2.6rem 0 1.3rem;font-size:.84rem}
+.f-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.f-top b{color:var(--gold);display:block;margin-bottom:.4rem;font-family:Amiri;font-size:1.15rem}
+.f-bot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.74rem;color:#8a7861}
+
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--red);color:#fff;border:none;border-radius:6px;padding:.8rem 1.3rem;font-family:Cairo;font-weight:700;cursor:pointer;box-shadow:0 18px 30px -18px #000}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.cart-float b{background:var(--gold);color:#2a1d14;border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:.74rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(42,29,20,.6);z-index:90;display:none}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(410px,92vw);background:var(--parch);display:flex;flex-direction:column;animation:sl .3s}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.3rem;border-bottom:1px solid var(--line);font-family:Amiri;font-size:1.2rem}
+.cart-x{background:none;border:none;font-size:1.7rem;cursor:pointer;line-height:1}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.3rem}
+.cart-empty{color:var(--muted);font-size:.88rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.85rem 0;border-bottom:1px dashed var(--line)}
+.cart-t b{display:block;font-size:.9rem}
+.cart-t span{font-size:.8rem;color:var(--muted)}
+.cart-q{display:flex;align-items:center;gap:.45rem}
+.cart-q button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+.cart-foot{padding:1.1rem 1.3rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.cart-sum{font-weight:800}
+.cart-go{background:var(--red);color:#fff;text-align:center;padding:.85rem;border-radius:6px;font-weight:700}
+.cart-foot small{color:var(--muted);font-size:.73rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .hero-grid,.story .wrap,.c-grid,.bcols{grid-template-columns:1fr}
+  .hero-img{max-width:430px}
+  .of-grid,.revs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:60px;inset-inline:0;background:var(--parch);flex-direction:column;padding:1.2rem;display:none;border-bottom:1px solid var(--line);gap:.9rem}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .of-grid,.revs,.gal{grid-template-columns:1fr}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body data-wa="201005511153" data-brand="مشويات كريم حلمى">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>ك</i> كريم حلمى</a>
+    <nav class="links">
+      <a href="#menu">قائمة الأسعار</a>
+      <a href="#offers">العروض</a>
+      <a href="#story">عن المطعم</a>
+      <a href="#gallery">صور</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:.6rem;align-items:center">
+      <a class="btn btn-solid" style="padding:.6rem 1.2rem;font-size:.85rem" href="https://wa.me/201005511153" target="_blank" rel="noopener">اطلب</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="k">الإسماعيلية — شارع فؤاد عزيز غالي</div>
+        <h1>كباب وكفتة<br>على <span>فحم حقيقي</span></h1>
+        <p>مشويات كريم حلمى: لحمة طازة بتتبل في المطبخ كل يوم، وشوي على الفحم. أسعارنا مكتوبة ومش بتتغير على حسب الشخص.</p>
+        <div class="acts">
+          <a class="btn btn-solid" href="#menu">شوف قائمة الأسعار</a>
+          <a class="btn btn-line" href="tel:+201005511153">اتصل بينا</a>
+        </div>
+        <div class="rate"><b>٤.٣</b><span class="st">★★★★☆</span><span>من أكثر من ١٥٠٠ تقييم على جوجل</span></div>
+      </div>
+      <div class="hero-img">
+        <img src="media/m01.jpg" alt="مشويات">
+        <div class="stamp">شوي على<br>الفحم</div>
+      </div>
+    </div>
+    <div class="band"><div class="wrap">
+      <span>◆ توصيل داخل الإسماعيلية</span>
+      <span>◆ صواني للعزائم</span>
+      <span>◆ مفتوح لحد ٢ بالليل</span>
+      <span>◆ طلب على واتساب</span>
+    </div></div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">PRICE LIST</div><h2>قائمة الأسعار</h2><p>كل الأسعار للطبق، وضيف اللي تحبه في سلة الطلب.</p></div>
+      <div class="board reveal">
+        <div class="bcols">
+          <div>
+            <div class="bg-h">مشويات</div>
+            <div class="brow"><div class="nm">كباب<small>لحمة مفرومة متبلة</small></div><span class="dots"></span><span class="pr">٢٧٠ ج.م</span><button class="add" data-add="كباب" data-price="270">أضف</button></div>
+            <div class="brow"><div class="nm">كفتة<small>بالبقدونس والبصل</small></div><span class="dots"></span><span class="pr">٢٥٠ ج.م</span><button class="add" data-add="كفتة" data-price="250">أضف</button></div>
+            <div class="brow"><div class="nm">ريش ضاني<small>طرية ومتبلة</small></div><span class="dots"></span><span class="pr">٣٥٠ ج.م</span><button class="add" data-add="ريش ضاني" data-price="350">أضف</button></div>
+            <div class="brow"><div class="nm">ممبار مشوي<small>بالطلب</small></div><span class="dots"></span><span class="pr">٢٢٠ ج.م</span><button class="add" data-add="ممبار مشوي" data-price="220">أضف</button></div>
+            <div class="bg-h" style="margin-top:1.4rem">فراخ</div>
+            <div class="brow"><div class="nm">فرخة كاملة<small>مشوية على الفحم</small></div><span class="dots"></span><span class="pr">٣٤٠ ج.م</span><button class="add" data-add="فرخة كاملة مشوية" data-price="340">أضف</button></div>
+            <div class="brow"><div class="nm">نص فرخة</div><span class="dots"></span><span class="pr">١٨٠ ج.م</span><button class="add" data-add="نص فرخة" data-price="180">أضف</button></div>
+            <div class="brow"><div class="nm">شيش طاووق</div><span class="dots"></span><span class="pr">٢٣٠ ج.م</span><button class="add" data-add="شيش طاووق" data-price="230">أضف</button></div>
+          </div>
+          <div>
+            <div class="bg-h">مع الأطباق</div>
+            <div class="brow"><div class="nm">أرز بالشعرية<small>طبق لشخصين</small></div><span class="dots"></span><span class="pr">٦٠ ج.م</span><button class="add" data-add="أرز بالشعرية" data-price="60">أضف</button></div>
+            <div class="brow"><div class="nm">سلطة بلدي</div><span class="dots"></span><span class="pr">٧٠ ج.م</span><button class="add" data-add="سلطة بلدي" data-price="70">أضف</button></div>
+            <div class="brow"><div class="nm">طحينة</div><span class="dots"></span><span class="pr">٤٥ ج.م</span><button class="add" data-add="طحينة" data-price="45">أضف</button></div>
+            <div class="brow"><div class="nm">عيش بلدي<small>٤ أرغفة</small></div><span class="dots"></span><span class="pr">٢٠ ج.م</span><button class="add" data-add="عيش بلدي" data-price="20">أضف</button></div>
+            <div class="bg-h" style="margin-top:1.4rem">مشروبات</div>
+            <div class="brow"><div class="nm">مياه غازية</div><span class="dots"></span><span class="pr">٢٥ ج.م</span><button class="add" data-add="مياه غازية" data-price="25">أضف</button></div>
+            <div class="brow"><div class="nm">شاي</div><span class="dots"></span><span class="pr">٢٠ ج.م</span><button class="add" data-add="شاي" data-price="20">أضف</button></div>
+          </div>
+        </div>
+        <div class="board-note">* الأسعار تقديرية وقابلة للتعديل حسب السوق — السعر النهائي بيتأكد على واتساب قبل التحضير.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers" id="offers">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">OFFERS</div><h2>صواني العزائم</h2><p>بنجهز صينية على عدد الضيوف — اطلبها قبلها بيوم.</p></div>
+      <div class="of-grid">
+        <div class="of reveal"><b>صينية ٥ أفراد</b><span>كباب + كفتة + شيش + أرز + سلطات</span><span class="pr">من ١٬٣٠٠ ج.م</span></div>
+        <div class="of reveal d1"><b>صينية ١٠ أفراد</b><span>تشكيلة كاملة مع أرز وسلطات</span><span class="pr">من ٢٬٤٠٠ ج.م</span></div>
+        <div class="of reveal d2"><b>صينية مناسبات</b><span>بالاتفاق حسب العدد</span><span class="pr">عرض سعر</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:1rem"><div class="k">ABOUT</div><h2>مطعم شعبي بمعايير مش شعبية</h2></div>
+        <p>كريم حلمى بدأ بمشواية صغيرة، وبعد سنين بقى واحد من أشهر أماكن المشويات في الإسماعيلية. اللي ماتغيرش: اللحمة بتتوصل طازة، والتتبيلة بتتعمل بإيد المطبخ، والشوي على الفحم.</p>
+        <ul>
+          <li>لحمة طازة يوميًا من مورد ثابت</li>
+          <li>تتبيلة المطبخ الخاصة</li>
+          <li>شوي على الفحم فقط</li>
+          <li>أسعار مكتوبة ومش بتتغير</li>
+        </ul>
+      </div>
+      <div class="ph reveal d1"><img src="media/m06.jpg" alt="الشواية"></div>
+    </div>
+  </section>
+
+  <section id="gallery" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">GALLERY</div><h2>من المطعم</h2></div>
+      <div class="gal reveal">
+        <figure><img src="media/m02.jpg" alt="كباب"></figure>
+        <figure><img src="media/m03.jpg" alt="كفتة"></figure>
+        <figure><img src="media/m07.jpg" alt="شيش"></figure>
+        <figure><img src="media/m08.jpg" alt="طبق"></figure>
+        <figure><img src="media/m09.jpg" alt="شواية"></figure>
+        <figure><img src="media/m10.jpg" alt="سفرة"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">REVIEWS</div><h2>تقييمات العملاء</h2></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>من أحسن المشويات اللي أكلتها في الإسماعيلية، واللحمة طرية والطعم فحم حقيقي.</p><b>أحمد ف. — الإسماعيلية</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★☆</div><p>الأسعار معقولة والكميات كويسة، والمكان شعبي وخدمته سريعة.</p><b>هاني م. — حي ثالث</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★★</div><p>طلبت صينية لعزومة والكل سأل منين، التغليف نظيف والأكل وصل سخن.</p><b>منال ص. — الشيخ زايد</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap c-grid">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:1rem"><div class="k">CONTACT</div><h2>تعالى أو اطلب</h2></div>
+        <div class="c-row"><b>العنوان</b><span>٣ شارع فؤاد عزيز غالي، الشيخ زايد، الإسماعيلية</span></div>
+        <div class="c-row"><b>واتساب</b><span>01005511153</span></div>
+        <div class="c-row"><b>المواعيد</b><span>يوميًا لحد ٢ بالليل</span></div>
+        <div class="c-row"><b>التوصيل</b><span>داخل الإسماعيلية</span></div>
+        <div style="margin-top:1.4rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn btn-solid" href="https://wa.me/201005511153" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-line" href="tel:+201005511153">اتصل</a>
+        </div>
+      </div>
+      <div class="map reveal d1"><img src="media/m04.jpg" alt="المطعم">
+        <a href="https://maps.google.com/?q=مشويات+كريم+حلمى+الاسماعيلية" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>مشويات كريم حلمى</b><span>مشويات على الفحم — الشيخ زايد، الإسماعيلية.</span></div>
+      <div><b>روابط</b><a href="#menu">قائمة الأسعار</a> · <a href="#offers">الصواني</a> · <a href="#contact">تواصل</a></div>
+      <div><b>كلمنا</b>01005511153</div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> مشويات كريم حلمى.</span><span>الصور توضيحية لحين تزويدنا بصور المطعم.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js"></script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>

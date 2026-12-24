@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحبة للأثاث | مصنع ومعرض — كفر العبايدة، المحلة الكبرى</title>
+<meta name="description" content="مصنع ومعرض المحبة للأثاث — غرف نوم، انتريهات، سفرة ومطابخ خشب. تصنيع حسب الطلب في كفر العبايدة، المحلة الكبرى.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f6f2ea; --sand2:#ece3d5; --wood:#7a5230; --wood-d:#5c3c22; --sage:#7f8f7a;
+  --ink:#241d17; --muted:#6f6558; --line:rgba(36,29,23,.12); --shadow:0 30px 60px -34px rgba(60,40,20,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:Almarai,Cairo,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.35}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:6px;font-weight:700;font-size:.95rem;border:1px solid transparent;transition:.3s;cursor:pointer;font-family:Almarai}
+.btn-solid{background:var(--wood);color:#fff}
+.btn-solid:hover{background:var(--wood-d);transform:translateY(-2px)}
+.btn-line{border-color:var(--wood);color:var(--wood)}
+.btn-line:hover{background:var(--wood);color:#fff}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(246,242,234,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.site.stuck{border-color:var(--line);box-shadow:0 14px 30px -26px #000}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.1rem}
+.logo i{width:42px;height:42px;border:2px solid var(--wood);color:var(--wood);display:grid;place-items:center;font-style:normal;border-radius:4px}
+nav.links{display:flex;gap:1.7rem;font-size:.92rem;font-weight:700;color:#4b4238}
+nav.links a:hover{color:var(--wood)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-size:1.1rem}
+
+.hero{position:relative;padding:2.6rem 0 0}
+.hero-img{position:relative;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:21/9;min-height:420px}
+.hero-img img{width:100%;height:100%;object-fit:cover;animation:slow 24s ease-in-out infinite alternate}
+@keyframes slow{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-card{position:relative;margin-top:-5rem;margin-inline-start:auto;margin-inline-end:4vw;width:min(520px,90%);background:#fff;padding:2.2rem;box-shadow:var(--shadow);border-top:4px solid var(--wood)}
+.hero-card .k{font-size:.76rem;letter-spacing:.22em;color:var(--sage);font-weight:800;margin-bottom:.7rem}
+.hero-card h1{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:.8rem}
+.hero-card p{color:var(--muted);font-size:.94rem}
+.hero-card .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid var(--line);margin-top:3.4rem}
+.badges div{padding:1.6rem 1.2rem;text-align:center;border-inline-start:1px solid var(--line)}
+.badges div:first-child{border:none}
+.badges b{display:block;font-size:1.05rem}
+.badges span{font-size:.82rem;color:var(--muted)}
+
+section{padding:5rem 0}
+.sec-head{max-width:60ch;margin-bottom:2.6rem}
+.sec-head .k{font-size:.74rem;letter-spacing:.24em;color:var(--sage);font-weight:800;margin-bottom:.6rem}
+.sec-head h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.sec-head p{color:var(--muted);margin-top:.6rem}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:p}
+.proc div{background:#fff;padding:1.8rem 1.4rem;border:1px solid var(--line);position:relative}
+.proc div::before{counter-increment:p;content:"0" counter(p);position:absolute;top:.6rem;inset-inline-end:1rem;font-size:2.4rem;font-weight:800;color:rgba(122,82,48,.12)}
+.proc b{display:block;margin-bottom:.4rem;font-size:1rem}
+.proc span{font-size:.86rem;color:var(--muted)}
+
+/* catalog */
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.chip{border:1px solid var(--line);background:#fff;padding:.5rem 1.1rem;border-radius:999px;font-family:Almarai;font-size:.86rem;font-weight:700;cursor:pointer;transition:.25s;color:#4b4238}
+.chip.on{background:var(--wood);color:#fff;border-color:var(--wood)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.item{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.item.hide{display:none}
+.item:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.item .ph{aspect-ratio:4/3;overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.item:hover .ph img{transform:scale(1.07)}
+.item .in{padding:1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.item h3{font-size:1.05rem}
+.item .desc{font-size:.85rem;color:var(--muted);flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.item .pr{font-weight:800;color:var(--wood)}
+.add{border:1px solid var(--wood);background:none;color:var(--wood);padding:.4rem .9rem;font-family:Almarai;font-size:.8rem;font-weight:700;cursor:pointer;border-radius:4px;transition:.25s}
+.add:hover{background:var(--wood);color:#fff}
+
+/* custom */
+.custom{background:var(--sand2);border-block:1px solid var(--line)}
+.custom .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3.4rem;align-items:center}
+.custom .ph{border-radius:6px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.custom .ph img{width:100%;height:100%;object-fit:cover}
+.custom h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:1rem}
+.custom p{color:#584d40}
+.steps{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.9rem}
+.steps li{display:flex;gap:.8rem;font-size:.92rem}
+.steps i{flex:0 0 28px;height:28px;background:var(--wood);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:800;border-radius:50%}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:.8rem}
+.gal figure{margin:0;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figure:nth-child(1){grid-column:span 3;grid-row:span 2}
+.gal figure:nth-child(2){grid-column:span 3}
+.gal figure:nth-child(3){grid-column:span 3}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.rev{background:#fff;border:1px solid var(--line);padding:1.7rem 1.5rem}
+.rev .st{color:#c9a227;letter-spacing:2px;font-size:.9rem;margin-bottom:.6rem}
+.rev p{font-size:.92rem;color:#4b4238}
+.rev b{display:block;margin-top:1rem;font-size:.86rem;color:var(--wood)}
+
+/* contact */
+.contact{background:#241d17;color:#e9e0d2}
+.contact h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:1rem}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact .row{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.94rem}
+.contact .row b{flex:0 0 100px;color:#c9a227;font-size:.82rem;letter-spacing:.1em}
+.contact a.btn{background:#c9a227;color:#241d17;border-color:#c9a227}
+.contact .map{border:1px solid rgba(255,255,255,.15);overflow:hidden;min-height:300px;position:relative}
+.contact .map img{width:100%;height:100%;object-fit:cover;min-height:300px;opacity:.9}
+.contact .map a{position:absolute;inset-inline:0;bottom:0;background:rgba(36,29,23,.85);color:#e9e0d2;text-align:center;padding:.9rem;font-weight:700;font-size:.88rem}
+
+footer.site{background:#1a1510;color:#a89c8c;padding:2.6rem 0 1.4rem;font-size:.84rem}
+.f-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.f-top b{color:#e9e0d2;display:block;margin-bottom:.5rem}
+.f-bot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:#7d7264}
+
+/* cart */
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--wood);color:#fff;border:none;border-radius:6px;padding:.8rem 1.3rem;font-family:Almarai;font-weight:700;cursor:pointer;box-shadow:0 18px 30px -18px #000}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.cart-float b{background:#c9a227;color:#241d17;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.75rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(36,29,23,.55);z-index:90;display:none}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(420px,92vw);background:var(--sand);display:flex;flex-direction:column;animation:sl .3s}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.3rem;border-bottom:1px solid var(--line);font-weight:800}
+.cart-x{background:none;border:none;font-size:1.7rem;cursor:pointer;line-height:1;color:var(--muted)}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.3rem}
+.cart-empty{color:var(--muted);font-size:.88rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.85rem 0;border-bottom:1px dashed var(--line)}
+.cart-t b{display:block;font-size:.9rem}
+.cart-t span{font-size:.8rem;color:var(--muted)}
+.cart-q{display:flex;align-items:center;gap:.45rem}
+.cart-q button{width:26px;height:26px;border:1px solid var(--line);background:#fff;cursor:pointer;border-radius:4px}
+.cart-foot{padding:1.1rem 1.3rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.cart-sum{font-weight:800}
+.cart-go{background:var(--wood);color:#fff;text-align:center;padding:.85rem;border-radius:6px;font-weight:700}
+.cart-foot small{color:var(--muted);font-size:.73rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .custom .wrap,.contact .wrap{grid-template-columns:1fr}
+  .cat-grid,.revs{grid-template-columns:1fr 1fr}
+  .proc{grid-template-columns:1fr 1fr}
+  .badges{grid-template-columns:1fr 1fr}
+  .badges div:nth-child(3){border-inline-start:none}
+  .hero-card{margin-inline:auto;margin-top:-3rem}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:62px;inset-inline:0;background:var(--sand);flex-direction:column;padding:1.2rem;display:none;border-bottom:1px solid var(--line);gap:.9rem}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .cat-grid,.revs,.proc{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
+  .gal figure:nth-child(1),.gal figure:nth-child(2),.gal figure:nth-child(3){grid-column:span 2;grid-row:auto}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body data-wa="201009459550" data-brand="المحبة للأثاث">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>م</i> المحبة للأثاث</a>
+    <nav class="links">
+      <a href="#story">عن المصنع</a>
+      <a href="#catalog">المعروض</a>
+      <a href="#custom">تصنيع بالطلب</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a class="btn btn-solid" style="padding:.6rem 1.2rem;font-size:.85rem" href="https://wa.me/201009459550" target="_blank" rel="noopener">كلمنا واتساب</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="hero-img"><img src="media/m01.jpg" alt="معرض أثاث"></div>
+    </div>
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="k">مصنع + معرض — كفر العبايدة</div>
+        <h1>أثاث بيتك من المصنع على طول، من غير وسطاء</h1>
+        <p>في المحبة بنصنع ونعرض في نفس المكان. يعني بتختار الموديل والخامة، وبتشوفه بيتصنع، وبتستلمه بسعر المصنع.</p>
+        <div class="acts">
+          <a class="btn btn-solid" href="#catalog">شوف المعروض</a>
+          <a class="btn btn-line" href="#custom">اطلب موديل خاص</a>
+        </div>
+      </div>
+      <div class="badges">
+        <div><b>تصنيع محلي</b><span>خشب موسكي وزان</span></div>
+        <div><b>ضمان على التصنيع</b><span>سنة كاملة</span></div>
+        <div><b>تفصيل بالمقاس</b><span>على مقاس أوضتك</span></div>
+        <div><b>توصيل وتركيب</b><span>داخل المحلة والقرى</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k">OUR STORY</div>
+        <h2>ورشة صغيرة كبرت… وخشب بيتعرف من لمسة الإيد</h2>
+        <p>بدأنا في كفر العبايدة بورشة صغيرة وأدوات بسيطة، وبعد سنين بقى عندنا مصنع ومعرض بيخدموا المحلة والقرى اللي حواليها. كل قطعة بتخرج من تحت إيد نجارين شاطرين، بيتعاملوا مع الخشب كأنه حاجة ليها شخصية.</p>
+      </div>
+      <div class="proc">
+        <div class="reveal"><b>اختيار الخشب</b><span>بنختار الخشب سليم ومجفف كويس قبل أي شغل.</span></div>
+        <div class="reveal d1"><b>التصنيع</b><span>تجميع وتجليخ وتشطيب على مراحل، بمراجعة بعد كل مرحلة.</span></div>
+        <div class="reveal d2"><b>الدهان والتشطيب</b><span>دهان مقاوم للرطوبة، وألوان بتختارها من عندنا.</span></div>
+        <div class="reveal d3"><b>التسليم والتركيب</b><span>بنوصل ونركّب في بيتك ونسيب المكان نضيف.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="k">COLLECTION</div>
+        <h2>معروض المعرض</h2>
+        <p>اختار القسم، وضيف اللي يعجبك لطلبك — الطلب كله بيوصلنا على واتساب.</p>
+      </div>
+      <div class="chips reveal">
+        <button class="chip on" data-f="all">الكل</button>
+        <button class="chip" data-f="bed">غرف نوم</button>
+        <button class="chip" data-f="living">انتريهات</button>
+        <button class="chip" data-f="dining">سفرة</button>
+        <button class="chip" data-f="kids">أوض أطفال</button>
+        <button class="chip" data-f="office">مكاتب</button>
+      </div>
+      <div class="cat-grid">
+        <article class="item reveal" data-c="bed">
+          <div class="ph"><img src="media/m02.jpg" alt="غرفة نوم"></div>
+          <div class="in"><h3>غرفة نوم كاملة — موديل لؤلؤة</h3><p class="desc">سرير ١٨٠ + دولاب ٦ ضلفة + تسريحة + كومودينو. خشب موسكي ودهان لاكيه.</p>
+            <div class="row"><span class="pr">من ٢٨٬٠٠٠ ج.م</span><button class="add" data-add="غرفة نوم لؤلؤة كاملة" data-price="28000">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d1" data-c="living">
+          <div class="ph"><img src="media/m03.jpg" alt="انتريه"></div>
+          <div class="in"><h3>انتريه خشب — موديل دار</h3><p class="desc">طقم انتريه ٧ مقاعد بقماش قابل للاختيار، وهيكل خشب زان.</p>
+            <div class="row"><span class="pr">من ١٩٬٥٠٠ ج.م</span><button class="add" data-add="انتريه خشب موديل دار" data-price="19500">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d2" data-c="dining">
+          <div class="ph"><img src="media/m04.jpg" alt="سفرة"></div>
+          <div class="in"><h3>سفرة ٦ كراسي — موديل بلوط</h3><p class="desc">ترابيزة سفرة خشب بلوط بقاعدة ثابتة و٦ كراسي مبطنة.</p>
+            <div class="row"><span class="pr">من ١٤٬٠٠٠ ج.م</span><button class="add" data-add="سفرة ٦ كراسي بلوط" data-price="14000">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal" data-c="kids">
+          <div class="ph"><img src="media/m05.jpg" alt="أوضة أطفال"></div>
+          <div class="in"><h3>أوضة أطفال — موديل نجمة</h3><p class="desc">سرير + دولاب + مكتب دراسة، بألوان هادية وآمنة للأطفال.</p>
+            <div class="row"><span class="pr">من ١١٬٥٠٠ ج.م</span><button class="add" data-add="أوضة أطفال نجمة" data-price="11500">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d1" data-c="living">
+          <div class="ph"><img src="media/m06.jpg" alt="ركنة"></div>
+          <div class="in"><h3>ركنة مودرن — موديل هادية</h3><p class="desc">ركنة ٥ قطع بقماش كتان، تتظبط على مقاس الصالة.</p>
+            <div class="row"><span class="pr">من ١٦٬٠٠٠ ج.م</span><button class="add" data-add="ركنة مودرن هادية" data-price="16000">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d2" data-c="office">
+          <div class="ph"><img src="media/m07.jpg" alt="مكتب"></div>
+          <div class="in"><h3>مكتب شغل خشب — موديل قلم</h3><p class="desc">مكتب ١٤٠ سم بأدراج جانبية ورف كتب، مناسب للشغل من البيت.</p>
+            <div class="row"><span class="pr">من ٦٬٥٠٠ ج.م</span><button class="add" data-add="مكتب شغل خشب قلم" data-price="6500">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal" data-c="bed">
+          <div class="ph"><img src="media/m08.jpg" alt="دولاب"></div>
+          <div class="in"><h3>دولاب ٦ ضلفة — تفصيل</h3><p class="desc">دولاب بمرايا وأدراج داخلية، بيتفصل على مقاس الحائط.</p>
+            <div class="row"><span class="pr">من ٩٬٨٠٠ ج.م</span><button class="add" data-add="دولاب ٦ ضلفة تفصيل" data-price="9800">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d1" data-c="dining">
+          <div class="ph"><img src="media/m09.jpg" alt="نيش"></div>
+          <div class="in"><h3>نيش وفاترينة مكتبة</h3><p class="desc">وحدة عرض للصالة بأرفف زجاج وإضاءة داخلية.</p>
+            <div class="row"><span class="pr">من ٧٬٢٠٠ ج.م</span><button class="add" data-add="نيش وفاترينة مكتبة" data-price="7200">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d2" data-c="living">
+          <div class="ph"><img src="media/m10.jpg" alt="طاولة قهوة"></div>
+          <div class="in"><h3>طاولة قهوة — موديل دايرة</h3><p class="desc">طاولة قهوة خشب دايرة بقاعدة حديد، خفيفة وسهلة التنقل.</p>
+            <div class="row"><span class="pr">من ٢٬٤٠٠ ج.م</span><button class="add" data-add="طاولة قهوة دايرة" data-price="2400">أضف للطلب</button></div></div>
+        </article>
+      </div>
+      <p style="margin-top:1.6rem;font-size:.82rem;color:var(--muted)">* الأسعار تقديرية وبتختلف حسب المقاس والخامة والتشطيب، والسعر النهائي بيتبعتلك قبل التصنيع.</p>
+    </div>
+  </section>
+
+  <section class="custom" id="custom">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:1.2rem">
+          <div class="k">CUSTOM ORDER</div>
+          <h2>عندك مقاس مختلف؟ بنفصّلهولك</h2>
+        </div>
+        <p>كتير من عملائنا بيجوا بمقاس أوضة أو صورة موديل من الإنترنت. بنقيس المكان، بنتفق على الخشب والتشطيب، وبنفصّل على المقاس بالظبط.</p>
+        <ul class="steps">
+          <li><i>١</i> ابعتلنا مقاسات المكان أو صورة الموديل على واتساب.</li>
+          <li><i>٢</i> نبعتلك عرض سعر ومدة التصنيع.</li>
+          <li><i>٣</i> نبدأ التصنيع بعد الموافقة، وبنبعتلك صور للمراحل.</li>
+          <li><i>٤</i> توصيل وتركيب في الميعاد.</li>
+        </ul>
+        <div style="margin-top:1.8rem"><a class="btn btn-solid" href="https://wa.me/201009459550?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%81%D8%B5%D9%84%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">ابعت المقاسات</a></div>
+      </div>
+      <div class="ph reveal d1"><img src="media/m03.jpg" alt="ورشة التصنيع"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">SHOWROOM</div><h2>صور من المعرض</h2></div>
+      <div class="gal reveal">
+        <figure><img src="media/m02.jpg" alt="غرفة نوم"></figure>
+        <figure><img src="media/m04.jpg" alt="سفرة"></figure>
+        <figure><img src="media/m06.jpg" alt="ركنة"></figure>
+        <figure><img src="media/m07.jpg" alt="مكتب"></figure>
+        <figure><img src="media/m09.jpg" alt="نيش"></figure>
+        <figure><img src="media/m10.jpg" alt="طاولة"></figure>
+        <figure><img src="media/m05.jpg" alt="أطفال"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">REVIEWS</div><h2>عملاء جربوا التعامل معانا</h2></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>فصّلنا غرفة نوم على مقاس الأوضة، والخشب تقيل والتشطيب ممتاز. التركيب كان في نفس اليوم.</p><b>أم محمد — كفر العبايدة</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★★</div><p>الأسعار أقل من المعارض اللي في البلد، وبيوريك الخشب والتصنيع قدامك.</p><b>محمود ص. — المحلة الكبرى</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★★</div><p>استلمت سفرة بعد ٣ أسابيع زي ما اتفقنا بالظبط، من غير أي تأخير.</p><b>هشام ع. — سمنود</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="k" style="font-size:.74rem;letter-spacing:.24em;color:#c9a227;font-weight:800;margin-bottom:.6rem">VISIT US</div>
+        <h2>تعالى شوف الخشب بعينك</h2>
+        <div style="margin-top:1.2rem">
+          <div class="row"><b>العنوان</b><span>كفر العبايدة، المحلة الكبرى، الغربية</span></div>
+          <div class="row"><b>واتساب</b><span>01009459550</span></div>
+          <div class="row"><b>المواعيد</b><span>يوميًا من ١٠ ص إلى ٩ م — الجمعة من ٢ م</span></div>
+          <div class="row"><b>خدماتنا</b><span>تصنيع · تفصيل بالمقاس · توصيل وتركيب</span></div>
+        </div>
+        <div style="margin-top:1.6rem;display:flex;gap:.7rem;flex-wrap:wrap">
+          <a class="btn" href="https://wa.me/201009459550" target="_blank" rel="noopener">افتح واتساب</a>
+          <a class="btn btn-line" style="border-color:#c9a227;color:#c9a227" href="tel:+201009459550">اتصل</a>
+        </div>
+      </div>
+      <div class="map reveal d1">
+        <img src="media/m08.jpg" alt="المعرض">
+        <a href="https://maps.google.com/?q=كفر+العبايدة+المحلة+الكبرى" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>المحبة للأثاث</b><span>مصنع ومعرض أثاث في كفر العبايدة، المحلة الكبرى.</span></div>
+      <div><b>روابط</b><a href="#catalog">المعروض</a> · <a href="#custom">تصنيع بالطلب</a> · <a href="#contact">تواصل</a></div>
+      <div><b>كلمنا</b>01009459550</div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> المحبة للأثاث.</span><span>الصور توضيحية لحين تزويدنا بصور المعرض.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js"></script>
+<script>
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var f=c.getAttribute('data-f');
+    document.querySelectorAll('.item').forEach(function(it){
+      var show=(f==='all'||it.getAttribute('data-c')===f);
+      it.classList.toggle('hide',!show);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ريتاج للملابس الكاجوال | المحلة الكبرى</title>
+<meta name="description" content="ريتاج للملابس الكاجوال — تيشيرتات وبناطيل وأطقم كاجوال في المحلة الكبرى. تشكيلة جديدة وأسعار على قد الإيد. اطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#f5f4f0; --ink:#111214; --red:#d63b2f; --yellow:#ffd166; --muted:#6f7075; --line:rgba(17,18,20,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Tajawal,Cairo,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.1;letter-spacing:-.03em}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.7rem;border-radius:4px;font-weight:700;font-size:.95rem;transition:.25s;cursor:pointer;border:2px solid var(--ink);font-family:Tajawal;background:var(--ink);color:#fff}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn-alt{background:var(--red);border-color:var(--red);color:#fff}
+.btn-alt:hover{background:transparent;color:var(--red)}
+
+header.site{position:sticky;top:0;z-index:60;background:var(--white);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:-.04em;display:flex;align-items:center;gap:.5rem}
+.logo i{width:34px;height:34px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;border-radius:50%;font-size:.9rem}
+nav.links{display:flex;gap:1.5rem;font-size:.92rem;font-weight:700}
+nav.links a:hover{color:var(--red)}
+.burger{display:none;width:42px;height:42px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:1.1rem}
+
+.hero{padding:2.6rem 0 0;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.95}
+.hero h1 span{color:var(--red)}
+.hero .side{max-width:34ch;font-size:.95rem;color:var(--muted);font-weight:500}
+.hero-img{position:relative;border:3px solid var(--ink);overflow:hidden;aspect-ratio:16/7;min-height:300px}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-strip{display:flex;gap:0;border:3px solid var(--ink);border-top:none}
+.hero-strip div{flex:1;padding:.9rem;text-align:center;font-weight:800;font-size:.85rem;border-inline-start:3px solid var(--ink)}
+.hero-strip div:first-child{border:none;background:var(--yellow)}
+
+section{padding:4.5rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.8rem)}
+.sec-head .k{font-size:.76rem;letter-spacing:.24em;font-weight:800;color:var(--red);margin-bottom:.4rem}
+.sec-head p{color:var(--muted);font-size:.92rem;max-width:44ch;margin-top:.4rem}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.p{border:2px solid var(--ink);background:#fff;display:flex;flex-direction:column;transition:.25s}
+.p:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.p .ph{aspect-ratio:4/5;overflow:hidden;border-bottom:2px solid var(--ink);position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover}
+.p .off{position:absolute;top:.6rem;inset-inline-start:.6rem;background:var(--red);color:#fff;font-size:.7rem;font-weight:800;padding:.2rem .5rem}
+.p .in{padding:.9rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.p h3{font-size:1rem;font-weight:700;letter-spacing:0}
+.p .meta{font-size:.76rem;color:var(--muted)}
+.p .sz{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.2rem}
+.p .sz span{font-size:.68rem;border:1px solid var(--line);padding:.05rem .4rem;font-weight:700}
+.p .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.6rem}
+.p .pr{font-weight:900;font-size:1rem}
+.p .old{font-size:.76rem;color:var(--muted);text-decoration:line-through;margin-inline-start:.3rem;font-weight:400}
+.add{background:var(--ink);color:#fff;border:none;padding:.4rem .8rem;font-family:Tajawal;font-weight:700;font-size:.76rem;cursor:pointer;transition:.2s}
+.add:hover{background:var(--red)}
+
+.offer{background:var(--ink);color:#fff;border-block:3px solid var(--ink)}
+.offer .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.offer h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:.8rem}
+.offer h2 span{color:var(--yellow)}
+.offer p{color:#c9c9cc;font-size:.95rem}
+.offer .big{font-size:clamp(3rem,9vw,6rem);font-weight:900;line-height:.9;color:var(--yellow)}
+.offer .big small{display:block;font-size:.9rem;color:#fff;font-weight:700;letter-spacing:.2em}
+
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.c{position:relative;border:2px solid var(--ink);overflow:hidden;aspect-ratio:1}
+.c img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.c:hover img{transform:scale(1.06)}
+.c b{position:absolute;inset-inline:0;bottom:0;background:rgba(17,18,20,.82);color:#fff;padding:.8rem;font-size:.95rem}
+
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.gal figure{margin:0;border:2px solid var(--ink);overflow:hidden;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.gal figure:hover img{transform:scale(1.08)}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.rev{border:2px solid var(--ink);padding:1.4rem;background:#fff}
+.rev .st{color:var(--red);letter-spacing:2px;margin-bottom:.4rem}
+.rev p{font-size:.9rem}
+.rev b{display:block;margin-top:.7rem;font-size:.84rem}
+
+.contact{background:#fff;border-top:3px solid var(--ink)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.c-grid h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:1rem}
+.c-row{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.c-row b{flex:0 0 96px;font-size:.78rem;letter-spacing:.08em;color:var(--red)}
+.map{border:2px solid var(--ink);overflow:hidden;position:relative;min-height:280px;margin-top:1.2rem}
+.map img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.map a{position:absolute;inset-inline:0;bottom:0;background:rgba(17,18,20,.88);color:#fff;text-align:center;padding:.8rem;font-weight:700;font-size:.85rem}
+form{display:grid;gap:.7rem}
+input,textarea{border:2px solid var(--ink);padding:.8rem 1rem;font-family:Tajawal;font-size:.9rem;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+textarea{min-height:90px;resize:vertical}
+
+footer.site{background:var(--ink);color:#b9b9bd;padding:2.4rem 0 1.2rem;font-size:.84rem}
+.f-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.f-top b{color:#fff;display:block;margin-bottom:.4rem;font-weight:900}
+.f-bot{margin-top:1.6rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.74rem;color:#7c7c81}
+
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--red);color:#fff;border:2px solid var(--ink);padding:.7rem 1.2rem;font-family:Tajawal;font-weight:800;cursor:pointer;box-shadow:5px 5px 0 var(--ink)}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.cart-float b{background:#fff;color:var(--red);border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:.74rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(17,18,20,.6);z-index:90;display:none}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(410px,92vw);background:var(--white);border-inline-end:3px solid var(--ink);display:flex;flex-direction:column;animation:sl .25s}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.2rem;border-bottom:2px solid var(--ink);font-weight:900}
+.cart-x{background:none;border:none;font-size:1.7rem;cursor:pointer;line-height:1}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.2rem}
+.cart-empty{color:var(--muted);font-size:.88rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.cart-t b{display:block;font-size:.9rem}
+.cart-t span{font-size:.8rem;color:var(--muted)}
+.cart-q{display:flex;align-items:center;gap:.4rem}
+.cart-q button{width:26px;height:26px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-weight:700}
+.cart-foot{padding:1rem 1.2rem 1.3rem;border-top:2px solid var(--ink);display:grid;gap:.6rem}
+.cart-sum{font-weight:900}
+.cart-go{background:var(--red);color:#fff;text-align:center;padding:.8rem;font-weight:800;border:2px solid var(--ink)}
+.cart-foot small{color:var(--muted);font-size:.73rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+
+@media(max-width:980px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .offer .wrap,.c-grid{grid-template-columns:1fr}
+  .cats,.revs{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:60px;inset-inline:0;background:var(--white);flex-direction:column;padding:1.1rem;display:none;border-bottom:2px solid var(--ink);gap:.8rem}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .grid,.cats,.revs{grid-template-columns:1fr 1fr}
+  .hero-strip{flex-wrap:wrap}
+  .hero-strip div{flex:1 1 50%;border-top:3px solid var(--ink)}
+  section{padding:3rem 0}
+}
+</style>
+</head>
+<body data-wa="201000005993" data-brand="ريتاج للملابس الكاجوال">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>ر</i> ريتاج</a>
+    <nav class="links">
+      <a href="#shop">المعروض</a>
+      <a href="#offer">العرض</a>
+      <a href="#cats">الأقسام</a>
+      <a href="#gallery">صور</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <a class="btn btn-alt" style="padding:.55rem 1.1rem;font-size:.84rem" href="https://wa.me/201000005993" target="_blank" rel="noopener">اطلب</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1>كاجوال <span>بس</span><br>وبسعر عادل</h1>
+        <p class="side">ريتاج للملابس الكاجوال في المحلة الكبرى: تيشيرتات، بناطيل، أطقم — لبس يومي مريح وشكله حلو، بأسعار على قد الإيد.</p>
+      </div>
+      <div class="hero-img"><img src="media/m01.jpg" alt="ملابس كاجوال"></div>
+      <div class="hero-strip">
+        <div>تشكيلة جديدة كل أسبوع</div>
+        <div>مقاسات من S لـ 3XL</div>
+        <div>استبدال خلال ٣ أيام</div>
+        <div>طلب على واتساب</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="k">NEW IN</div><h2>معروض الأسبوع</h2><p>اختار القطعة والمقاس، ضيفها لطلبك، والطلب كله بيوصلنا على واتساب.</p></div>
+        <a class="btn" href="#contact">كلمنا</a>
+      </div>
+      <div class="grid">
+        <article class="p reveal"><div class="ph"><span class="off">جديد</span><img src="media/m02.jpg" alt="تيشيرت"></div>
+          <div class="in"><h3>تيشيرت قطن أساسي</h3><div class="meta">قطن ١٠٠٪ — ٤ ألوان</div><div class="sz"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">٢٤٠ ج.م</span><button class="add" data-add="تيشيرت قطن أساسي" data-price="240">أضف</button></div></div></article>
+        <article class="p reveal d1"><div class="ph"><span class="off">-٢٠٪</span><img src="media/m03.jpg" alt="هودي"></div>
+          <div class="in"><h3>هودي شتوي</h3><div class="meta">قطن مبطن — دافي</div><div class="sz"><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">٤٩٠ ج.م<span class="old">٦٢٠</span></span><button class="add" data-add="هودي شتوي" data-price="490">أضف</button></div></div></article>
+        <article class="p reveal d2"><div class="ph"><img src="media/m04.jpg" alt="بنطلون"></div>
+          <div class="in"><h3>بنطلون كارجو</h3><div class="meta">قماش تقيل — جيوب جانبية</div><div class="sz"><span>30</span><span>32</span><span>34</span><span>36</span></div>
+            <div class="foot"><span class="pr">٥٥٠ ج.م</span><button class="add" data-add="بنطلون كارجو" data-price="550">أضف</button></div></div></article>
+        <article class="p reveal d3"><div class="ph"><img src="media/m05.jpg" alt="طقم"></div>
+          <div class="in"><h3>طقم كاجوال رجالي</h3><div class="meta">قميص + بنطلون</div><div class="sz"><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">٧٥٠ ج.م</span><button class="add" data-add="طقم كاجوال رجالي" data-price="750">أضف</button></div></div></article>
+        <article class="p reveal"><div class="ph"><img src="media/m06.jpg" alt="جاكيت"></div>
+          <div class="in"><h3>جاكيت خفيف</h3><div class="meta">مناسب للفصل الحالي</div><div class="sz"><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">٦٩٠ ج.م</span><button class="add" data-add="جاكيت خفيف" data-price="690">أضف</button></div></div></article>
+        <article class="p reveal d1"><div class="ph"><img src="media/m07.jpg" alt="بلوزة"></div>
+          <div class="in"><h3>بلوزة حريمي كاجوال</h3><div class="meta">قطن ناعم</div><div class="sz"><span>S</span><span>M</span><span>L</span></div>
+            <div class="foot"><span class="pr">٣٦٠ ج.م</span><button class="add" data-add="بلوزة حريمي كاجوال" data-price="360">أضف</button></div></div></article>
+        <article class="p reveal d2"><div class="ph"><img src="media/m08.jpg" alt="بنطلون حريمي"></div>
+          <div class="in"><h3>بنطلون واسع حريمي</h3><div class="meta">قماش مريح</div><div class="sz"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">٤٢٠ ج.م</span><button class="add" data-add="بنطلون واسع حريمي" data-price="420">أضف</button></div></div></article>
+        <article class="p reveal d3"><div class="ph"><img src="media/m09.jpg" alt="كاب"></div>
+          <div class="in"><h3>كاب وشال</h3><div class="meta">إكسسوار يكمل اللوك</div><div class="sz"><span>مقاس واحد</span></div>
+            <div class="foot"><span class="pr">١٥٠ ج.م</span><button class="add" data-add="كاب وشال" data-price="150">أضف</button></div></div></article>
+      </div>
+      <p style="margin-top:1.3rem;font-size:.8rem;color:var(--muted)">* الأسعار تقديرية وقابلة للتعديل، والتوفر بيتأكد على واتساب.</p>
+    </div>
+  </section>
+
+  <section class="offer" id="offer">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="k" style="font-size:.76rem;letter-spacing:.24em;font-weight:800;color:var(--yellow);margin-bottom:.4rem">OFFER</div>
+        <h2>اشترِ قطعتين… <span>التالتة عليها خصم</span></h2>
+        <p>عرض ساري على التيشيرتات والبلوزات طول الشهر. اسأل عن العرض على واتساب قبل ما تطلب.</p>
+        <div style="margin-top:1.4rem"><a class="btn btn-alt" href="https://wa.me/201000005993?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6" target="_blank" rel="noopener">اسأل عن العرض</a></div>
+      </div>
+      <div class="big reveal d1">2+1<small>على التيشيرتات</small></div>
+    </div>
+  </section>
+
+  <section id="cats">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="k">CATEGORIES</div><h2>الأقسام</h2></div></div>
+      <div class="cats">
+        <a class="c reveal" href="#shop"><img src="media/m02.jpg" alt="رجالي"><b>رجالي</b></a>
+        <a class="c reveal d1" href="#shop"><img src="media/m07.jpg" alt="حريمي"><b>حريمي</b></a>
+        <a class="c reveal d2" href="#shop"><img src="media/m10.jpg" alt="إكسسوار"><b>إكسسوارات</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" style="background:#fff;border-block:3px solid var(--ink)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="k">GALLERY</div><h2>لوكات من المحل</h2></div></div>
+      <div class="gal reveal">
+        <figure><img src="media/m03.jpg" alt="لوك"></figure>
+        <figure><img src="media/m04.jpg" alt="لوك"></figure>
+        <figure><img src="media/m05.jpg" alt="لوك"></figure>
+        <figure><img src="media/m06.jpg" alt="لوك"></figure>
+        <figure><img src="media/m08.jpg" alt="لوك"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="k">REVIEWS</div><h2>كلام العملاء</h2></div></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>الخامة أحسن من السعر بكتير، والتيشيرتات مش بتفك بعد الغسيل.</p><b>أحمد ع. — المحلة</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★☆</div><p>المقاسات مظبوطة والمحل مرتب، بستري منه أنا وأخويا كل شوية.</p><b>مصطفى س. — سمنود</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★★</div><p>طلبت على واتساب ووصلني في نفس اليوم، والتعامل محترم جدًا.</p><b>نورا ح. — المحلة الكبرى</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap c-grid">
+      <div class="reveal">
+        <div class="k" style="font-size:.76rem;letter-spacing:.24em;font-weight:800;color:var(--red);margin-bottom:.4rem">CONTACT</div>
+        <h2>تعالى المحل أو اطلب</h2>
+        <div style="margin-top:1rem">
+          <div class="c-row"><b>العنوان</b><span>شارع الفريق رضا حافظ — شارع الجلاء، المحلة الكبرى</span></div>
+          <div class="c-row"><b>واتساب</b><span>01000005993</span></div>
+          <div class="c-row"><b>المواعيد</b><span>يوميًا من ١١ ص لـ ١١ م</span></div>
+          <div class="c-row"><b>الاستبدال</b><span>خلال ٣ أيام مع الفاتورة</span></div>
+        </div>
+        <div style="margin-top:1.3rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn btn-alt" href="https://wa.me/201000005993" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn" href="tel:+201000005993">اتصل</a>
+        </div>
+        <div class="map"><img src="media/m01.jpg" alt="المحل">
+          <a href="https://maps.google.com/?q=ريتاج+للملابس+الكاجوال+المحلة+الكبرى" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+      </div>
+      <div class="reveal d1">
+        <h3 style="font-size:1.2rem;margin-bottom:.4rem">اطلب مقاسك</h3>
+        <p style="color:var(--muted);font-size:.9rem">اكتب القطع والمقاسات، وهنرد عليك بالتوفر والسعر النهائي.</p>
+        <form id="ord" style="margin-top:1rem">
+          <input name="name" placeholder="الاسم" required>
+          <input name="phone" placeholder="رقم الموبايل" required>
+          <textarea name="msg" placeholder="القطع والمقاسات"></textarea>
+          <button class="btn btn-alt" type="submit">ابعت على واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>ريتاج للملابس الكاجوال</b><span>لبس يومي مريح — المحلة الكبرى.</span></div>
+      <div><b>روابط</b><a href="#shop">المعروض</a> · <a href="#offer">العرض</a> · <a href="#contact">تواصل</a></div>
+      <div><b>كلمنا</b>01000005993</div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> ريتاج للملابس الكاجوال.</span><span>الصور توضيحية لحين تزويدنا بصور المحل.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js"></script>
+<script>
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+var of=document.getElementById('ord');
+if(of){of.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(of);
+  var lines=['طلب من ريتاج للملابس الكاجوال','الاسم: '+d.get('name'),'الموبايل: '+d.get('phone'),'الطلب: '+(d.get('msg')||'—')];
+  location.href='https://wa.me/201000005993?text='+encodeURIComponent(lines.join('\n'));
+});}
+</script>
+</body>
+</html>

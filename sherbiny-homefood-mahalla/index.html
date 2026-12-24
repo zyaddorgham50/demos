@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طباخة أولاد الشرنوبي | أكل بيتي وتجهيزات — المحلة الكبرى</title>
+<meta name="description" content="طباخة أولاد الشرنوبي — أكل بيتي بطعم البيت، تجهيزات ومناسبات، وتوصيل داخل المحلة الكبرى. اطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0e3; --cream2:#efe4d2; --ink:#2a211a; --muted:#6d6155;
+  --clay:#c2622f; --clay-d:#a44f22; --olive:#3f5541; --gold:#d9a441;
+  --line:rgba(42,33,26,.12); --shadow:0 24px 60px -28px rgba(60,40,20,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"El Messiri",Cairo,sans-serif;margin:0;line-height:1.35;font-weight:700}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.7rem;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;transition:.28s;cursor:pointer;font-family:Cairo,sans-serif}
+.btn-solid{background:var(--clay);color:#fff;box-shadow:0 16px 30px -16px rgba(194,98,47,.9)}
+.btn-solid:hover{background:var(--clay-d);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* top bar */
+.topbar{background:var(--olive);color:#f3ecdd;font-size:.82rem;overflow:hidden;white-space:nowrap}
+.topbar .run{display:inline-flex;gap:3rem;padding:.5rem 0;animation:slide 26s linear infinite}
+.topbar span{display:inline-flex;gap:.5rem;align-items:center}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* header */
+header.site{position:sticky;top:0;z-index:60;background:rgba(247,240,227,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.site.stuck{border-color:var(--line);box-shadow:0 12px 30px -24px rgba(0,0,0,.5)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:"El Messiri";font-weight:700;font-size:1.18rem}
+.logo i{width:44px;height:44px;border-radius:14px;background:var(--clay);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.15rem;box-shadow:0 10px 22px -12px rgba(194,98,47,.9)}
+nav.links{display:flex;gap:1.6rem;font-size:.95rem;font-weight:600}
+nav.links a{position:relative;padding-block:.2rem;color:#4a3f34}
+nav.links a::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;height:2px;width:0;background:var(--clay);transition:.3s}
+nav.links a:hover::after{width:100%}
+.head-cta{display:flex;align-items:center;gap:.7rem}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;transition:.3s}
+.burger.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:3.4rem 0 4rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-end:-14%;top:-22%;width:60vw;height:60vw;background:radial-gradient(circle at 40% 40%,rgba(217,164,65,.30),transparent 62%);filter:blur(6px);z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:3rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;font-size:.8rem;font-weight:700;color:var(--olive)}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--clay);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:1.1rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--clay);position:relative}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.08em;height:.32em;background:rgba(217,164,65,.35);z-index:-1;border-radius:4px}
+.hero p.lead{font-size:1.06rem;color:var(--muted);max-width:46ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.7rem}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.3rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-stats b{display:block;font-family:"El Messiri";font-size:1.7rem;color:var(--olive)}
+.hero-stats span{font-size:.82rem;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art .main{border-radius:220px 220px 26px 26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.hero-art .main img{width:100%;height:100%;object-fit:cover;animation:slowzoom 18s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-art .badge{position:absolute;inset-inline-start:-1.6rem;bottom:2.2rem;background:#fff;border-radius:18px;padding:.9rem 1.1rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;font-size:.85rem;font-weight:700}
+.hero-art .badge i{width:38px;height:38px;border-radius:12px;background:var(--olive);color:#fff;display:grid;place-items:center;font-style:normal}
+.hero-art .tick{position:absolute;inset-inline-end:-1rem;top:2rem;background:var(--gold);color:#3b2a0d;border-radius:14px;padding:.55rem .95rem;font-weight:800;font-size:.82rem;box-shadow:0 14px 26px -18px rgba(0,0,0,.6)}
+
+/* strip */
+.strip{background:var(--cream2);border-block:1px solid var(--line)}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.strip-grid div{background:var(--cream2);padding:1.5rem 1.2rem;text-align:center}
+.strip-grid b{display:block;font-family:"El Messiri";font-size:1.02rem;margin-bottom:.2rem}
+.strip-grid span{font-size:.84rem;color:var(--muted)}
+
+/* sections */
+section{padding:5rem 0}
+.sec-head{max-width:56ch;margin-bottom:2.6rem}
+.sec-head .tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--clay);margin-bottom:.6rem}
+.sec-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.sec-head p{color:var(--muted);margin-top:.7rem}
+
+/* story */
+.story{display:grid;grid-template-columns:.95fr 1.05fr;gap:3.4rem;align-items:center}
+.story-photos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.story-photos img{border-radius:20px;aspect-ratio:3/4;object-fit:cover;box-shadow:var(--shadow)}
+.story-photos img:first-child{grid-row:span 2;aspect-ratio:3/5}
+.story-photos .note{position:absolute;inset-inline-start:1rem;bottom:-1.2rem;background:var(--olive);color:#f2ead9;border-radius:16px;padding:.8rem 1.1rem;font-size:.84rem;font-weight:700;box-shadow:var(--shadow)}
+.story ul{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.8rem}
+.story li{display:flex;gap:.7rem;font-size:.96rem;color:#4b3f33}
+.story li i{flex:0 0 26px;height:26px;border-radius:9px;background:rgba(194,98,47,.14);color:var(--clay);display:grid;place-items:center;font-style:normal;font-size:.85rem;font-weight:800}
+
+/* menu */
+.menu{background:#fff;border-block:1px solid var(--line)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.dish{background:var(--cream);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.dish:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.dish .ph{aspect-ratio:4/3;overflow:hidden}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.dish:hover .ph img{transform:scale(1.09)}
+.dish .in{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.dish h3{font-size:1.12rem}
+.dish p{font-size:.86rem;color:var(--muted);flex:1}
+.dish .row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.3rem}
+.price{font-weight:800;color:var(--clay);font-size:1rem}
+.add{border:1px solid var(--clay);background:transparent;color:var(--clay);border-radius:999px;padding:.45rem 1rem;font-weight:700;font-size:.84rem;cursor:pointer;font-family:Cairo;transition:.25s}
+.add:hover{background:var(--clay);color:#fff}
+.menu-note{margin-top:1.6rem;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* catering */
+.cater{background:linear-gradient(135deg,#33291f,#4a3a2a 60%,#2e2419);color:#f6eddc;position:relative;overflow:hidden}
+.cater::after{content:"";position:absolute;inset-inline-start:-10%;bottom:-40%;width:52vw;height:52vw;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 60%)}
+.cater .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.cater h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:1rem}
+.cater p{color:#d9cbb4}
+.cater .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.cater .cards div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:1rem 1.1rem}
+.cater .cards b{display:block;font-family:"El Messiri";color:var(--gold);margin-bottom:.15rem}
+.cater .cards span{font-size:.83rem;color:#d5c6ae}
+.cater-img{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px #000;aspect-ratio:4/5}
+.cater-img img{width:100%;height:100%;object-fit:cover}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:1rem}
+.gal figure{margin:0;overflow:hidden;border-radius:18px;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.gal figure:hover img{transform:scale(1.1)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(6){grid-column:span 2}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:1.2rem .9rem .8rem;color:#fff;font-size:.82rem;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.why{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.6rem 1.3rem;transition:.3s}
+.why:hover{transform:translateY(-5px);border-color:rgba(194,98,47,.4)}
+.why i{width:46px;height:46px;border-radius:14px;background:rgba(63,85,65,.12);color:var(--olive);display:grid;place-items:center;font-style:normal;font-size:1.1rem;margin-bottom:.9rem}
+.why h3{font-size:1.05rem;margin-bottom:.4rem}
+.why p{font-size:.86rem;color:var(--muted)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.rev{background:#fff;border-radius:20px;padding:1.7rem 1.5rem;border:1px solid var(--line);position:relative}
+.rev::before{content:"”";position:absolute;top:.2rem;inset-inline-end:1.2rem;font-family:"El Messiri";font-size:3.4rem;color:rgba(194,98,47,.18);line-height:1}
+.rev p{font-size:.94rem;color:#4b3f33}
+.rev .who{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem;font-size:.85rem;font-weight:700}
+.rev .who i{width:34px;height:34px;border-radius:50%;background:var(--cream2);display:grid;place-items:center;font-style:normal;color:var(--clay)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.9rem;margin-bottom:.5rem}
+
+/* contact */
+.contact{background:var(--cream2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.info{display:grid;gap:1rem}
+.info div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start}
+.info i{flex:0 0 40px;height:40px;border-radius:12px;background:rgba(194,98,47,.12);color:var(--clay);display:grid;place-items:center;font-style:normal}
+.info b{display:block;font-size:.92rem}
+.info span{font-size:.86rem;color:var(--muted)}
+.map{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);min-height:340px;position:relative}
+.map img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.map .pin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(42,33,26,.35)}
+.map .pin a{background:#fff;padding:.7rem 1.3rem;border-radius:999px;font-weight:700;font-size:.88rem}
+
+/* footer */
+footer.site{background:#251d16;color:#c9bba6;padding:3.2rem 0 1.6rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.4rem}
+footer.site h4{color:#f4ead9;font-size:1.05rem;margin-bottom:.9rem}
+footer.site a{color:#c9bba6;font-size:.9rem;display:block;padding:.18rem 0}
+footer.site a:hover{color:var(--gold)}
+.f-brand{display:flex;align-items:center;gap:.7rem;font-family:"El Messiri";font-size:1.15rem;color:#f4ead9;margin-bottom:.8rem}
+.f-brand i{width:40px;height:40px;border-radius:12px;background:var(--clay);display:grid;place-items:center;font-style:normal;color:#fff}
+.f-bot{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:1rem;font-size:.78rem;color:#8f8271;flex-wrap:wrap}
+
+/* cart */
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--olive);color:#fff;border:none;border-radius:999px;padding:.8rem 1.3rem;font-family:Cairo;font-weight:700;cursor:pointer;box-shadow:0 18px 34px -16px rgba(0,0,0,.6)}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .42s}
+@keyframes pop{50%{transform:scale(1.09)}}
+.cart-float b{background:var(--gold);color:#2a211a;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(20,15,10,.5);z-index:90;display:none;backdrop-filter:blur(3px)}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(420px,92vw);background:var(--cream);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.4);animation:slidein .3s}
+@keyframes slidein{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.3rem;border-bottom:1px solid var(--line);font-family:"El Messiri";font-size:1.1rem}
+.cart-x{border:none;background:transparent;font-size:1.7rem;cursor:pointer;line-height:1;color:var(--muted)}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.3rem}
+.cart-empty{color:var(--muted);font-size:.9rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.cart-t b{display:block;font-size:.92rem}
+.cart-t span{font-size:.82rem;color:var(--muted)}
+.cart-q{display:flex;align-items:center;gap:.5rem}
+.cart-q button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;line-height:1}
+.cart-foot{padding:1.1rem 1.3rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.cart-sum{font-weight:800}
+.cart-go{background:var(--clay);color:#fff;text-align:center;border-radius:12px;padding:.85rem;font-weight:700}
+.cart-foot small{color:var(--muted);font-size:.75rem;text-align:center}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+@media(max-width:980px){
+  .hero-grid,.story,.cater .wrap,.contact-grid{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:460px}
+  .menu-grid,.why-grid,.revs{grid-template-columns:1fr 1fr}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal figure:nth-child(1),.gal figure:nth-child(6){grid-column:span 2;grid-row:auto}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;inset-inline:0;top:68px;background:var(--cream);flex-direction:column;padding:1rem 1.4rem;gap:.9rem;border-bottom:1px solid var(--line);display:none;box-shadow:0 20px 30px -24px rgba(0,0,0,.4)}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .head-cta .btn{display:none}
+  .menu-grid,.why-grid,.revs,.cater .cards,.f-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.4rem}
+  section{padding:3.4rem 0}
+}
+</style>
+</head>
+<body data-wa="201067675935" data-brand="طباخة أولاد الشرنوبي">
+
+<div class="topbar"><div class="run">
+  <span>◆ توصيل داخل المحلة الكبرى</span><span>◆ تجهيزات مناسبات وعزائم</span><span>◆ طبخ بيتي طازة كل يوم</span><span>◆ اطلب على واتساب</span>
+  <span>◆ توصيل داخل المحلة الكبرى</span><span>◆ تجهيزات مناسبات وعزائم</span><span>◆ طبخ بيتي طازة كل يوم</span><span>◆ اطلب على واتساب</span>
+</div></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>ش</i> أولاد الشرنوبي</a>
+    <nav class="links">
+      <a href="#story">حكايتنا</a>
+      <a href="#menu">أطباق البيت</a>
+      <a href="#cater">التجهيزات</a>
+      <a href="#gallery">من المطبخ</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-solid" href="https://wa.me/201067675935?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A3%D9%83%D9%84" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <button class="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><b></b> مطبخ بيتي — الأبشيط، المحلة الكبرى</span>
+        <h1>أكل <em>بيت</em> بجد،<br>مش أكل مطاعم متشبه بيه.</h1>
+        <p class="lead">بنطبخ كل يوم بنفس المكونات اللي بنطبخ بيها لأهلنا: سمنة بلدي، خضار السوق، ولحمة طازة. من أول الملوخية لحد الرقاق، كل حاجة بتطلع من مطبخ واحد صغير وبإيد ست بيت شاطرة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#menu">شوف أطباق النهاردة</a>
+          <a class="btn btn-ghost" href="tel:+201067675935">اتصل بينا</a>
+        </div>
+        <div class="hero-stats">
+          <div><b data-count="7" data-suffix="+">٠</b><span>سنين في الطبخ البيتي</span></div>
+          <div><b data-count="40" data-suffix="+">٠</b><span>طبق في القائمة</span></div>
+          <div><b data-count="250" data-suffix="+">٠</b><span>عزومة اتجهزت</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="main"><img src="media/m01.jpg" alt="أكل بيتي طازة"></div>
+        <div class="badge"><i>✓</i><div>طبخ طازة يوميًا<br><small style="color:var(--muted);font-weight:400">مفيش تسخين ولا تخزين</small></div></div>
+        <div class="tick">توصيل للمحلة</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-grid">
+      <div><b>مكونات بلدي</b><span>سمنة وخضار من السوق</span></div>
+      <div><b>طبخ يومي</b><span>الطلب بيتطبخ بعد الأوردر</span></div>
+      <div><b>تجهيزات كاملة</b><span>عزائم ومناسبات وأسبوعيات</span></div>
+      <div><b>توصيل سريع</b><span>داخل المحلة الكبرى</span></div>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="story-photos reveal">
+        <img src="media/m02.jpg" alt="مطبخ البيت">
+        <img src="media/m03.jpg" alt="تحضير الأكل">
+        <img src="media/m04.jpg" alt="سفرة بيتي">
+        <div class="note">المطبخ بتاعنا… مش مصنع</div>
+      </div>
+      <div class="reveal d1">
+        <div class="sec-head">
+          <span class="tag">حكايتنا</span>
+          <h2>بدأنا بطلب واحد… وبقينا مطبخ بيطعمي بيوت كتير</h2>
+          <p>الحكاية بدأت لما الست أم محمد بدأت تطبخ لقرايبها وجيرانها في الأبشيط. الطلبات كترت، والناس بقت تطلب الملوخية والرقاق والمحشي في المناسبات. بعد سنين بقى عندنا مطبخ صغير منظم، وبنطبخ بنفس الطريقة البلدية اللي اتعلمناها في البيت، من غير أي مكسبات أو خلطات جاهزة.</p>
+        </div>
+        <ul>
+          <li><i>١</i> كل حاجة بتتطبخ على نار هادية وبالسمنة البلدي زي ما البيت بيعمل.</li>
+          <li><i>٢</i> بنشتري الخضار واللحمة يوم بيوم، ومفيش أكل بيتخزن من يوم ليوم.</li>
+          <li><i>٣</i> التغليف نظيف ومحكم، وبيوصل سخن على طول.</li>
+          <li><i>٤</i> تجهيزات المناسبات بتتظبط قبلها بيوم، وبنسلم في الميعاد بالظبط.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">أطباق البيت</span>
+        <h2>القائمة اللي الكل بيرجع لها</h2>
+        <p>اختار الأطباق اللي تعجبك، ضيفها لطلبك، والطلب كله هيوصلنا على واتساب بضغطة واحدة.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="dish reveal">
+          <div class="ph"><img src="media/m05.jpg" alt="ملوخية بالفراخ"></div>
+          <div class="in"><h3>ملوخية بالفراخ البلدي</h3><p>ملوخية مفرومة ناعم على الطريقة البلدية مع فراخ بلدي وسمنة.</p>
+            <div class="row"><span class="price">١٨٠ ج.م</span><button class="add" data-add="ملوخية بالفراخ البلدي" data-price="180">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal d1">
+          <div class="ph"><img src="media/m06.jpg" alt="رقاق باللحمة"></div>
+          <div class="in"><h3>رقاق باللحمة</h3><p>رقاق بيتي بين طبقات لحمة مفرومة ومكسرات، محمر في الفرن.</p>
+            <div class="row"><span class="price">٢٢٠ ج.م</span><button class="add" data-add="رقاق باللحمة" data-price="220">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal d2">
+          <div class="ph"><img src="media/m07.jpg" alt="محشي ورق عنب"></div>
+          <div class="in"><h3>محشي ورق عنب وكرمب</h3><p>ورق عنب ملفوف بإيد، مع كرمب وقطع باذنجان وفلفل محشي.</p>
+            <div class="row"><span class="price">١٦٠ ج.م</span><button class="add" data-add="محشي ورق عنب وكرمب" data-price="160">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal">
+          <div class="ph"><img src="media/m08.jpg" alt="صينية بطاطس بالفراخ"></div>
+          <div class="in"><h3>صينية بطاطس بالفراخ</h3><p>بطاطس مقطعة مع فراخ متبلة وصلصة طماطم بلدي في الفرن.</p>
+            <div class="row"><span class="price">١٥٠ ج.م</span><button class="add" data-add="صينية بطاطس بالفراخ" data-price="150">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal d1">
+          <div class="ph"><img src="media/m09.jpg" alt="كفتة بيتي"></div>
+          <div class="in"><h3>كفتة مفرومة بالصينية</h3><p>لحمة مفرومة متبلة بالسماق والشبت، مغطاة بصوص طماطم.</p>
+            <div class="row"><span class="price">٢٠٠ ج.م</span><button class="add" data-add="كفتة مفرومة بالصينية" data-price="200">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal d2">
+          <div class="ph"><img src="media/m10.jpg" alt="بامية باللحمة"></div>
+          <div class="in"><h3>بامية باللحمة</h3><p>بامية صغيرة طازة مع قطع لحمة طازة ومرقة بيتي.</p>
+            <div class="row"><span class="price">١٧٠ ج.م</span><button class="add" data-add="بامية باللحمة" data-price="170">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal">
+          <div class="ph"><img src="media/m11.jpg" alt="شربة ولسان عصفور"></div>
+          <div class="in"><h3>شربة ولسان عصفور</h3><p>شربة فراخ بلدي مع لسان عصفور محمر بالسمنة.</p>
+            <div class="row"><span class="price">٦٠ ج.م</span><button class="add" data-add="شربة ولسان عصفور" data-price="60">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal d1">
+          <div class="ph"><img src="media/m12.jpg" alt="رز معمر"></div>
+          <div class="in"><h3>رز معمر باللبن</h3><p>رز بلدي باللبن والكريمة في الفرن، طبق يكمل أي عزومة.</p>
+            <div class="row"><span class="price">٩٠ ج.م</span><button class="add" data-add="رز معمر باللبن" data-price="90">أضف للطلب</button></div></div>
+        </article>
+        <article class="dish reveal d2">
+          <div class="ph"><img src="media/m03.jpg" alt="طاجن لحم"></div>
+          <div class="in"><h3>طاجن لحمة بالسمنة</h3><p>لحمة بلدي بتتسوى على نار هادية مع بهارات البيت.</p>
+            <div class="row"><span class="price">٢٤٠ ج.م</span><button class="add" data-add="طاجن لحمة بالسمنة" data-price="240">أضف للطلب</button></div></div>
+        </article>
+      </div>
+      <p class="menu-note">* الأسعار تقديرية وقابلة للتعديل حسب السوق وحجم الطبق — أي تعديل بيتبعتلك قبل التنفيذ.</p>
+    </div>
+  </section>
+
+  <section class="cater" id="cater">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>تجهيزات المناسبات والعزائم — من ٥ أفراد لـ ٢٠٠</h2>
+        <p>عزومة عيلة، سبوع، خطوبة، أو أسبوعية للبيت. بنجهز القائمة معاك، وبنحدد الكميات على عدد الناس، وبنسلم في الميعاد اللي تحدده.</p>
+        <div class="cards">
+          <div><b>قائمة مخصصة</b><span>اختار الأطباق اللي تحبها وإحنا نظبط الكميات</span></div>
+          <div><b>تسليم بالميعاد</b><span>بنوصل قبل المناسبة بساعة على الأقل</span></div>
+          <div><b>أدوات وتقديم</b><span>أطباق وصواني جاهزة للتقديم</span></div>
+          <div><b>أسعار للكميات</b><span>سعر أحسن لما العدد يكبر</span></div>
+        </div>
+        <div style="margin-top:1.8rem"><a class="btn btn-solid" href="https://wa.me/201067675935?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D9%87%D8%B2%20%D8%B9%D8%B2%D9%88%D9%85%D8%A9" target="_blank" rel="noopener">اطلب تجهيز عزومة</a></div>
+      </div>
+      <div class="cater-img reveal d1"><img src="media/m04.jpg" alt="تجهيز عزومة"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">من المطبخ</span>
+        <h2>شكل الأكل قبل ما يوصل لك</h2>
+        <p>صور من أطباق بنجهزها كل أسبوع.</p>
+      </div>
+      <div class="gal reveal">
+        <figure><img src="media/m05.jpg" alt="طبق بيتي"><figcaption>ملوخية على الطريقة البلدية</figcaption></figure>
+        <figure><img src="media/m06.jpg" alt="رقاق"><figcaption>رقاق بالفرن</figcaption></figure>
+        <figure><img src="media/m07.jpg" alt="محشي"><figcaption>محشي ملفوف بإيد</figcaption></figure>
+        <figure><img src="media/m08.jpg" alt="صينية"><figcaption>صواني الفرن</figcaption></figure>
+        <figure><img src="media/m09.jpg" alt="كفتة"><figcaption>كفتة بالصينية</figcaption></figure>
+        <figure><img src="media/m12.jpg" alt="رز معمر"><figcaption>رز معمر باللبن</figcaption></figure>
+        <figure><img src="media/m02.jpg" alt="مطبخ"><figcaption>من قلب المطبخ</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">ليه إحنا</span><h2>أربع حاجات بتخلي الناس ترجع تطلب تاني</h2></div>
+      <div class="why-grid">
+        <div class="why reveal"><i>🍲</i><h3>طعم البيت</h3><p>نفس طريقة الطبخ البلدية، من غير أي خلطات جاهزة أو نكهات صناعية.</p></div>
+        <div class="why reveal d1"><i>🧺</i><h3>نضافة وتغليف</h3><p>تغليف محكم وأطباق نظيفة، والأكل بيوصل سخن.</p></div>
+        <div class="why reveal d2"><i>⏱️</i><h3>التزام بالميعاد</h3><p>بنحدد وقت التسليم ونلتزم بيه، وخصوصًا في المناسبات.</p></div>
+        <div class="why reveal d3"><i>💬</i><h3>طلب سهل</h3><p>اختار من الموقع، والطلب كله بيتبعت على واتساب في ثانية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">كلام العملاء</span><h2>الناس بتقول إيه</h2></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="stars">★★★★★</div><p>طلبت رقاق ومحشي لسبوع بنتي، الأكل كان زي أكل البيت بالظبط والكميات كانت كافية وزيادة.</p><div class="who"><i>أ</i> أم يوسف — المحلة</div></div>
+        <div class="rev reveal d1"><div class="stars">★★★★★</div><p>أحسن ملوخية جربتها برة البيت، وبتوصل سخنة والتغليف نظيف جدًا.</p><div class="who"><i>م</i> محمود ش. — الأبشيط</div></div>
+        <div class="rev reveal d2"><div class="stars">★★★★★</div><p>جهزوا لنا عزومة ٤٠ فرد، والله ما قصروا. الناس كلها سألت على الرقم.</p><div class="who"><i>ه</i> هاني ع. — المحلة الكبرى</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">تواصل وطلب</span><h2>احنا قريبين منك</h2><p>الطلب على واتساب أسهل وأسرع، ولو حابب تيجي تستلم بنفسك كلمنا الأول.</p></div>
+      <div class="contact-grid">
+        <div class="info reveal">
+          <div><i>📍</i><div><b>العنوان</b><span>الأبشيط، المحلة الكبرى، الغربية</span></div></div>
+          <div><i>📞</i><div><b>واتساب وتليفون</b><span>01067675935</span></div></div>
+          <div><i>🕒</i><div><b>مواعيد العمل</b><span>يوميًا من ١٠ صباحًا لـ ١١ مساءً — الجمعة من ٢ العصر</span></div></div>
+          <div><i>🛵</i><div><b>التوصيل</b><span>داخل المحلة الكبرى، ورسوم التوصيل حسب المنطقة</span></div></div>
+          <a class="btn btn-solid" style="justify-self:start" href="https://wa.me/201067675935" target="_blank" rel="noopener">افتح واتساب</a>
+        </div>
+        <div class="map reveal d1">
+          <img src="media/m02.jpg" alt="منطقة المحلة الكبرى">
+          <div class="pin"><a href="https://maps.google.com/?q=الأبشيط+المحلة+الكبرى" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-brand"><i>ش</i> أولاد الشرنوبي</div>
+        <p style="font-size:.9rem;max-width:34ch">مطبخ بيتي في الأبشيط، المحلة الكبرى. أكل بيتي طازة وتجهيزات مناسبات على الطريقة البلدية.</p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <a href="#menu">أطباق البيت</a>
+        <a href="#cater">التجهيزات</a>
+        <a href="#gallery">من المطبخ</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <div>
+        <h4>كلمنا</h4>
+        <a href="tel:+201067675935">01067675935</a>
+        <a href="https://wa.me/201067675935" target="_blank" rel="noopener">واتساب</a>
+        <a href="#contact">الأبشيط — المحلة الكبرى</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© <span class="yr"></span> طباخة أولاد الشرنوبي — كل الحقوق محفوظة.</span>
+      <span>الصور المعروضة توضيحية لحين تزويدنا بصور المكان.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js"></script>
+<script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>

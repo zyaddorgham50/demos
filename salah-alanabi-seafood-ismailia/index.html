@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم الصلاة علي النبي للمأكولات البحرية | الإسماعيلية</title>
+<meta name="description" content="مطعم الصلاة علي النبي للمأكولات البحرية — سمك طازة وصواني بحري في الإسماعيلية. احجز طاولتك أو اطلب توصيل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#052a38; --navy2:#073a4a; --sea:#0e7f8c; --sea-l:#59b9bf; --sand:#f2e8d5;
+  --white:#fbfdfd; --muted:#8fb3bb; --line:rgba(251,253,253,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:#0f2b33;font-family:Cairo,Tahoma,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Amiri,Cairo,serif;margin:0;line-height:1.3;font-weight:700}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;border-radius:6px;font-weight:700;font-size:.95rem;transition:.3s;cursor:pointer;border:1px solid transparent;font-family:Cairo}
+.btn-solid{background:var(--sea);color:#fff}
+.btn-solid:hover{background:#0a6875;transform:translateY(-2px)}
+.btn-line{border-color:var(--sand);color:var(--sand)}
+.btn-line:hover{background:var(--sand);color:var(--navy)}
+
+header.site{position:fixed;inset-inline:0;top:0;z-index:60;padding:1.1rem 0;transition:.35s}
+header.site.stuck{background:rgba(5,42,56,.94);backdrop-filter:blur(14px);padding:.65rem 0;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--white)}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:Amiri;font-size:1.35rem}
+.logo i{width:40px;height:40px;border-radius:50%;background:var(--sea);display:grid;place-items:center;font-style:normal;font-size:1.05rem}
+nav.links{display:flex;gap:1.7rem;font-size:.9rem;color:#cfe6e9}
+nav.links a:hover{color:var(--sand)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--white);width:42px;height:42px;border-radius:6px;cursor:pointer;font-size:1.1rem}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;animation:z 24s ease-in-out infinite alternate}
+@keyframes z{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,42,56,.75),rgba(5,42,56,.35) 40%,rgba(5,42,56,.95))}
+.hero .in{position:relative;z-index:2;padding-bottom:5rem;width:100%}
+.hero .k{font-size:.76rem;letter-spacing:.3em;color:var(--sea-l);margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1.1;max-width:18ch}
+.hero p{margin-top:1.2rem;max-width:48ch;color:#d3e8eb;font-size:1rem}
+.hero .acts{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.hero .badges{display:flex;gap:2rem;margin-top:2.6rem;flex-wrap:wrap;font-size:.84rem;color:#bcd8dc}
+.hero .badges b{display:block;font-family:Amiri;font-size:1.4rem;color:var(--sand)}
+
+section{padding:5rem 0}
+.sec-head{max-width:58ch;margin-bottom:2.6rem}
+.sec-head .k{font-size:.74rem;letter-spacing:.26em;color:var(--sea);font-weight:700;margin-bottom:.5rem}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.sec-head p{color:#5a757c;margin-top:.6rem;font-size:.95rem}
+
+.ticker{background:var(--navy);color:var(--sand);overflow:hidden;white-space:nowrap;font-size:.85rem}
+.ticker div{display:inline-flex;gap:3rem;padding:.6rem 0;animation:mv 26s linear infinite}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.cat{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/5}
+.cat img{width:100%;height:100%;object-fit:cover;transition:1s}
+.cat:hover img{transform:scale(1.07)}
+.cat .lbl{position:absolute;inset-inline:0;bottom:0;padding:2rem 1.2rem 1.2rem;color:#fff;background:linear-gradient(transparent,rgba(5,42,56,.9))}
+.cat .lbl b{display:block;font-family:Amiri;font-size:1.3rem}
+.cat .lbl span{font-size:.8rem;color:#cfe6e9}
+
+.menu{background:#f7fbfc;border-block:1px solid #dcebec}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.mgroup h3{font-size:1.35rem;color:var(--navy);padding-bottom:.5rem;border-bottom:2px solid var(--sea);margin-bottom:1rem}
+.mrow{display:flex;align-items:baseline;gap:.6rem;padding:.7rem 0;border-bottom:1px dashed #cfe0e2}
+.mrow .nm{font-weight:600;font-size:.95rem}
+.mrow .dots{flex:1;border-bottom:1px dotted #b9d1d4;transform:translateY(-4px)}
+.mrow .pr{color:var(--sea);font-weight:800;font-size:.95rem}
+.mrow small{display:block;color:#6c858c;font-size:.76rem;font-weight:400}
+.mrow .add{border:1px solid var(--sea);background:none;color:var(--sea);border-radius:4px;padding:.2rem .55rem;font-size:.72rem;font-family:Cairo;font-weight:700;cursor:pointer;transition:.2s}
+.mrow .add:hover{background:var(--sea);color:#fff}
+
+.platters{background:var(--navy);color:var(--white)}
+.platters .sec-head h2{color:var(--white)}
+.platters .sec-head p{color:#a9c9cf}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pl{border:1px solid var(--line);border-radius:8px;padding:1.8rem 1.5rem;background:rgba(255,255,255,.04)}
+.pl b{display:block;font-family:Amiri;font-size:1.4rem;color:var(--sand);margin-bottom:.4rem}
+.pl span{font-size:.86rem;color:#b6d2d7}
+.pl .pr{display:block;margin-top:1rem;font-weight:800;color:var(--sea-l)}
+
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.story .ph{border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(5,42,56,.5);aspect-ratio:4/5}
+.story .ph img{width:100%;height:100%;object-fit:cover}
+.story h2{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:1rem}
+.story p{color:#4d6a71;font-size:.96rem;margin-bottom:.9rem}
+.story ul{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.6rem}
+.story li{display:flex;gap:.6rem;font-size:.92rem}
+.story li::before{content:"◆";color:var(--sea);font-size:.7rem;line-height:2.4}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:.7rem}
+.gal figure{margin:0;overflow:hidden;border-radius:6px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rev{background:#f7fbfc;border:1px solid #dcebec;border-radius:8px;padding:1.6rem 1.4rem}
+.rev .st{color:#e0a92b;letter-spacing:2px;margin-bottom:.5rem}
+.rev p{font-size:.9rem;color:#42606a}
+.rev b{display:block;margin-top:.9rem;font-size:.84rem;color:var(--navy)}
+
+.contact{background:#f7fbfc;border-top:1px solid #dcebec}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.c-grid h2{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:1rem}
+.c-row{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #dcebec;font-size:.93rem}
+.c-row b{flex:0 0 100px;color:var(--sea);font-size:.8rem;letter-spacing:.08em}
+form{display:grid;gap:.8rem;background:#fff;border:1px solid #dcebec;border-radius:10px;padding:1.6rem}
+input,select,textarea{width:100%;border:1px solid #cfe0e2;border-radius:6px;padding:.8rem 1rem;font-family:Cairo;font-size:.9rem;background:#fff;color:#0f2b33}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea)}
+textarea{min-height:90px;resize:vertical}
+form .btn{justify-content:center}
+.map{border-radius:10px;overflow:hidden;position:relative;min-height:280px;border:1px solid #dcebec;margin-top:1.4rem}
+.map img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.map a{position:absolute;inset-inline:0;bottom:0;background:rgba(5,42,56,.88);color:var(--sand);text-align:center;padding:.85rem;font-weight:700;font-size:.86rem}
+
+footer.site{background:var(--navy);color:#a9c9cf;padding:2.8rem 0 1.4rem;font-size:.85rem}
+.f-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.f-top b{color:var(--sand);display:block;margin-bottom:.5rem;font-family:Amiri;font-size:1.2rem}
+.f-top a{display:block;padding:.15rem 0}
+.f-bot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.75rem;color:#6e949c}
+
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--sea);color:#fff;border:none;border-radius:6px;padding:.8rem 1.3rem;font-family:Cairo;font-weight:700;cursor:pointer;box-shadow:0 18px 30px -18px #000}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.cart-float b{background:#fff;color:var(--sea);border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:.75rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(5,42,56,.6);z-index:90;display:none}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(420px,92vw);background:#fff;display:flex;flex-direction:column;animation:sl .3s}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.3rem;border-bottom:1px solid #dcebec;font-family:Amiri;font-size:1.2rem}
+.cart-x{background:none;border:none;font-size:1.7rem;cursor:pointer;line-height:1;color:#5a757c}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.3rem}
+.cart-empty{color:#5a757c;font-size:.88rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.85rem 0;border-bottom:1px dashed #dcebec}
+.cart-t b{display:block;font-size:.9rem}
+.cart-t span{font-size:.8rem;color:#5a757c}
+.cart-q{display:flex;align-items:center;gap:.45rem}
+.cart-q button{width:26px;height:26px;border:1px solid #dcebec;background:#fff;border-radius:4px;cursor:pointer}
+.cart-foot{padding:1.1rem 1.3rem 1.4rem;border-top:1px solid #dcebec;display:grid;gap:.6rem}
+.cart-sum{font-weight:800}
+.cart-go{background:var(--sea);color:#fff;text-align:center;padding:.85rem;border-radius:6px;font-weight:700}
+.cart-foot small{color:#5a757c;font-size:.73rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .cats,.pl-grid,.revs{grid-template-columns:1fr 1fr}
+  .story .wrap,.c-grid,.menu-cols{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:58px;inset-inline:0;background:var(--navy);flex-direction:column;padding:1.2rem;display:none;border-bottom:1px solid var(--line);gap:.9rem}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .cats,.pl-grid,.revs{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+  .gal figure:nth-child(1){grid-column:span 2;grid-row:auto}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body data-wa="201206077774" data-brand="مطعم الصلاة علي النبي">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>🐟</i> الصلاة علي النبي</a>
+    <nav class="links">
+      <a href="#cats">الأقسام</a>
+      <a href="#menu">المنيو</a>
+      <a href="#platters">الصواني</a>
+      <a href="#story">عن المطعم</a>
+      <a href="#contact">حجز</a>
+    </nav>
+    <div style="display:flex;gap:.6rem;align-items:center">
+      <a class="btn btn-solid" style="padding:.6rem 1.2rem;font-size:.85rem" href="https://wa.me/201206077774" target="_blank" rel="noopener">اطلب</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="bg"><img src="media/m01.jpg" alt="مأكولات بحرية"></div>
+    <div class="wrap in">
+      <div class="k">الإسماعيلية — شارع الجمهورية</div>
+      <h1>بحري طازة… من البحر للسفرة</h1>
+      <p>سمك وبوري وجمبري وكابوريا، بيتنضف ويتشوى بعد الطلب. مطعم الصلاة علي النبي من أقدم وأشهر مطاعم البحري في الإسماعيلية.</p>
+      <div class="acts">
+        <a class="btn btn-solid" href="#menu">شوف المنيو</a>
+        <a class="btn btn-line" href="#contact">احجز طاولة</a>
+      </div>
+      <div class="badges">
+        <div><b>٤.٤</b> تقييم جوجل</div>
+        <div><b>+٩٠٠٠</b> تقييم</div>
+        <div><b>يوميًا</b> من ١٢ الظهر لـ ١ الصبح</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker"><div>
+    <span>◆ سمك طازة يوميًا</span><span>◆ شوي / مقلي / صينية</span><span>◆ صواني عزائم</span><span>◆ حجز طاولات للمجموعات</span>
+    <span>◆ سمك طازة يوميًا</span><span>◆ شوي / مقلي / صينية</span><span>◆ صواني عزائم</span><span>◆ حجز طاولات للمجموعات</span>
+  </div></div>
+
+  <section id="cats">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">CATEGORIES</div><h2>أقسام المطعم</h2><p>كل قسم بيتظبط على طريقة مختلفة — اختار اللي يناسب مزاجك.</p></div>
+      <div class="cats">
+        <a class="cat reveal" href="#menu"><img src="media/m02.jpg" alt="سمك مشوي"><div class="lbl"><b>سمك مشوي</b><span>بلطي · بوري · قاروص</span></div></a>
+        <a class="cat reveal d1" href="#menu"><img src="media/m03.jpg" alt="جمبري"><div class="lbl"><b>جمبري وكابوريا</b><span>مشوي أو مقلي بالثوم</span></div></a>
+        <a class="cat reveal d2" href="#menu"><img src="media/m04.jpg" alt="صواني"><div class="lbl"><b>صواني بحري</b><span>للعزائم واللمّات</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">MENU</div><h2>المنيو</h2><p>الأسعار بالكيلو أو بالطبق حسب الصنف. ضيف طلبك وهيوصلنا على واتساب.</p></div>
+      <div class="menu-cols">
+        <div class="mgroup reveal">
+          <h3>سمك</h3>
+          <div class="mrow"><div><span class="nm">سمك بلطي مشوي</span><small>الكيلو — يتنضف ويتشوى بعد الطلب</small></div><span class="dots"></span><span class="pr">١٨٠ ج.م</span><button class="add" data-add="سمك بلطي مشوي (كيلو)" data-price="180">أضف</button></div>
+          <div class="mrow"><div><span class="nm">بوري مشوي</span><small>الكيلو</small></div><span class="dots"></span><span class="pr">٢٤٠ ج.م</span><button class="add" data-add="بوري مشوي (كيلو)" data-price="240">أضف</button></div>
+          <div class="mrow"><div><span class="nm">قاروص مشوي</span><small>الكيلو</small></div><span class="dots"></span><span class="pr">٣٢٠ ج.م</span><button class="add" data-add="قاروص مشوي (كيلو)" data-price="320">أضف</button></div>
+          <div class="mrow"><div><span class="nm">سمك مقلي</span><small>الكيلو — مقرمش من برة</small></div><span class="dots"></span><span class="pr">٢٠٠ ج.م</span><button class="add" data-add="سمك مقلي (كيلو)" data-price="200">أضف</button></div>
+        </div>
+        <div class="mgroup reveal d1">
+          <h3>جمبري وكابوريا</h3>
+          <div class="mrow"><div><span class="nm">جمبري مشوي</span><small>الكيلو</small></div><span class="dots"></span><span class="pr">٤٥٠ ج.م</span><button class="add" data-add="جمبري مشوي (كيلو)" data-price="450">أضف</button></div>
+          <div class="mrow"><div><span class="nm">جمبري بالثوم</span><small>طبق يكفي شخصين</small></div><span class="dots"></span><span class="pr">٣٨٠ ج.م</span><button class="add" data-add="جمبري بالثوم" data-price="380">أضف</button></div>
+          <div class="mrow"><div><span class="nm">كابوريا</span><small>الكيلو — بالطلب</small></div><span class="dots"></span><span class="pr">٥٢٠ ج.م</span><button class="add" data-add="كابوريا (كيلو)" data-price="520">أضف</button></div>
+          <div class="mrow"><div><span class="nm">كاليماري مقلي</span><small>طبق</small></div><span class="dots"></span><span class="pr">٢٦٠ ج.م</span><button class="add" data-add="كاليماري مقلي" data-price="260">أضف</button></div>
+        </div>
+        <div class="mgroup reveal">
+          <h3>إضافات</h3>
+          <div class="mrow"><div><span class="nm">أرز صيادية</span><small>طبق</small></div><span class="dots"></span><span class="pr">٧٠ ج.م</span><button class="add" data-add="أرز صيادية" data-price="70">أضف</button></div>
+          <div class="mrow"><div><span class="nm">طحينة وسلطة خضراء</span><small>طقم</small></div><span class="dots"></span><span class="pr">٦٠ ج.م</span><button class="add" data-add="طحينة وسلطة خضراء" data-price="60">أضف</button></div>
+          <div class="mrow"><div><span class="nm">شوربة سيفود</span><small>طبق</small></div><span class="dots"></span><span class="pr">٨٥ ج.م</span><button class="add" data-add="شوربة سيفود" data-price="85">أضف</button></div>
+        </div>
+        <div class="mgroup reveal d1">
+          <h3>مشروبات</h3>
+          <div class="mrow"><div><span class="nm">ليمون بالنعناع</span><small>كوباية</small></div><span class="dots"></span><span class="pr">٣٥ ج.م</span><button class="add" data-add="ليمون بالنعناع" data-price="35">أضف</button></div>
+          <div class="mrow"><div><span class="nm">مياه غازية</span><small>زجاجة</small></div><span class="dots"></span><span class="pr">٢٥ ج.م</span><button class="add" data-add="مياه غازية" data-price="25">أضف</button></div>
+          <div class="mrow"><div><span class="nm">شاي</span><small>كوباية</small></div><span class="dots"></span><span class="pr">٢٠ ج.م</span><button class="add" data-add="شاي" data-price="20">أضف</button></div>
+        </div>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.8rem;color:#5a757c">* الأسعار تقديرية وبتتغير حسب سعر السوق اليومي — السعر النهائي بيتأكد على واتساب قبل التحضير.</p>
+    </div>
+  </section>
+
+  <section class="platters" id="platters">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">PLATTERS</div><h2>صواني البحري للعزائم</h2><p>بنجهز صواني للمناسبات والمجموعات بطلب قبلها بيوم.</p></div>
+      <div class="pl-grid">
+        <div class="pl reveal"><b>صينية ٥ أفراد</b><span>سمك مشوي + جمبري + أرز صيادية + سلطات</span><span class="pr">من ١٬٤٠٠ ج.م</span></div>
+        <div class="pl reveal d1"><b>صينية ١٠ أفراد</b><span>تشكيلة بحري كاملة</span><span class="pr">من ٢٬٦٠٠ ج.م</span></div>
+        <div class="pl reveal d2"><b>صينية مناسبات</b><span>بالاتفاق حسب العدد والأنواع</span><span class="pr">عرض سعر</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="ph reveal"><img src="media/m05.jpg" alt="داخل المطعم"></div>
+      <div class="reveal d1">
+        <div class="sec-head" style="margin-bottom:1rem"><div class="k">ABOUT</div><h2>اسم على مسمّى… وسمعة اتبنت بالطعم</h2></div>
+        <p>المطعم بقى علامة في الإسماعيلية لكل اللي بيدور على بحري طازة بسعر معقول. السمك بيوصل كل يوم، وبيتنضف في المطبخ، وبيتشوى بعد الأوردر — مفيش سمك متشوي من الصبح.</p>
+        <p>بنستقبل عائلات ومجموعات، وعندنا صالة داخلية وصالة تانية للمناسبات.</p>
+        <ul>
+          <li>سمك طازة يوميًا من السوق</li>
+          <li>تشوي على الفحم وطبخ على الطريقة المصرية</li>
+          <li>صواني للمناسبات بحجز مسبق</li>
+          <li>توصيل داخل الإسماعيلية</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">GALLERY</div><h2>من المطبخ والصالة</h2></div>
+      <div class="gal reveal">
+        <figure><img src="media/m02.jpg" alt="سمك"></figure>
+        <figure><img src="media/m03.jpg" alt="جمبري"></figure>
+        <figure><img src="media/m04.jpg" alt="صينية"></figure>
+        <figure><img src="media/m06.jpg" alt="طبق"></figure>
+        <figure><img src="media/m07.jpg" alt="مشويات بحرية"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#f7fbfc;border-block:1px solid #dcebec">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="k">REVIEWS</div><h2>تقييمات العملاء</h2></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>أحسن بحري في الإسماعيلية، السمك طازة والطعم زي البيت. الأسعار معقولة جدًا بالنسبة للكميات.</p><b>محمد ع. — الإسماعيلية</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★☆</div><p>المكان زحمة في الويك إند، لكن الأكل يستاهل. الجمبري بالثوم تحفة.</p><b>هبة س. — حي ثاني</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★★</div><p>طلبنا صينية لعزومة العيلة، التغليف نظيف والأكل وصل سخن والكمية كانت كافية.</p><b>أحمد ر. — الشيخ زايد</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap c-grid">
+      <div class="reveal">
+        <div class="k" style="font-size:.74rem;letter-spacing:.26em;color:var(--sea);font-weight:700;margin-bottom:.5rem">RESERVE</div>
+        <h2>احجز طاولة أو اطلب</h2>
+        <div style="margin-top:1.2rem">
+          <div class="c-row"><b>العنوان</b><span>شارع الجمهورية، الإسماعيلية</span></div>
+          <div class="c-row"><b>واتساب</b><span>01206077774</span></div>
+          <div class="c-row"><b>المواعيد</b><span>يوميًا من ١٢ الظهر لـ ١ الصبح</span></div>
+          <div class="c-row"><b>المجموعات</b><span>صالة للمناسبات بحجز مسبق</span></div>
+        </div>
+        <div class="map"><img src="media/m08.jpg" alt="المطعم">
+          <a href="https://maps.google.com/?q=مطعم+الصلاة+علي+النبي+للمأكولات+البحرية+الاسماعيلية" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+      </div>
+      <form id="resForm" class="reveal d1">
+        <input name="name" placeholder="الاسم" required>
+        <input name="phone" placeholder="رقم الموبايل" required>
+        <input name="guests" placeholder="عدد الأفراد">
+        <input name="when" placeholder="اليوم والوقت المطلوب">
+        <textarea name="note" placeholder="ملاحظات (طاولة بعيدة عن الباب، صينية معينة…)"></textarea>
+        <button class="btn btn-solid" type="submit">ابعت الحجز على واتساب</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>الصلاة علي النبي</b><span>مطعم مأكولات بحرية — شارع الجمهورية، الإسماعيلية.</span></div>
+      <div><b>روابط</b><a href="#menu">المنيو</a><a href="#platters">الصواني</a><a href="#contact">حجز</a></div>
+      <div><b>كلمنا</b><a href="tel:+201206077774">01206077774</a><a href="https://wa.me/201206077774" target="_blank" rel="noopener">واتساب</a></div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> مطعم الصلاة علي النبي للمأكولات البحرية.</span><span>الصور توضيحية لحين تزويدنا بصور المطعم.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js"></script>
+<script>
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+var rf=document.getElementById('resForm');
+if(rf){rf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(rf);
+  var lines=['حجز طاولة — الصلاة علي النبي','الاسم: '+d.get('name'),'الموبايل: '+d.get('phone'),'عدد الأفراد: '+(d.get('guests')||'—'),'الوقت: '+(d.get('when')||'—'),'ملاحظات: '+(d.get('note')||'—')];
+  location.href='https://wa.me/201206077774?text='+encodeURIComponent(lines.join('\n'));
+});}
+</script>
+</body>
+</html>
