@@ -1155,38 +1155,71 @@
              window.navigator.standalone === true;
     } catch (e) { return false; }
   }
-  function isIOS() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function uaInfo() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPad|iPhone|iPod/.test(ua) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var inApp = /FBAN|FBAV|FB_IAB|FB4A|Instagram|Line\/|Twitter|TikTok|musical_ly|Snapchat|Pinterest|LinkedInApp|WhatsApp|MicroMessenger|GSA\//i.test(ua);
+    var safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome/i.test(ua);
+    var mobile = ios || android || /Mobile|Tablet/i.test(ua);
+    return { ios: ios, android: android, inApp: inApp, safari: safari, mobile: mobile };
   }
+
+  function setInstallBar(text, btn, mode) {
+    var bar = document.getElementById('install-bar');
+    var txt = document.getElementById('install-txt');
+    var go = document.getElementById('install-go');
+    if (!bar || !txt || !go) return;
+    txt.textContent = text;
+    go.textContent = btn;
+    go.setAttribute('data-mode', mode);
+    go.style.display = '';
+    bar.classList.add('show');
+  }
+
   function hideInstallBar() {
     var bar = document.getElementById('install-bar');
     if (bar) bar.classList.remove('show');
   }
-  function showInstallBar() {
-    if (isStandalone()) return;
-    if (window.innerWidth > 820 && !('ontouchstart' in window)) return;
-    try { if (localStorage.getItem('dam.install.dismissed') === '1') return; } catch (e) {}
-    var bar = document.getElementById('install-bar');
-    if (!bar) return;
-    var txt = document.getElementById('install-txt');
-    var go = document.getElementById('install-go');
-    if (isIOS() && !installEvent) {
-      if (txt) txt.textContent = 'على الآيفون: دوس زرار المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية».';
-      if (go) go.style.display = 'none';
-    } else if (installEvent) {
-      if (txt) txt.textContent = 'ثبّت «دم» على موبايلك عشان يفتح بضغطة من الشاشة الأساسية.';
-      if (go) go.style.display = '';
-    } else {
+
+  function refreshInstallBar() {
+    if (isStandalone()) { hideInstallBar(); return; }
+    try { if (sessionStorage.getItem('dam.install.hidden') === '1') return; } catch (e) {}
+
+    var u = uaInfo();
+    if (!u.mobile && window.innerWidth > 820 && !('ontouchstart' in window)) { hideInstallBar(); return; }
+
+    var link = baseURL();
+
+    if (u.inApp) {
+      setInstallBar('انت فاتح اللينك من جوه تطبيق (فيسبوك أو إنستجرام) والتثبيت مش بيشتغل جواه. اضغط ⋯ فوق واختار «فتح في المتصفح»، أو انسخ اللينك وافتحه في كروم.', 'انسخ اللينك', 'copy');
       return;
     }
-    bar.classList.add('show');
+    if (u.ios) {
+      if (!u.safari) {
+        setInstallBar('التثبيت على الآيفون من Safari بس. افتح اللينك في Safari، وبعدها: زرار المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».', 'انسخ اللينك', 'copy');
+      } else {
+        setInstallBar('ثبّت «دم» على موبايلك: اضغط زرار المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية».', 'تمام', 'ok');
+      }
+      return;
+    }
+    if (installEvent) {
+      setInstallBar('ثبّت «دم» على موبايلك عشان يفتح بضغطة من الشاشة الأساسية.', 'تثبيت', 'install');
+      return;
+    }
+    if (u.android) {
+      setInstallBar('عشان تثبّت «دم»: من قائمة كروم (⋮) فوق يمين اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 'فهمت', 'ok');
+      return;
+    }
+    setInstallBar('تثبيت «دم» على موبايلك: افتح اللينك في كروم أو سفاري واختار «إضافة إلى الشاشة الرئيسية».', 'انسخ اللينك', 'copy');
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     installEvent = e;
-    setTimeout(showInstallBar, 1800);
+    refreshInstallBar();
   });
 
   window.addEventListener('appinstalled', function () {
@@ -1195,18 +1228,22 @@
   });
 
   document.addEventListener('click', function (e) {
-    if (e.target.closest('#install-x')) {
-      try { localStorage.setItem('dam.install.dismissed', '1'); } catch (err) {}
+    var x = e.target.closest('#install-x');
+    if (x) {
+      try { sessionStorage.setItem('dam.install.hidden', '1'); } catch (err) {}
       hideInstallBar();
       return;
     }
-    if (e.target.closest('#install-go')) {
-      if (installEvent) {
-        installEvent.prompt();
-        installEvent.userChoice.then(function () { installEvent = null; hideInstallBar(); });
-      } else if (isIOS()) {
-        showInstallBar();
-      }
+    var go = e.target.closest('#install-go');
+    if (!go) return;
+    var mode = go.getAttribute('data-mode');
+    if (mode === 'install' && installEvent) {
+      installEvent.prompt();
+      installEvent.userChoice.then(function () { installEvent = null; hideInstallBar(); });
+    } else if (mode === 'copy') {
+      copyText(baseURL(), 'اللينك اتنسخ — افتحه في كروم');
+    } else {
+      hideInstallBar();
     }
   });
 
@@ -1216,9 +1253,7 @@
     });
   }
 
-  setTimeout(function () {
-    if (isIOS()) showInstallBar();
-  }, 2500);
+  setTimeout(refreshInstallBar, 1200);
 
   /* ================= تشغيل ================= */
   window.addEventListener('hashchange', route);
