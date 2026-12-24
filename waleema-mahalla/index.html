@@ -513,7 +513,9 @@ footer .bt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
   var cio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&!counted){counted=true;
     document.querySelectorAll('.cnt b').forEach(function(b){ var to=+b.dataset.c, n=0; var st=setInterval(function(){ n+=Math.max(1,Math.round(to/28)); if(n>=to){n=to;clearInterval(st)} b.textContent=n.toLocaleString('ar-EG'); },34); });
   }})},{threshold:.4});
-  var cw=document.querySelector('.counters'); if(cw) cio.observe(cw);
+  var cw=document.querySelector('.counters');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.querySelectorAll('.cnt b').forEach(function(b){ b.textContent=(+b.dataset.c).toLocaleString('ar-EG'); }); counted=true; }
+  else if(cw) cio.observe(cw);
 
   // cart
   var cart={}; try{cart=JSON.parse(localStorage.getItem('wl-cart')||'{}')}catch(e){}
