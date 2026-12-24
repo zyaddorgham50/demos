@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthy Lounge — مطعم صحي | المحلة الكبرى</title>
+<meta name="description" content="Healthy Lounge — شارع د. أحمد حسين، المحلة الكبرى. وجبات صحية بسعرات محسوبة، باولز، سموذي وعصائر طازة. ٤.٣ من ٣٢ تقييم على جوجل. اطلب: 01146946961">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfdf9; --bg2:#f1f7ee; --panel:#ffffff; --ink:#16241c; --mut:#5f7368;
+  --sage:#4f8a63; --sage2:#3c6d4e; --lime:#c9e86b; --sand:#f4efe3; --line:#e2ebe1; --r:26px;
+  --shadow:0 22px 50px -30px rgba(22,36,28,.35);
+}
+html[data-theme="dark"]{
+  --bg:#0e1613; --bg2:#121d18; --panel:#15211b; --ink:#eef5ef; --mut:#a5b8ac;
+  --sage:#8fd3a4; --sage2:#6fbf88; --lime:#cfe97a; --sand:#1a2721; --line:#26362e;
+  --shadow:0 22px 50px -30px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,sans-serif;line-height:1.85;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Baloo Bhaijaan 2',serif;margin:0;line-height:1.35;font-weight:700}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{padding:clamp(52px,6.5vw,96px) 0;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+
+/* header */
+.hd{position:sticky;top:0;z-index:70;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.lg{display:flex;align-items:center;gap:11px}
+.lg .m{width:42px;height:42px;border-radius:14px;background:var(--sage);color:#fff;display:grid;place-items:center;font-family:'Baloo Bhaijaan 2';font-size:1.15rem}
+.lg b{display:block;font-family:'Baloo Bhaijaan 2';font-size:1.1rem;line-height:1.2}
+.lg span{font-size:.68rem;color:var(--mut)}
+.mn{display:flex;gap:20px;font-size:.88rem;color:var(--mut);font-weight:500}
+.mn a:hover{color:var(--sage)}
+.ha{display:flex;gap:9px;align-items:center}
+.tg{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:.75rem;cursor:pointer}
+.tg:hover{border-color:var(--sage);color:var(--sage)}
+.bt{display:inline-flex;align-items:center;gap:8px;background:var(--sage);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.85rem;border:0;cursor:pointer;transition:.25s}
+.bt:hover{background:var(--sage2);transform:translateY(-2px)}
+@media(max-width:900px){.mn{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(24px,4vw,44px);overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,48px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);color:var(--sage);border-radius:999px;padding:6px 14px;font-size:.76rem;font-weight:600}
+.hero h1{font-size:clamp(2.3rem,5vw,4rem);margin:14px 0 0;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--sage);display:block}
+.hero p.lead{color:var(--mut);max-width:50ch;margin:14px 0 24px;font-size:clamp(.94rem,1.4vw,1.05rem)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:11px 20px;border-radius:999px;font-weight:600;font-size:.85rem;transition:.25s}
+.ghost:hover{border-color:var(--sage);color:var(--sage)}
+.hero .chips{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+.hero .chips div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:.78rem;color:var(--mut);box-shadow:var(--shadow)}
+.hero .chips b{display:block;color:var(--ink);font-family:'Baloo Bhaijaan 2';font-size:1.05rem}
+.himg{position:relative}
+.himg .main{border-radius:44% 44% 26px 26px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:var(--shadow)}
+.himg .main img{width:100%;height:100%;object-fit:cover}
+.himg .f1,.himg .f2{position:absolute;border-radius:20px;overflow:hidden;border:5px solid var(--bg);box-shadow:var(--shadow);width:40%;aspect-ratio:1/1}
+.himg .f1{inset-inline-start:-8px;bottom:40px}
+.himg .f2{inset-inline-end:-6px;top:24px;width:34%}
+.himg .f1 img,.himg .f2 img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.himg{order:-1}.himg .main{aspect-ratio:4/3.3;border-radius:26px}}
+
+/* marquee-ish strip */
+.strip{background:var(--sage);color:#fff;padding:12px 0;overflow:hidden;white-space:nowrap}
+.strip .t{display:inline-flex;gap:34px;animation:mv 26s linear infinite;font-family:'Baloo Bhaijaan 2';font-size:1rem}
+.strip i{opacity:.6;font-style:normal}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* head */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:30px;flex-wrap:wrap}
+.sh h2{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.sh p{color:var(--mut);font-size:.92rem;margin:6px 0 0;max-width:50ch}
+.tag{font-size:.72rem;letter-spacing:.18em;color:var(--sage);font-weight:700;text-transform:uppercase}
+
+/* menu */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tb{border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:8px 18px;font-family:inherit;font-size:.84rem;cursor:pointer;font-weight:600}
+.tb.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.dish{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.35s}
+.dish:hover{transform:translateY(-5px)}
+.dish .im{aspect-ratio:4/3;overflow:hidden}
+.dish .im img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.dish:hover .im img{transform:scale(1.06)}
+.dish .b{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.dish h3{font-size:1.1rem}
+.dish p{margin:0;font-size:.82rem;color:var(--mut);flex:1}
+.macros{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.macros span{font-size:.68rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--sage);font-weight:600}
+.dish .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.dish .pr{font-family:'Baloo Bhaijaan 2';color:var(--sage);font-size:1.05rem}
+.add{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-family:inherit;font-weight:700;font-size:.76rem;cursor:pointer;transition:.25s}
+.add:hover{background:var(--sage);color:#fff;border-color:var(--sage)}
+
+/* builder */
+.build{background:var(--bg2);border-block:1px solid var(--line)}
+.build .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,46px);align-items:start}
+.build h2{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:10px}
+.build p{color:var(--mut);font-size:.93rem}
+.bpanel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.bpanel h4{font-size:.95rem;margin:0 0 8px}
+.bgroup{margin-bottom:14px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:7px 13px;font-family:inherit;font-size:.8rem;cursor:pointer;transition:.2s}
+.opt.on{background:var(--sage);color:#fff;border-color:var(--sage);font-weight:700}
+.bsum{border-top:1px dashed var(--line);margin-top:6px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bsum .v{font-family:'Baloo Bhaijaan 2';font-size:1.25rem;color:var(--sage)}
+.bsum button{background:var(--sage);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:.84rem;cursor:pointer}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.pl h3{font-size:1.15rem;margin-bottom:4px}
+.pl .sub{font-size:.78rem;color:var(--sage);font-weight:700;margin-bottom:10px}
+.pl ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pl li{font-size:.84rem;color:var(--mut);display:flex;gap:8px}
+.pl li i{color:var(--sage);font-style:normal}
+.pl .cta{margin-top:16px;display:block;text-align:center;border:1px solid var(--line);border-radius:999px;padding:9px;font-size:.82rem;font-weight:700}
+.pl .cta:hover{border-color:var(--sage);color:var(--sage)}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal img{aspect-ratio:1/1;object-fit:cover;border-radius:16px;transition:.5s}
+.gal img:hover{transform:scale(1.03)}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+@media(max-width:820px){.gal{grid-template-columns:1fr 1fr}}
+
+/* why */
+.whys{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.why .ic{width:42px;height:42px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-size:1.15rem;margin-bottom:12px}
+.why h4{font-size:.98rem;margin-bottom:5px}
+.why p{margin:0;font-size:.82rem;color:var(--mut)}
+@media(max-width:860px){.whys{grid-template-columns:1fr 1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.rv{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.rv .st{color:#e0b23c;letter-spacing:2px}
+.rv p{margin:10px 0 12px;font-size:.88rem;color:var(--mut)}
+.rv .w{font-size:.78rem;font-weight:600}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.visit .l{padding:clamp(22px,3.4vw,42px)}
+.visit h2{font-size:clamp(1.6rem,2.8vw,2.3rem);margin-bottom:10px}
+.visit .rows{display:grid;gap:12px;margin-top:16px}
+.visit .rows div{display:flex;gap:10px;font-size:.88rem;color:var(--mut)}
+.visit .rows b{color:var(--ink)}
+.visit .r{background:var(--bg2);display:grid;place-items:center;text-align:center;padding:28px}
+.visit .r a{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:.82rem;font-weight:700;margin-top:10px;display:inline-block}
+.visit .r a:hover{border-color:var(--sage);color:var(--sage)}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+
+/* faq */
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;background:none;border:0;color:var(--ink);padding:16px 0;font-family:inherit;font-weight:600;font-size:.93rem;display:flex;justify-content:space-between;gap:12px;cursor:pointer;text-align:start}
+.fq .a{max-height:0;overflow:hidden;opacity:0;transition:.4s;color:var(--mut);font-size:.85rem}
+.fq.on .a{max-height:220px;opacity:1;padding-bottom:14px}
+.fq .p{color:var(--sage);transition:.3s}
+.fq.on .p{transform:rotate(45deg)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 24px;color:var(--mut);font-size:.84rem;background:var(--bg2)}
+footer h4{color:var(--ink);font-size:1rem;margin-bottom:9px}
+footer a:hover{color:var(--sage)}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;margin-bottom:20px}
+footer .bt2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line);font-size:.74rem}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr}}
+
+/* cart */
+.fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:90;background:var(--sage);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-family:inherit;font-weight:700;font-size:.86rem;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px}
+.fab .n{background:#fff;color:var(--sage);border-radius:50%;min-width:20px;height:20px;display:grid;place-items:center;font-size:.72rem}
+.dr{position:fixed;inset:0;z-index:110;display:none}
+.dr.on{display:block}
+.dr .bg{position:absolute;inset:0;background:rgba(10,20,14,.55);backdrop-filter:blur(3px)}
+.dr .pn{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(420px,94vw);background:var(--bg);padding:20px;display:flex;flex-direction:column}
+.dr h3{font-size:1.3rem;margin-bottom:12px}
+.dr .items{flex:1;overflow:auto;display:grid;gap:10px;align-content:start}
+.ci{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px}
+.ci img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.ci .t{flex:1;font-size:.82rem}
+.ci .t b{display:block}
+.ci .q{display:flex;align-items:center;gap:6px}
+.ci .q button{width:22px;height:22px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.dr .tot{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);font-weight:700}
+.dr .go{background:var(--sage);color:#fff;border:0;border-radius:14px;padding:13px;font-family:inherit;font-weight:700;cursor:pointer}
+.dr .x{position:absolute;inset-inline-end:14px;top:10px;background:none;border:0;color:var(--mut);font-size:1.4rem;cursor:pointer}
+.em{color:var(--mut);text-align:center;font-size:.85rem;padding:22px 0}
+
+.rv-in{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv-in.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv-in{opacity:1;transform:none}.strip .t{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="lg" href="#top"><span class="m">H</span><span><b>Healthy Lounge</b><span>مطعم صحي — المحلة الكبرى</span></span></a>
+    <nav class="mn">
+      <a href="#menu">المنيو</a>
+      <a href="#build">اعمل باولك</a>
+      <a href="#plan">خطة الأسبوع</a>
+      <a href="#why">ليه إحنا</a>
+      <a href="#visit">زيارتنا</a>
+    </nav>
+    <div class="ha">
+      <button class="tg" id="tg">ليلي</button>
+      <a class="bt" href="#menu">اطلب</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <span class="blob" style="width:320px;height:320px;background:var(--lime);inset-inline-end:-60px;top:-60px"></span>
+  <div class="wrap grid">
+    <div>
+      <span class="pill">🌿 سعرات محسوبة — مكونات طازة</span>
+      <h1>أكل لذيذ<em>من غير ما تحس بالذنب</em></h1>
+      <p class="lead">سلطات وباولز وساندوتشات ومشروبات طازة، وكل طبق مكتوب جنبه السعرات والبروتين. من أول مطعم صحي في المحلة الكبرى — من ١٠ الصبح لـ ٢ بعد نص الليل.</p>
+      <div class="acts">
+        <a class="bt" href="#menu">شوف المنيو</a>
+        <a class="ghost" href="#build">اعمل باولك بنفسك</a>
+      </div>
+      <div class="chips">
+        <div><b>4.3 ★</b>٣٢ تقييم على جوجل</div>
+        <div><b>10ص – 2ص</b>مفتوح طول اليوم</div>
+        <div><b>+30</b>طبق ومشروب</div>
+      </div>
+    </div>
+    <div class="himg">
+      <div class="main"><img src="assets/h1.jpg" alt="طبق دجاج مشوي وسلطة"></div>
+      <div class="f1"><img src="assets/h8.jpg" alt="سموذي فراولة"></div>
+      <div class="f2"><img src="assets/h4.jpg" alt="سلطة"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="t"><span>سعرات محسوبة</span><i>•</i><span>مكونات طازة يوميًا</span><i>•</i><span>باولز على مزاجك</span><i>•</i><span>عصائر وسموذي</span><i>•</i><span>أكل صحي مش ممل</span><i>•</i>
+  <span>سعرات محسوبة</span><i>•</i><span>مكونات طازة يوميًا</span><i>•</i><span>باولز على مزاجك</span><i>•</i><span>عصائر وسموذي</span><i>•</i><span>أكل صحي مش ممل</span><i>•</i></div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sh rv-in">
+      <div><span class="tag">المنيو</span><h2>اختار على مزاجك</h2><p>كل طبق مكتوب جنبه السعرات والبروتين — تقدر تختار على أساس الأرقام مش بالشكل بس.</p></div>
+      <a class="ghost" href="https://wa.me/201146946961?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%86%D9%8A%D9%88%20Healthy%20Lounge" target="_blank" rel="noopener">اسأل عن المنيو</a>
+    </div>
+
+    <div class="tabs rv-in">
+      <button class="tb on" data-t="all">الكل</button>
+      <button class="tb" data-t="bowl">باولز</button>
+      
+      <button class="tb" data-t="juice">مشروبات</button>
+    </div>
+
+    <div class="mg" id="mg">
+      <article class="dish rv-in" data-cat="bowl" data-name="باول دجاج مشوي" data-price="165">
+        <div class="im"><img src="assets/h1.jpg" alt="باول دجاج مشوي"></div>
+        <div class="b"><h3>باول دجاج مشوي</h3><p>دجاج مشوي، كينوا، خضار سوتيه، وصوص زبادي بالليمون.</p>
+          <div class="macros"><span>٤٢٠ كالوري</span><span>٣٨ جم بروتين</span><span>خفيف</span></div>
+          <div class="row"><span class="pr">١٦٥ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="bowl" data-name="باول سلطة دجاج أفوكادو" data-price="175">
+        <div class="im"><img src="assets/h2.jpg" alt="سلطة دجاج أفوكادو"></div>
+        <div class="b"><h3>سلطة دجاج أفوكادو</h3><p>خس، أفوكادو، طماطم شيري، دجاج مشوي، وصوص خفيف.</p>
+          <div class="macros"><span>٤٦٠ كالوري</span><span>٣٥ جم بروتين</span><span>كيتو</span></div>
+          <div class="row"><span class="pr">١٧٥ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="bowl" data-name="باول بطاطا حلوة ودجاج" data-price="170">
+        <div class="im"><img src="assets/h3.jpg" alt="باول بطاطا حلوة"></div>
+        <div class="b"><h3>باول بطاطا حلوة ودجاج</h3><p>بطاطا حلوة مشوية، دجاج، أفوكادو، وصوص حار خفيف.</p>
+          <div class="macros"><span>٥٢٠ كالوري</span><span>٣٦ جم بروتين</span><span>طاقة</span></div>
+          <div class="row"><span class="pr">١٧٠ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="bowl" data-name="سلطة سيزر خفيفة" data-price="150">
+        <div class="im"><img src="assets/h4.jpg" alt="سلطة سيزر"></div>
+        <div class="b"><h3>سلطة سيزر خفيفة</h3><p>خس، دجاج مشوي، بارميزان، وصوص سيزر لايت.</p>
+          <div class="macros"><span>٣٨٠ كالوري</span><span>٣٢ جم بروتين</span><span>كلاسيك</span></div>
+          <div class="row"><span class="pr">١٥٠ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="bowl" data-name="باول كرات لحم" data-price="185">
+        <div class="im"><img src="assets/h7.jpg" alt="باول كرات لحم"></div>
+        <div class="b"><h3>باول كرات لحم</h3><p>كرات لحم مشوية، خضار، وصوص زبادي بالنعناع.</p>
+          <div class="macros"><span>٥٦٠ كالوري</span><span>٣٤ جم بروتين</span><span>مشبع</span></div>
+          <div class="row"><span class="pr">١٨٥ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="bowl" data-name="سلطة تونة بالخضار" data-price="95">
+        <div class="im"><img src="assets/h9.jpg" alt="ساندوتش دجاج"></div>
+        <div class="b"><h3>سلطة تونة بالخضار</h3><p>تونة، خضار طازة، ليمون وزيت زيتون — من غير مايونيز تقيل.</p>
+          <div class="macros"><span>٣٤٠ كالوري</span><span>٢٨ جم بروتين</span><span>سريع</span></div>
+          <div class="row"><span class="pr">٩٥ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="bowl" data-name="سلطة كينوا بالخضار" data-price="90">
+        <div class="im"><img src="assets/h10.jpg" alt="ساندوتش تونة"></div>
+        <div class="b"><h3>سلطة كينوا بالخضار</h3><p>كينوا، خضار موسمية، ولوز — طبق مشبع وخفيف.</p>
+          <div class="macros"><span>٣١٠ كالوري</span><span>٢٦ جم بروتين</span><span>خفيف</span></div>
+          <div class="row"><span class="pr">٩٠ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="juice" data-name="سموذي فراولة" data-price="70">
+        <div class="im"><img src="assets/h8.jpg" alt="سموذي فراولة"></div>
+        <div class="b"><h3>سموذي فراولة</h3><p>فراولة، زبادي، ولبن — من غير سكر مضاف.</p>
+          <div class="macros"><span>٢٢٠ كالوري</span><span>٨ جم بروتين</span><span>منعش</span></div>
+          <div class="row"><span class="pr">٧٠ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="juice" data-name="سموذي مانجو" data-price="70">
+        <div class="im"><img src="assets/h12.jpg" alt="سموذي مانجو"></div>
+        <div class="b"><h3>سموذي مانجو</h3><p>مانجو طازة ولبن — تقيل شوية وطبيعي.</p>
+          <div class="macros"><span>٢٦٠ كالوري</span><span>٦ جم بروتين</span><span>طبيعي</span></div>
+          <div class="row"><span class="pr">٧٠ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="juice" data-name="عصير برتقال طازة" data-price="45">
+        <div class="im"><img src="assets/h13.jpg" alt="عصير برتقال"></div>
+        <div class="b"><h3>عصير برتقال طازة</h3><p>برتقال معصور في المكان — من غير أي إضافات.</p>
+          <div class="macros"><span>١٨٠ كالوري</span><span>فيتامين C</span><span>طازة</span></div>
+          <div class="row"><span class="pr">٤٥ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="juice" data-name="سموذي توت مشكل" data-price="80">
+        <div class="im"><img src="assets/h14.jpg" alt="سموذي توت"></div>
+        <div class="b"><h3>سموذي توت مشكل</h3><p>توت، زبادي يوناني، وبذور شيا.</p>
+          <div class="macros"><span>٢٤٠ كالوري</span><span>١٠ جم بروتين</span><span>ألياف</span></div>
+          <div class="row"><span class="pr">٨٠ ج</span><button class="add">أضف</button></div></div>
+      </article>
+
+      <article class="dish rv-in" data-cat="juice" data-name="مشروب أخضر" data-price="75">
+        <div class="im"><img src="assets/h15.jpg" alt="مشروب أخضر"></div>
+        <div class="b"><h3>مشروب أخضر</h3><p>سبانخ، تفاح أخضر، خيار، وليمون.</p>
+          <div class="macros"><span>١٤٠ كالوري</span><span>ديتوكس</span><span>خفيف</span></div>
+          <div class="row"><span class="pr">٧٥ ج</span><button class="add">أضف</button></div></div>
+      </article>
+    </div>
+    <p style="font-size:.76rem;color:var(--mut);margin-top:16px">السعرات والأسعار تقديرية للنسخة التجريبية — بتتأكد من المطعم. الصور توضيحية من نفس النوع.</p>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap grid">
+    <div class="rv-in">
+      <h2>اعمل الباول بتاعك</h2>
+      <p>اختار القاعدة والبروتين والإضافات، والسعر والسعرات بيتحسبوا في نفس اللحظة. لو مش عايز تحسب، اختار باول من المنيو وسيبه علينا.</p>
+      <p style="font-size:.84rem;color:var(--mut)">الفكرة كلها إنك تلاقي حاجة تشبعك وانت مرتاح إنها محسوبة — مش سلطة بس.</p>
+      <div class="chips" style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap">
+        <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:.78rem;color:var(--mut)">باول مخصص<b style="display:block;color:var(--ink)">من ١٢٠ ج</b></div>
+        <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:.78rem;color:var(--mut)">٤ خطوات<b style="display:block;color:var(--ink)">دقيقة واحدة</b></div>
+      </div>
+    </div>
+    <div class="bpanel rv-in">
+      <div class="bgroup"><h4>١) القاعدة</h4><div class="opts" data-g="base">
+        <button class="opt on" data-p="0" data-k="180">خس وخضار</button>
+        <button class="opt" data-p="25" data-k="320">أرز / كينوا</button>
+        <button class="opt" data-p="20" data-k="260">بطاطا حلوة</button>
+      </div></div>
+      <div class="bgroup"><h4>٢) البروتين</h4><div class="opts" data-g="prot">
+        <button class="opt on" data-p="90" data-k="240">دجاج مشوي</button>
+        <button class="opt" data-p="110" data-k="280">كرات لحم</button>
+        <button class="opt" data-p="85" data-k="180">تونة</button>
+        <button class="opt" data-p="75" data-k="150">حلوم / جبن</button>
+      </div></div>
+      <div class="bgroup"><h4>٣) إضافات</h4><div class="opts" data-g="extra">
+        <button class="opt" data-p="30" data-k="160">أفوكادو</button>
+        <button class="opt" data-p="20" data-k="90">بيض مسلوق</button>
+        <button class="opt" data-p="15" data-k="40">بذور شيا</button>
+        <button class="opt" data-p="0" data-k="10">ليمون وبهارات</button>
+      </div></div>
+      <div class="bgroup"><h4>٤) الصوص</h4><div class="opts" data-g="sauce">
+        <button class="opt on" data-p="0" data-k="60">زبادي بالليمون</button>
+        <button class="opt" data-p="0" data-k="80">طحينة خفيفة</button>
+        <button class="opt" data-p="0" data-k="110">حار</button>
+      </div></div>
+      <div class="bsum"><div><span style="font-size:.76rem;color:var(--mut)">السعر / السعرات</span><div class="v"><span id="bprice">120</span> ج · <span id="bcal">550</span> كالوري</div></div>
+        <button id="border">اطلب الباول</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="tag">خطة الأسبوع</span><h2>عايز تلتزم؟ خد خطة</h2><p>ثلاث خطط بسيطة — بنحسب السعرات ونجهز الأكل، وانت بس تستلم.</p></div></div>
+    <div class="plan">
+      <div class="pl rv-in"><h3>٥ أيام</h3><div class="sub">للي بيبدأ</div>
+        <ul><li><i>✓</i><span>وجبة واحدة في اليوم (غدا)</span></li><li><i>✓</i><span>سعرات محسوبة كل يوم</span></li><li><i>✓</i><span>تغيير البروتين على مزاجك</span></li></ul>
+        <a class="cta" href="https://wa.me/201146946961?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AE%D8%B7%D8%A9%205%20%D8%A3%D9%8A%D8%A7%D9%85" target="_blank" rel="noopener">اسأل عن الخطة</a></div>
+      <div class="pl rv-in"><h3>١٤ يوم</h3><div class="sub">الأكثر طلبًا</div>
+        <ul><li><i>✓</i><span>وجبتين في اليوم</span></li><li><i>✓</i><span>متابعة أسبوعية</span></li><li><i>✓</i><span>سعرات أقل تدريجيًا</span></li></ul>
+        <a class="cta" href="https://wa.me/201146946961?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AE%D8%B7%D8%A9%2014%20%D9%8A%D9%88%D9%85" target="_blank" rel="noopener">اسأل عن الخطة</a></div>
+      <div class="pl rv-in"><h3>شهر</h3><div class="sub">للهدف الكبير</div>
+        <ul><li><i>✓</i><span>٣ وجبات أو وجبتين</span></li><li><i>✓</i><span>خطة متغيرة كل أسبوع</span></li><li><i>✓</i><span>توصيل يومي</span></li></ul>
+        <a class="cta" href="https://wa.me/201146946961?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AE%D8%B7%D8%A9%20%D8%B4%D9%87%D8%B1" target="_blank" rel="noopener">اسأل عن الخطة</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="tag">ليه إحنا</span><h2>أكل صحي مش ممل</h2></div></div>
+    <div class="whys">
+      <div class="why rv-in"><div class="ic">⚖️</div><h4>أرقام واضحة</h4><p>كل طبق مكتوب جنبه السعرات والبروتين — تعرف انت بتاكل إيه.</p></div>
+      <div class="why rv-in"><div class="ic">🥬</div><h4>طازة يوميًا</h4><p>الخضار والدجاج بيتجهزوا في نفس اليوم، مفيش تسوية من امبارح.</p></div>
+      <div class="why rv-in"><div class="ic">🪑</div><h4>قعدة هادية</h4><p>المكان شيك وهادي — تقدر تقعد وتاكل على راحتك.</p></div>
+      <div class="why rv-in"><div class="ic">💰</div><h4>أسعار مناسبة</h4><p>أكل صحي مش لازم يبقى أغلى من الأكل العادي.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gal">
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="tag">من المطبخ</span><h2>شكل الأكل عندنا</h2></div></div>
+    <div class="gal rv-in">
+      <img src="assets/h1.jpg" alt="باول دجاج">
+      <img src="assets/h5.jpg" alt="سلطة">
+      <img src="assets/h6.jpg" alt="سلطة دجاج">
+      <img src="assets/h8.jpg" alt="سموذي">
+      <img src="assets/h11.jpg" alt="باول">
+      <img src="assets/h12.jpg" alt="عصير">
+      <img src="assets/h16.jpg" alt="سموذي توت">
+      <img src="assets/h7.jpg" alt="باول لحم">
+      <img src="assets/h13.jpg" alt="عصير برتقال">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="tag">كلام الناس</span><h2>٤.٣ على جوجل</h2></div></div>
+    <div class="revs">
+      <div class="rv rv-in"><div class="st">★★★★★</div><p>«الأكل تحفة وبيحددولك نسبة الكالوريز والدهون وكل حاجة في أنواع الوجبات، والخدمة ممتازة والمكان شيك وهادي.»</p><div class="w">فهمي عبد السلام — تقييم جوجل</div></div>
+      <div class="rv rv-in"><div class="st">★★★★★</div><p>«من أحسن وأنظف مطاعم المحلة، وأول مطعم صحي في المدينة.»</p><div class="w">مصطفى بدر — تقييم جوجل</div></div>
+      <div class="rv rv-in"><div class="st">★★★★☆</div><p>«القعده حلوة والأسعار مناسبة.»</p><div class="w">عميل — تقييم جوجل</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="visit rv-in">
+      <div class="l">
+        <h2>تعالى لنا</h2>
+        <div class="rows">
+          <div><span>📍</span><span><b>العنوان:</b> شارع الدكتور أحمد حسين، المحلة الكبرى (قسم ٢)، الغربية</span></div>
+          <div><span>📞</span><span><b>الطلب:</b> 0114 694 6961 — واتساب على نفس الرقم</span></div>
+          <div><span>🕒</span><span><b>المواعيد:</b> يوميًا من ١٠ صباحًا لـ ٢ بعد نص الليل</span></div>
+          <div><span>⭐</span><span><b>التقييم:</b> ٤.٣ على جوجل من ٣٢ تقييم</span></div>
+        </div>
+      </div>
+      <div class="r">
+        <div><strong>شوف المكان على الخريطة</strong>
+          <p style="color:var(--mut);font-size:.84rem;margin:8px 0 0">افتح اللوكيشن وحدد طريقك</p>
+          <a href="https://www.google.com/maps/place/Healthy+Lounge" target="_blank" rel="noopener">افتح خرائط جوجل</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="sh rv-in"><div><span class="tag">أسئلة</span><h2>اللي بيتسأل</h2></div></div>
+    <div class="rv-in">
+      <div class="fq"><button>بتوصلوا لحد فين؟<span class="p">+</span></button><div class="a">التوصيل داخل المحلة الكبرى، وبيتفق على المنطقة والوقت في الواتساب.</div></div>
+      <div class="fq"><button>الأكل بيتحضّر إمتى؟<span class="p">+</span></button><div class="a">الطلبات بتتحضّر بعد التأكيد، عشان الخضار والدجاج يفضلوا طازة.</div></div>
+      <div class="fq"><button>عندكم خيارات نباتية؟<span class="p">+</span></button><div class="a">أيوه، في باولز وسلطات من غير بروتين حيواني — وتقدر تعمل باولك من غير لحمة.</div></div>
+      <div class="fq"><button>السعرات مظبوطة؟<span class="p">+</span></button><div class="a">السعرات تقديرية حسب المكونات والكمية، وبتتحدد على أساس المكونات اللي بتتوزن في المطبخ.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Healthy Lounge</h4><p style="margin:0">مطعم صحي في المحلة الكبرى — باولز، سلطات، ساندوتشات ومشروبات طازة.</p><p style="margin:8px 0 0"><a href="tel:+201146946961">0114 694 6961</a></p></div>
+      <div><h4>روابط</h4><p style="margin:0;display:grid;gap:6px"><a href="#menu">المنيو</a><a href="#build">اعمل باولك</a><a href="#plan">خطة الأسبوع</a><a href="#visit">زيارتنا</a></p></div>
+      <div><h4>ملاحظة</h4><p style="margin:0">السعرات والأسعار تقديرية للنسخة التجريبية، والصور توضيحية من نفس النوع.</p></div>
+    </div>
+    <div class="bt2"><span>© <span id="yr">2026</span> Healthy Lounge — المحلة الكبرى</span><span>صفحة تجريبية من تصميم زياد إبراهيم</span></div>
+  </div>
+</footer>
+
+<button class="fab" id="fab">🛒 السلة <span class="n" id="cnt">0</span></button>
+<div class="dr" id="dr">
+  <div class="bg" data-x></div>
+  <aside class="pn">
+    <button class="x" data-x>×</button>
+    <h3>طلبك</h3>
+    <div class="items" id="items"><p class="em">لسه مفيش حاجة في السلة.</p></div>
+    <div class="tot"><span>الإجمالي التقديري</span><span id="tot">0 ج</span></div>
+    <button class="go" id="go">ابعت الطلب على واتساب</button>
+  </aside>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, tg=document.getElementById('tg');
+  try{ if(localStorage.getItem('hl-theme')==='dark'){root.setAttribute('data-theme','dark'); tg.textContent='نهاري';} }catch(e){}
+  tg.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d){root.removeAttribute('data-theme'); tg.textContent='ليلي';} else {root.setAttribute('data-theme','dark'); tg.textContent='نهاري';}
+    try{localStorage.setItem('hl-theme', d?'light':'dark')}catch(e){}
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv-in').forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.rv-in:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.3)el.classList.add('in')})},700);
+  setTimeout(function(){document.querySelectorAll('.rv-in:not(.in)').forEach(function(el){el.classList.add('in')})},2300);
+
+  // tabs
+  document.querySelectorAll('.tb').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+      var t=b.dataset.t;
+      document.querySelectorAll('#mg .dish').forEach(function(d){
+        d.style.display=(t==='all'||d.dataset.cat===t)?'flex':'none';
+      });
+    });
+  });
+
+  // builder
+  var price=120, cal=550;
+  function recalc(){
+    price=0; cal=0;
+    document.querySelectorAll('.opts').forEach(function(g){
+      var o=g.querySelector('.opt.on');
+      if(o){ price+=+o.dataset.p; cal+=+o.dataset.k; }
+    });
+    document.getElementById('bprice').textContent=price.toLocaleString('ar-EG');
+    document.getElementById('bcal').textContent=cal.toLocaleString('ar-EG');
+  }
+  document.querySelectorAll('.opts').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var o=e.target.closest('.opt'); if(!o) return;
+      if(g.dataset.g==='extra'){ o.classList.toggle('on'); }
+      else { g.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on')}); o.classList.add('on'); }
+      recalc();
+    });
+  });
+  recalc();
+  document.getElementById('border').addEventListener('click',function(){
+    var parts=[];
+    document.querySelectorAll('.opts').forEach(function(g){
+      var on=Array.from(g.querySelectorAll('.opt.on')).map(function(o){return o.textContent.trim()});
+      if(on.length) parts.push(on.join(' + '));
+    });
+    var msg='السلام عليكم، عايز باول مخصص من Healthy Lounge:\n'+parts.map(function(p){return '• '+p}).join('\n')+'\n\nالسعر التقديري: '+price+' جنيه — السعرات: '+cal;
+    window.open('https://wa.me/201146946961?text='+encodeURIComponent(msg),'_blank');
+  });
+
+  // faq
+  document.querySelectorAll('.fq button').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('on')})});
+
+  // cart
+  var cart={}; try{cart=JSON.parse(localStorage.getItem('hl-cart')||'{}')}catch(e){}
+  var items=document.getElementById('items'), tot=document.getElementById('tot'), cnt=document.getElementById('cnt');
+  function render(){
+    var k=Object.keys(cart), sum=0, q=0, h='';
+    k.forEach(function(id){var it=cart[id]; sum+=it.price*it.qty; q+=it.qty;});
+    if(!k.length) items.innerHTML='<p class="em">لسه مفيش حاجة في السلة.</p>';
+    else k.forEach(function(id){var it=cart[id];
+      h+='<div class="ci"><img src="'+it.img+'" alt=""><div class="t"><b>'+it.name+'</b><span style="color:var(--mut);font-size:.76rem">'+it.price+' ج × '+it.qty+'</span></div><div class="q"><button data-d="'+id+'">−</button><span>'+it.qty+'</span><button data-i="'+id+'">+</button></div></div>';});
+    if(k.length) items.innerHTML=h;
+    cnt.textContent=q; tot.textContent=sum.toLocaleString('ar-EG')+' ج';
+    try{localStorage.setItem('hl-cart',JSON.stringify(cart))}catch(e){}
+  }
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=b.closest('.dish'), name=card.dataset.name, price=+card.dataset.price, img=card.querySelector('img').getAttribute('src');
+      if(!cart[name]) cart[name]={name:name,price:price,qty:0,img:img};
+      cart[name].qty++; render();
+      b.textContent='اتضاف ✓'; setTimeout(function(){b.textContent='أضف'},1100);
+    });
+  });
+  items.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return; var id=b.dataset.i||b.dataset.d; if(!cart[id])return;
+    if(b.dataset.i)cart[id].qty++; else cart[id].qty--;
+    if(cart[id].qty<=0) delete cart[id];
+    render();
+  });
+  var dr=document.getElementById('dr');
+  document.getElementById('fab').addEventListener('click',function(){dr.classList.add('on')});
+  dr.addEventListener('click',function(e){if(e.target.hasAttribute('data-x'))dr.classList.remove('on')});
+  document.getElementById('go').addEventListener('click',function(){
+    var k=Object.keys(cart); if(!k.length) return;
+    var lines=['السلام عليكم، عايز أطلب من Healthy Lounge:',''],sum=0;
+    k.forEach(function(id){var it=cart[id]; sum+=it.price*it.qty; lines.push('• '+it.name+' × '+it.qty+' = '+(it.price*it.qty)+' ج');});
+    lines.push('','الإجمالي التقديري: '+sum+' ج','','الاسم: ','العنوان: ');
+    window.open('https://wa.me/201146946961?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
