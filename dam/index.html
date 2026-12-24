@@ -7,9 +7,16 @@
 <meta name="description" content="اعمل طلب دم في دقيقة، وابعته في جروبات الواتساب. أو سجل نفسك متبرع عشان اللي محتاج يلاقيك.">
 <meta name="theme-color" content="#cf1f31">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دم">
+<meta name="application-name" content="دم">
 <link rel="stylesheet" href="assets/fonts/cairo.css">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"></div>
@@ -50,7 +57,13 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<div id="install-bar" class="install-bar" role="dialog" aria-label="تثبيت التطبيق">
+  <span class="install-txt" id="install-txt">ثبّت «دم» على موبايلك عشان يفتح بضغطة من الشاشة الأساسية.</span>
+  <button type="button" id="install-go">تثبيت</button>
+  <button type="button" class="install-x" id="install-x" aria-label="إغلاق">×</button>
+</div>
+
 <script src="assets/qrcode.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
