@@ -63,25 +63,28 @@
   /* ---------- cart ---------- */
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { cart = {}; }
-  var hasAdd = !!document.querySelector('[data-add]');
-  if (!hasAdd) return;
+  if (!document.querySelector('[data-add]')) return;
+
+  var CART_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/></svg>';
 
   var drawer = document.createElement('div');
   drawer.className = 'cart-drawer';
   drawer.innerHTML =
-    '<div class="cart-panel" role="dialog" aria-label="طلبك">' +
-      '<div class="cart-head"><strong>طلبك</strong><button class="cart-x" aria-label="إغلاق">&times;</button></div>' +
+    '<div class="cart-panel" role="dialog" aria-modal="true" aria-label="سلة الطلب">' +
+      '<div class="cart-head"><strong>سلة الطلب</strong><button class="cart-x" aria-label="إغلاق السلة">&times;</button></div>' +
       '<div class="cart-body"></div>' +
       '<div class="cart-foot"><div class="cart-sum"></div>' +
       '<a class="cart-go" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>' +
       '<small>الطلب يوصلنا على واتساب للتأكيد والتوصيل.</small></div>' +
     '</div>';
-  body.appendChild(drawer);
+  document.body.appendChild(drawer);
 
   var float = document.createElement('button');
-  float.className = 'cart-float';
-  float.innerHTML = '<span>طلبك</span><b class="cart-n">0</b>';
-  body.appendChild(float);
+  float.type = 'button';
+  float.className = 'cart-float show';
+  float.setAttribute('aria-label', 'افتح سلة الطلب');
+  float.innerHTML = '<span class="cart-ico">' + CART_SVG + '</span><span class="cart-lbl">سلة الطلب</span><b class="cart-n">0</b>';
+  document.body.appendChild(float);
 
   function money(n) { return n.toLocaleString('ar-EG') + ' ج.م'; }
   function count() { var t = 0; for (var k in cart) t += cart[k].q; return t; }
@@ -90,28 +93,31 @@
     var box = drawer.querySelector('.cart-body');
     var keys = Object.keys(cart);
     if (!keys.length) {
-      box.innerHTML = '<p class="cart-empty">لسه مفيش حاجة في الطلب. اختار من القائمة وهتلاقيها هنا.</p>';
+      box.innerHTML = '<p class="cart-empty">السلة فاضية. اضغط «أضف للطلب» على أي صنف وهتلاقيه هنا.</p>';
     } else {
       box.innerHTML = keys.map(function (k) {
         var it = cart[k];
         return '<div class="cart-row" data-k="' + k + '">' +
           '<div class="cart-t"><b>' + it.name + '</b><span>' + money(it.price) + '</span></div>' +
-          '<div class="cart-q"><button data-m="-1">&minus;</button><span>' + it.q + '</span><button data-m="1">+</button></div>' +
+          '<div class="cart-q"><button type="button" data-m="-1" aria-label="أنقص">&minus;</button><span>' + it.q + '</span><button type="button" data-m="1" aria-label="أزيد">+</button></div>' +
           '</div>';
       }).join('');
     }
     var total = keys.reduce(function (s, k) { return s + cart[k].price * cart[k].q; }, 0);
-    drawer.querySelector('.cart-sum').textContent = 'الإجمالي: ' + money(total);
-    drawer.querySelector('.cart-n').textContent = count();
-    float.classList.toggle('show', count() > 0);
+    drawer.querySelector('.cart-sum').textContent = keys.length ? 'الإجمالي: ' + money(total) : 'مفيش أصناف في السلة';
+    float.querySelector('.cart-n').textContent = count();
+    float.classList.toggle('pulse', count() > 0);
 
     var lines = ['طلب من ' + BRAND + ':'];
     keys.forEach(function (k) { lines.push('• ' + cart[k].name + ' × ' + cart[k].q + ' = ' + money(cart[k].price * cart[k].q)); });
     if (keys.length) lines.push('الإجمالي: ' + money(total));
     drawer.querySelector('.cart-go').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+    drawer.querySelector('.cart-go').style.opacity = keys.length ? '1' : '.55';
     save();
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+  function openCart() { drawer.classList.add('open'); document.documentElement.style.overflow = 'hidden'; }
+  function closeCart() { drawer.classList.remove('open'); document.documentElement.style.overflow = ''; }
 
   document.addEventListener('click', function (e) {
     var add = e.target.closest('[data-add]');
@@ -123,8 +129,8 @@
       cart[k] = cart[k] || { name: name, price: price, q: 0 };
       cart[k].q++;
       render();
-      float.classList.add('pulse');
-      setTimeout(function () { float.classList.remove('pulse'); }, 420);
+      add.textContent = 'تمت الإضافة ✓';
+      setTimeout(function () { add.textContent = add.getAttribute('data-label') || 'أضف للطلب'; }, 1200);
       return;
     }
     var m = e.target.closest('[data-m]');
@@ -138,8 +144,14 @@
       }
       return;
     }
-    if (e.target.closest('.cart-float')) { drawer.classList.add('open'); return; }
-    if (e.target.closest('.cart-x') || e.target === drawer) { drawer.classList.remove('open'); }
+    if (e.target.closest('.cart-float')) { openCart(); return; }
+    if (e.target.closest('.cart-x') || e.target === drawer) { closeCart(); }
+  });
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
+
+  document.querySelectorAll('[data-add]').forEach(function (b) {
+    if (!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent.trim());
   });
 
   render();
