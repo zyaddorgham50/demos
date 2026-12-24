@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0c0a">
+<title>لوحة المطعم — الأصيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<style>
+  :root{
+    --bg:#0f0c0a; --bg2:#171210; --card:#1d1714; --line:#332821;
+    --gold:#e0b062; --gold-d:#b8894a; --cream:#f7f1e6; --muted:#b6a795;
+    --green:#2e7d52; --red:#c0392b; --blue:#2f6f9f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:'Cairo',system-ui,sans-serif;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{width:min(980px,100%);margin-inline:auto;padding:0 16px}
+
+  header.top{
+    position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;background:rgba(15,12,10,.94);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#2b1d0c;
+    background:radial-gradient(circle at 30% 25%,#f2cf8e,var(--gold-d) 60%,#7a5525)}
+  .brand b{display:block;font-size:16px;font-weight:900;line-height:1.2}
+  .brand small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+  .home{font-size:12.5px;font-weight:800;border:1px solid var(--line);padding:8px 13px;border-radius:999px;color:var(--gold)}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+  .stat b{font-size:21px;font-weight:900;color:var(--gold)}
+  .stat b small{font-size:11px;color:var(--muted);font-weight:700}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+  .toolbar h2{font-size:17px;margin:0;font-weight:900}
+  .filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .f{flex:0 0 auto;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid transparent}
+  .f.active{background:linear-gradient(160deg,var(--gold),var(--gold-d));color:#241705}
+
+  .order{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;
+    animation:in .45s both}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .order.new{border-color:rgba(224,176,98,.55);box-shadow:0 0 0 1px rgba(224,176,98,.18), 0 14px 34px rgba(0,0,0,.35)}
+  .ohead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .ono{font-weight:900;font-size:16px;color:var(--gold);letter-spacing:.5px}
+  .otime{font-size:11.5px;color:var(--muted)}
+  .pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .pill.new{background:rgba(224,176,98,.16);color:var(--gold);border:1px solid rgba(224,176,98,.4)}
+  .pill.cook{background:rgba(47,111,159,.18);color:#7fb6de;border:1px solid rgba(47,111,159,.45)}
+  .pill.way{background:rgba(192,57,43,.16);color:#ef9c8f;border:1px solid rgba(192,57,43,.4)}
+  .pill.done{background:rgba(46,125,82,.18);color:#6fd39b;border:1px solid rgba(46,125,82,.45)}
+
+  .cust{display:grid;gap:2px;font-size:13px;margin-bottom:8px}
+  .cust b{font-size:14px}
+  .cust span{color:var(--muted);font-size:12.5px}
+  .items{border-top:1px dashed rgba(255,255,255,.09);border-bottom:1px dashed rgba(255,255,255,.09);padding:8px 0;margin:8px 0}
+  .it{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+  .it span:first-child{color:#e6dbcb}
+  .it span:last-child{color:var(--muted)}
+  .otot{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800}
+  .otot b{color:var(--gold);font-size:17px}
+  .meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .act{font-size:12.5px;font-weight:800;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .act.gold{background:linear-gradient(160deg,var(--gold),var(--gold-d));color:#241705;border-color:transparent}
+  .act.wa{background:#25d366;color:#06331a;border-color:transparent}
+  .act.tel{background:rgba(47,111,159,.2);color:#9cc9e8;border-color:rgba(47,111,159,.4)}
+  .act.del{color:#ef9c8f;border-color:rgba(192,57,43,.35)}
+
+  .empty{text-align:center;color:var(--muted);padding:40px 16px;font-size:13.5px;background:var(--card);border:1px dashed var(--line);border-radius:18px}
+  .empty .big{font-size:40px;display:block;margin-bottom:10px}
+  .empty code{background:#120e0c;border:1px solid var(--line);border-radius:8px;padding:2px 7px;color:var(--gold);font-size:12px}
+  footer{margin-top:26px;padding:18px 0 40px;border-top:1px solid var(--line);font-size:11.5px;color:#7d6f60;text-align:center}
+  .toast{position:fixed;inset:auto 0 24px 0;margin-inline:auto;width:max-content;max-width:90%;
+    background:#241705;color:var(--gold);border:1px solid rgba(224,176,98,.5);padding:9px 18px;border-radius:999px;
+    font-size:13px;font-weight:800;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">🧾</span>
+    <div><b>لوحة المطعم</b><small>مطعم الأصيل — أوردرات الموقع</small></div>
+  </div>
+  <a class="home" href="index.html">الموقع ↗</a>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><span>أوردرات النهارده</span><b id="s-count">0</b></div>
+    <div class="stat"><span>إجمالي المبيعات</span><b id="s-sales">0<small> ج.م</small></b></div>
+    <div class="stat"><span>متوسط الأوردر</span><b id="s-avg">0<small> ج.م</small></b></div>
+    <div class="stat"><span>أوردرات جديدة</span><b id="s-new">0</b></div>
+  </div>
+
+  <div class="toolbar">
+    <h2>الأوردرات</h2>
+    <div class="filters" id="filters">
+      <button class="f active" data-f="all">الكل</button>
+      <button class="f" data-f="جديد">جديد</button>
+      <button class="f" data-f="تحت التنفيذ">تحت التنفيذ</button>
+      <button class="f" data-f="في الطريق">في الطريق</button>
+      <button class="f" data-f="تم التسليم">تم التسليم</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<footer>
+  نسخة تجريبية — الأوردرات متسجلة على المتصفح ده بس (localStorage).<br>
+  في النسخة الحقيقية بتوصل نفس اللحظة على موبايل المطعم وصوت تنبيه.
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const ORDER_KEY="aseel_orders_v1";
+let filter="all";
+const money=n=>Number(n).toLocaleString("en-US");
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function load(){ return JSON.parse(localStorage.getItem(ORDER_KEY)||"[]"); }
+function save(o){ localStorage.setItem(ORDER_KEY, JSON.stringify(o)); }
+
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1500);}
+
+function pillClass(s){
+  return s==="جديد"?"new":s==="تحت التنفيذ"?"cook":s==="في الطريق"?"way":"done";
+}
+
+function render(){
+  const all=load();
+  const today=new Date().toDateString();
+  const todayOrders=all.filter(o=>new Date(o.ts).toDateString()===today);
+  const sales=todayOrders.reduce((s,o)=>s+o.total,0);
+  document.getElementById("s-count").textContent=todayOrders.length;
+  document.getElementById("s-sales").innerHTML=money(sales)+"<small> ج.م</small>";
+  document.getElementById("s-avg").innerHTML=(todayOrders.length?money(Math.round(sales/todayOrders.length)):"0")+"<small> ج.م</small>";
+  document.getElementById("s-new").textContent=all.filter(o=>o.status==="جديد").length;
+
+  const list=filter==="all"?all:all.filter(o=>o.status===filter);
+  const el=document.getElementById("list");
+  if(!list.length){
+    el.innerHTML=`<div class="empty"><span class="big">🧾</span>
+      مفيش أوردرات ${filter==="all"?"لسه":"بحالة "+esc(filter)}.<br><br>
+      افتح <code>الموقع</code> واعمل أوردر تجريبي — هيظهر هنا على طول.</div>`;
+    return;
+  }
+  el.innerHTML=list.map((o,i)=>{
+    const wa="https://wa.me/2"+o.phone.replace(/^0/,"")+
+      "?text="+encodeURIComponent(`أهلاً ${o.name}، بخصوص أوردر #${o.no} من مطعم الأصيل 👋`);
+    const next=o.status==="جديد"?["تحت التنفيذ","ابدأ التحضير"]
+             :o.status==="تحت التنفيذ"?["في الطريق","طلع للتوصيل"]
+             :o.status==="في الطريق"?["تم التسليم","اتسلّم"]:null;
+    return `<div class="order ${o.status==="جديد"?"new":""}" style="animation-delay:${Math.min(i*40,240)}ms">
+      <div class="ohead">
+        <div><div class="ono">أوردر #${o.no}</div><div class="otime">${esc(o.time)}</div></div>
+        <span class="pill ${pillClass(o.status)}">${esc(o.status)}</span>
+      </div>
+      <div class="cust">
+        <b>${esc(o.name)}</b>
+        <span>📞 ${esc(o.phone)}</span>
+        <span>📍 ${esc(o.addr)}</span>
+        ${o.note?`<span>📝 ${esc(o.note)}</span>`:""}
+      </div>
+      <div class="items">
+        ${o.lines.map(l=>`<div class="it"><span>${l.q} × ${esc(l.n)}</span><span>${money(l.p*l.q)} ج.م</span></div>`).join("")}
+      </div>
+      <div class="otot"><span>الإجمالي <span class="meta">(${esc(o.pay)})</span></span><b>${money(o.total)} ج.م</b></div>
+      <div class="meta">توصيل ${o.del?money(o.del)+" ج.م":"مجاناً"} · مجموع الأصناف ${money(o.sub)} ج.م</div>
+      <div class="acts">
+        ${next?`<button class="act gold" data-adv="${o.no}">${next[1]} ←</button>`:""}
+        <a class="act wa" href="${wa}" target="_blank" rel="noopener">واتساب العميل</a>
+        <a class="act tel" href="tel:${esc(o.phone)}">اتصال</a>
+        <button class="act del" data-del="${o.no}">حذف</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-adv]"), d=e.target.closest("[data-del]"), f=e.target.closest(".f");
+  if(a){
+    const all=load(); const o=all.find(x=>String(x.no)===a.dataset.adv);
+    if(o){ o.status = o.status==="جديد"?"تحت التنفيذ":o.status==="تحت التنفيذ"?"في الطريق":o.status==="في الطريق"?"تم التسليم":o.status;
+      save(all); render(); toast("اتحدثت حالة #"+o.no); }
+  }
+  if(d){
+    if(!confirm("تحذف الأوردر ده؟")) return;
+    save(load().filter(x=>String(x.no)!==d.dataset.del)); render(); toast("اتحذف");
+  }
+  if(f){
+    document.querySelectorAll(".f").forEach(x=>x.classList.remove("active"));
+    f.classList.add("active"); filter=f.dataset.f; render();
+  }
+});
+
+addEventListener("storage",e=>{ if(e.key===ORDER_KEY) render(); });
+setInterval(render, 4000);
+render();
+</script>
+</body>
+</html>
