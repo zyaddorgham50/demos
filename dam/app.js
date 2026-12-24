@@ -1145,6 +1145,80 @@
     }
   });
 
+
+  /* ================= تطبيق قابل للتثبيت (PWA) ================= */
+  var installEvent = null;
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+             window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function hideInstallBar() {
+    var bar = document.getElementById('install-bar');
+    if (bar) bar.classList.remove('show');
+  }
+  function showInstallBar() {
+    if (isStandalone()) return;
+    try { if (localStorage.getItem('dam.install.dismissed') === '1') return; } catch (e) {}
+    var bar = document.getElementById('install-bar');
+    if (!bar) return;
+    var txt = document.getElementById('install-txt');
+    var go = document.getElementById('install-go');
+    if (isIOS() && !installEvent) {
+      if (txt) txt.textContent = 'على الآيفون: دوس زرار المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية».';
+      if (go) go.style.display = 'none';
+    } else if (installEvent) {
+      if (txt) txt.textContent = 'ثبّت «دم» على موبايلك عشان يفتح بضغطة من الشاشة الأساسية.';
+      if (go) go.style.display = '';
+    } else {
+      return;
+    }
+    bar.classList.add('show');
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvent = e;
+    setTimeout(showInstallBar, 1800);
+  });
+
+  window.addEventListener('appinstalled', function () {
+    hideInstallBar();
+    toast('تم التثبيت — هتلاقي «دم» على شاشة موبايلك');
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#install-x')) {
+      try { localStorage.setItem('dam.install.dismissed', '1'); } catch (err) {}
+      hideInstallBar();
+      return;
+    }
+    if (e.target.closest('#install-go')) {
+      if (installEvent) {
+        installEvent.prompt();
+        installEvent.userChoice.then(function () { installEvent = null; hideInstallBar(); });
+      } else if (isIOS()) {
+        showInstallBar();
+      }
+    }
+  });
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    });
+  }
+
+  setTimeout(function () {
+    if (isIOS()) showInstallBar();
+  }, 2500);
+
   /* ================= تشغيل ================= */
   window.addEventListener('hashchange', route);
   route();
