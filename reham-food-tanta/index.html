@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطبخ ريهام | أكل بيتي أصلي — طنطا، منطقة الاستاد</title>
+<meta name="description" content="مطبخ ريهام للأكل البيتي في طنطا — محشي، ملوخية، رقاق، فراخ مشوية وحلويات. أوردر وتساب 01092319718. توصيل داخل طنطا.">
+<meta property="og:title" content="مطبخ ريهام — أكل بيتي في طنطا">
+<meta property="og:description" content="طبخ بيتي بالطلب: محشي كرنب، ملوخية، رقاق، فراخ مشوية، حلويات. 01092319718">
+<meta property="og:image" content="assets/sufra1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#4A1220; --wine-2:#66182b; --sand:#F7EFE4; --sand-2:#EFE2D1;
+  --gold:#C08B2C; --ink:#221a1c; --muted:#7c6a6d; --line:rgba(74,18,32,.14);
+  --r:18px; --shadow:0 18px 44px -22px rgba(74,18,32,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{font-family:'Amiri',serif;line-height:1.35;font-weight:700}
+.serif{font-family:'Amiri',serif}
+/* ---------- progress + top strip ---------- */
+#prog{position:fixed;top:0;right:0;height:3px;background:var(--gold);width:0;z-index:99;transition:width .1s linear}
+.strip{background:var(--wine);color:#f3e3d4;font-size:13.5px;overflow:hidden;position:relative;z-index:5}
+.strip .rail{display:flex;gap:44px;white-space:nowrap;padding:9px 0;animation:rail 34s linear infinite;width:max-content}
+.strip b{color:var(--gold);font-weight:700}
+@keyframes rail{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(247,239,228,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:46px;height:46px;border-radius:14px;background:var(--wine);color:var(--gold);display:grid;place-items:center;font-family:'Amiri',serif;font-size:24px;box-shadow:var(--shadow)}
+.brand h1{font-size:21px;letter-spacing:.2px}
+.brand span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:2px;font-family:'Cairo';margin-top:-4px}
+.menu-links{display:flex;gap:22px;font-size:14.5px;font-weight:600}
+.menu-links a{position:relative;padding-bottom:4px}
+.menu-links a::after{content:"";position:absolute;bottom:0;right:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu-links a:hover::after{width:100%}
+.hact{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14.5px;transition:.28s;white-space:nowrap}
+.btn-solid{background:var(--wine);color:#fff}
+.btn-solid:hover{background:var(--wine-2);transform:translateY(-2px)}
+.btn-wa{background:#1faa59;color:#fff;box-shadow:0 12px 26px -14px rgba(31,170,89,.9)}
+.btn-wa:hover{background:#178f4a;transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--wine);color:var(--wine)}
+.btn-ghost:hover{background:var(--wine);color:#fff}
+.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:19px;background:#fff}
+.cart-btn b{position:absolute;top:-5px;left:-5px;background:var(--gold);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.burger{display:none;font-size:24px}
+/* ---------- hero ---------- */
+.hero{padding:54px 0 20px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-start:-160px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(192,139,44,.16),transparent 68%)}
+.hgrid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:2px;font-weight:700;color:var(--wine);background:rgba(74,18,32,.07);padding:7px 15px;border-radius:999px;margin-bottom:20px}
+.dot{width:7px;height:7px;border-radius:50%;background:#1faa59;box-shadow:0 0 0 4px rgba(31,170,89,.18);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(31,170,89,0)}}
+.hero h2{font-size:clamp(34px,5.2vw,60px);color:var(--wine);letter-spacing:-.5px}
+.hero h2 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero h2 em::after{content:"";position:absolute;right:0;bottom:2px;height:8px;width:100%;background:rgba(192,139,44,.22);z-index:-1;transform:skewX(-8deg)}
+.hero p.lead{font-size:16.5px;color:#5a4a4d;margin:18px 0 26px;max-width:46ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hstats{display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.hstats div b{display:block;font-family:'Amiri',serif;font-size:27px;color:var(--wine);line-height:1.2}
+.hstats div span{font-size:12.5px;color:var(--muted)}
+/* hero collage */
+.collage{position:relative;height:520px}
+.collage figure{position:absolute;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow);background:#ddd}
+.collage img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.collage figure:hover img{transform:scale(1.06)}
+.c1{inset-inline-start:0;top:0;width:62%;height:74%;border:6px solid #fff;animation:floaty 7s ease-in-out infinite}
+.c2{inset-inline-end:0;top:34%;width:46%;height:44%;border:6px solid #fff;animation:floaty 7s ease-in-out infinite .8s}
+.c3{inset-inline-start:8%;bottom:0;width:38%;height:30%;border:6px solid #fff;animation:floaty 7s ease-in-out infinite 1.6s}
+@keyframes floaty{50%{transform:translateY(-11px)}}
+.badge-rot{position:absolute;inset-inline-end:-6px;top:-14px;width:104px;height:104px;border-radius:50%;background:var(--wine);color:var(--sand);display:grid;place-items:center;text-align:center;font-size:11.5px;font-weight:700;line-height:1.5;z-index:3;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-rot span{display:block;font-size:15px;color:var(--gold);font-family:'Amiri',serif}
+/* ---------- section base ---------- */
+section{position:relative}
+.sec{padding:76px 0}
+.sec-head{max-width:620px;margin-bottom:38px}
+.sec-head .kicker{font-size:12.5px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-bottom:10px;display:block}
+.sec-head h3{font-size:clamp(27px,3.6vw,40px);color:var(--wine)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:15.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* ---------- menu tabs ---------- */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}
+.tab{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:#5a4a4d;transition:.25s;background:#fff}
+.tab.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dish{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.dish:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.dish .ph{position:relative;height:186px;overflow:hidden}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.dish:hover .ph img{transform:scale(1.08)}
+.dish .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.94);color:var(--wine);font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.dish .body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.dish h4{font-size:18.5px;color:var(--wine)}
+.dish .desc{font-size:13px;color:var(--muted);line-height:1.7;flex:1}
+.dish .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;border-top:1px dashed var(--line);padding-top:12px}
+.price{font-family:'Amiri',serif;font-size:20px;color:var(--wine);font-weight:700}
+.price small{font-size:12px;color:var(--muted);font-family:'Cairo';font-weight:400}
+.add{padding:9px 16px;border-radius:999px;background:var(--sand-2);color:var(--wine);font-size:13px;font-weight:700;transition:.25s}
+.add:hover{background:var(--wine);color:#fff}
+/* ---------- featured band ---------- */
+.band{background:var(--wine);color:#f5e9dc;padding:66px 0;position:relative;overflow:hidden}
+.band::after{content:"ريهام";position:absolute;font-family:'Amiri',serif;font-size:270px;color:rgba(255,255,255,.035);inset-inline-start:-20px;bottom:-70px;pointer-events:none}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative}
+.band img{border-radius:var(--r);height:380px;width:100%;object-fit:cover;box-shadow:0 30px 60px -30px #000}
+.band h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+.band p{color:#dcc7b6;font-size:15.5px}
+.band ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.band li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#efdccd}
+.band li i{width:24px;height:24px;border-radius:50%;background:rgba(192,139,44,.25);color:var(--gold);display:grid;place-items:center;font-size:12px;flex:none;font-style:normal;margin-top:3px}
+/* ---------- reasons ---------- */
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reason{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;position:relative;transition:.35s}
+.reason:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.reason b.num{font-family:'Amiri',serif;font-size:44px;color:rgba(192,139,44,.28);line-height:1;display:block;margin-bottom:8px}
+.reason h4{font-size:18px;color:var(--wine);margin-bottom:8px}
+.reason p{font-size:13.5px;color:var(--muted);line-height:1.8}
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:10px}
+.steps::before{content:"";position:absolute;top:27px;inset-inline:9%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+.step{text-align:center;padding:0 10px;position:relative}
+.step .n{width:54px;height:54px;border-radius:50%;background:var(--sand);border:2px solid var(--wine);color:var(--wine);display:grid;place-items:center;font-family:'Amiri',serif;font-size:21px;margin:0 auto 14px;position:relative;z-index:2;transition:.3s}
+.step:hover .n{background:var(--wine);color:#fff;transform:scale(1.08)}
+.step h4{font-size:16px;color:var(--wine);margin-bottom:6px}
+.step p{font-size:13px;color:var(--muted);line-height:1.75}
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:196px;gap:14px}
+.gal figure{overflow:hidden;border-radius:14px;position:relative;background:#e8dccd}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.09)}
+.gal .wide{grid-column:span 2}
+.gal .tall{grid-row:span 2}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(34,26,28,.78));color:#fff;font-size:13px;font-weight:600;opacity:0;transition:.35s}
+.gal figure:hover figcaption{opacity:1}
+/* ---------- reviews ---------- */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border-radius:var(--r);padding:24px 22px;border:1px solid var(--line);position:relative}
+.rev .q{font-family:'Amiri',serif;font-size:44px;color:var(--sand-2);line-height:.6;position:absolute;top:18px;inset-inline-end:18px}
+.rev .stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:10px}
+.rev p{font-size:14px;color:#4d4043;line-height:1.9}
+.rev .who{display:flex;align-items:center;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+.rev .av{width:36px;height:36px;border-radius:50%;background:var(--sand-2);color:var(--wine);display:grid;place-items:center;font-weight:700;font-size:14px}
+.rev .who b{font-size:13.5px;display:block;color:var(--wine)}
+.rev .who span{font-size:11.5px;color:var(--muted)}
+/* ---------- zones ---------- */
+.zones{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.zone-list{display:grid;gap:12px;margin-top:22px}
+.zone{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:.3s}
+.zone:hover{border-color:var(--gold);transform:translateX(-5px)}
+.zone b{font-size:15px;color:var(--wine)}
+.zone span{font-size:12.5px;color:var(--muted);background:var(--sand);padding:4px 11px;border-radius:999px}
+.note{background:rgba(192,139,44,.1);border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;font-size:13.5px;color:#6a5324;margin-top:18px;line-height:1.85}
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin-inline:auto}
+.q-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;transition:.3s}
+.q-item.on{border-color:var(--wine);box-shadow:var(--shadow)}
+.q-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;text-align:right;font-weight:700;font-size:15px;color:var(--wine)}
+.q-head i{font-style:normal;font-size:20px;color:var(--gold);transition:.3s;flex:none}
+.q-item.on .q-head i{transform:rotate(45deg)}
+.q-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.q-body p{padding:0 20px 18px;font-size:14px;color:var(--muted);line-height:1.9}
+/* ---------- order form ---------- */
+.order{background:linear-gradient(160deg,var(--wine),#2d0a13);color:#f3e3d4;padding:70px 0;position:relative;overflow:hidden}
+.order .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative}
+.order h3{font-size:clamp(26px,3.6vw,38px);margin-bottom:12px}
+.order p{color:#d6bfae;font-size:15px;margin-bottom:20px}
+.order .ph{display:flex;flex-direction:column;gap:12px}
+.order .ph a{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:13px 17px;transition:.3s;direction:ltr;justify-content:flex-end}
+.order .ph a:hover{background:rgba(255,255,255,.14);transform:translateX(-5px)}
+.form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;backdrop-filter:blur(8px)}
+.f-row{display:grid;gap:12px;margin-bottom:12px}
+.f-2{grid-template-columns:1fr 1fr}
+label{font-size:12.5px;font-weight:600;color:#e3cbb8;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:#fff;font-family:inherit;font-size:14px;outline:none;transition:.25s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(0,0,0,.34)}
+textarea{resize:vertical;min-height:74px}
+.form .btn-wa{width:100%;justify-content:center;margin-top:6px;padding:14px}
+.form small{display:block;text-align:center;color:#b79b88;font-size:11.5px;margin-top:10px}
+/* ---------- footer ---------- */
+footer{background:#1b0a10;color:#c8b0a2;padding:52px 0 26px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:34px}
+footer h5{color:#fff;font-family:'Amiri',serif;font-size:19px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:var(--gold)}
+.fbot{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#8d7570}
+/* ---------- cart drawer ---------- */
+.ov{position:fixed;inset:0;background:rgba(20,10,14,.5);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;left:auto;height:100%;width:min(400px,92%);background:var(--sand);z-index:95;transform:translateX(102%);transition:transform .42s cubic-bezier(.3,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:#fff}
+.dhead h4{font-family:'Amiri',serif;font-size:21px;color:var(--wine)}
+.dhead button{font-size:24px;color:var(--muted)}
+.ditems{flex:1;overflow-y:auto;padding:16px 18px;display:grid;gap:11px;align-content:start}
+.ci{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ci b{font-size:14px;color:var(--wine);display:block}
+.ci span{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border-radius:8px;background:var(--sand-2);color:var(--wine);font-weight:700;font-size:15px}
+.qty em{font-style:normal;font-size:13.5px;font-weight:700;min-width:16px;text-align:center}
+.dempty{text-align:center;color:var(--muted);font-size:13.5px;padding:40px 10px}
+.dfoot{padding:16px 18px;border-top:1px solid var(--line);background:#fff}
+.dtotal{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;color:var(--wine)}
+.dfoot .btn-wa{width:100%;justify-content:center}
+/* ---------- mobile bar ---------- */
+.mbar{display:none;position:fixed;bottom:0;inset-inline:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:9px 12px;gap:9px;box-shadow:0 -8px 24px -14px rgba(0,0,0,.3)}
+.mbar a,.mbar button{flex:1;justify-content:center;padding:12px 10px;border-radius:12px;font-size:14px}
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .hgrid,.band .wrap,.zones,.order .wrap{grid-template-columns:1fr;gap:36px}
+  .collage{height:420px;order:-1}
+  .dishes,.reasons,.revs{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);gap:26px 0}
+  .steps::before{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .menu-links{display:none}
+  .burger{display:block}
+  .hact .btn-ghost{display:none}
+}
+@media(max-width:640px){
+  .sec{padding:52px 0}
+  .hero{padding:34px 0 10px}
+  .dishes,.reasons,.revs{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:132px}
+  .gal .wide{grid-column:span 2}
+  .gal .tall{grid-row:span 1}
+  .f-2{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .hstats{gap:18px}
+  .mbar{display:flex}
+  body{padding-bottom:64px}
+  .hact .btn-solid{display:none}
+  .brand h1{font-size:18px}
+  .collage{height:340px}
+  .c1{width:70%;height:70%}
+  .c2{width:50%;height:40%}
+  .c3{display:none}
+  .badge-rot{width:84px;height:84px;font-size:10px}
+  .order .wrap,.band .wrap{gap:28px}
+  .band img{height:260px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="strip">
+  <div class="rail">
+    <span>الأوردر <b>قبل ١١ ص</b> يوصلك نفس اليوم · التوصيل داخل طنطا</span>
+    <span>محشي كرنب <b>بالكيلو</b> · رقاق · ملوخية · فراخ مشوية</span>
+    <span>أوردر وتساب مباشر <b>01092319718</b></span>
+    <span>الحلويات بالطلب <b>قبل يوم</b></span>
+    <span>الأوردر <b>قبل ١١ ص</b> يوصلك نفس اليوم · التوصيل داخل طنطا</span>
+    <span>محشي كرنب <b>بالكيلو</b> · رقاق · ملوخية · فراخ مشوية</span>
+    <span>أوردر وتساب مباشر <b>01092319718</b></span>
+    <span>الحلويات بالطلب <b>قبل يوم</b></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="mark">ر</div>
+      <div>
+        <h1>مطبخ ريهام</h1>
+        <span>أكل بيتي · طنطا</span>
+      </div>
+    </div>
+    <nav class="menu-links">
+      <a href="#menu">القائمة</a>
+      <a href="#why">ليه ريهام</a>
+      <a href="#how">الأوردر</a>
+      <a href="#gallery">المطبخ</a>
+      <a href="#reviews">رأي الناس</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="hact">
+      <button class="cart-btn" onclick="openCart()">🛍<b id="cCount">0</b></button>
+      <a class="btn btn-ghost" href="#contact">اطلب دلوقتي</a>
+      <a class="btn btn-wa" href="https://wa.me/201092319718?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B1%D9%8A%D9%87%D8%A7%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D9%83%D9%84" target="_blank" rel="noopener">واتساب</a>
+      <button class="burger" onclick="document.querySelector('.menu-links').style.display='flex'">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="eyebrow"><i class="dot"></i> بنطبخ بالطلب — مش مطعم بيفتح كل يوم</span>
+      <h2>أكل بيتي <em>بطعم البيت</em> بالظبط، يوصلك على السفرة</h2>
+      <p class="lead">محشي كرنب، ورق عنب، رقاق، ملوخية، فراخ مشوية وحلويات. كل حاجة بتتعمل في اليوم اللي هتوصل فيه، بمقاسات البيت مش مقاسات المطاعم.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/201092319718?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%2C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <a class="btn btn-ghost" href="#menu">شوف القائمة</a>
+      </div>
+      <div class="hstats">
+        <div><b>+٧</b><span>سنين طبخ للطلب</span></div>
+        <div><b>٢٤ س</b><span>الأوردر بيتحجز قبله</span></div>
+        <div><b>طنطا</b><span>توصيل لكل المناطق</span></div>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="badge-rot"><div>طبخ بيتي<span>١٠٠٪</span></div></div>
+      <figure class="c1"><img src="assets/sufra1.jpg" alt="سفرة أكل بيتي كاملة من مطبخ ريهام" loading="eager"></figure>
+      <figure class="c2"><img src="assets/mahshi-koronb.jpg" alt="محشي كرنب بيتي" loading="lazy"></figure>
+      <figure class="c3"><img src="assets/chicken.jpg" alt="فراخ مشوية" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">قائمة الطلب</span>
+      <h3>اللي بنطبخه في البيت</h3>
+      <p>كل صنف بالوحدة اللي بتتطلب بيها. الأسعار بتتأكد على واتساب حسب الكمية واليوم، لأن كل حاجة بتتعمل طازة بالطلب.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab on" data-cat="all">الكل</button>
+      <button class="tab" data-cat="main">أكل بيتي</button>
+      <button class="tab" data-cat="feast">سفرات وعزايم</button>
+      <button class="tab" data-cat="sweet">حلويات</button>
+    </div>
+    <div class="dishes" id="dishes"></div>
+    <div class="note reveal" style="max-width:720px">
+      <b>ملاحظة مهمة:</b> الطبخ بالطلب — بنستلم الأوردر قبلها بـ ٢٤ ساعة، والسفرة الكبيرة (عزومة/مناسبة) قبلها بـ ٤٨ ساعة عشان نجهز الكميات.
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="reveal">
+      <img src="assets/sufra1.jpg" alt="سفرة أكل بيتي كاملة">
+    </div>
+    <div class="reveal">
+      <span class="kicker" style="color:var(--gold);letter-spacing:3px;font-size:12.5px;font-weight:700">سفرة العزومة</span>
+      <h3>عندك عزومة ومش عارف تعمل إيه؟</h3>
+      <p>بنعملك سفرة كاملة على مقاس عدد الضيوف: محشي، رقاق، فراخ، لحمة، أرز وسلطات — وتوصل جاهزة على الطبلية.</p>
+      <ul>
+        <li><i>✓</i> الكمية بتتحسب على عدد الأفراد بالظبط</li>
+        <li><i>✓</i> أطباق وسلطات بيتي مش جاهزة من بره</li>
+        <li><i>✓</i> توصيل داخل طنطا ومحيطها</li>
+        <li><i>✓</i> تسليم في الميعاد اللي تحدده</li>
+      </ul>
+      <a class="btn btn-wa" style="margin-top:24px" href="https://wa.me/201092319718?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B9%D8%B2%D9%88%D9%85%D8%A9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%81%D8%B1%D8%A9" target="_blank" rel="noopener">اسأل عن سفرة عزومة</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">ليه الناس بتطلب من ريهام</span>
+      <h3>الفرق بين أكل بيتي وأكل بيتي</h3>
+    </div>
+    <div class="reasons">
+      <div class="reason reveal"><b class="num">٠١</b><h4>بتتعمل في نفس اليوم</h4><p>مفيش طبخ مخزّن ولا تسخين. الأوردر بيتطبخ في يوم التسليم، وده اللي بيفرق في الطعم.</p></div>
+      <div class="reason reveal"><b class="num">٠٢</b><h4>مقاسات بيت مش مقاسات مطعم</h4><p>الحشو مش ناقص، والملوخية مش ميه، واللحمة بتتشال بالسكينة مش بالمسطرة.</p></div>
+      <div class="reason reveal"><b class="num">٠٣</b><h4>تتكلم مع اللي بيطبخ</h4><p>الأوردر على واتساب مباشر مع ريهام — تعديل، استفسار، أو طلب خاص بتكلم حد بيعرف يعمل إيه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">إزاي الأوردر بيمشي</span>
+      <h3>أربع خطوات من واتساب للسفرة</h3>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">١</div><h4>اختار من القائمة</h4><p>شوف الأصناف والوحدات، وحدد الكمية اللي تكفيك.</p></div>
+      <div class="step reveal"><div class="n">٢</div><h4>ابعت على واتساب</h4><p>ابعت الأوردر + العنوان + الميعاد اللي يناسبك.</p></div>
+      <div class="step reveal"><div class="n">٣</div><h4>تأكيد السعر والوقت</h4><p>بنرد عليك بالسعر النهائي والوقت المتاح للتسليم.</p></div>
+      <div class="step reveal"><div class="n">٤</div><h4>يوصلك على الباب</h4><p>بنغلفه بشكل يخلي الأكل يوصل زي ما طلع من المطبخ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">من المطبخ</span>
+      <h3>صور من الأطباق اللي طلعت</h3>
+      <p>دي صور حقيقية من الأوردرات، مش صور من النت.</p>
+    </div>
+    <div class="gal reveal">
+      <figure class="wide"><img src="assets/sufra2.jpg" alt="سفرة بيتي كاملة" loading="lazy"><figcaption>سفرة كاملة</figcaption></figure>
+      <figure><img src="assets/trays-mahshi.jpg" alt="صواني محشي" loading="lazy"><figcaption>صواني محشي</figcaption></figure>
+      <figure><img src="assets/sogo2.jpg" alt="سجق بيتي" loading="lazy"><figcaption>سجق</figcaption></figure>
+      <figure><img src="assets/trays-reqaq.jpg" alt="رقاق باللحمة" loading="lazy"><figcaption>رقاق</figcaption></figure>
+      <figure><img src="assets/pasta.jpg" alt="مكرونة باللحمة" loading="lazy"><figcaption>مكرونة</figcaption></figure>
+      <figure><img src="assets/kofta.jpg" alt="كفتة مشوية" loading="lazy"><figcaption>كفتة على الفحم</figcaption></figure>
+      <figure><img src="assets/feteer.jpg" alt="فطير مشلتت" loading="lazy"><figcaption>فطير</figcaption></figure>
+      <figure><img src="assets/kunafa.jpg" alt="كنافة" loading="lazy"><figcaption>كنافة</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" style="background:var(--sand-2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">رأي الناس</span>
+      <h3>كلام اللي طلبوا قبل كده</h3>
+    </div>
+    <div class="revs">
+      <div class="rev reveal"><div class="q">”</div><div class="stars">★★★★★</div><p>طلبت سفرة لعزومة ١٢ فرد. المحشي كان زي بتاع البيت بالظبط والكمية كفت وزيادة. الناس كلها سألت مين اللي طبخ.</p><div class="who"><div class="av">م</div><div><b>منى ع.</b><span>طنطا — سفرة عزومة</span></div></div></div>
+      <div class="rev reveal"><div class="q">”</div><div class="stars">★★★★★</div><p>الرقاق والملوخية حاجة تانية خالص. بقيت بطلب كل خميس والمواعيد مظبوطة.</p><div class="who"><div class="av">أ</div><div><b>أحمد ص.</b><span>طنطا — أوردر أسبوعي</span></div></div></div>
+      <div class="rev reveal"><div class="q">”</div><div class="stars">★★★★★</div><p>التواصل على واتساب سهل جدًا، رديت عليّ في دقايق ووضحت السعر قبل ما أدفع. التعامل محترم.</p><div class="who"><div class="av">ه</div><div><b>هبة م.</b><span>طنطا — محشي بالكيلو</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap zones">
+    <div class="reveal">
+      <span class="kicker" style="color:var(--gold);font-size:12.5px;letter-spacing:3px;font-weight:700">التوصيل</span>
+      <h3 style="font-size:clamp(26px,3.4vw,36px);color:var(--wine)">بنوصل فين في طنطا؟</h3>
+      <p style="color:var(--muted);margin-top:10px">التوصيل داخل طنطا ومنطقة الاستاد ومحيطها. لو أنت بره النطاق كلّمنا ونجرب نظبطها معاك.</p>
+      <div class="zone-list">
+        <div class="zone"><b>منطقة الاستاد والمنشاوي</b><span>توصيل</span></div>
+        <div class="zone"><b>وسط البلد والبحر</b><span>توصيل</span></div>
+        <div class="zone"><b>سيدي عبد الله والسادات</b><span>توصيل</span></div>
+        <div class="zone"><b>بره طنطا</b><span>بالتنسيق</span></div>
+      </div>
+      <div class="note">الأوردر بيتبعت قبل التسليم بـ ٢٤ ساعة. الحلويات والسفرات الكبيرة محتاجة ٤٨ ساعة.</div>
+    </div>
+    <div class="reveal">
+      <img src="assets/sufra1.jpg" alt="توصيل أكل بيتي في طنطا" style="border-radius:20px;height:420px;width:100%;object-fit:cover;box-shadow:var(--shadow)">
+    </div>
+  </div>
+</section>
+
+<section class="sec faq-sec" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+      <span class="kicker">أسئلة بتتكرر</span>
+      <h3>كل اللي محتاج تعرفه قبل الأوردر</h3>
+    </div>
+    <div class="faq">
+      <div class="q-item"><button class="q-head">أطلب قبلها بكام؟<i>+</i></button><div class="q-body"><p>الأكل البيتي بيتبعت قبلها ٢٤ ساعة. السفرة الكبيرة أو العزومة ٤٨ ساعة عشان نجهز الكميات. الحلويات ٢٤ ساعة.</p></div></div>
+      <div class="q-item"><button class="q-head">الأسعار إيه؟<i>+</i></button><div class="q-body"><p>السعر بيتحدد حسب الصنف والكمية، وبنبعته لك على واتساب قبل ما تأكد الأوردر. مفيش مفاجآت بعد الطبخ.</p></div></div>
+      <div class="q-item"><button class="q-head">بتوصلوا بره طنطا؟<i>+</i></button><div class="q-body"><p>الأساس طنطا. لو بره النطاق كلّمنا على واتساب وبنشوف إمكانية التوصيل والتكلفة.</p></div></div>
+      <div class="q-item"><button class="q-head">ممكن أطلب صنف مش في القائمة؟<i>+</i></button><div class="q-body"><p>غالبًا أيوه. ابعت على واتساب وقول عايز إيه، ولو ينفع نعمله بنأكدلك السعر والوقت.</p></div></div>
+      <div class="q-item"><button class="q-head">الدفع إزاي؟<i>+</i></button><div class="q-body"><p>كاش عند التسليم. للطلبات الكبيرة بنتفق على طريقة الدفع على واتساب.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <h3>ابعت أوردرك على واتساب</h3>
+      <p>اكتب الأصناف والكمية والعنوان، وهنرد عليك بالسعر والوقت. الأرقام دي أرقام الطلب الرسمية.</p>
+      <div class="ph">
+        <a href="https://wa.me/201092319718" target="_blank" rel="noopener">01092319718 — واتساب</a>
+        <a href="https://wa.me/201553309447" target="_blank" rel="noopener">01553309447 — واتساب إضافي</a>
+      </div>
+      <div class="note" style="margin-top:20px;color:#e9d3c0;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)">العنوان: طنطا — منطقة الاستاد. الطبخ بالطلب فقط، مفيش صالة.</div>
+    </div>
+    <form class="form reveal" onsubmit="sendForm(event)">
+      <div class="f-row f-2">
+        <div><label>اسمك</label><input required name="name" placeholder="الاسم"></div>
+        <div><label>رقم الموبايل</label><input required name="phone" placeholder="01xxxxxxxxx" inputmode="tel"></div>
+      </div>
+      <div class="f-row">
+        <div><label>العنوان بالتفصيل</label><input required name="addr" placeholder="المنطقة، الشارع، علامة مميزة"></div>
+      </div>
+      <div class="f-row f-2">
+        <div><label>نوع الأوردر</label>
+          <select name="type">
+            <option>أكل بيتي بالكيلو</option>
+            <option>سفرة عزومة</option>
+            <option>حلويات</option>
+            <option>حاجة تانية</option>
+          </select>
+        </div>
+        <div><label>التسليم امتى؟</label><input name="when" placeholder="مثال: بكرة بالليل"></div>
+      </div>
+      <div class="f-row"><div><label>الأوردر</label><textarea name="items" placeholder="مثال: كيلو محشي كرنب + صينية رقاق + ٢ فرخة مشوية"></textarea></div></div>
+      <button class="btn btn-wa" type="submit">إرسال الأوردر على واتساب</button>
+      <small>هيفتح واتساب برسالة جاهزة فيها بياناتك — تراجعها قبل الإرسال.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h5>مطبخ ريهام</h5>
+        <p style="max-width:34ch;line-height:1.9">أكل بيتي بالطلب في طنطا. محشي، رقاق، ملوخية، فراخ مشوية، سفرات عزومة وحلويات — كله بيتعمل في يوم التسليم.</p>
+      </div>
+      <div>
+        <h5>روابط</h5>
+        <ul>
+          <li><a href="#menu">القائمة</a></li>
+          <li><a href="#how">طريقة الأوردر</a></li>
+          <li><a href="#gallery">صور المطبخ</a></li>
+          <li><a href="#contact">تواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>تواصل</h5>
+        <ul>
+          <li><a href="https://wa.me/201092319718" target="_blank" rel="noopener" dir="ltr">01092319718</a></li>
+          <li><a href="https://wa.me/201553309447" target="_blank" rel="noopener" dir="ltr">01553309447</a></li>
+          <li>طنطا — منطقة الاستاد</li>
+          <li>الطلب قبل التسليم بـ ٢٤ ساعة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© ٢٠٢٦ مطبخ ريهام — كل الحقوق محفوظة</span>
+      <span>تصميم وتطوير: زياد ابراهيم — 01031733142</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead"><h4>أوردرك</h4><button onclick="closeCart()">✕</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot">
+    <div class="dtotal"><span>عدد الأصناف</span><span id="dcount">0</span></div>
+    <button class="btn btn-wa" onclick="sendCart()">إرسال الأوردر على واتساب</button>
+    <small style="display:block;text-align:center;color:var(--muted);font-size:11.5px;margin-top:9px">السعر بيتأكد على واتساب حسب الكمية</small>
+  </div>
+</aside>
+
+<div class="mbar">
+  <a class="btn btn-wa" href="https://wa.me/201092319718?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D9%83%D9%84" target="_blank" rel="noopener">اطلب واتساب</a>
+  <button class="btn btn-ghost" onclick="openCart()">🛍 السلة (<span id="mCount">0</span>)</button>
+</div>
+<script>
+const DISHES=[
+ {n:"محشي كرنب",u:"بالكيلو",d:"محشي كرنب بلحمة مفرومة والأرز المتسبك على الطريقة البيتي، بزيت زيتون وطعم مش بيتنسي.",img:"assets/mahshi-koronb.jpg",cat:"main",tag:"الأكثر طلبًا"},
+ {n:"صينية محشي مشكل",u:"صينية",d:"كرنب وورق عنب وفلفل وباذنجان في صينية واحدة — مناسبة للعزومة الصغيرة.",img:"assets/trays-mahshi.jpg",cat:"feast",tag:"عزومة"},
+ {n:"رقاق باللحمة",u:"صينية",d:"طبقات رقاق باللحمة المفرومة والبهارات، مدهبة في السمنة وطالعة زي ما بيتعمل في البيت.",img:"assets/trays-reqaq.jpg",cat:"main",tag:""},
+ {n:"فراخ مشوية",u:"بالفرخة",d:"فراخ متتبلة ومشوية على الجريل، مدهنة سمنة بلدي وطالعة مع أرز أو مكرونة.",img:"assets/chicken.jpg",cat:"main",tag:""},
+ {n:"كفتة مشوية",u:"بالكيلو",d:"كفتة لحمة مفرومة مظبوطة البهارات، مشوية على الفحم أو في الصينية على حسب طلبك.",img:"assets/kofta.jpg",cat:"main",tag:""},
+ {n:"مكرونة باللحمة",u:"طبق كبير",d:"مكرونة بالصلصة واللحمة المفرومة، طبخ بيتي ثقيل مش خفيف.",img:"assets/pasta.jpg",cat:"main",tag:""},
+ {n:"سجق بيتي",u:"بالكيلو",d:"سجق متسبك بالطماطم والفلفل، حار شوية وبياكل معاه عيش بلدي.",img:"assets/sogo2.jpg",cat:"main",tag:""},
+ {n:"فطير مشلتت",u:"بالقطعة",d:"فطير مشلتت طالع من الفرن، بسمنة بلدي، يطلب مع الجبنة أو العسل.",img:"assets/feteer.jpg",cat:"main",tag:""},
+ {n:"سفرة كاملة — ٤ أفراد",u:"سفرة",d:"محشي + رقاق أو مكرونة + ٢ فرخة + أرز + سلطات. تطلع على السفرة جاهزة.",img:"assets/sufra1.jpg",cat:"feast",tag:"توفير"},
+ {n:"سفرة عزومة — ٨ أفراد وأكتر",u:"سفرة",d:"سفرة كاملة على مقاس عدد الضيوف، بنحسبها معاك على واتساب ونحدد الميعاد.",img:"assets/sufra2.jpg",cat:"feast",tag:"مناسبات"},
+ {n:"كنافة بالكريمة",u:"صينية",d:"كنافة ناعمة بالكريمة والقشطة، تتحمر في اليوم اللي هتوصل فيه.",img:"assets/kunafa.jpg",cat:"sweet",tag:""}
+];
+const grid=document.getElementById('dishes');
+function render(cat){
+  grid.innerHTML=DISHES.filter(x=>cat==='all'||x.cat===cat).map(x=>`
+   <article class="dish reveal in">
+     <div class="ph"><img src="${x.img}" alt="${x.n}" loading="lazy">${x.tag?`<span class="tag">${x.tag}</span>`:''}</div>
+     <div class="body">
+       <h4>${x.n}</h4>
+       <p class="desc">${x.d}</p>
+       <div class="row">
+         <div class="price">${x.u}<small> · السعر على واتساب</small></div>
+         <button class="add" onclick="add('${x.n.replace(/'/g,"\\'")}')">أضف للسلة</button>
+       </div>
+     </div>
+   </article>`).join('');
+}
+render('all');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  t.classList.add('on'); render(t.dataset.cat);
+});
+/* ---------- cart ---------- */
+let cart=JSON.parse(localStorage.getItem('reham-cart')||'{}');
+function save(){localStorage.setItem('reham-cart',JSON.stringify(cart));paint();}
+function add(n){cart[n]=(cart[n]||0)+1;save();openCart();}
+function sub(n){cart[n]--;if(cart[n]<=0)delete cart[n];save();}
+function total(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function paint(){
+  const k=Object.keys(cart);
+  document.getElementById('cCount').textContent=total();
+  document.getElementById('mCount').textContent=total();
+  document.getElementById('dcount').textContent=total();
+  document.getElementById('ditems').innerHTML=k.length?k.map(n=>`
+    <div class="ci"><div><b>${n}</b><span>الكمية: ${cart[n]}</span></div>
+    <div class="qty"><button onclick="sub('${n.replace(/'/g,"\\'")}')">−</button><em>${cart[n]}</em><button onclick="add('${n.replace(/'/g,"\\'")}')">+</button></div></div>`).join('')
+    :'<div class="dempty">السلة فاضية — اختار من القائمة وهنحسبها معاك على واتساب.</div>';
+}
+paint();
+function openCart(){document.getElementById('drawer').classList.add('on');document.getElementById('ov').classList.add('on');}
+function closeCart(){document.getElementById('drawer').classList.remove('on');document.getElementById('ov').classList.remove('on');}
+function sendCart(){
+  const k=Object.keys(cart);
+  if(!k.length){window.open('https://wa.me/201092319718?text='+encodeURIComponent('السلام عليكم، عايز أطلب أكل بيتي'),'_blank');return;}
+  const lines=k.map(n=>`• ${n} × ${cart[n]}`).join('\n');
+  const msg=`السلام عليكم ريهام 👋\nعايز أطلب:\n${lines}\n\nممكن تأكديلي السعر والوقت المتاح للتسليم؟`;
+  window.open('https://wa.me/201092319718?text='+encodeURIComponent(msg),'_blank');
+}
+function sendForm(e){
+  e.preventDefault();
+  const f=e.target, g=n=>f.elements[n].value.trim();
+  const msg=`السلام عليكم ريهام 👋\nأوردر جديد:\n\nالاسم: ${g('name')}\nالموبايل: ${g('phone')}\nالعنوان: ${g('addr')}\nنوع الأوردر: ${g('type')}\nالتسليم: ${g('when')||'حسب المتاح'}\n\nالأوردر:\n${g('items')||'—'}\n\nممكن تأكيد السعر والوقت؟`;
+  window.open('https://wa.me/201092319718?text='+encodeURIComponent(msg),'_blank');
+}
+/* ---------- reveal + progress ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+/* ---------- faq ---------- */
+document.querySelectorAll('.q-head').forEach(b=>b.onclick=()=>{
+  const it=b.parentElement, body=it.querySelector('.q-body'), open=it.classList.contains('on');
+  document.querySelectorAll('.q-item').forEach(x=>{x.classList.remove('on');x.querySelector('.q-body').style.maxHeight=null});
+  if(!open){it.classList.add('on');body.style.maxHeight=body.scrollHeight+'px';}
+});
+</script>
+</body>
+</html>
