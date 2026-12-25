@@ -1,0 +1,216 @@
+/* ============================================================
+   لوحة الإدارة
+   ============================================================ */
+const ADMIN = { code: sessionStorage.getItem('pm_admin_code') || '', tab: 'users' };
+
+routes.admin = async ({ view }) => {
+  if (!ADMIN.code) { paintAdminGate(view); return; }
+  try {
+    const r = await rpc('pm_admin_check', { p_code: ADMIN.code });
+    if (!r.ok) { ADMIN.code = ''; sessionStorage.removeItem('pm_admin_code'); paintAdminGate(view); return; }
+    await paintAdmin(view, r.stats);
+  } catch (e) {
+    paintAdminGate(view, 'مش قادر أوصل للسيرفر، جرب تاني');
+  }
+};
+
+function paintAdminGate(view, err) {
+  view.innerHTML = `
+    <div class="auth-wrap screen">
+      <div class="auth-logo">
+        <span class="logo-mark" aria-hidden="true" style="background:linear-gradient(150deg,#0B2E24,#0E7C5A);color:#fff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4.4-3.4 7.4-8 8-4.6-.6-8-3.6-8-8V7l8-4z"/></svg>
+        </span>
+        <h2>لوحة الإدارة</h2>
+        <p>اكتب كود الدخول</p>
+      </div>
+      <div class="card-box">
+        ${err ? `<div class="note" style="margin-bottom:12px">${esc(err)}</div>` : ''}
+        <div class="field">
+          <label>كود الإدارة</label>
+          <input class="input" id="ac" placeholder="XXXX-XXXX-XXXX" style="direction:ltr;text-align:center;letter-spacing:1.5px;font-weight:800">
+        </div>
+        <button class="btn btn-primary" id="acBtn">دخول</button>
+      </div>
+      <div class="switch-line"><a href="#/account" style="color:var(--muted)">رجوع لحسابي</a></div>
+    </div>`;
+  const go = async () => {
+    const code = document.getElementById('ac').value.trim();
+    if (!code) return;
+    const btn = document.getElementById('acBtn');
+    btn.disabled = true; btn.textContent = 'بيتحقق...';
+    try {
+      const r = await rpc('pm_admin_check', { p_code: code });
+      if (!r.ok) throw new Error(r.error || 'الكود غلط');
+      ADMIN.code = code;
+      sessionStorage.setItem('pm_admin_code', code);
+      render();
+    } catch (e) {
+      toast(e.message, 'err');
+      btn.disabled = false; btn.textContent = 'دخول';
+    }
+  };
+  document.getElementById('acBtn').onclick = go;
+  document.getElementById('ac').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+}
+
+async function paintAdmin(view, stats) {
+  view.innerHTML = `
+    <div class="page screen">
+      <div class="page-head">
+        <div><h2>لوحة الإدارة</h2><p>متابعة السوق وتفعيل الاشتراكات</p></div>
+        <button class="pill-btn" id="exitAdmin" style="margin-inline-start:auto">خروج</button>
+      </div>
+
+      <div class="kpi">
+        <div><b>${num(stats.users)}</b><span>حساب</span></div>
+        <div><b>${num(stats.active_users)}</b><span>مشترك مفعّل</span></div>
+        <div><b>${num(stats.listings)}</b><span>إعلان</span></div>
+        <div><b>${num(stats.available)}</b><span>إعلان متاح</span></div>
+      </div>
+
+      <div class="tabs" id="adminTabs">
+        <button data-t="users" class="${ADMIN.tab === 'users' ? 'on' : ''}">المستخدمين</button>
+        <button data-t="listings" class="${ADMIN.tab === 'listings' ? 'on' : ''}">الإعلانات</button>
+        <button data-t="settings" class="${ADMIN.tab === 'settings' ? 'on' : ''}">الإعدادات</button>
+      </div>
+
+      <div id="adminBody"></div>
+      <div style="height:26px"></div>
+    </div>`;
+
+  document.getElementById('exitAdmin').onclick = () => {
+    ADMIN.code = ''; sessionStorage.removeItem('pm_admin_code'); location.hash = '#/account';
+  };
+  document.getElementById('adminTabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ADMIN.tab = b.dataset.t;
+    document.querySelectorAll('#adminTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === ADMIN.tab));
+    paintAdminBody();
+  });
+  await paintAdminBody();
+}
+
+async function paintAdminBody() {
+  const body = document.getElementById('adminBody');
+  if (!body) return;
+  body.innerHTML = '<div class="skel" style="height:80px;margin-bottom:8px"></div><div class="skel" style="height:80px"></div>';
+
+  if (ADMIN.tab === 'users') {
+    const r = await rpc('pm_admin_users', { p_code: ADMIN.code });
+    const users = (r && r.users) || [];
+    body.innerHTML = `
+      <div class="field"><input class="input" id="uq" placeholder="دور بالاسم أو الرقم"></div>
+      <div id="ulist">${users.length ? users.map(userRow).join('') : '<div class="empty"><b>مفيش حسابات لسه</b></div>'}</div>`;
+    document.getElementById('uq').addEventListener('input', e => {
+      const q = e.target.value.trim();
+      document.getElementById('ulist').innerHTML = users.filter(u =>
+        !q || u.name.includes(q) || u.phone.includes(q)
+      ).map(userRow).join('') || '<div class="empty"><b>مفيش نتايج</b></div>';
+      bindUserButtons(users);
+    });
+    bindUserButtons(users);
+  }
+
+  if (ADMIN.tab === 'listings') {
+    const r = await rpc('pm_admin_listings', { p_code: ADMIN.code });
+    const list = (r && r.listings) || [];
+    body.innerHTML = list.length ? list.map(l => `
+      <div class="admin-row">
+        <div class="top">
+          <b>${esc(l.kind)} ${esc(l.material)} · ${num(l.quantity)} طن</b>
+          <span class="status-pill ${l.status === 'sold' ? 'off' : 'on'}">${l.status === 'sold' ? 'اتباع' : 'متاح'}</span>
+        </div>
+        <div class="sub">${esc(l.city)} · ${l.price ? num(l.price) + ' ج/طن' : 'بالاتفاق'} · ${esc(l.owner_name)} · ${timeAgo(l.created_at)}</div>
+        <div class="row-btns" style="display:flex;gap:5px;margin-top:8px">
+          <a class="pill-btn" href="#/l/${l.id}" style="text-decoration:none">شوف</a>
+          <button class="pill-btn danger" data-admindel="${l.id}">حذف</button>
+        </div>
+      </div>`).join('') : '<div class="empty"><b>مفيش إعلانات</b></div>';
+
+    body.querySelectorAll('[data-admindel]').forEach(b => {
+      b.onclick = async () => {
+        if (!confirm('تشيل الإعلان نهائي؟')) return;
+        try {
+          const rr = await rpc('pm_admin_delete_listing', { p_code: ADMIN.code, p_id: b.dataset.admindel });
+          if (!rr.ok) throw new Error(rr.error);
+          toast('اتشال', 'ok');
+          paintAdminBody();
+        } catch (e) { toast(e.message, 'err'); }
+      };
+    });
+  }
+
+  if (ADMIN.tab === 'settings') {
+    const r = await rpc('pm_admin_config', { p_code: ADMIN.code });
+    const c = (r && r.config) || {};
+    body.innerHTML = `
+      <div class="card-box">
+        <div class="field"><label>سعر الاشتراك الشهري (جنيه)</label><input class="input" id="sFee" value="${esc(c.monthly_fee || '')}"></div>
+        <div class="field"><label>رقم فودافون كاش</label><input class="input" id="sVf" value="${esc(c.vodafone_cash || '')}" style="direction:ltr;text-align:right"></div>
+        <div class="field"><label>اسم التطبيق</label><input class="input" id="sName" value="${esc(c.app_name || '')}"></div>
+        <button class="btn btn-primary" id="saveCfg">احفظ</button>
+      </div>
+      <div class="note" style="margin-top:12px">الرقم ده هو اللي بيظهر للتجار في صفحة الاشتراك، وهو نفس الرقم اللي بيتبعت عليه طلب التفعيل على واتساب.</div>`;
+    document.getElementById('saveCfg').onclick = async () => {
+      const pairs = [
+        ['monthly_fee', document.getElementById('sFee').value.trim()],
+        ['vodafone_cash', document.getElementById('sVf').value.trim()],
+        ['app_name', document.getElementById('sName').value.trim()]
+      ];
+      try {
+        for (const [k, v] of pairs) {
+          const rr = await rpc('pm_admin_set_config', { p_code: ADMIN.code, p_key: k, p_value: v });
+          if (!rr.ok) throw new Error(rr.error);
+        }
+        await loadConfig();
+        toast('اتحفظ', 'ok');
+      } catch (e) { toast(e.message, 'err'); }
+    };
+  }
+}
+
+function userRow(u) {
+  const active = u.is_active && (!u.active_until || new Date(u.active_until) > new Date());
+  const until = u.active_until ? new Date(u.active_until).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  return `
+    <div class="admin-row">
+      <div class="top">
+        <b>${esc(u.name)}</b>
+        <span class="status-pill ${active ? 'on' : 'off'}">${active ? 'مفعّل' : 'مش مفعّل'}</span>
+      </div>
+      <div class="sub" style="direction:ltr;text-align:right">${esc(u.phone)}</div>
+      <div class="sub">${u.listings} إعلان · ${u.city ? esc(u.city) + ' · ' : ''}انضم ${timeAgo(u.created_at)}${until ? ' · لحد ' + until : ''}</div>
+      <div class="row-btns" style="display:flex;gap:5px;margin-top:8px">
+        <button class="pill-btn ok" data-act="${u.id}" data-months="1">فعّل شهر</button>
+        <button class="pill-btn ok" data-act="${u.id}" data-months="3">٣ شهور</button>
+        ${active ? `<button class="pill-btn danger" data-deact="${u.id}">إلغاء التفعيل</button>` : ''}
+        <a class="pill-btn" href="${waLink(u.phone, 'السلام عليكم ' + u.name + '، بخصوص اشتراكك في سوق البلاستيك')}" target="_blank" rel="noopener" style="text-decoration:none">واتساب</a>
+      </div>
+    </div>`;
+}
+
+function bindUserButtons(users) {
+  document.querySelectorAll('[data-act]').forEach(b => {
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await rpc('pm_admin_activate', { p_code: ADMIN.code, p_user_id: b.dataset.act, p_months: Number(b.dataset.months) });
+        if (!r.ok) throw new Error(r.error);
+        toast('اتفعّل لحد ' + new Date(r.user.active_until).toLocaleDateString('ar-EG'), 'ok');
+        paintAdminBody();
+      } catch (e) { toast(e.message, 'err'); b.disabled = false; }
+    };
+  });
+  document.querySelectorAll('[data-deact]').forEach(b => {
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await rpc('pm_admin_deactivate', { p_code: ADMIN.code, p_user_id: b.dataset.deact });
+        if (!r.ok) throw new Error(r.error);
+        toast('اتلغى التفعيل', 'ok');
+        paintAdminBody();
+      } catch (e) { toast(e.message, 'err'); b.disabled = false; }
+    };
+  });
+}
