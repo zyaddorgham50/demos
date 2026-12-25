@@ -323,7 +323,9 @@
             (isDonor() ? typeBadge(me.blood_type, '') : '<span class="type">' +
               '<svg viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M4 21V8.5L12 4l8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10.5v6M9 13.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>') +
             '<div class="grow"><div style="font-weight:800">' + esc(me.name) + '</div>' +
-            '<div class="tiny muted">' + esc(isDonor() ? (me.governorate || '') : (me.org_name || '')) + '</div></div>' +
+            '<div class="tiny muted">' + esc(isDonor()
+              ? (me.governorate || '')
+              : [me.governorate, me.area].filter(Boolean).join(' — ')) + '</div></div>' +
           '</div>'
         : '<section class="card" style="padding:20px 16px">' +
             '<div class="center" style="margin-bottom:16px">' +
