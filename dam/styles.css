@@ -299,17 +299,14 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 .site-footer{max-width:var(--maxw);margin:8px auto 0;padding:18px 18px 26px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
 .site-footer a{color:var(--red);font-weight:700}
 
-/* ---------- install bar ---------- */
-.install-bar{
-  position:fixed;inset-inline:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:45;
-  display:none;align-items:center;gap:10px;
-  background:#221a1d;color:#fff;border-radius:15px;padding:11px 13px;font-size:13px;
-  box-shadow:0 16px 40px -20px rgba(0,0,0,.7);max-width:calc(var(--maxw) - 24px);margin:0 auto;
+/* ---------- install button (home only) ---------- */
+.install-mini{
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;
+  font-family:inherit;font-size:13px;font-weight:700;text-align:start;color:var(--ink);
+  border:1px dashed var(--red-line);background:#fff;cursor:pointer;
 }
-.install-bar.show{display:flex}
-.install-bar button{font-family:inherit}
-.install-bar #install-go{background:#fff;color:#221a1d;border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
-.install-bar .install-x{background:transparent;border:0;color:rgba(255,255,255,.6);font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+.install-mini[hidden]{display:none}
+.install-mini:active{background:#fdf7f8}
 
 /* ---------- detail page ---------- */
 .detail-hero{

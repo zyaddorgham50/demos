@@ -182,7 +182,7 @@
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<span>' + b.label + '</span></a>';
   }
-  function mount(html) { app.innerHTML = backLink() + html; window.scrollTo(0, 0); }
+  function mount(html) { app.innerHTML = backLink() + html; window.scrollTo(0, 0); syncInstallBtn(); }
   function loadingBox() { mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>'); }
   function emptyBox(title, sub, cta) {
     return '<div class="empty">' +
@@ -324,6 +324,7 @@
         list +
         '<a class="card row" href="#/help" style="gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700">' +
           '<span>إزاي تستخدمه؟ — شرح في ٣ خطوات</span><span style="color:var(--red)">‹</span></a>' +
+        installBtnHTML() +
         '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
           '<span>' + (s.donors || 0) + ' متبرع مسجل</span><span>·</span>' +
           '<span>' + (s.hospitals || 0) + ' مستشفى موثّق</span><span>·</span>' +
@@ -1133,20 +1134,42 @@
 
   /* ---------------- التثبيت ---------------- */
   var deferredPrompt = null;
-  var installBar = document.getElementById('install-bar');
+  function installHidden() {
+    try { return localStorage.getItem('dam.v2.installx') === '1'; } catch (e) { return false; }
+  }
+  function installBtnHTML() {
+    return '<button type="button" class="card row install-mini" id="install-btn" hidden>' +
+      '<span style="display:flex;align-items:center;gap:9px">' +
+        '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:17px;height:17px;color:var(--red);flex:none">' +
+          '<path d="M12 4.5v9.5m0 0 3.4-3.4M12 14l-3.4-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M5 17.6v.9A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+        '</svg>' +
+        '<span>ثبّت «دم» على موبايلك</span>' +
+      '</span>' +
+      '<span style="color:var(--red)">‹</span></button>';
+  }
+  function syncInstallBtn() {
+    var b = document.getElementById('install-btn');
+    if (!b) return;
+    b.hidden = !deferredPrompt || installHidden();
+  }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    if (!localStorage.getItem('dam.v2.installx')) installBar.classList.add('show');
+    syncInstallBtn();
   });
-  document.getElementById('install-x').addEventListener('click', function () {
-    installBar.classList.remove('show');
-    try { localStorage.setItem('dam.v2.installx', '1'); } catch (e) {}
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    try { localStorage.setItem('dam.v2.installx', '1'); } catch (err) {}
+    syncInstallBtn();
   });
-  document.getElementById('install-go').addEventListener('click', function () {
-    installBar.classList.remove('show');
+  document.addEventListener('click', function (e) {
+    var b = (e.target && e.target.closest) ? e.target.closest('#install-btn') : null;
+    if (!b) return;
+    e.preventDefault();
     if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-    else toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»');
+    else { toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»'); }
+    syncInstallBtn();
   });
 
   /* ---------------- تحديث تلقائي عند الرجوع للتطبيق ---------------- */
