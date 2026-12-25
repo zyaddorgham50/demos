@@ -35,7 +35,6 @@ body{
   padding-bottom:calc(88px + env(safe-area-inset-bottom));
   overflow-x:hidden;
 }
-body.no-tabs{padding-bottom:24px}
 .page-bg{
   position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:
@@ -84,7 +83,6 @@ button{font-family:inherit}
 .small{font-size:13px}
 .tiny{font-size:12px}
 .center{text-align:center}
-.spacer{flex:1}
 .nowrap{white-space:nowrap}
 
 /* ---------- hero ---------- */
@@ -101,23 +99,8 @@ button{font-family:inherit}
   content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:190px;height:190px;
   border-radius:50%;background:rgba(255,255,255,.07);
 }
-.hero-kicker{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:12px;font-weight:700;letter-spacing:.3px;
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
-  padding:5px 10px;border-radius:999px;margin-bottom:12px;
-}
 .hero h1{font-size:25px;font-weight:800;line-height:1.35;letter-spacing:-.2px}
 .hero p{margin-top:8px;font-size:14.5px;color:rgba(255,255,255,.86);max-width:34ch}
-.hero-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.hero-actions .btn{flex:1 1 140px}
-.hero-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;
-  padding-top:14px;border-top:1px solid rgba(255,255,255,.18);position:relative;z-index:1;
-}
-.hero-stats .s{text-align:center}
-.hero-stats .s b{display:block;font-size:20px;font-weight:800;line-height:1.2}
-.hero-stats .s span{font-size:11.5px;color:rgba(255,255,255,.8)}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -133,7 +116,6 @@ button{font-family:inherit}
 .btn-lg{min-height:52px;font-size:16px}
 .btn-sm{min-height:38px;padding:0 13px;font-size:13.5px;border-radius:11px;box-shadow:none}
 .btn-block{width:100%}
-.btn-white{background:#fff;color:var(--red);box-shadow:0 10px 24px -16px rgba(0,0,0,.6)}
 .btn-ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
 .btn-soft{background:var(--red-soft);color:var(--red);border-color:var(--red-line);box-shadow:none}
 .btn-outline{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
@@ -146,9 +128,6 @@ button{font-family:inherit}
   box-shadow:var(--shadow);padding:16px;
 }
 .card.flush{padding:0;overflow:hidden}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.card-title{font-size:16px;font-weight:800}
-.card-sub{font-size:12.5px;color:var(--muted);font-weight:600}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 0}
 .section-title h2{font-size:17px;font-weight:800}
 .section-title a{font-size:13px;font-weight:700;color:var(--red)}
@@ -202,7 +181,6 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
   background-repeat:no-repeat;background-position:left 12px center;background-size:18px;padding-inline-start:36px}
 .hint{font-size:12px;color:var(--muted)}
 .err{font-size:13px;color:#a10f22;font-weight:600;background:#fdeaea;border:1px solid rgba(161,15,34,.14);padding:9px 12px;border-radius:11px}
-.okmsg{font-size:13px;color:var(--ok);font-weight:600;background:var(--ok-soft);border:1px solid rgba(15,122,88,.16);padding:9px 12px;border-radius:11px}
 .type-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .type-picker button{
   min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;
@@ -251,7 +229,6 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 .empty{text-align:center;padding:34px 18px;color:var(--muted)}
 .empty svg{width:44px;height:44px;color:rgba(181,18,43,.35);margin-bottom:10px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-.skeleton{height:14px;border-radius:7px;background:linear-gradient(90deg,#eee9ea,#f6f3f3,#eee9ea);background-size:200% 100%;animation:sk 1.2s ease-in-out infinite}
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .spinner{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(181,18,43,.18);border-top-color:var(--red);animation:spin .8s linear infinite;margin:0 auto}
 @keyframes spin{to{transform:rotate(360deg)}}
