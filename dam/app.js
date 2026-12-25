@@ -418,7 +418,6 @@
           '</div>' +
           '<div class="divider"></div>' +
           '<dl class="kv">' +
-            '<dt>الفصيلة المطلوبة</dt><dd>' + esc(r.blood_type) + '</dd>' +
             '<dt>عدد الأكياس</dt><dd>' + r.units + ' كيس</dd>' +
             '<dt>المكان</dt><dd>' + esc(r.governorate) + (r.area ? ' — ' + esc(r.area) : '') + '</dd>' +
             '<dt>العنوان</dt><dd>' + esc(r.address) + '</dd>' +
@@ -441,18 +440,18 @@
           '</div>' +
         '</div>') +
 
-        '<div class="card stack">' +
+        (closed ? '' : '<div class="card stack">' +
           '<b>ساعد الطلب يوصل</b>' +
           '<div class="grid-2">' +
             '<a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">مشاركة على واتساب</a>' +
             '<button class="btn btn-outline" id="copy-link">نسخ اللينك</button>' +
           '</div>' +
-          '<div class="tiny muted">اللينك بيفتح لأي حد من غير تسجيل، فتقدر تبعته في جروبات الواتساب.</div>' +
-        '</div>' +
+          '<div class="tiny muted">اللينك بيفتح من غير تسجيل.</div>' +
+        '</div>') +
 
-        '<div class="card banner banner-info" style="display:block">' +
+        (closed ? '' : '<div class="card banner banner-info" style="display:block">' +
           '<b>قبل ما تتبرع:</b><div class="small" style="margin-top:4px">لازم يكون سنك من ١٨ لـ ٦٥ سنة، ووزنك ٥٠ كيلو أو أكتر، وفاضل ٣ شهور على آخر تبرع.</div>' +
-        '</div>' +
+        '</div>') +
       '</div>');
 
       var cb = $('#copy-link');
@@ -485,7 +484,7 @@
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:10px">ابعت للمستشفى</button>');
     } else {
       openSheet('<h3>أنا متبرع</h3>' +
-        '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. لو عملت حساب متبرع، رقمك مش هيظهر غير للمستشفيات اللي تختار تساعدها.</p>' +
+        '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. رقمك مش بيظهر غير للمستشفى اللي بتساعده.</p>' +
         '<div class="stack">' +
           field('الاسم', inp('p-name', { ac: 'name' })) +
           field('رقم الموبايل', inp('p-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
