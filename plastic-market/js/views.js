@@ -36,8 +36,8 @@ function skeletonCards(n = 4) {
 routes.home = async ({ view }) => {
   view.innerHTML = `
     <section class="hero">
-      <h1>بضاعة البلاستيك<br>في <span>مكان واحد</span></h1>
-      <p>دور على اللي محتاجه، وكلم صاحبه على طول.</p>
+      <h1>كل إعلانات <span>البلاستيك</span></h1>
+      <p class="hero-line">دي إعلانات كل التجار، دوس على أي إعلان تشوف تفاصيله وتكلم صاحبه.</p>
     </section>
 
     <div class="searchbar">
