@@ -179,6 +179,18 @@ routes.account = async ({ view }) => {
         </div>
         <div class="grow"><b>تعديل بياناتي</b><span>الاسم والمحافظة</span></div>
       </button>
+      <button class="mini-row" id="installRow" style="text-decoration:none;width:100%;text-align:right">
+        <div class="thumb" style="background:var(--brand-soft);color:var(--brand-dark)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+        </div>
+        <div class="grow"><b>نزّل التطبيق</b><span>خليه أيقونة على شاشة موبايلك</span></div>
+      </button>
+      <div class="mini-row" id="installedRow" style="display:none">
+        <div class="thumb" style="background:var(--brand-soft);color:var(--brand-dark)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div class="grow"><b>التطبيق متثبت</b><span>افتحه من الأيقونة على شاشتك</span></div>
+      </div>
       <button class="mini-row" id="adminLink" style="text-decoration:none;width:100%;text-align:right">
         <div class="thumb" style="background:#F1F5F3;color:var(--ink-2)">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 4.4-3.4 7.4-8 8-4.6-.6-8-3.6-8-8V7l8-4z"/></svg>
@@ -191,6 +203,7 @@ routes.account = async ({ view }) => {
     </div>
   `;
 
+  paintInstall();
   document.getElementById('logoutBtn').onclick = () => {
     logout();
     toast('خرجت من الحساب');

@@ -38,6 +38,7 @@ routes.home = async ({ view }) => {
     <section class="hero">
       <h1>كل إعلانات <span>البلاستيك</span></h1>
       <p class="hero-line">دي إعلانات كل التجار، دوس على أي إعلان تشوف تفاصيله وتكلم صاحبه.</p>
+      <div id="installSlot"></div>
     </section>
 
     <div class="searchbar">

@@ -11,6 +11,8 @@ const store = {
 };
 
 const S = {
+  installPrompt: null,
+  installed: (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true,
   user: store.user,
   token: store.token,
   listings: [],
@@ -178,6 +180,96 @@ function compressImage(file, maxSide = 1000, quality = 0.72) {
   });
 }
 
+/* ---------- install app ---------- */
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  S.installPrompt = e;
+  paintInstall();
+});
+window.addEventListener('appinstalled', () => {
+  S.installed = true;
+  S.installPrompt = null;
+  paintInstall();
+  toast('التطبيق اتنزّل على شاشتك', 'ok');
+});
+
+function isIOS() {
+  const ua = navigator.userAgent || '';
+  if (/iphone|ipad|ipod/i.test(ua)) return true;
+  return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+}
+
+function installCardHtml() {
+  if (S.installed) return '';
+  return `
+    <div class="install-card" id="installCard">
+      <div class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+      </div>
+      <div class="grow">
+        <b>نزّل التطبيق على شاشتك</b>
+        <span>تفتحه من غير متصفح، زي أي تطبيق</span>
+      </div>
+      <button class="btn-install" id="installBtn">نزّل التطبيق</button>
+    </div>`;
+}
+
+function paintInstall() {
+  const slot = document.getElementById('installSlot');
+  if (slot) {
+    slot.innerHTML = installCardHtml();
+    const b = document.getElementById('installBtn');
+    if (b) b.onclick = startInstall;
+  }
+  const row = document.getElementById('installRow');
+  if (row) {
+    row.style.display = S.installed ? 'none' : '';
+    row.onclick = startInstall;
+  }
+  const rowInstalled = document.getElementById('installedRow');
+  if (rowInstalled) rowInstalled.style.display = S.installed ? '' : 'none';
+}
+
+async function startInstall() {
+  if (S.installed) { toast('التطبيق متثبت على شاشتك', 'ok'); return; }
+  if (S.installPrompt) {
+    const p = S.installPrompt;
+    S.installPrompt = null;
+    try {
+      p.prompt();
+      const res = await p.userChoice;
+      if (res && res.outcome === 'accepted') {
+        S.installed = true;
+        paintInstall();
+        toast('التطبيق اتنزّل على شاشتك', 'ok');
+        return;
+      }
+    } catch (e) {}
+  }
+  showInstallSteps();
+}
+
+function showInstallSteps() {
+  const ios = isIOS();
+  openSheet(`
+    <div class="sheet-handle"></div>
+    <h3>نزّل التطبيق على شاشتك</h3>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 14px">دقيقة واحدة، وبعدها تفتحه من أيقونة على شاشتك زي أي تطبيق.</p>
+    ${ios ? `
+      <div class="step"><div class="n">١</div><div><b>دوس على زرار المشاركة</b><p>المربع اللي فيه سهم طالع، تحت في سفاري.</p></div></div>
+      <div class="step"><div class="n">٢</div><div><b>اختار «إضافة إلى الشاشة الرئيسية»</b><p>بتلاقيها في القايمة اللي بتفتح.</p></div></div>
+      <div class="step"><div class="n">٣</div><div><b>دوس «إضافة»</b><p>الأيقونة هتنزل على شاشتك على طول.</p></div></div>
+    ` : `
+      <div class="step"><div class="n">١</div><div><b>افتح قايمة المتصفح</b><p>التلات نقط اللي فوق على اليمين في كروم.</p></div></div>
+      <div class="step"><div class="n">٢</div><div><b>اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</b><p>لو مش لاقيها، دور «Install app» أو «Add to Home screen».</p></div></div>
+      <div class="step"><div class="n">٣</div><div><b>أكد</b><p>الأيقونة هتنزل على شاشتك على طول.</p></div></div>
+    `}
+    <div class="sheet-actions">
+      <button class="btn btn-primary" onclick="closeSheet()">تمام</button>
+    </div>
+  `);
+}
+
 /* ---------- router ---------- */
 const routes = {};
 let currentRoute = '';
@@ -207,6 +299,7 @@ async function render() {
   view.innerHTML = '<div class="wrap" style="padding-top:40px"><div class="skel"><div class="skel-i"></div><div class="skel-l"></div><div class="skel-l" style="width:60%"></div></div></div>';
   try {
     await fn({ parts, query, view });
+    paintInstall();
   } catch (e) {
     view.innerHTML = `<div class="wrap"><div class="empty"><b>حصلت مشكلة</b><p>${esc(e.message || 'جرب تاني')}</p>
       <button class="btn btn-primary" onclick="location.reload()">حدّث الصفحة</button></div></div>`;
@@ -219,6 +312,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   await loadConfig();
   if (S.token) await refreshUser();
   render();
+  paintInstall();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

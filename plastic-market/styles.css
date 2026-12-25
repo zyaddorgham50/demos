@@ -455,3 +455,22 @@ textarea.input{min-height:96px; resize:vertical; line-height:1.65}
   padding:11px 13px; font-size:13px !important; color:var(--ink-2) !important; font-weight:600;
   line-height:1.65; box-shadow:var(--shadow-sm); margin-bottom:4px !important;
 }
+
+/* install card */
+.install-card{
+  display:flex; align-items:center; gap:10px; margin-top:12px;
+  background:linear-gradient(135deg,#0B2E24,#0E7C5A); color:#fff;
+  border-radius:var(--r-lg); padding:12px 13px; box-shadow:var(--shadow-md);
+}
+.install-card .ic{
+  width:38px; height:38px; border-radius:12px; flex:0 0 38px; display:grid; place-items:center;
+  background:rgba(255,255,255,.14);
+}
+.install-card .ic svg{width:20px; height:20px}
+.install-card .grow{flex:1; min-width:0}
+.install-card b{display:block; font-size:13.5px; font-weight:800; line-height:1.35}
+.install-card span{display:block; font-size:11px; opacity:.78; font-weight:600; margin-top:1px}
+.btn-install{
+  flex:0 0 auto; background:#F5A623; color:#3A2600; font-weight:800; font-size:12.5px;
+  padding:9px 12px; border-radius:11px; white-space:nowrap;
+}
