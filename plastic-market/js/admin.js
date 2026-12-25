@@ -149,14 +149,28 @@ async function paintAdminBody() {
         <div class="field"><label>سعر الاشتراك الشهري (جنيه)</label><input class="input" id="sFee" value="${esc(c.monthly_fee || '')}"></div>
         <div class="field"><label>رقم فودافون كاش</label><input class="input" id="sVf" value="${esc(c.vodafone_cash || '')}" style="direction:ltr;text-align:right"></div>
         <div class="field"><label>اسم التطبيق</label><input class="input" id="sName" value="${esc(c.app_name || '')}"></div>
+        <div class="field">
+          <label>إخفاء إعلانات الاشتراك غير المفعّل</label>
+          <div class="seg" id="sEnforce">
+            <button type="button" data-v="0" class="${c.enforce_subscription !== '1' ? 'on' : ''}">مقفول</button>
+            <button type="button" data-v="1" class="${c.enforce_subscription === '1' ? 'on' : ''}">مفتوح</button>
+          </div>
+          <div class="hint">لو فتحته، إعلانات التاجر اللي اشتراكه مش مفعّل مش هتظهر في نتايج البحث لحد ما تفعّله.</div>
+        </div>
         <button class="btn btn-primary" id="saveCfg">احفظ</button>
       </div>
       <div class="note" style="margin-top:12px">الرقم ده هو اللي بيظهر للتجار في صفحة الاشتراك، وهو نفس الرقم اللي بيتبعت عليه طلب التفعيل على واتساب.</div>`;
+    document.getElementById('sEnforce').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#sEnforce button').forEach(x => x.classList.toggle('on', x === b));
+    });
     document.getElementById('saveCfg').onclick = async () => {
+      const enforceBtn = document.querySelector('#sEnforce button.on');
       const pairs = [
         ['monthly_fee', document.getElementById('sFee').value.trim()],
         ['vodafone_cash', document.getElementById('sVf').value.trim()],
-        ['app_name', document.getElementById('sName').value.trim()]
+        ['app_name', document.getElementById('sName').value.trim()],
+        ['enforce_subscription', enforceBtn ? enforceBtn.dataset.v : '0']
       ];
       try {
         for (const [k, v] of pairs) {
@@ -190,6 +204,20 @@ function userRow(u) {
     </div>`;
 }
 
+async function refreshAdminKpis() {
+  try {
+    const r = await rpc('pm_admin_check', { p_code: ADMIN.code });
+    const k = document.querySelector('.kpi');
+    if (!r.ok || !k) return;
+    const s = r.stats;
+    k.innerHTML = `
+      <div><b>${num(s.users)}</b><span>حساب</span></div>
+      <div><b>${num(s.active_users)}</b><span>مشترك مفعّل</span></div>
+      <div><b>${num(s.listings)}</b><span>إعلان</span></div>
+      <div><b>${num(s.available)}</b><span>إعلان متاح</span></div>`;
+  } catch (e) {}
+}
+
 function bindUserButtons(users) {
   document.querySelectorAll('[data-act]').forEach(b => {
     b.onclick = async () => {
@@ -198,7 +226,8 @@ function bindUserButtons(users) {
         const r = await rpc('pm_admin_activate', { p_code: ADMIN.code, p_user_id: b.dataset.act, p_months: Number(b.dataset.months) });
         if (!r.ok) throw new Error(r.error);
         toast('اتفعّل لحد ' + new Date(r.user.active_until).toLocaleDateString('ar-EG'), 'ok');
-        paintAdminBody();
+        await paintAdminBody();
+        refreshAdminKpis();
       } catch (e) { toast(e.message, 'err'); b.disabled = false; }
     };
   });
@@ -209,7 +238,8 @@ function bindUserButtons(users) {
         const r = await rpc('pm_admin_deactivate', { p_code: ADMIN.code, p_user_id: b.dataset.deact });
         if (!r.ok) throw new Error(r.error);
         toast('اتلغى التفعيل', 'ok');
-        paintAdminBody();
+        await paintAdminBody();
+        refreshAdminKpis();
       } catch (e) { toast(e.message, 'err'); b.disabled = false; }
     };
   });

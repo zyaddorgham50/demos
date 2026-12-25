@@ -206,6 +206,8 @@ routes.mine = async ({ view }) => {
           + جديد
         </a>
       </div>
+      ${(S.cfg.enforce_subscription === '1' && !(S.user.is_active && (!S.user.active_until || new Date(S.user.active_until) > new Date())))
+        ? `<div class="note" style="margin-bottom:12px">اشتراكك مش مفعّل، فإعلاناتك مش ظاهرة للتجار دلوقتي. <a href="#/sub" style="font-weight:800;color:var(--brand)">فعّل من هنا</a></div>` : ''}
       <div id="mineBody">
         <div class="skel" style="height:88px;margin-bottom:9px"></div>
         <div class="skel" style="height:88px"></div>
