@@ -368,3 +368,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .backlink{display:inline-flex;align-items:center;gap:4px;margin:0 2px 10px;padding:6px 12px 6px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .backlink svg{width:16px;height:16px;color:var(--red)}
 .backlink:active{transform:scale(.98)}
+
+/* خانة اللينك اللي بتظهر لو النسخ التلقائي فشل */
+.link-out {
+  width: 100%; margin-top: 8px; padding: 10px 12px; box-sizing: border-box;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; color: var(--ink); font-size: 12.5px; direction: ltr; text-align: left;
+}
