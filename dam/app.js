@@ -386,23 +386,48 @@
 
   function renderRequests() {
     var g = paintGen;
-    loadingBox();
     if (!govDefaulted) {
       govDefaulted = true;
       if (isDonor() && state.me && state.me.governorate) filters.gov = state.me.governorate;
     }
+    /* الهيدر والفلاتر مش محتاجين السيرفر، فبنرسمهم على طول والقايمة هي اللي بتستنى */
+    function chrome() {
+      var chips = '<div class="chips">' +
+        '<button class="chip" data-type="" aria-pressed="' + (filters.type === '' ? 'true' : 'false') + '">كل الفصائل</button>' +
+        TYPES.map(function (t) {
+          return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '">' + t + '</button>';
+        }).join('') + '</div>';
+      var govSel = '<select class="select" id="f-gov"><option value="">كل المحافظات</option>' +
+        GOVS.map(function (x) { return '<option value="' + esc(x) + '"' + (filters.gov === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>';
+      return '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
+        '<div class="small muted">' + (isDonor()
+          ? 'طلبات من مستشفيات موثّقة. قول «أنا متبرع» والمستشفى هيكلمك.'
+          : 'طلبات من مستشفيات موثّقة.') + '</div></div>' + chips + govSel;
+    }
+    function wire() {
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+        b.addEventListener('click', function () { filters.type = b.getAttribute('data-type'); load(); });
+      });
+      var gs = $('#f-gov');
+      if (gs) gs.addEventListener('change', function () { filters.gov = this.value; load(); });
+      var cf = $('#clear-f');
+      if (cf) cf.addEventListener('click', function () { filters = { type: '', gov: '' }; load(); });
+    }
+    function listLoader() {
+      return '<div class="card" style="padding:32px 16px"><div class="spinner"></div>' +
+        '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>';
+    }
     function load() {
+      mount('<div class="stack">' + chrome() + listLoader() + '</div>');
+      wire();
+      clearTimeout(slowTimer);
+      slowTimer = setTimeout(function () {
+        var h = document.getElementById('slow-hint');
+        if (h) h.hidden = false;
+      }, 8000);
       rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: 60 }).then(function (res) {
         if (!alive(g)) return;
         var reqs = res.requests || [];
-        var chips = '<div class="chips">' +
-          '<button class="chip" data-type="" aria-pressed="' + (filters.type === '' ? 'true' : 'false') + '">كل الفصائل</button>' +
-          TYPES.map(function (t) {
-            return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '">' + t + '</button>';
-          }).join('') + '</div>';
-        var govSel = '<select class="select" id="f-gov"><option value="">كل المحافظات</option>' +
-          GOVS.map(function (g) { return '<option value="' + esc(g) + '"' + (filters.gov === g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
-
         var body = reqs.length
           ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
           : (filters.gov || filters.type)
@@ -411,22 +436,15 @@
                 '<button class="btn btn-soft btn-sm" id="clear-f">' + (filters.gov ? 'شوف كل المحافظات' : 'مسح الفلاتر') + '</button>') + '</div>'
             : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>';
 
-        mount('<div class="stack">' +
-          '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
-          '<div class="small muted">' + (isDonor()
-            ? 'طلبات من مستشفيات موثّقة. قول «أنا متبرع» والمستشفى هيكلمك.'
-            : 'طلبات من مستشفيات موثّقة.') + '</div></div>' +
-          chips + govSel + body + '</div>');
-
-        Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
-          b.addEventListener('click', function () { filters.type = b.getAttribute('data-type'); load(); });
-        });
-        $('#f-gov').addEventListener('change', function () { filters.gov = this.value; load(); });
-        var cf = $('#clear-f');
-        if (cf) cf.addEventListener('click', function () { filters = { type: '', gov: '' }; load(); });
+        mount('<div class="stack">' + chrome() + body + '</div>');
+        wire();
       }, function (e) {
         if (!alive(g)) return;
-        mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
+        mount('<div class="stack">' + chrome() + '<div class="card"><div class="err">' + esc(errText(e)) + '</div>' +
+          '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="list-retry">جرب تاني</button></div></div></div>');
+        wire();
+        var lr = $('#list-retry');
+        if (lr) lr.addEventListener('click', function () { load(); });
       });
     }
     load();
@@ -496,7 +514,7 @@
         '</div>') +
 
         (closed ? '' : '<div class="card banner banner-info" style="display:block">' +
-          '<b>قبل ما تتبرع:</b><div class="small" style="margin-top:4px">لازم يكون سنك من ١٨ لـ ٦٥ سنة، ووزنك ٥٠ كيلو أو أكتر، وفاضل ٣ شهور على آخر تبرع.</div>' +
+          '<b>قبل ما تتبرع:</b><div class="small" style="margin-top:4px">لازم يكون سنك من ١٨ لـ ٦٥ سنة، ووزنك ٥٠ كيلو أو أكتر، وعدّى ٣ شهور على آخر تبرع.</div>' +
         '</div>') +
       '</div>');
 
