@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دم — منصة التبرع بالدم</title>
+<meta name="description" content="منصة تربط المستشفيات وبنوك الدم بالمتبرعين: المستشفى تنشر طلب الدم، والمتبرع المسجل يشوف الطلبات المتوافقة مع فصيلته ويوصلها في دقيقة.">
+<meta name="theme-color" content="#b5122b">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="دم">
+<meta name="application-name" content="دم">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://kibpwrwjhmvtuyecuwur.supabase.co" crossorigin>
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/cairo.css">
+<link rel="stylesheet" href="styles.css?v=25">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" fill="currentColor"/><path d="M12 10.6v6M9 13.6h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>دم</strong>
+      <small>منصة التبرع بالدم</small>
+    </span>
+  </a>
+  <a class="topbar-action" id="topbar-action" href="#/login">دخول</a>
+</header>
+
+<main id="app" class="shell"></main>
+
+<footer class="site-footer" id="footer">
+  <p>دم — منصة تربط المستشفيات وبنوك الدم بالمتبرعين.<br>
+  أرقام المتبرعين مش بتظهر لأي حد، والمتبرع هو اللي بيقرر يبعت رقمه لمين.
+  <a href="#/privacy">سياسة الخصوصية</a></p>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="التنقل"></nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet-wrap" id="sheet-wrap" aria-hidden="true">
+  <div class="sheet-bg" id="sheet-bg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grab"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script src="lib.js?v=25"></script>
+<script src="app.js?v=25"></script>
+</body>
+</html>
