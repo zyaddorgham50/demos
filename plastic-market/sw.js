@@ -1,4 +1,4 @@
-const CACHE = 'pm-v1';
+const CACHE = 'pm-v2';
 const SHELL = ['./', './index.html', './styles.css', './config.js', './js/core.js', './js/views.js', './js/forms.js', './js/pages.js', './js/admin.js', './manifest.webmanifest', './icon-192.png'];
 
 self.addEventListener('install', e => {
