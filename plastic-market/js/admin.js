@@ -209,15 +209,7 @@ async function paintAdminBody() {
             ${['3','5','7','10'].map(g => `<button type="button" class="mat ${String(c.grace_days || '5') === g ? 'on' : ''}" data-v="${g}">${g}</button>`).join('')}
           </div>
           <input class="input" id="sGraceCustom" type="number" min="0" max="60" inputmode="numeric" placeholder="أو اكتب رقم" value="${esc(c.grace_days || '5')}" style="margin-top:8px">
-          <div class="hint">الحساب بيفضل شغال بعد تاريخ الانتهاء بالمدة دي، وبعدها بيتقفل ولو الإخفاء شغال إعلاناته تختفي.</div>
-        </div>
-        <div class="field">
-          <label>إخفاء إعلانات الاشتراك غير المفعّل</label>
-          <div class="seg" id="sEnforce">
-            <button type="button" data-v="0" class="${c.enforce_subscription !== '1' ? 'on' : ''}">مقفول</button>
-            <button type="button" data-v="1" class="${c.enforce_subscription === '1' ? 'on' : ''}">مفتوح</button>
-          </div>
-          <div class="hint">لو فتحته، إعلانات التاجر اللي اشتراكه مش مفعّل مش هتظهر في نتايج البحث لحد ما تفعّله.</div>
+          <div class="hint">الحساب بيفضل شغال بعد تاريخ الانتهاء بالمدة دي، وبعدها بيتقفل وإعلاناته تختفي من البحث.</div>
         </div>
         <button class="btn btn-primary" id="saveCfg">احفظ</button>
       </div>
@@ -231,17 +223,11 @@ async function paintAdminBody() {
       const v = e.target.value.trim();
       document.querySelectorAll('#sGrace button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
     });
-    document.getElementById('sEnforce').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      document.querySelectorAll('#sEnforce button').forEach(x => x.classList.toggle('on', x === b));
-    });
     document.getElementById('saveCfg').onclick = async () => {
-      const enforceBtn = document.querySelector('#sEnforce button.on');
       const pairs = [
         ['monthly_fee', document.getElementById('sFee').value.trim()],
         ['vodafone_cash', document.getElementById('sVf').value.trim()],
         ['app_name', document.getElementById('sName').value.trim()],
-        ['enforce_subscription', enforceBtn ? enforceBtn.dataset.v : '0'],
         ['grace_days', document.getElementById('sGraceCustom').value.trim() || '5']
       ];
       try {

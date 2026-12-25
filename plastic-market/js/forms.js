@@ -202,8 +202,57 @@ async function renderForm(view, existing) {
   });
 }
 
+function renderNeedActivation(view) {
+  const vf = S.cfg.vodafone_cash || '—';
+  const fee = S.cfg.monthly_fee || '1000';
+  const u = S.user || {};
+  const msg = `السلام عليكم، عايز أفعّل حسابي في سوق البلاستيك عشان أقدر أنشر إعلان. الاسم: ${u.name || ''} — الرقم: ${u.phone || ''}`;
+  view.innerHTML = `
+    <div class="page screen">
+      <div class="page-head">
+        <button class="back" onclick="history.length>1?history.back():location.hash='#/'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div><h2>حسابك لسه مش مفعّل</h2><p>عشان تنشر إعلان، لازم اشتراكك يتفعّل الأول</p></div>
+      </div>
+
+      <div class="card-box" style="margin-bottom:12px">
+        <p style="font-size:14px;line-height:1.95;margin:0">
+          التصفح والاتصال بأي تاجر شغالين عادي من غير اشتراك.<br>
+          إنما <b>نشر إعلان</b> محتاج اشتراك مفعّل — عشان السوق يفضل نضيف والناس تلاقي بضاعة حقيقية.
+        </p>
+      </div>
+
+      <div class="pay-box">
+        <b style="font-size:15px">إزاي تفعّل حسابك</b>
+        <div class="pay-num">
+          <span style="font-size:12px;font-weight:700;color:var(--brand-dark)">فودافون كاش</span>
+          <b id="vfNum2">${esc(vf)}</b>
+          <button class="copy-btn" id="copyVf2">نسخ</button>
+        </div>
+        <ol style="padding-inline-start:18px;margin:12px 0 0;font-size:13px;line-height:2;color:var(--ink-2)">
+          <li>حوّل ${esc(fee)} جنيه على الرقم اللي فوق.</li>
+          <li>ابعت صورة التحويل على واتساب نفس الرقم، واكتب اسمك.</li>
+          <li>بنفعّل حسابك في نفس اليوم، وبعدها تقدر تنشر إعلانك على طول.</li>
+        </ol>
+        <a class="btn btn-primary" style="margin-top:16px;text-decoration:none" href="${waLink(vf, msg)}" target="_blank" rel="noopener">ابعت التحويل على واتساب</a>
+        <a class="btn btn-ghost" style="margin-top:10px;text-decoration:none" href="#/sub">تفاصيل الاشتراك</a>
+      </div>
+      <div style="height:26px"></div>
+    </div>
+  `;
+  const cb = document.getElementById('copyVf2');
+  if (cb) cb.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(vf);
+      toast('اتنسخ الرقم', 'ok');
+    } catch (e) { toast('اختار الرقم وانسخه'); }
+  };
+}
+
 routes.new = async ({ view }) => {
   if (!requireLogin('#/new')) return;
+  if (!isActiveUser(S.user)) { renderNeedActivation(view); return; }
   await renderForm(view, null);
 };
 

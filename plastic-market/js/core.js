@@ -133,6 +133,12 @@ function paintAvatar() {
   el.textContent = n ? n.slice(0, 1) : '؟';
 }
 
+function isActiveUser(u) {
+  if (!u || !u.is_active) return false;
+  if (!u.active_until) return true;
+  return new Date(u.active_until) > new Date();
+}
+
 function requireLogin(next) {
   if (S.user && S.token) return true;
   location.hash = '#/login?next=' + encodeURIComponent(next || location.hash);
