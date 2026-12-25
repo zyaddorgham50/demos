@@ -105,6 +105,18 @@
       state.me = r.user; state.booted = true; return state.me;
     }, function () { state.booted = true; return state.me; });
   }
+  /* الجلسة انتهت (توكن قديم/محذوف): نطلّع المستخدم بره بدل ما نعرضله حالة غلط */
+  function sessionGone(res) {
+    return !!(res && res.ok === false && String(res.error || '').indexOf('الجلسة') !== -1);
+  }
+  function handleSessionGone() {
+    saveToken(null); state.me = null; state.booted = true;
+    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+    renderBell(); renderTabs();
+    toast('الجلسة انتهت، ادخل تاني');
+    go('#/login');
+  }
+
   function logout() {
     govDefaulted = false; filters = { type: '', gov: '' };
     var t = state.token;
@@ -140,6 +152,7 @@
     opts = opts || {};
     if (!state.token) { notifState.items = []; notifState.unread = 0; renderBell(); return Promise.resolve(); }
     return rpc('bd_notifications', { p_token: state.token, p_limit: 30 }).then(function (res) {
+      if (sessionGone(res)) { handleSessionGone(); return; }
       if (!res || !res.ok) return;
       var items = res.items || [];
       if (notifState.loadedOnce) {
@@ -927,6 +940,7 @@
       rpc('bd_my_pledges', { p_token: state.token }).catch(function () { failed = true; return { pledges: [] }; })
     ]).then(function (res) {
       if (!alive(g)) return;
+      if (sessionGone(res[0]) || sessionGone(res[1])) { handleSessionGone(); return; }
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
       var me = state.me;
       var reqs = m.requests || [];
@@ -1046,6 +1060,7 @@
     loadingBox();
     rpc('bd_my_requests', { p_token: state.token }).then(function (res) {
       if (!alive(g)) return;
+      if (sessionGone(res)) { handleSessionGone(); return; }
       var reqs = (res && res.requests) || [];
       var me = state.me;
       var open = reqs.filter(function (r) { return r.status === 'open'; }).length;
