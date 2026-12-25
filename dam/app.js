@@ -307,10 +307,11 @@
 
   function renderHome() {
     var g = paintGen;
+    var failed = false;
     loadingBox();
     Promise.all([
-      rpc('bd_stats', {}).catch(function () { return { ok: false }; }),
-      rpc('bd_public_requests', { p_limit: 8 }).catch(function () { return { requests: [] }; })
+      rpc('bd_stats', {}).catch(function () { failed = true; return { ok: false }; }),
+      rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; })
     ]).then(function (res) {
       if (!alive(g)) return;
       var s = res[0] || {};
@@ -342,9 +343,13 @@
             '</div>' +
           '</section>';
 
-      var list = reqs.length
-        ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
-        : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>';
+      /* لو الشبكة فشلت منقولش «مفيش طلبات» — ده كلام غلط، نقول الحقيقة ونعطي «جرب تاني» */
+      var list = failed
+        ? '<div class="card"><div class="err">مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.</div>' +
+          '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="home-retry">جرب تاني</button></div></div>'
+        : (reqs.length
+          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+          : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>');
 
       mount('<div class="stack">' +
         intro +
@@ -356,16 +361,19 @@
         '<a class="card row" href="#/help" style="gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700">' +
           '<span>إزاي تستخدمه؟ — شرح في ٣ خطوات</span><span style="color:var(--red)">‹</span></a>' +
         installBtnHTML() +
+        (failed ? '' :
         '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
           '<span>' + (s.donors || 0) + ' متبرع مسجل</span><span>·</span>' +
           '<span>' + (s.hospitals || 0) + ' مستشفى موثّق</span><span>·</span>' +
           '<span>' + (s.open_requests || 0) + ' طلب مفتوح</span>' +
-        '</div>' +
+        '</div>') +
         '<div class="card banner banner-info">' +
           '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '<div><b>بياناتك محمية.</b> أرقام المتبرعين مش ظاهرة لأي حد، والمتبرع هو اللي بيقرر يبعت رقمه لمين. <a href="#/privacy" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a></div>' +
         '</div>' +
       '</div>');
+      var hr = $('#home-retry');
+      if (hr) hr.addEventListener('click', function () { renderHome(); });
     });
   }
 
@@ -761,10 +769,11 @@
 
   function renderDonorHome() {
     var g = paintGen;
+    var failed = false;
     loadingBox();
     Promise.all([
-      rpc('bd_matching_requests', { p_token: state.token }).catch(function () { return { requests: [] }; }),
-      rpc('bd_my_pledges', { p_token: state.token }).catch(function () { return { pledges: [] }; })
+      rpc('bd_matching_requests', { p_token: state.token }).catch(function () { failed = true; return { requests: [] }; }),
+      rpc('bd_my_pledges', { p_token: state.token }).catch(function () { failed = true; return { pledges: [] }; })
     ]).then(function (res) {
       if (!alive(g)) return;
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
@@ -774,11 +783,15 @@
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
         : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + me.days_left + ' يوم</span>';
 
-      var list = reqs.length
-        ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
-        : '<div class="card">' + emptyBox('مفيش طلبات متوافقة دلوقتي', 'أول ما مستشفى تنشر طلب لفصيلتك، هيظهر هنا.') + '</div>';
+      var offline = '<div class="card"><div class="err">مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.</div>' +
+        '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
+      var list = failed ? offline
+        : (reqs.length
+          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+          : '<div class="card">' + emptyBox('مفيش طلبات متوافقة دلوقتي', 'أول ما مستشفى تنشر طلب لفصيلتك، هيظهر هنا.') + '</div>');
 
-      var plist = pledges.length
+      var plist = failed ? ''
+        : pledges.length
         ? '<div class="card flush">' + pledges.map(function (p) {
             var r = p.request || {};
             return '<a class="rowitem" href="#/q/' + r.id + '">' + typeBadge(r.blood_type, 'sm') +
@@ -812,6 +825,8 @@
 
       $('#d-edit').addEventListener('click', function () { donorEditSheet(); });
       $('#d-out').addEventListener('click', logout);
+      var mr = $('#me-retry');
+      if (mr) mr.addEventListener('click', function () { renderDonorHome(); });
     });
   }
 
