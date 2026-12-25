@@ -1,0 +1,109 @@
+/* ================= دم — دوال خالصة (من غير DOM) =================
+   بتتحمّل قبل app.js، وبتشتغل كمان في Node عشان الاختبارات:
+   module.exports = require('./lib.js') */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DamLib = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var URG = { normal: 'عادي', urgent: 'مستعجل', critical: 'حالة حرجة' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
+
+  /* أرقام عربية + مسافات وشرطات، وتوحيد 0020 / +20 لصيغة 0 */
+  function cleanPhone(raw) {
+    var s = String(raw == null ? '' : raw).replace(/[\s\-().\u0660-\u0669]/g, function (c) {
+      var ar = '٠١٢٣٤٥٦٧٨٩';
+      var i = ar.indexOf(c);
+      return i >= 0 ? String(i) : '';
+    });
+    if (/^\+?0020/.test(s)) s = '0' + s.replace(/^\+?0020/, '');
+    else if (/^\+?20/.test(s)) s = '0' + s.replace(/^\+?20/, '');
+    return s.replace(/[^\d]/g, '');
+  }
+
+  function normPhone(raw) { return cleanPhone(raw); }
+  function validMobile(raw) { return /^01[0125]\d{8}$/.test(cleanPhone(raw)); }
+  function validLandline(raw) { return /^0[2-9]\d{7,8}$/.test(cleanPhone(raw)); }
+  function validAnyPhone(raw) { return validMobile(raw) || validLandline(raw); }
+
+  function phoneError(raw) {
+    var d = cleanPhone(raw);
+    if (!d) return 'اكتب رقم التليفون';
+    if (/^01/.test(d)) return 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
+    if (/^0/.test(d)) return 'الرقم الأرضي لازم يبقى 0 + كود المحافظة + الرقم (٩ أو ١٠ أرقام)';
+    return 'اكتب الرقم بالشكل ده: 010xxxxxxxx أو 0xx xxxxxxx';
+  }
+
+  function prettyPhone(raw) {
+    var d = normPhone(raw);
+    if (d.length === 11) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7);
+    if (d.length === 9) return d.slice(0, 2) + ' ' + d.slice(2, 6) + ' ' + d.slice(6);
+    return raw || '';
+  }
+
+  function arDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+
+  function timeAgo(iso, nowMs) {
+    var t = new Date(iso).getTime();
+    if (!t) return '';
+    var now = typeof nowMs === 'number' ? nowMs : Date.now();
+    var m = Math.floor((now - t) / 60000);
+    if (m < 1) return 'الآن';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.floor(m / 60);
+    if (h < 24) return 'من ' + h + ' ساعة';
+    var d = Math.floor(h / 24);
+    if (d === 1) return 'امبارح';
+    if (d < 30) return 'من ' + d + ' يوم';
+    return arDate(iso);
+  }
+
+  function todayISO(date) { return (date || new Date()).toISOString().slice(0, 10); }
+
+  function pledgeText(n) {
+    n = n || 0;
+    if (n === 0) return 'لسه محدش سجل';
+    if (n === 1) return 'متبرع واحد سجل استعداده';
+    if (n === 2) return 'متبرعين سجلوا استعدادهم';
+    return n + ' متبرعين سجلوا استعدادهم';
+  }
+
+  function waLink(phone, text) {
+    var p = normPhone(phone);
+    if (p.indexOf('0') === 0) p = '20' + p.slice(1);
+    return 'https://wa.me/' + p + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+
+  return {
+    URG: URG,
+    esc: esc,
+    digits: digits,
+    cleanPhone: cleanPhone,
+    normPhone: normPhone,
+    validMobile: validMobile,
+    validLandline: validLandline,
+    validAnyPhone: validAnyPhone,
+    phoneError: phoneError,
+    prettyPhone: prettyPhone,
+    arDate: arDate,
+    timeAgo: timeAgo,
+    todayISO: todayISO,
+    pledgeText: pledgeText,
+    waLink: waLink
+  };
+}));
