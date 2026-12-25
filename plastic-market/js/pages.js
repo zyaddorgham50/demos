@@ -345,7 +345,7 @@ routes.sub = async ({ view }) => {
 
       <div class="pay-box">
         <b style="font-size:15px">إزاي تدفع</b>
-        <p style="font-size:13px;color:var(--muted);margin:6px 0 0">حوّل ${esc(S.cfg.monthly_fee)} جنيه على فودافون كاش، وبعدها ابعتلنا صورة التحويل على نفس الرقم.</p>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 0">حوّل ${esc(S.cfg.monthly_fee)} جنيه على فودافون كاش، وبعدها ابعت صورة التحويل على رقم الواتساب.</p>
         <div class="pay-num">
           <span style="font-size:12px;font-weight:700;color:var(--brand-dark)">فودافون كاش</span>
           <b id="vfNum">${esc(vf)}</b>
