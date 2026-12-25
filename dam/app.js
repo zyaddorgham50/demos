@@ -904,15 +904,29 @@
         '<button class="btn btn-block" data-st="fulfilled">اتغطى — لقينا متبرعين</button>' +
         '<button class="btn btn-outline btn-block" data-st="closed">إلغاء الطلب</button>' +
         '<button class="btn btn-ghost btn-block" id="c-cancel">رجوع</button>' +
-      '</div>');
+      '</div>' +
+      '<div id="c-err"></div>');
     $('#c-cancel').addEventListener('click', closeSheet);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) {
+    var closing = false;
+    var statusBtns = document.querySelectorAll('[data-st]');
+    var closeDone = null;
+    function unlock(msg) {
+      closing = false;
+      if (closeDone) { closeDone(); closeDone = null; }
+      if (msg) $('#c-err').innerHTML = '<div class="err">' + esc(msg) + '</div>';
+    }
+    Array.prototype.forEach.call(statusBtns, function (b) {
       b.addEventListener('click', function () {
+        if (closing) return;   /* ضغطة تانية مش هتبعت طلب تاني */
+        closing = true;
+        $('#c-err').innerHTML = '';
+        closeDone = busy(b, 'بيتقفل...');
+        Array.prototype.forEach.call(statusBtns, function (x) { if (x !== b) x.disabled = true; });
         rpc('bd_set_request_status', { p_token: state.token, p_id: id, p_status: b.getAttribute('data-st') })
           .then(function (res) {
-            if (!res || !res.ok) { toast(res && res.error ? res.error : 'مش قادر'); return; }
+            if (!res || !res.ok) { unlock(res && res.error ? res.error : 'مش قادر'); return; }
             closeSheet(); toast('اتقفل'); renderHospital();
-          }, function (e) { toast(errText(e)); });
+          }, function (e) { unlock(errText(e)); });
       });
     });
   }
@@ -964,9 +978,14 @@
 
   function pledgesSheet(id) {
     openSheet('<h3>المتبرعين اللي سجلوا</h3><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
+    function plFail(msg) {
+      $('#pl-box').innerHTML = '<div class="err">' + esc(msg) + '</div>' +
+        '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
+      $('#pl-retry').addEventListener('click', function () { pledgesSheet(id); });
+    }
     rpc('bd_request_pledges', { p_token: state.token, p_id: id }).then(function (res) {
       var box = $('#pl-box');
-      if (!res || !res.ok) { box.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أجيب البيانات') + '</div>'; return; }
+      if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
       var list = res.pledges || [];
       if (!list.length) { box.innerHTML = '<div class="small muted center" style="padding:18px">لسه محدش سجل. شارك صفحة الطلب على واتساب عشان توصل أسرع.</div>'; return; }
       box.innerHTML = list.map(function (p) {
@@ -977,7 +996,7 @@
           '<a class="icon-btn wa" target="_blank" rel="noopener" href="' + waLink(p.phone, 'بخصوص طلب الدم في ' + (state.me.org_name || 'مستشفانا')) + '" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.3-.2-4.4-2.1-1.8-1.6-2.4-3.3-2.5-3.8-.1-.5.5-1.5 1-1.8.2-.1.4-.1.6-.1h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .6-.2 1.1Z"/></svg></a>' +
         '</div>';
       }).join('');
-    }, function (e) { $('#pl-box').innerHTML = '<div class="err">' + esc(errText(e)) + '</div>'; });
+    }, function (e) { plFail(errText(e)); });
   }
 
   function hospitalEditSheet() {
