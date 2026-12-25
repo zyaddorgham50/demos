@@ -951,8 +951,10 @@
         field('رقم التواصل', inp('n-contact', { mode: 'tel', value: me.contact_phone || '' })) +
         '<div class="field"><label class="label">ملاحظات</label><textarea class="input" id="n-note" placeholder="مثلاً: الحالة في الرعاية، محتاجين التبرع النهاردة"></textarea></div>' +
         '<div id="n-err"></div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
         '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
-        '<div class="tiny muted center">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
+        '<div class="tiny muted center" style="margin-top:6px">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
       '</div>');
     var picked = wireTypePicker('');
     $('#n-go').addEventListener('click', function () {
