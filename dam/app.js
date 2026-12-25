@@ -394,6 +394,11 @@
   /* ---------------- صفحة الطلب ---------------- */
   function renderRequestDetail(id) {
     loadingBox();
+    /* لينك ناقص أو متعدل: منسيبش رسالة Postgres إنجليزي تطلع للمتبرع */
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''))) {
+      mount('<div class="card">' + emptyBox('الطلب مش موجود', 'اللينك ناقص أو مش مظبوط. اتأكد إنك فتحت اللينك كامل.') + '</div>');
+      return;
+    }
     rpc('bd_public_request', { p_id: id }).then(function (res) {
       if (!res || !res.ok) {
         mount('<div class="card">' + emptyBox('الطلب مش موجود', 'يمكن اتقفل أو اتشال.') + '</div>');
@@ -455,7 +460,9 @@
       var pb = $('#pledge-btn');
       if (pb) pb.addEventListener('click', function () { openPledge(r); });
     }, function (e) {
-      mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
+      mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div>' +
+        '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
+      $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
     });
   }
 
