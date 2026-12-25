@@ -108,6 +108,7 @@
     }, function () { state.booted = true; return state.me; });
   }
   function logout() {
+    govDefaulted = false; filters = { type: '', gov: '' };
     var t = state.token;
     saveToken(null); state.me = null;
     if (t) rpc('bd_logout', { p_token: t }).catch(function () {});
@@ -287,10 +288,15 @@
 
   /* ---------------- قايمة الطلبات ---------------- */
   var filters = { type: '', gov: '' };
+  var govDefaulted = false;
   function setTypeFilter(t) { filters.type = t || ''; }
 
   function renderRequests() {
     loadingBox();
+    if (!govDefaulted) {
+      govDefaulted = true;
+      if (isDonor() && state.me && state.me.governorate) filters.gov = state.me.governorate;
+    }
     function load() {
       rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: 60 }).then(function (res) {
         var reqs = res.requests || [];
@@ -304,12 +310,15 @@
 
         var body = reqs.length
           ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
-          : '<div class="card">' + emptyBox('مفيش طلبات مطابقة', 'جرب تغيّر الفصيلة أو المحافظة، أو شوف كل الطلبات.',
-              '<button class="btn btn-soft btn-sm" id="clear-f">مسح الفلاتر</button>') + '</div>';
+          : '<div class="card">' + emptyBox('مفيش طلبات مطابقة',
+              filters.gov ? 'مفيش طلبات مفتوحة في ' + filters.gov + ' دلوقتي. جرب تشوف كل المحافظات.' : 'جرب تغيّر الفصيلة أو المحافظة، أو شوف كل الطلبات.',
+              '<button class="btn btn-soft btn-sm" id="clear-f">' + (filters.gov ? 'شوف كل المحافظات' : 'مسح الفلاتر') + '</button>') + '</div>';
 
         mount('<div class="stack">' +
           '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
-          '<div class="small muted">' + reqs.length + ' طلب متاح دلوقتي</div></div>' +
+          '<div class="small muted">' + (isDonor()
+            ? 'دي طلبات المستشفيات اللي محتاجة دم. كمتبرع بتقول «أنا متبرع» على الطلب، والمستشفى بتكلمك.'
+            : 'دي طلبات المستشفيات اللي محتاجة دم.') + '</div></div>' +
           chips + govSel + body + '</div>');
 
         Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
