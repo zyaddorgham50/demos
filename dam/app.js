@@ -313,8 +313,10 @@
   function loadingBox() {
     if (softPaint) return;
     paintingLoader = true;
+    var keep = pendingScrollY;   /* السبينر مش القايمة، فنسيب مكان الرجوع للرسمة اللي بعدها */
     mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div>' +
       '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>');
+    pendingScrollY = keep;
     clearTimeout(slowTimer);
     slowTimer = setTimeout(function () {
       var h = document.getElementById('slow-hint');
@@ -557,7 +559,9 @@
         '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>';
     }
     function load() {
+      var keep = pendingScrollY;
       mount('<div class="stack">' + chrome() + listLoader() + '</div>');
+      pendingScrollY = keep;
       wire();
       clearTimeout(slowTimer);
       slowTimer = setTimeout(function () {
