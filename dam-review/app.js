@@ -511,6 +511,13 @@
               renderRequestDetail(r.id);
               return;
             }
+            /* المستشفى قفلت الطلب وهو بيكتب: نقفل الشيت ونعرض حالة الطلب الحقيقية */
+            if (msg.indexOf('اتقفل') !== -1) {
+              closeSheet();
+              toast('الطلب ده اتقفل — المستشفى مش محتاجة تبرع دلوقتي');
+              renderRequestDetail(r.id);
+              return;
+            }
             pledgeDone();
             errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(msg) + '</div>';
             return;
@@ -1175,7 +1182,7 @@
     if (Date.now() - lastVisible < 4000) return;
     lastVisible = Date.now();
     var h = location.hash || '#/';
-    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0) { softNav = true; route(); }
+    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0) { softNav = true; route(); }
   });
 
   /* ---------------- البداية ---------------- */
