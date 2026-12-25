@@ -227,6 +227,7 @@
     if (page === 'login') return renderLogin();
     if (page === 'register') return renderRegister(parts[1] || 'donor');
     if (page === 'welcome') return renderWelcome();
+    if (page === 'help') return renderHelp();
     if (page === 'me') return renderMe();
     if (page === 'hospital') return renderHospital();
     if (page === 'privacy') return renderPrivacy();
@@ -284,6 +285,7 @@
                 '<span style="font-size:11.5px;font-weight:600;color:var(--muted)">فعّل حسابك وانشر طلبات دم موثّقة</span>' +
               '</a>' +
               '<a class="btn btn-ghost btn-block btn-sm" href="#/login">عندي حساب — دخول</a>' +
+              '<a href="#/help" style="display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--red);margin-top:2px">إزاي تستخدمه؟ ٣ خطوات</a>' +
             '</div>' +
           '</section>';
 
@@ -298,6 +300,8 @@
           '<a href="#/requests">الكل' + (s.open_requests ? ' (' + s.open_requests + ')' : '') + '</a>' +
         '</div>' +
         list +
+        '<a class="card row" href="#/help" style="gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700">' +
+          '<span>إزاي تستخدمه؟ — شرح في ٣ خطوات</span><span style="color:var(--red)">‹</span></a>' +
         '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
           '<span>' + (s.donors || 0) + ' متبرع مسجل</span><span>·</span>' +
           '<span>' + (s.hospitals || 0) + ' مستشفى موثّق</span><span>·</span>' +
@@ -548,25 +552,15 @@
       '<button type="button" data-k="hospital" aria-pressed="' + isHosp + '">مستشفى / بنك دم</button></div>';
 
     var donorForm = '<div class="stack">' +
-      '<div class="field"><label class="label">الاسم بالكامل</label><input class="input" id="r-name" autocomplete="name"></div>' +
-      '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker('') + '</div>' +
-      '<div class="grid-2">' +
-        '<div class="field"><label class="label">المحافظة</label>' + govSelect('r-gov', '') + '</div>' +
-        '<div class="field"><label class="label">المنطقة / المدينة</label><input class="input" id="r-area" placeholder="مثلاً: الوليدية"></div>' +
-      '</div>' +
-      '<div class="grid-2">' +
-        '<div class="field"><label class="label">سنة الميلاد</label>' + yearsSelect('r-year', '') + '</div>' +
-        '<div class="field"><label class="label">الوزن (كجم)</label><input class="input" id="r-weight" inputmode="numeric" placeholder="مثلاً: 70"></div>' +
-      '</div>' +
-      '<div class="field"><label class="label">آخر تبرع (اختياري)</label><input class="input" id="r-last" type="date" max="' + todayISO() + '">' +
-        '<div class="hint">سيبها فاضية لو ما تبرعتش قبل كده.</div></div>' +
-      '<div class="divider"></div>' +
+      '<div class="field"><label class="label">اسمك</label><input class="input" id="r-name" autocomplete="name" placeholder="الاسم بالكامل"></div>' +
+      '<div class="field"><label class="label">فصيلتك</label>' + typePicker('') + '</div>' +
+      '<div class="field"><label class="label">محافظتك</label>' + govSelect('r-gov', '') + '</div>' +
       '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
       '<div class="field"><label class="label">كلمة السر</label><input class="input" id="r-pass" type="password" autocomplete="new-password">' +
-        '<div class="hint">٦ حروف أو أرقام على الأقل.</div></div>' +
-      '<div class="banner banner-info small">رقمك مش بيظهر في أي قايمة عامة. بيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
+        '<div class="hint">٦ حروف أو أرقام على الأقل، وانت اللي هتفتح بيها تاني.</div></div>' +
+      '<div class="banner banner-info small">بكده خلصت. تقدر بعدين تضيف منطقتك ووزنك وتاريخ آخر تبرع من «حسابي».<br>رقمك مش بيظهر لأي حد، وبيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
       '<div id="r-err"></div>' +
-      '<button class="btn btn-lg btn-block" id="r-go">إنشاء حساب متبرع</button>' +
+      '<button class="btn btn-lg btn-block" id="r-go">إنشاء الحساب</button>' +
     '</div>';
 
     var hospForm = '<div class="stack">' +
@@ -615,7 +609,7 @@
         err.scrollIntoView({ block: 'center' });
         b.disabled = false; b.textContent = isHosp ? 'إنشاء حساب المستشفى' : 'إنشاء حساب متبرع';
       }
-      b.disabled = true; b.textContent = 'بيحفظ...';
+      b.disabled = true; b.textContent = 'ثانية واحدة...';
       var p;
       if (isHosp) {
         p = {
@@ -633,10 +627,9 @@
         p = {
           p_phone: $('#r-phone').value.trim(), p_password: $('#r-pass').value,
           p_name: $('#r-name').value.trim(), p_blood: picked,
-          p_gov: $('#r-gov').value, p_area: $('#r-area').value.trim(),
-          p_birth_year: $('#r-year').value ? parseInt($('#r-year').value, 10) : null,
-          p_weight: $('#r-weight').value ? parseInt($('#r-weight').value, 10) : null,
-          p_last_donation: $('#r-last').value || null, p_notes: ''
+          p_gov: $('#r-gov').value, p_area: '',
+          p_birth_year: null, p_weight: null,
+          p_last_donation: null, p_notes: ''
         };
         if (!p.p_name) return fail('اكتب اسمك');
         if (!p.p_blood) return fail('اختار فصيلة الدم');
@@ -767,7 +760,7 @@
     });
     $('#e-go').addEventListener('click', function () {
       var b = this, err = $('#e-err'); err.innerHTML = '';
-      b.disabled = true; b.textContent = 'بيحفظ...';
+      b.disabled = true; b.textContent = 'ثانية واحدة...';
       rpc('bd_update_donor', {
         p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked,
         p_gov: $('#e-gov').value, p_area: $('#e-area').value.trim(),
@@ -974,7 +967,7 @@
       '</div>');
     $('#he-go').addEventListener('click', function () {
       var b = this, err = $('#he-err'); err.innerHTML = '';
-      b.disabled = true; b.textContent = 'بيحفظ...';
+      b.disabled = true; b.textContent = 'ثانية واحدة...';
       rpc('bd_update_hospital', {
         p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
         p_gov: $('#he-gov').value, p_area: $('#he-area').value.trim(),
@@ -1015,6 +1008,49 @@
       '<a class="btn btn-lg btn-block" href="#/requests/' + encodeURIComponent(me.blood_type) + '">شوف الطلبات اللي محتاجة فصيلتك</a>' +
       '<a class="btn btn-ghost btn-block" href="#/me">عدّل بياناتي</a>' +
       '<div class="tiny muted center">رقمك مش بيظهر في أي قايمة عامة، وبيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
+    '</div>');
+  }
+
+
+  /* ---------------- إزاي تستخدمه ---------------- */
+  function renderHelp() {
+    function step(n, title, text) {
+      return '<div class="row" style="align-items:flex-start;gap:10px">' +
+        '<span class="type sm">' + n + '</span>' +
+        '<div><b>' + title + '</b><div class="small muted" style="margin-top:2px">' + text + '</div></div></div>';
+    }
+    mount('<div class="stack">' +
+      '<div><h1 style="font-size:21px;font-weight:800">إزاي تستخدمه</h1>' +
+      '<div class="small muted">٣ خطوات وخلاص.</div></div>' +
+
+      '<div class="card stack">' +
+        '<div class="row-between"><b style="font-size:16px">لو انت متبرع</b>' +
+          '<a class="btn btn-sm btn-soft" href="#/register/donor">سجل</a></div>' +
+        step('١', 'سجل حسابك', 'اسمك، فصيلتك، محافظتك، رقمك، وكلمة سر. خمس خانات وخلاص.') +
+        step('٢', 'شوف الطلبات', 'في تاب «الطلبات» هتلاقي طلبات المستشفيات اللي محتاجة فصيلتك في محافظتك.') +
+        step('٣', 'قول «أنا متبرع»', 'تدوس على الطلب وتأكد استعدادك، ورقمك يروح للمستشفى بس، وهما يكلموك.') +
+      '</div>' +
+
+      '<div class="card stack">' +
+        '<div class="row-between"><b style="font-size:16px">لو انت مستشفى أو بنك دم</b>' +
+          '<a class="btn btn-sm btn-soft" href="#/register/hospital">سجل</a></div>' +
+        step('١', 'سجل المنشأة', 'اسم المستشفى، المحافظة، العنوان، ورقم للتواصل (موبايل أو أرضي).') +
+        step('٢', 'استنى التفعيل', 'الإدارة بتراجع البيانات وتفعّل الحساب. ده اللي بيمنع الطلبات الكاذبة.') +
+        step('٣', 'انشر طلب الدم', 'الفصيلة، عدد الأكياس، العنوان، ورقم التواصل. الطلب يظهر للمتبرعين على طول، وتشوف مين سجل استعداده.') +
+      '</div>' +
+
+      '<div class="card stack">' +
+        '<b style="font-size:16px">أسئلة سريعة</b>' +
+        '<div><b class="small">رقمي هيظهر لمين؟</b><div class="small muted">مش بيظهر في أي قايمة. بيتبعت بس للمستشفى اللي انت اخترت تساعدها، لما تدوس «أنا متبرع» على طلبها.</div></div>' +
+        '<div class="divider" style="margin:2px 0"></div>' +
+        '<div><b class="small">ليه المستشفى لازم تتفعل؟</b><div class="small muted">عشان أي طلب دم يبقى جاي من جهة حقيقية، مش أي حد ينشر طلب وخلاص.</div></div>' +
+        '<div class="divider" style="margin:2px 0"></div>' +
+        '<div><b class="small">إيه شروط التبرع؟</b><div class="small muted">السن من ١٨ لـ ٦٥، الوزن ٥٠ كيلو أو أكتر، و٣ شهور على الأقل بين كل تبرعين.</div></div>' +
+        '<div class="divider" style="margin:2px 0"></div>' +
+        '<div><b class="small">مش لاقي طلبات؟</b><div class="small muted">القايمة فيها الطلبات المفتوحة بس. لو فاضية يبقى مفيش مستشفى نشرت طلب في محافظتك دلوقتي — جرب «كل المحافظات».</div></div>' +
+      '</div>' +
+
+      '<a class="btn btn-ghost btn-block" href="#/">رجوع للرئيسية</a>' +
     '</div>');
   }
 
