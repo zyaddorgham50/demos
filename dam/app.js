@@ -143,11 +143,13 @@
   }
 
   /* ---------------- شيت ---------------- */
+  var sheetOpenedAt = 0;
   function openSheet(html) {
     sheetBody.innerHTML = html;
     sheetWrap.classList.add('open');
     sheetWrap.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    sheetOpenedAt = Date.now();
   }
   function closeSheet() {
     sheetWrap.classList.remove('open');
@@ -155,7 +157,12 @@
     document.body.style.overflow = '';
     sheetBody.innerHTML = '';
   }
-  document.getElementById('sheet-bg').addEventListener('click', closeSheet);
+  window.sheetClose = closeSheet;
+  document.getElementById('sheet-bg').addEventListener('click', function () {
+    // أول نص ثانية بعد الفتح الشيت بيطلع لفوق، فأي ضغطة فيها بتتحسب غلط على الخلفية
+    if (Date.now() - sheetOpenedAt < 450) return;
+    closeSheet();
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
 
   /* ---------------- تنقل ---------------- */
@@ -268,7 +275,6 @@
               '<svg viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M4 21V8.5L12 4l8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10.5v6M9 13.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>') +
             '<div class="grow"><div style="font-weight:800">' + esc(me.name) + '</div>' +
             '<div class="tiny muted">' + esc(isDonor() ? (me.governorate || '') : (me.org_name || '')) + '</div></div>' +
-            '<a class="btn btn-sm btn-soft" href="' + (isHospital() ? '#/hospital' : '#/me') + '">حسابي</a>' +
           '</div>'
         : '<section class="card" style="padding:20px 16px">' +
             '<div class="center" style="margin-bottom:16px">' +
@@ -284,7 +290,6 @@
                 '<span style="font-size:17px">أنا مستشفى أو بنك دم</span>' +
                 '<span style="font-size:11.5px;font-weight:600;color:var(--muted)">فعّل حسابك وانشر طلبات دم موثّقة</span>' +
               '</a>' +
-              '<a class="btn btn-ghost btn-block btn-sm" href="#/login">عندي حساب — دخول</a>' +
               '<a href="#/help" style="display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--red);margin-top:2px">إزاي تستخدمه؟ ٣ خطوات</a>' +
             '</div>' +
           '</section>';
@@ -346,8 +351,8 @@
         mount('<div class="stack">' +
           '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
           '<div class="small muted">' + (isDonor()
-            ? 'دي طلبات المستشفيات اللي محتاجة دم. كمتبرع بتقول «أنا متبرع» على الطلب، والمستشفى بتكلمك.'
-            : 'دي طلبات المستشفيات اللي محتاجة دم.') + '</div></div>' +
+            ? 'طلبات من مستشفيات موثّقة. قول «أنا متبرع» والمستشفى هيكلمك.'
+            : 'طلبات من مستشفيات موثّقة.') + '</div></div>' +
           chips + govSel + body + '</div>');
 
         Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
@@ -438,7 +443,7 @@
     if (donor && !donor.can_donate) {
       openSheet('<h3>مش مسموح دلوقتي</h3>' +
         '<p class="small muted" style="margin-bottom:14px">لسه فاضل ' + donor.days_left + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.</p>' +
-        '<button class="btn btn-block btn-outline" onclick="document.getElementById(\'sheet-bg\').click()">تمام</button>');
+        '<button class="btn btn-block btn-outline" onclick="sheetClose()">تمام</button>');
       return;
     }
     if (donor) {
@@ -780,6 +785,19 @@
   }
 
   /* ---------------- لوحة المستشفى ---------------- */
+  function pendingCard(me) {
+    return '<div class="card">' +
+      '<div style="font-size:16.5px;font-weight:800">حسابك مستني تفعيل من إدارة «دم»</div>' +
+      '<div class="small muted" style="margin:6px 0 12px">مفيش حاجة تانية تعملها من هنا دلوقتي. اللي بيحصل بعد كده:</div>' +
+      '<div class="stack" style="gap:9px;font-size:13.5px;line-height:1.6">' +
+        '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">١</span><span>الإدارة بتراجع اسم المستشفى ورقم الترخيص اللي كتبتهم.</span></div>' +
+        '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٢</span><span>لو محتاجين أي حاجة، هنكلمك على ' + esc(prettyPhone(me.contact_phone || me.phone)) + '.</span></div>' +
+        '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٣</span><span>أول ما يتفعّل حسابك، هتقدر تنشر طلبات وتظهر للمتبرعين على طول.</span></div>' +
+      '</div>' +
+      '<div class="tiny muted" style="margin-top:12px">التفعيل هو اللي بيخلي المتبرعين يثقوا إن الطلب من مستشفى حقيقية.</div>' +
+    '</div>';
+  }
+
   function renderHospital() {
     if (!state.me) { go('#/login'); return; }
     if (!isHospital()) { go('#/me'); return; }
@@ -827,11 +845,7 @@
           '</div>' +
         '</div>' +
 
-        (me.verified ? '' :
-          '<div class="card banner banner-warn"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
-          '<div><b>حسابك مستني تفعيل.</b> الإدارة بتراجع بيانات المستشفيات قبل التفعيل، وده اللي بيمنع الطلبات الكاذبة. هتقدر تنشر طلبات أول ما يتفعّل حسابك.</div></div>') +
-
-        '<button class="btn btn-lg btn-block" id="h-new"' + (me.verified ? '' : ' disabled') + '>+ طلب دم جديد</button>' +
+        (me.verified ? '<button class="btn btn-lg btn-block" id="h-new">+ طلب دم جديد</button>' : pendingCard(me)) +
 
         '<div class="section-title"><h2>طلباتي</h2></div>' +
         cards +
@@ -840,7 +854,8 @@
 
       $('#h-edit').addEventListener('click', function () { hospitalEditSheet(); });
       $('#h-out').addEventListener('click', logout);
-      $('#h-new').addEventListener('click', function () { if (me.verified) newRequestSheet(); });
+      var hn = $('#h-new');
+      if (hn) hn.addEventListener('click', newRequestSheet);
       var n2 = $('#h-new2');
       if (n2) n2.addEventListener('click', function () { newRequestSheet(); });
       Array.prototype.forEach.call(document.querySelectorAll('[data-pledges]'), function (b) {
