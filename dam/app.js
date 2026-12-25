@@ -670,7 +670,7 @@
         '<div class="stack">' +
           (pledgedNow[r.id]
             ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.' +
-              '<div style="margin-top:10px"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div></div>'
+              (isDonor() ? '<div style="margin-top:10px"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>' : '') + '</div>'
             : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>') +
           '<div class="grid-2">' +
             '<a class="btn btn-outline" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
