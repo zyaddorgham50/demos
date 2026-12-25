@@ -177,9 +177,10 @@
     return function () { return picked; };
   }
 
-  /* حقل جاهز: تسمية + عنصر الإدخال (+ تلميح اختياري) */
+  /* حقل جاهز: تسمية مربوطة بعنصر الإدخال (for) + عنصر الإدخال (+ تلميح اختياري) */
   function field(label, control, hint) {
-    return '<div class="field"><label class="label">' + label + '</label>' + control + (hint || '') + '</div>';
+    var m = /id="([^"]+)"/.exec(control);
+    return '<div class="field"><label class="label"' + (m ? ' for="' + m[1] + '"' : '') + '>' + label + '</label>' + control + (hint || '') + '</div>';
   }
   /* إدخال نصي بمواصفاته: inp('id', {type,mode,ac,ph,value,max}) */
   function inp(id, o) {
