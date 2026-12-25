@@ -53,7 +53,9 @@
     var inp = document.createElement('input');
     inp.type = 'text'; inp.readOnly = true; inp.value = text; inp.className = 'link-out';
     inp.setAttribute('aria-label', 'لينك الطلب');
-    host.parentNode.appendChild(inp);
+    /* بنحط الخانة تحت الصف كله مش جواه، عشان اللينك يبان بعرض كامل */
+    var box = (host.closest && host.closest('.grid-2')) || host;
+    box.parentNode.insertBefore(inp, box.nextSibling);
     inp.focus(); inp.select();
     toast('اللينك اهو تحت — انسخه بإيدك');
   }
