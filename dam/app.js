@@ -182,8 +182,22 @@
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<span>' + b.label + '</span></a>';
   }
-  function mount(html) { app.innerHTML = backLink() + html; window.scrollTo(0, 0); syncInstallBtn(); }
-  function loadingBox() { mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>'); }
+  var scrollMemo = {};      /* مكان الوقوف في صفحة قائمة، عشان الرجوع يرجّعك لنفس المكان */
+  var pendingScrollY = null; /* لسه هنرجع لليوزر لمكانه بعد ما الصفحة ترسم */
+  var softNav = false;       /* تحديث في نفس المكان من غير سبينر ولا رجوع لفوق */
+  var paintingLoader = false;
+  function mount(html) {
+    app.innerHTML = backLink() + html;
+    syncInstallBtn();
+    if (paintingLoader) { paintingLoader = false; return; }
+    if (pendingScrollY != null) { var y = pendingScrollY; pendingScrollY = null; window.scrollTo(0, y); }
+    else window.scrollTo(0, 0);
+  }
+  function loadingBox() {
+    if (softNav) return;
+    paintingLoader = true;
+    mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>');
+  }
   function emptyBox(title, sub, cta) {
     return '<div class="empty">' +
       '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.6"/></svg>' +
@@ -242,6 +256,13 @@
   function route() {
     renderTabs();
     var hash = location.hash || '#/';
+    var prev = state.routeHash || '';
+    state.routeHash = hash;
+    if (prev && (prev === '#/' || prev.indexOf('#/requests') === 0)) scrollMemo[prev] = window.scrollY;
+    var isList = (hash === '#/' || hash.indexOf('#/requests') === 0);
+    if (softNav) { pendingScrollY = window.scrollY; softNav = false; }
+    else if (isList && prev.indexOf('#/q/') === 0 && scrollMemo[hash] != null) pendingScrollY = scrollMemo[hash];
+    else pendingScrollY = null;
     var parts = hash.replace(/^#\/?/, '').split('/');
     var page = parts[0] || '';
     closeSheet();
@@ -1179,7 +1200,7 @@
     if (Date.now() - lastVisible < 4000) return;
     lastVisible = Date.now();
     var h = location.hash || '#/';
-    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0) route();
+    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0) { softNav = true; route(); }
   });
 
   /* ---------------- البداية ---------------- */
