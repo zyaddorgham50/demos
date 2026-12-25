@@ -164,6 +164,19 @@
       '<b>' + esc(title) + '</b><div class="small">' + esc(sub || '') + '</div>' +
       (cta ? '<div style="margin-top:14px">' + cta + '</div>' : '') + '</div>';
   }
+  /* اختيار الفصيلة: بتربط أزرار #tp وترجّع دالة بترجّع المختار */
+  function wireTypePicker(initial) {
+    var picked = initial || '';
+    var buttons = document.querySelectorAll('#tp button');
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener('click', function () {
+        picked = b.getAttribute('data-t');
+        Array.prototype.forEach.call(buttons, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+    return function () { return picked; };
+  }
+
   function typeBadge(t, cls) { return '<span class="type ' + (cls || '') + '">' + esc(t || '—') + '</span>'; }
   function urgencyPill(u) {
     var cls = u === 'critical' ? 'pill-critical' : (u === 'urgent' ? 'pill-urgent' : 'pill-normal');
@@ -588,13 +601,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
       b.addEventListener('click', function () { go('#/register/' + b.getAttribute('data-k')); });
     });
-    var picked = '';
-    Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (b) {
-      b.addEventListener('click', function () {
-        picked = b.getAttribute('data-t');
-        Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      });
-    });
+    var picked = wireTypePicker('');
 
     $('#r-go').addEventListener('click', function () {
       var b = this, err = $('#r-err'); err.innerHTML = '';
@@ -621,7 +628,7 @@
       } else {
         p = {
           p_phone: $('#r-phone').value.trim(), p_password: $('#r-pass').value,
-          p_name: $('#r-name').value.trim(), p_blood: picked,
+          p_name: $('#r-name').value.trim(), p_blood: picked(),
           p_gov: $('#r-gov').value, p_area: '',
           p_birth_year: null, p_weight: null,
           p_last_donation: null, p_notes: ''
@@ -745,18 +752,12 @@
         '<div id="e-err"></div>' +
         '<button class="btn btn-lg btn-block" id="e-go">حفظ</button>' +
       '</div>');
-    var picked = me.blood_type;
-    Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (b) {
-      b.addEventListener('click', function () {
-        picked = b.getAttribute('data-t');
-        Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      });
-    });
+    var picked = wireTypePicker(me.blood_type);
     $('#e-go').addEventListener('click', function () {
       var b = this, err = $('#e-err'); err.innerHTML = '';
       var saveDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_donor', {
-        p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked,
+        p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked(),
         p_gov: $('#e-gov').value, p_area: $('#e-area').value.trim(),
         p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
         p_weight: $('#e-weight').value ? parseInt($('#e-weight').value, 10) : null,
@@ -902,25 +903,19 @@
         '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
         '<div class="tiny muted center">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
       '</div>');
-    var picked = '';
-    Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (b) {
-      b.addEventListener('click', function () {
-        picked = b.getAttribute('data-t');
-        Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      });
-    });
+    var picked = wireTypePicker('');
     $('#n-go').addEventListener('click', function () {
       var b = this, err = $('#n-err'); err.innerHTML = '';
       var publishDone = null;
       function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; if (publishDone) publishDone(); }
-      if (!picked) return fail('اختار الفصيلة');
+      if (!picked()) return fail('اختار الفصيلة');
       var units = parseInt($('#n-units').value, 10);
       if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
       if (!$('#n-address').value.trim()) return fail('اكتب العنوان');
       if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value));
       publishDone = busy(b, 'بينشر...');
       rpc('bd_create_request', {
-        p_token: state.token, p_blood: picked, p_units: units,
+        p_token: state.token, p_blood: picked(), p_units: units,
         p_patient: $('#n-patient').value.trim(), p_hospital_name: '',
         p_gov: $('#n-gov').value, p_area: $('#n-area').value.trim(),
         p_address: $('#n-address').value.trim(), p_contact: $('#n-contact').value.trim(),
