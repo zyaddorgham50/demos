@@ -39,7 +39,7 @@
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
-  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText;
+  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -528,9 +528,9 @@
         installBtnHTML() +
         (failed ? '' :
         '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
-          '<span>' + (s.donors || 0) + ' متبرع مسجل</span><span>·</span>' +
-          '<span>' + (s.hospitals || 0) + ' مستشفى موثّق</span><span>·</span>' +
-          '<span>' + (s.open_requests || 0) + ' طلب مفتوح</span>' +
+          '<span>' + (s.donors || 0) + ' ' + arCount(s.donors, 'متبرع مسجل', 'متبرعين مسجلين', 'متبرعين مسجلين', 'متبرع مسجل') + '</span><span>·</span>' +
+          '<span>' + (s.hospitals || 0) + ' ' + arCount(s.hospitals, 'مستشفى موثّق', 'مستشفيين موثّقين', 'مستشفيات موثّقة', 'مستشفى موثّق') + '</span><span>·</span>' +
+          '<span>' + (s.open_requests || 0) + ' ' + arCount(s.open_requests, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
         '</div>') +
         '<div class="card banner banner-info">' +
           '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
