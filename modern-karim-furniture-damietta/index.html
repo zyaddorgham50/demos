@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Karim Furniture | دمياط</title>
+<meta name="description" content="Modern Karim — أثاث مودرن في دمياط. غرف نوم وانتريهات وسفرة بتصميمات حديثة وتشطيب نضيف، مع توصيل لكل المحافظات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f5f7; --white:#fff; --ink:#12181f; --steel:#2f6f8f; --steel-d:#245770;
+  --sand:#d8cfc4; --muted:#6d7885; --line:rgba(18,24,31,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Rubik,Cairo,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:2px;font-weight:600;font-size:.93rem;transition:.25s;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:Rubik}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn-steel{background:var(--steel);border-color:var(--steel);color:#fff}
+.btn-steel:hover{background:transparent;color:var(--steel)}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(244,245,247,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.site.stuck{border-color:var(--line);background:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{font-weight:800;letter-spacing:.14em;font-size:1rem;display:flex;align-items:center;gap:.6rem}
+.logo i{width:34px;height:34px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem;letter-spacing:0}
+nav.links{display:flex;gap:1.7rem;font-size:.88rem;color:#3f4a56;font-weight:400}
+nav.links a:hover{color:var(--steel)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;cursor:pointer}
+
+.hero{padding:3rem 0 0}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:1.02}
+.hero h1 span{color:var(--steel)}
+.hero .lead{color:var(--muted);font-size:.98rem;max-width:40ch;margin-top:1rem}
+.hero .badge{text-align:end;font-size:.8rem;color:var(--muted)}
+.hero .badge b{display:block;font-size:2.4rem;color:var(--ink);line-height:1}
+.hero-media{position:relative;height:clamp(320px,46vw,540px);overflow:hidden;background:#000}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:z 24s ease-in-out infinite alternate}
+@keyframes z{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-media .cap{position:absolute;inset-inline-end:1.2rem;bottom:1.2rem;background:#fff;padding:.8rem 1.1rem;font-size:.82rem;font-weight:600;max-width:260px}
+
+.marquee{border-block:1px solid var(--line);background:#fff;overflow:hidden;white-space:nowrap;font-size:.76rem;letter-spacing:.22em;color:#8b95a1}
+.marquee div{display:inline-flex;gap:3rem;padding:.7rem 0;animation:mv 30s linear infinite}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+section{padding:5rem 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;margin-bottom:2.6rem}
+.sec-head .num{font-size:.78rem;letter-spacing:.2em;color:var(--steel);font-weight:600;padding-top:.4rem}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.sec-head p{color:var(--muted);font-size:.93rem;margin-top:.5rem;max-width:52ch}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.p{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s}
+.p:hover{box-shadow:0 30px 50px -36px rgba(18,24,31,.55)}
+.p .ph{aspect-ratio:16/10;overflow:hidden}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.p:hover .ph img{transform:scale(1.05)}
+.p .in{padding:1.3rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.p h3{font-size:1.15rem;font-weight:600;letter-spacing:0}
+.p .d{font-size:.86rem;color:var(--muted);flex:1}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.p .pr{font-weight:800;font-size:1.05rem}
+.add{border:1px solid var(--steel);background:none;color:var(--steel);padding:.4rem .9rem;font-family:Rubik;font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s}
+.add:hover{background:var(--steel);color:#fff}
+
+.why{background:var(--ink);color:#e8ebee}
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.why h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:1rem;color:#fff}
+.why p{color:#a9b3bd;font-size:.94rem}
+.steps{display:grid;gap:1rem;margin-top:1.6rem}
+.step{display:flex;gap:1rem;align-items:flex-start}
+.step i{flex:0 0 34px;height:34px;border:1px solid var(--steel);color:#7fb6d0;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:600}
+.step b{display:block;font-size:.95rem;color:#fff;font-weight:600}
+.step span{font-size:.85rem;color:#9fa9b3}
+.why .ph{overflow:hidden;height:420px}
+.why .ph img{width:100%;height:100%;object-fit:cover}
+
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.gal figure{margin:0;overflow:hidden;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.gal figure:hover img{transform:scale(1.06)}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.rev{background:#fff;border:1px solid var(--line);padding:1.5rem}
+.rev .st{color:var(--steel);letter-spacing:2px;margin-bottom:.4rem;font-size:.9rem}
+.rev p{font-size:.89rem;color:#3f4a56}
+.rev b{display:block;margin-top:.8rem;font-size:.82rem;font-weight:600}
+
+.contact{background:#fff;border-top:1px solid var(--line)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem}
+.c-grid h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:1rem}
+.c-row{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.c-row b{flex:0 0 96px;color:var(--steel);font-size:.76rem;letter-spacing:.08em;font-weight:600}
+.map{border:1px solid var(--line);overflow:hidden;position:relative;height:300px;margin-top:1.2rem}
+.map img{width:100%;height:100%;object-fit:cover}
+.map a{position:absolute;inset-inline:0;bottom:0;background:rgba(18,24,31,.9);color:#fff;text-align:center;padding:.8rem;font-size:.84rem;font-weight:600}
+
+footer.site{background:var(--ink);color:#8b95a1;padding:2.5rem 0 1.2rem;font-size:.83rem}
+.f-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.f-top b{color:#fff;display:block;margin-bottom:.4rem;letter-spacing:.1em;font-size:.9rem}
+.f-bot{margin-top:1.7rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.72rem;color:#6e7883}
+
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--steel);color:#fff;border:none;border-radius:2px;padding:.8rem 1.3rem;font-family:Rubik;font-weight:600;cursor:pointer;box-shadow:0 18px 30px -18px #000}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.cart-float b{background:#fff;color:var(--steel);border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:.74rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(18,24,31,.55);z-index:90;display:none}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(410px,92vw);background:#fff;display:flex;flex-direction:column;animation:sl .28s}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line);font-weight:600}
+.cart-x{background:none;border:none;font-size:1.7rem;cursor:pointer;line-height:1}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.2rem}
+.cart-empty{color:var(--muted);font-size:.88rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.cart-t b{display:block;font-size:.9rem;font-weight:600}
+.cart-t span{font-size:.8rem;color:var(--muted)}
+.cart-q{display:flex;align-items:center;gap:.45rem}
+.cart-q button{width:26px;height:26px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.cart-foot{padding:1rem 1.2rem 1.3rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.cart-sum{font-weight:600}
+.cart-go{background:var(--steel);color:#fff;text-align:center;padding:.8rem;font-weight:600}
+.cart-foot small{color:var(--muted);font-size:.73rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .hero-top{grid-template-columns:1fr}
+  .hero .badge{text-align:start}
+  .why .wrap,.c-grid{grid-template-columns:1fr}
+  .grid,.revs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:58px;inset-inline:0;background:#fff;flex-direction:column;padding:1.1rem;display:none;border-bottom:1px solid var(--line);gap:.8rem;z-index:80}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .grid,.revs,.gal{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:.4rem}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body data-wa="201221452484" data-brand="Modern Karim Furniture">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>MK</i> MODERN KARIM</a>
+    <nav class="links">
+      <a href="#collection">المعروض</a>
+      <a href="#why">ليه إحنا</a>
+      <a href="#gallery">صور</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:.6rem;align-items:center">
+      <a class="btn btn-steel" style="padding:.55rem 1.1rem;font-size:.82rem" href="https://wa.me/201221452484" target="_blank" rel="noopener">اطلب</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <h1>أثاث <span>مودرن</span><br>من دمياط</h1>
+          <p class="lead">Modern Karim — تصاميم حديثة بخطوط نظيفة وخشب متين. غرف نوم، انتريهات وسفرة، وتوصيل لكل المحافظات.</p>
+        </div>
+        <div class="badge"><b>٤.٥</b>تقييم جوجل — ١٤٧ مراجعة</div>
+      </div>
+      <div class="hero-media">
+        <img src="media/m01.jpg" alt="أثاث مودرن">
+        <div class="cap">خطوط بسيطة، خامات تدوم — تصميم يليق ببيت حديث</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div>
+    <span>MODERN FURNITURE</span><span>·</span><span>صناعة دمياطي</span><span>·</span><span>توصيل لكل المحافظات</span><span>·</span><span>تفصيل على المقاس</span>
+    <span>MODERN FURNITURE</span><span>·</span><span>صناعة دمياطي</span><span>·</span><span>توصيل لكل المحافظات</span><span>·</span><span>تفصيل على المقاس</span>
+  </div></div>
+
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="num">01 — COLLECTION</div>
+        <div><h2>المعروض</h2><p>كل قطعة بصورها ومقاساتها، وبتقدر تضيفها لطلبك وتكمّل على واتساب.</p></div>
+      </div>
+      <div class="grid">
+        <article class="p reveal"><div class="ph"><img src="media/m02.jpg" alt="غرفة نوم"></div>
+          <div class="in"><h3>غرفة نوم مودرن</h3><p class="d">سرير ١٨٠ بتصميم منخفض + دولاب ٦ ضلفة + تسريحة.</p>
+            <div class="row"><span class="pr">من ٣١٬٠٠٠ ج.م</span><button class="add" data-add="غرفة نوم مودرن" data-price="31000">أضف للطلب</button></div></div></article>
+        <article class="p reveal d1"><div class="ph"><img src="media/m03.jpg" alt="انتريه"></div>
+          <div class="in"><h3>انتريه خطوط نظيفة</h3><p class="d">طقم ٦ مقاعد بقماش كتان وهيكل خشب زان.</p>
+            <div class="row"><span class="pr">من ٢١٬٥٠٠ ج.م</span><button class="add" data-add="انتريه خطوط نظيفة" data-price="21500">أضف للطلب</button></div></div></article>
+        <article class="p reveal"><div class="ph"><img src="media/m04.jpg" alt="سفرة"></div>
+          <div class="in"><h3>سفرة ٦ كراسي</h3><p class="d">ترابيزة بلوط بقاعدة معدنية وكراسي مبطنة.</p>
+            <div class="row"><span class="pr">من ١٧٬٠٠٠ ج.م</span><button class="add" data-add="سفرة ٦ كراسي مودرن" data-price="17000">أضف للطلب</button></div></div></article>
+        <article class="p reveal d1"><div class="ph"><img src="media/m05.jpg" alt="ركنة"></div>
+          <div class="in"><h3>ركنة مودرن</h3><p class="d">٥ قطع بأقمشة قابلة للاختيار وتوزيع يتظبط على الصالة.</p>
+            <div class="row"><span class="pr">من ١٩٬٥٠٠ ج.م</span><button class="add" data-add="ركنة مودرن" data-price="19500">أضف للطلب</button></div></div></article>
+        <article class="p reveal"><div class="ph"><img src="media/m06.jpg" alt="مكتب"></div>
+          <div class="in"><h3>مكتب شغل</h3><p class="d">مكتب ١٤٠ سم بأدراج ورف كتب، مناسب للشغل من البيت.</p>
+            <div class="row"><span class="pr">من ٧٬٥٠٠ ج.م</span><button class="add" data-add="مكتب شغل" data-price="7500">أضف للطلب</button></div></div></article>
+        <article class="p reveal d1"><div class="ph"><img src="media/m07.jpg" alt="أوضة أطفال"></div>
+          <div class="in"><h3>أوضة أطفال مودرن</h3><p class="d">سرير + مكتب + دولاب بألوان هادية ومواد آمنة.</p>
+            <div class="row"><span class="pr">من ١٤٬٥٠٠ ج.م</span><button class="add" data-add="أوضة أطفال مودرن" data-price="14500">أضف للطلب</button></div></div></article>
+      </div>
+      <p style="margin-top:1.4rem;font-size:.8rem;color:var(--muted)">* الأسعار تقديرية حسب المقاس والخامة — السعر النهائي على واتساب.</p>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="reveal">
+        <div style="font-size:.74rem;letter-spacing:.24em;color:#7fb6d0;margin-bottom:.6rem">02 — WHY US</div>
+        <h2>بسيط، متين، وبيوصلك في الميعاد</h2>
+        <p>بنشتغل على موديلات محدودة كل موسم، وكل موديل بنختبره قبل ما ينزل المعرض. مفيش قطع كتير ومفيش فوضى — بس اللي يستاهل.</p>
+        <div class="steps">
+          <div class="step"><i>01</i><div><b>تختار من المعرض أو أونلاين</b><span>صور ومقاسات وخامات واضحة لكل قطعة.</span></div></div>
+          <div class="step"><i>02</i><div><b>بنأكد السعر والميعاد</b><span>على واتساب، من غير مفاجآت.</span></div></div>
+          <div class="step"><i>03</i><div><b>توصيل وتركيب</b><span>لكل المحافظات، بمعرفتنا.</span></div></div>
+        </div>
+      </div>
+      <div class="ph reveal d1"><img src="media/m08.jpg" alt="ورشة"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">03 — GALLERY</div><div><h2>صور</h2></div></div>
+      <div class="gal reveal">
+        <figure><img src="media/m01.jpg" alt="معرض"></figure>
+        <figure><img src="media/m02.jpg" alt="غرفة"></figure>
+        <figure><img src="media/m04.jpg" alt="سفرة"></figure>
+        <figure><img src="media/m09.jpg" alt="تفاصيل"></figure>
+        <figure><img src="media/m10.jpg" alt="ركنة"></figure>
+        <figure><img src="media/m05.jpg" alt="انتريه"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">04 — REVIEWS</div><div><h2>كلام العملاء</h2></div></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>الخامة والتشطيب أحسن من متوقع، والتوصيل كان في الميعاد بالظبط.</p><b>محمد ش. — دمياط</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★☆</div><p>التصميم مودرن فعلاً ومش تقليدي زي معارض تانية، والسعر منطقي.</p><b>سارة ح. — المنصورة</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★★</div><p>طلبت أوضة أطفال وتفصّلت على مقاس الأوضة، النتيجة ممتازة.</p><b>هاني ع. — طنطا</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap c-grid">
+      <div class="reveal">
+        <div style="font-size:.74rem;letter-spacing:.24em;color:var(--steel);margin-bottom:.5rem">05 — CONTACT</div>
+        <h2>كلمنا</h2>
+        <div style="margin-top:1rem">
+          <div class="c-row"><b>العنوان</b><span>طريق بورسعيد، مفارق شط محب والسيالة، دمياط</span></div>
+          <div class="c-row"><b>واتساب</b><span>01221452484</span></div>
+          <div class="c-row"><b>المواعيد</b><span>يوميًا من ١٠:٣٠ ص إلى ١٠ م</span></div>
+          <div class="c-row"><b>التوصيل</b><span>لكل محافظات مصر</span></div>
+        </div>
+        <div style="margin-top:1.3rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn btn-steel" href="https://wa.me/201221452484" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn" href="tel:+201221452484">اتصل</a>
+        </div>
+        <div class="map"><img src="media/m03.jpg" alt="المعرض">
+          <a href="https://maps.google.com/?q=Modern+Karim+furniture+دمياط" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+      </div>
+      <div class="reveal d1">
+        <h3 style="font-size:1.1rem;margin-bottom:.4rem">اطلب أو اسأل عن موديل</h3>
+        <p style="color:var(--muted);font-size:.9rem">اكتب الموديل والمقاس، وهنرد عليك بالسعر والمتوفر.</p>
+        <form id="ord" style="display:grid;gap:.7rem;margin-top:1rem">
+          <input name="name" placeholder="الاسم" required style="border:1px solid var(--line);padding:.8rem 1rem;font-family:Rubik;font-size:.9rem;background:#fff">
+          <input name="phone" placeholder="رقم الموبايل" required style="border:1px solid var(--line);padding:.8rem 1rem;font-family:Rubik;font-size:.9rem;background:#fff">
+          <textarea name="msg" placeholder="الموديل والمقاس" style="border:1px solid var(--line);padding:.8rem 1rem;font-family:Rubik;font-size:.9rem;background:#fff;min-height:90px"></textarea>
+          <button class="btn btn-steel" type="submit">ابعت على واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>MODERN KARIM</b><span>أثاث مودرن — دمياط.</span></div>
+      <div><b>روابط</b><a href="#collection">المعروض</a> · <a href="#why">ليه إحنا</a> · <a href="#contact">تواصل</a></div>
+      <div><b>كلمنا</b>01221452484</div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> Modern Karim Furniture.</span><span>الصور توضيحية لحين تزويدنا بصور المعرض.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js?v=3"></script>
+<script>
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+var of=document.getElementById('ord');
+if(of){of.addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(of);
+  var lines=['طلب من Modern Karim','الاسم: '+d.get('name'),'الموبايل: '+d.get('phone'),'الطلب: '+(d.get('msg')||'—')];
+  location.href='https://wa.me/201221452484?text='+encodeURIComponent(lines.join('\n'));
+});}
+</script>
+</body>
+</html>

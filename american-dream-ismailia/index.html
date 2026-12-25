@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمريكان دريم | مطعم — الإسماعيلية</title>
+<meta name="description" content="أمريكان دريم الإسماعيلية — برجر وستيك وأطباق أمريكية على أصولها. اطلب على واتساب أو احجز طاولتك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f8f1e3; --cream2:#efe3cd; --red:#b3202a; --red-d:#8d1620; --navy:#12263a;
+  --mustard:#e2a63b; --ink:#221a14; --muted:#7a6a58; --line:rgba(34,26,20,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;margin:0;line-height:1.15;font-weight:400;letter-spacing:.01em}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:6px;font-weight:700;font-size:.95rem;transition:.25s;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font-family:Cairo}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn-red:hover{background:transparent;color:var(--red)}
+
+header.site{position:sticky;top:0;z-index:60;background:var(--cream);border-bottom:3px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{font-family:Lalezar;font-size:1.35rem;display:flex;align-items:center;gap:.5rem;letter-spacing:.02em}
+.logo i{width:36px;height:36px;background:var(--red);color:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1rem;border:2px solid var(--ink)}
+nav.links{display:flex;gap:1.5rem;font-size:.92rem;font-weight:700}
+nav.links a:hover{color:var(--red)}
+.burger{display:none;width:42px;height:42px;border:2px solid var(--ink);background:#fff;cursor:pointer;font-size:1.1rem;border-radius:6px}
+
+.hero{position:relative;padding:2.2rem 0 0;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:.95}
+.hero h1 span{color:var(--red);display:block}
+.hero .side{max-width:32ch;font-size:.95rem;color:var(--muted);font-weight:600}
+.hero-img{position:relative;border:3px solid var(--ink);overflow:hidden;height:clamp(300px,42vw,480px);border-radius:4px}
+.hero-img img{width:100%;height:100%;object-fit:cover;animation:slow 22s ease-in-out infinite alternate}
+@keyframes slow{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-img .badge{position:absolute;top:1rem;inset-inline-start:1rem;background:var(--mustard);border:2px solid var(--ink);padding:.35rem .9rem;font-weight:800;font-size:.8rem;transform:rotate(-3deg)}
+.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink);border-top:none;background:#fff}
+.hero-strip div{padding:.9rem .8rem;text-align:center;font-weight:800;font-size:.82rem;border-inline-start:3px solid var(--ink)}
+.hero-strip div:first-child{border:none;background:var(--red);color:#fff}
+
+section{padding:4.6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.9rem)}
+.sec-head .k{font-size:.74rem;letter-spacing:.26em;font-weight:800;color:var(--red);margin-bottom:.3rem}
+.sec-head p{color:var(--muted);font-size:.92rem;max-width:46ch;margin-top:.4rem}
+
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.tab{background:transparent;border:2px solid var(--ink);padding:.5rem 1.2rem;border-radius:999px;font-family:Cairo;font-weight:800;font-size:.85rem;cursor:pointer;transition:.2s}
+.tab.on{background:var(--ink);color:var(--cream)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.m{background:#fff;border:2px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.m.hide{display:none}
+.m:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.m .ph{aspect-ratio:16/11;overflow:hidden;border-bottom:2px solid var(--ink)}
+.m .ph img{width:100%;height:100%;object-fit:cover}
+.m .in{padding:1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.m h3{font-size:1.3rem}
+.m p{font-size:.83rem;color:var(--muted);flex:1}
+.m .row{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.m .pr{font-family:Lalezar;font-size:1.15rem;color:var(--red)}
+.add{background:var(--ink);color:#fff;border:none;padding:.45rem .9rem;font-family:Cairo;font-weight:700;font-size:.78rem;cursor:pointer;border-radius:4px;transition:.2s}
+.add:hover{background:var(--red)}
+
+.split{background:var(--navy);color:#f4ecdd}
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split .ph{border:3px solid var(--mustard);overflow:hidden;height:clamp(300px,40vw,440px)}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.split h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;color:#fff}
+.split p{color:#c9bfae;font-size:.95rem}
+.split ul{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.6rem}
+.split li{display:flex;gap:.6rem;font-size:.9rem;color:#e4dccd}
+.split li::before{content:"★";color:var(--mustard)}
+
+.meals{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.meal{border:3px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.meal img{width:100%;height:200px;object-fit:cover;border-bottom:3px solid var(--ink)}
+.meal .in{padding:1.1rem}
+.meal b{display:block;font-family:Lalezar;font-size:1.25rem;margin-bottom:.2rem}
+.meal span{font-size:.85rem;color:var(--muted)}
+.meal .pr{display:block;margin-top:.7rem;font-weight:800;color:var(--red)}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.gal figure{margin:0;overflow:hidden;border:2px solid var(--ink);aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.rev{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:1.4rem}
+.rev .st{color:var(--mustard);letter-spacing:2px;margin-bottom:.4rem;font-size:1rem}
+.rev p{font-size:.9rem}
+.rev b{display:block;margin-top:.8rem;font-size:.84rem}
+
+.contact{background:#fff;border-top:3px solid var(--ink)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem}
+.c-grid h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:1rem}
+.c-row{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.c-row b{flex:0 0 96px;color:var(--red);font-size:.78rem;letter-spacing:.08em}
+.map{border:3px solid var(--ink);overflow:hidden;position:relative;height:300px;border-radius:6px;margin-top:1.2rem}
+.map img{width:100%;height:100%;object-fit:cover}
+.map a{position:absolute;inset-inline:0;bottom:0;background:rgba(18,38,58,.9);color:#fff;text-align:center;padding:.85rem;font-weight:700;font-size:.85rem}
+
+footer.site{background:var(--navy);color:#b9c2cc;padding:2.6rem 0 1.3rem;font-size:.84rem}
+.f-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.f-top b{color:#fff;display:block;margin-bottom:.4rem;font-family:Lalezar;font-size:1.15rem}
+.f-bot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.74rem;color:#8794a3}
+
+.cart-float{position:fixed;inset-inline-start:1.2rem;bottom:1.2rem;z-index:70;display:none;align-items:center;gap:.6rem;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:6px;padding:.75rem 1.25rem;font-family:Cairo;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.cart-float.show{display:inline-flex}
+.cart-float.pulse{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.cart-float b{background:#fff;color:var(--red);border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:.74rem}
+.cart-drawer{position:fixed;inset:0;background:rgba(18,38,58,.6);z-index:90;display:none}
+.cart-drawer.open{display:block}
+.cart-panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(410px,92vw);background:var(--cream);display:flex;flex-direction:column;border-inline-end:3px solid var(--ink);animation:sl .28s}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.2rem;border-bottom:2px solid var(--ink);font-family:Lalezar;font-size:1.25rem}
+.cart-x{background:none;border:none;font-size:1.7rem;cursor:pointer;line-height:1}
+.cart-body{flex:1;overflow:auto;padding:1rem 1.2rem}
+.cart-empty{color:var(--muted);font-size:.88rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.cart-t b{display:block;font-size:.9rem}
+.cart-t span{font-size:.8rem;color:var(--muted)}
+.cart-q{display:flex;align-items:center;gap:.4rem}
+.cart-q button{width:26px;height:26px;border:2px solid var(--ink);background:#fff;cursor:pointer;border-radius:4px;font-weight:700}
+.cart-foot{padding:1rem 1.2rem 1.3rem;border-top:2px solid var(--ink);display:grid;gap:.6rem}
+.cart-sum{font-weight:800}
+.cart-go{background:var(--red);color:#fff;text-align:center;padding:.8rem;font-weight:800;border-radius:6px}
+.cart-foot small{color:var(--muted);font-size:.73rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:980px){
+  .menu-grid,.meals,.revs{grid-template-columns:1fr 1fr}
+  .split .wrap,.c-grid{grid-template-columns:1fr}
+  .hero-strip{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  nav.links{position:fixed;top:60px;inset-inline:0;background:var(--cream);flex-direction:column;padding:1.1rem;display:none;border-bottom:3px solid var(--ink);gap:.8rem;z-index:80}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .menu-grid,.meals,.revs{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal figure:nth-child(1){grid-column:span 2;grid-row:auto}
+  section{padding:3.2rem 0}
+}
+</style>
+</head>
+<body data-wa="201554918842" data-brand="أمريكان دريم">
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i>A</i> أمريكان دريم</a>
+    <nav class="links">
+      <a href="#menu">المنيو</a>
+      <a href="#meals">وجبات العيلة</a>
+      <a href="#story">عن المطعم</a>
+      <a href="#gallery">صور</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:.6rem;align-items:center">
+      <a class="btn btn-red" style="padding:.55rem 1.1rem;font-size:.84rem" href="https://wa.me/201554918842" target="_blank" rel="noopener">اطلب</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1>أمريكان <span>دريم</span></h1>
+        <p class="side">برجر وستيك وريبس على الطريقة الأمريكية، في قلب الإسماعيلية. مكونات طازة وأحجام تكفي بجد.</p>
+      </div>
+      <div class="hero-img">
+        <span class="badge">مفتوح لحد ٢ بالليل</span>
+        <img src="media/m01.jpg" alt="برجر وستيك">
+      </div>
+      <div class="hero-strip">
+        <div>تقييم ٤.٩ من ٣٠٤٨</div>
+        <div>توصيل داخل الإسماعيلية</div>
+        <div>وجبات عائلية</div>
+        <div>طلب على واتساب</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="k">MENU</div><h2>المنيو</h2><p>اختار وضيف لسلة الطلب — الطلب كله بيوصلنا على واتساب.</p></div>
+      </div>
+      <div class="tabs reveal">
+        <button class="tab on" data-t="all">الكل</button>
+        <button class="tab" data-t="burger">برجر</button>
+        <button class="tab" data-t="steak">ستيك وريبس</button>
+        <button class="tab" data-t="side">مقبلات</button>
+      </div>
+      <div class="menu-grid">
+        <article class="m reveal" data-t="burger"><div class="ph"><img src="media/m02.jpg" alt="برجر"></div>
+          <div class="in"><h3>دريم برجر</h3><p>قطعة لحم ١٨٠ جم، جبنة شيدر، بصل مكرمل وصوص الدريم.</p>
+            <div class="row"><span class="pr">١٩٥ ج.م</span><button class="add" data-add="دريم برجر" data-price="195">أضف</button></div></div></article>
+        <article class="m reveal d1" data-t="burger"><div class="ph"><img src="media/m03.jpg" alt="تشيكن برجر"></div>
+          <div class="in"><h3>تشيكن كرانشي</h3><p>فراخ مقرمشة، كول سلو وصوص حار خفيف.</p>
+            <div class="row"><span class="pr">١٧٥ ج.م</span><button class="add" data-add="تشيكن كرانشي" data-price="175">أضف</button></div></div></article>
+        <article class="m reveal d2" data-t="burger"><div class="ph"><img src="media/m04.jpg" alt="دبل برجر"></div>
+          <div class="in"><h3>دبل ستاك</h3><p>قطعتين لحم، جبنة مزدوجة وبيكون.</p>
+            <div class="row"><span class="pr">٢٦٠ ج.م</span><button class="add" data-add="دبل ستاك" data-price="260">أضف</button></div></div></article>
+        <article class="m reveal" data-t="steak"><div class="ph"><img src="media/m05.jpg" alt="ستيك"></div>
+          <div class="in"><h3>ستيك ريب آي</h3><p>٣٠٠ جم ستيك بتتبيلة المطعم مع بطاطس وصوص.</p>
+            <div class="row"><span class="pr">٤٩٠ ج.م</span><button class="add" data-add="ستيك ريب آي" data-price="490">أضف</button></div></div></article>
+        <article class="m reveal d1" data-t="steak"><div class="ph"><img src="media/m06.jpg" alt="ريبس"></div>
+          <div class="in"><h3>ريبس باربكيو</h3><p>ريبس متسوية ببطء بصوص باربكيو، مع سلطة كول سلو.</p>
+            <div class="row"><span class="pr">٥٢٠ ج.م</span><button class="add" data-add="ريبس باربكيو" data-price="520">أضف</button></div></div></article>
+        <article class="m reveal d2" data-t="steak"><div class="ph"><img src="media/m07.jpg" alt="تشيكن جريل"></div>
+          <div class="in"><h3>تشيكن جريل</h3><p>صدور فراخ مشوية بصوص الليمون والزعتر مع أرز.</p>
+            <div class="row"><span class="pr">٢٣٠ ج.م</span><button class="add" data-add="تشيكن جريل" data-price="230">أضف</button></div></div></article>
+        <article class="m reveal" data-t="side"><div class="ph"><img src="media/m08.jpg" alt="بطاطس"></div>
+          <div class="in"><h3>بطاطس بالجبنة</h3><p>بطاطس مقرمشة بصوص الشيدر والبيكون.</p>
+            <div class="row"><span class="pr">١١٠ ج.م</span><button class="add" data-add="بطاطس بالجبنة" data-price="110">أضف</button></div></div></article>
+        <article class="m reveal d1" data-t="side"><div class="ph"><img src="media/m09.jpg" alt="أصابع موزاريلا"></div>
+          <div class="in"><h3>أصابع موزاريلا</h3><p>٦ قطع مقرمشة مع صوص مارينارا.</p>
+            <div class="row"><span class="pr">٩٥ ج.م</span><button class="add" data-add="أصابع موزاريلا" data-price="95">أضف</button></div></div></article>
+        <article class="m reveal d2" data-t="side"><div class="ph"><img src="media/m10.jpg" alt="مشروب"></div>
+          <div class="in"><h3>ميلك شيك</h3><p>فانيليا أو شوكولاتة — كوباية كبيرة.</p>
+            <div class="row"><span class="pr">٨٥ ج.م</span><button class="add" data-add="ميلك شيك" data-price="85">أضف</button></div></div></article>
+      </div>
+      <p style="margin-top:1.4rem;font-size:.8rem;color:var(--muted)">* الأسعار تقديرية وقابلة للتعديل — السعر النهائي بيتأكد على واتساب.</p>
+    </div>
+  </section>
+
+  <section id="meals" style="background:var(--cream2);border-block:3px solid var(--ink)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="k">FAMILY</div><h2>وجبات العيلة واللمّات</h2></div></div>
+      <div class="meals">
+        <div class="meal reveal"><img src="media/m11.jpg" alt="وجبة عائلية"><div class="in"><b>ميكس دريم</b><span>٢ برجر + ريبس + بطاطس + ٢ مشروب</span><span class="pr">من ٨٩٠ ج.م</span></div></div>
+        <div class="meal reveal d1"><img src="media/m05.jpg" alt="ستيك"><div class="in"><b>بلاتر اللحمة</b><span>ستيك + ريبس + سجق + بطاطس</span><span class="pr">من ١٬٢٠٠ ج.م</span></div></div>
+        <div class="meal reveal d2"><img src="media/m03.jpg" alt="فراخ"><div class="in"><b>بلاتر الفراخ</b><span>٤ قطع فراخ + بطاطس + صوصات</span><span class="pr">من ٧٥٠ ج.م</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="story">
+    <div class="wrap">
+      <div class="ph reveal"><img src="media/m04.jpg" alt="داخل المطعم"></div>
+      <div class="reveal d1">
+        <div class="k" style="font-size:.74rem;letter-spacing:.26em;font-weight:800;color:var(--mustard);margin-bottom:.4rem">ABOUT</div>
+        <h2>طعم أمريكي… بمزاج إسماعيلي</h2>
+        <p>أمريكان دريم بدأ بفكرة بسيطة: برجر وستيك بجودة المطاعم الكبيرة وبأسعار تناسب المدينة. اللحمة بتتوصل طازة، الخبز بيتخبز عندنا، والصوصات بتتعمل في المطبخ.</p>
+        <ul>
+          <li>لحمة طازة يوميًا</li>
+          <li>خبز بريوش بيتخبز في المطعم</li>
+          <li>جلسة داخلية وخارجية</li>
+          <li>توصيل داخل الإسماعيلية</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="k">GALLERY</div><h2>من المطعم</h2></div></div>
+      <div class="gal reveal">
+        <figure><img src="media/m01.jpg" alt="أطباق"></figure>
+        <figure><img src="media/m02.jpg" alt="برجر"></figure>
+        <figure><img src="media/m06.jpg" alt="ريبس"></figure>
+        <figure><img src="media/m07.jpg" alt="فراخ"></figure>
+        <figure><img src="media/m09.jpg" alt="مقبلات"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:3px solid var(--ink)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="k">REVIEWS</div><h2>كلام الزوار</h2></div></div>
+      <div class="revs">
+        <div class="rev reveal"><div class="st">★★★★★</div><p>أحسن برجر في الإسماعيلية، واللحمة طعمها حقيقي مش مجمدة. المكان نضيف والخدمة سريعة.</p><b>محمود س. — الإسماعيلية</b></div>
+        <div class="rev reveal d1"><div class="st">★★★★★</div><p>الستيك ممتاز والسعر مناسب جدًا بالنسبة للحجم. جربت الريبس وكانت طرية.</p><b>سارة ع. — حي ثالث</b></div>
+        <div class="rev reveal d2"><div class="st">★★★★☆</div><p>بقى مكاننا الثابت كل ويك إند. البطاطس بالجبنة لازم تتجرب.</p><b>كريم م. — الشيخ زايد</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap c-grid">
+      <div class="reveal">
+        <div class="k" style="font-size:.74rem;letter-spacing:.26em;font-weight:800;color:var(--red);margin-bottom:.4rem">CONTACT</div>
+        <h2>تعالى أو اطلب توصيل</h2>
+        <div style="margin-top:1rem">
+          <div class="c-row"><b>العنوان</b><span>الفريق فؤاد عزيز غالي، الشيخ زايد، الإسماعيلية</span></div>
+          <div class="c-row"><b>واتساب</b><span>01554918842</span></div>
+          <div class="c-row"><b>المواعيد</b><span>يوميًا من ٢ الظهر لحد ٢ بالليل</span></div>
+          <div class="c-row"><b>التوصيل</b><span>داخل الإسماعيلية</span></div>
+        </div>
+        <div style="margin-top:1.3rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn btn-red" href="https://wa.me/201554918842" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <a class="btn" href="tel:+201554918842">اتصل</a>
+        </div>
+        <div class="map"><img src="media/m08.jpg" alt="المطعم">
+          <a href="https://maps.google.com/?q=American+Dream+الاسماعيلية" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></div>
+      </div>
+      <div class="reveal d1">
+        <h3 style="font-family:Lalezar;font-size:1.4rem;margin-bottom:.4rem">حجز طاولة</h3>
+        <p style="color:var(--muted);font-size:.9rem">اكتب الاسم والعدد والوقت، وهنأكدلك على واتساب.</p>
+        <form id="resForm" style="display:grid;gap:.7rem;margin-top:1rem">
+          <input name="name" placeholder="الاسم" required style="border:2px solid var(--ink);padding:.8rem 1rem;font-family:Cairo;font-size:.9rem;background:#fff;border-radius:4px">
+          <input name="phone" placeholder="رقم الموبايل" required style="border:2px solid var(--ink);padding:.8rem 1rem;font-family:Cairo;font-size:.9rem;background:#fff;border-radius:4px">
+          <input name="guests" placeholder="عدد الأفراد" style="border:2px solid var(--ink);padding:.8rem 1rem;font-family:Cairo;font-size:.9rem;background:#fff;border-radius:4px">
+          <input name="when" placeholder="الوقت المطلوب" style="border:2px solid var(--ink);padding:.8rem 1rem;font-family:Cairo;font-size:.9rem;background:#fff;border-radius:4px">
+          <button class="btn btn-red" type="submit" style="justify-content:center">ابعت الحجز</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><b>أمريكان دريم</b><span>برجر · ستيك · ريبس — الشيخ زايد، الإسماعيلية.</span></div>
+      <div><b>روابط</b><a href="#menu">المنيو</a> · <a href="#meals">وجبات العيلة</a> · <a href="#contact">تواصل</a></div>
+      <div><b>كلمنا</b>01554918842</div>
+    </div>
+    <div class="f-bot"><span>© <span class="yr"></span> أمريكان دريم.</span><span>الصور توضيحية لحين تزويدنا بصور المطعم.</span></div>
+  </div>
+</footer>
+
+<script src="../_shared/site.js?v=3"></script>
+<script>
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    var k=t.getAttribute('data-t');
+    document.querySelectorAll('.m').forEach(function(m){m.classList.toggle('hide',!(k==='all'||m.getAttribute('data-t')===k))});
+  });
+});
+var rf=document.getElementById('resForm');
+if(rf){rf.addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(rf);
+  var lines=['حجز طاولة — أمريكان دريم','الاسم: '+d.get('name'),'الموبايل: '+d.get('phone'),'عدد الأفراد: '+(d.get('guests')||'—'),'الوقت: '+(d.get('when')||'—')];
+  location.href='https://wa.me/201554918842?text='+encodeURIComponent(lines.join('\n'));
+});}
+</script>
+</body>
+</html>
