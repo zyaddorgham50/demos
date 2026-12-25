@@ -499,3 +499,5 @@ html[data-theme="dark"] body::after{opacity:.09; mix-blend-mode:screen}
 .look-box .modal-x{background:rgba(20,16,10,.5); color:#fff; top:-6px; inset-inline-end:-6px}
 .band>img{filter:saturate(.82) brightness(.72)}
 .band::after{background:linear-gradient(180deg, rgba(20,16,10,.28), rgba(20,16,10,.62))}
+
+.done-no{direction:ltr; unicode-bidi:isolate}
