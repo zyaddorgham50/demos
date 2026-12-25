@@ -722,9 +722,10 @@
           '</div>' +
           (me.can_donate ? '' : '<div class="banner banner-warn small" style="margin-top:12px">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + me.days_left + ' يوم.</div>') +
         '</div>' +
-        '<div class="section-title"><h2>طلبات متوافقة مع ' + esc(me.blood_type) + '</h2><a href="#/requests">كل الطلبات</a></div>' +
-        '<div class="tiny muted" style="margin:-6px 2px 0">مرتبة بالأولوية: نفس المحافظة الأول، وبعدها درجة الاستعجال.</div>' +
-        list +
+        (reqs.length
+          ? '<a class="card row" href="#/requests" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
+              '<span>' + reqs.length + ' طلب محتاج فصيلتك ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
+          : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
         plist +
         '<button class="btn btn-ghost btn-block" id="d-out" style="margin-top:6px">خروج</button>' +
