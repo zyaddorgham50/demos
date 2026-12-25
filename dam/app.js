@@ -764,6 +764,7 @@
 
   /* ---------------- حسابي ---------------- */
   function renderMe() {
+    if (!state.me && state.token && !state.booted) { loadingBox(); return; }
     if (!state.me) {
       mount('<div class="stack">' +
         '<div class="card">' +
@@ -908,6 +909,7 @@
   }
 
   function renderHospital() {
+    if (!state.me && state.token && !state.booted) { loadingBox(); return; }
     if (!state.me) { go('#/login'); return; }
     if (!isHospital()) { go('#/me'); return; }
     var g = paintGen;
@@ -1309,9 +1311,17 @@
       });
     }
     if (!location.hash) location.hash = '#/';
+    /* بنرسم على طول باللي معانا، والتحقق من الجلسة بييجي بعده —
+       على نت ضعيف كان المستخدم بيقعد قدام شاشة فاضية لحد ما السيرفر يرد */
+    renderTabs();
+    route();
     refreshMe().then(function () {
       renderTabs();
-      route();
+      var h = location.hash || '#/';
+      if (h === '#/' || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0) {
+        softNav = true;
+        route();
+      }
     });
   }
 
