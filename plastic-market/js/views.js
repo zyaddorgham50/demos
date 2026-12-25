@@ -1,5 +1,5 @@
 /* ============================================================
-   views: home, listing, mine, form
+   views: home, listing
    ============================================================ */
 
 function listingCard(l) {
@@ -36,30 +36,32 @@ function skeletonCards(n = 4) {
 routes.home = async ({ view }) => {
   view.innerHTML = `
     <section class="hero">
-      <h1>بضاعة البلاستيك كلها<br>في <span>مكان واحد</span></h1>
-      <p>خرز وكسرة من تجار ومصانع على مستوى الجمهورية. دور بالكمية والسعر والمحافظة، وكلم صاحب البضاعة على طول.</p>
-      <div class="stats" id="stats">
-        <div class="stat"><b>—</b><span>إعلان متاح</span></div>
-        <div class="stat"><b>—</b><span>تاجر</span></div>
-        <div class="stat"><b>—</b><span>محافظة</span></div>
-      </div>
+      <h1>بضاعة البلاستيك<br>في <span>مكان واحد</span></h1>
+      <p>دور على اللي محتاجه، وكلم صاحبه على طول.</p>
     </section>
 
     <div class="searchbar">
       <label class="search-field">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="دور على نوع بلاستيك أو منطقة" value="${esc(S.filters.q)}">
+        <input id="q" type="search" placeholder="اكتب نوع البلاستيك أو المنطقة" value="${esc(S.filters.q)}">
       </label>
-      <button class="filter-btn" id="openFilters">
+      <button class="filter-btn" id="openFilters" aria-label="فلتر">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
         فلتر
         <span class="filter-dot ${hasFilters() ? 'on' : ''}" id="filterDot"></span>
       </button>
     </div>
 
-    <div class="chips" id="kindChips">
-      ${['', 'خرز', 'كسرة'].map(k => `<button class="chip ${S.filters.kind === k ? 'on' : ''}" data-kind="${k}">${k || 'الكل'}</button>`).join('')}
+    <div class="chips" id="matChips">
+      <button class="chip ${!S.filters.material ? 'on' : ''}" data-mat="">كل الأنواع</button>
       ${MATERIALS.map(m => `<button class="chip ${S.filters.material === m ? 'on' : ''}" data-mat="${m}">${m}</button>`).join('')}
+    </div>
+
+    <div style="padding:0 16px 12px">
+      <select class="select" id="citySel" aria-label="المحافظة">
+        <option value="">كل المحافظات</option>
+        ${GOVS.map(g => `<option value="${g}" ${S.filters.city === g ? 'selected' : ''}>${g}</option>`).join('')}
+      </select>
     </div>
 
     <div class="list-head">
@@ -68,34 +70,24 @@ routes.home = async ({ view }) => {
     </div>
     <div class="cards" id="cards">${skeletonCards(4)}</div>
     <div class="foot">
-      سوق البلاستيك · <a href="#/how">إزاي تستخدمه</a> · <a href="#/sub">الاشتراك</a>
+      <a href="#/how">إزاي تستخدمه</a> · <a href="#/sub">الاشتراك</a>
     </div>
   `;
 
-  // stats
-  rpc('pm_stats').then(s => {
-    const el = document.getElementById('stats');
-    if (!el || !s) return;
-    el.innerHTML = `
-      <div class="stat"><b>${num(s.listings)}</b><span>إعلان متاح</span></div>
-      <div class="stat"><b>${num(s.users)}</b><span>تاجر</span></div>
-      <div class="stat"><b>${num(s.cities)}</b><span>محافظة</span></div>`;
-  }).catch(() => {});
-
-  // chips
-  document.getElementById('kindChips').addEventListener('click', e => {
+  document.getElementById('matChips').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.kind !== undefined) S.filters.kind = (S.filters.kind === b.dataset.kind ? '' : b.dataset.kind);
-    if (b.dataset.mat) S.filters.material = (S.filters.material === b.dataset.mat ? '' : b.dataset.mat);
-    document.querySelectorAll('#kindChips .chip').forEach(c => {
-      if (c.dataset.kind !== undefined) c.classList.toggle('on', c.dataset.kind === S.filters.kind);
-      if (c.dataset.mat) c.classList.toggle('on', c.dataset.mat === S.filters.material);
-    });
+    S.filters.material = b.dataset.mat;
+    document.querySelectorAll('#matChips .chip').forEach(c => c.classList.toggle('on', c.dataset.mat === S.filters.material));
     document.getElementById('filterDot').classList.toggle('on', hasFilters());
     loadListings();
   });
 
-  // search
+  document.getElementById('citySel').addEventListener('change', e => {
+    S.filters.city = e.target.value;
+    document.getElementById('filterDot').classList.toggle('on', hasFilters());
+    loadListings();
+  });
+
   let t;
   document.getElementById('q').addEventListener('input', e => {
     clearTimeout(t);
@@ -113,7 +105,7 @@ routes.home = async ({ view }) => {
 
 function hasFilters() {
   const f = S.filters;
-  return !!(f.kind || f.material || f.city || f.min || f.max || f.q);
+  return !!(f.kind || f.min || f.max);
 }
 
 async function loadListings() {
@@ -135,10 +127,11 @@ async function loadListings() {
     S.listings = Array.isArray(list) ? list : [];
     if (count) count.textContent = S.listings.length ? `${num(S.listings.length)} إعلان` : '';
     if (!S.listings.length) {
+      const filtered = f.material || f.city || f.q || f.kind || f.min || f.max;
       cards.innerHTML = `<div class="empty" style="grid-column:1/-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <b>مفيش إعلانات بالفلتر ده</b>
-        <p>جرب تشيل بعض الفلاتر، أو اعرض بضاعتك إنت.</p>
+        <b>${filtered ? 'مفيش إعلانات بالفلتر ده' : 'لسه مفيش إعلانات'}</b>
+        <p>${filtered ? 'جرب تشيل الفلتر، أو اعرض بضاعتك إنت.' : 'اعرض بضاعتك إنت، وتبقى أول واحد في السوق.'}</p>
         <button class="btn btn-primary" style="max-width:220px;margin:0 auto" onclick="location.hash='#/new'">أضف إعلان</button>
       </div>`;
       return;
@@ -154,52 +147,36 @@ function openFilterSheet() {
   const f = S.filters;
   openSheet(`
     <div class="sheet-handle"></div>
-    <h3>فلتر النتائج</h3>
+    <h3>فلتر متقدم</h3>
     <div class="field">
-      <label>النوع</label>
+      <label>البضاعة</label>
       <div class="seg" id="fKind">
         ${['', 'خرز', 'كسرة'].map(k => `<button class="${f.kind === k ? 'on' : ''}" data-v="${k}">${k || 'الكل'}</button>`).join('')}
       </div>
-    </div>
-    <div class="field">
-      <label>نوع البلاستيك</label>
-      <div class="mat-grid" id="fMat">
-        ${MATERIALS.map(m => `<button class="mat ${f.material === m ? 'on' : ''}" data-v="${m}">${m}</button>`).join('')}
-      </div>
-    </div>
-    <div class="field">
-      <label>المحافظة</label>
-      <select class="select" id="fCity">
-        <option value="">كل المحافظات</option>
-        ${GOVS.map(g => `<option value="${g}" ${f.city === g ? 'selected' : ''}>${g}</option>`).join('')}
-      </select>
+      <div class="hint">عشان تشوف الخرز بس أو الكسرة بس.</div>
     </div>
     <div class="row2">
       <div class="field">
-        <label>السعر من (ج/طن)</label>
-        <input class="input" id="fMin" type="number" inputmode="numeric" placeholder="مثال: 5000" value="${esc(f.min)}">
+        <label>السعر من</label>
+        <input class="input" id="fMin" type="number" inputmode="numeric" placeholder="5000" value="${esc(f.min)}">
       </div>
       <div class="field">
-        <label>السعر لـ (ج/طن)</label>
-        <input class="input" id="fMax" type="number" inputmode="numeric" placeholder="مثال: 30000" value="${esc(f.max)}">
+        <label>السعر لـ</label>
+        <input class="input" id="fMax" type="number" inputmode="numeric" placeholder="30000" value="${esc(f.max)}">
       </div>
     </div>
+    <div class="hint" style="margin-bottom:4px">السعر بالطن بالجنيه. سيبها فاضية لو مش مهم.</div>
     <div class="sheet-actions">
       <button class="btn btn-ghost" id="fReset">مسح</button>
       <button class="btn btn-primary" id="fApply">اعرض النتائج</button>
     </div>
   `);
 
-  let kind = f.kind, material = f.material;
+  let kind = f.kind;
   document.getElementById('fKind').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     kind = b.dataset.v;
     document.querySelectorAll('#fKind button').forEach(x => x.classList.toggle('on', x.dataset.v === kind));
-  });
-  document.getElementById('fMat').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    material = (material === b.dataset.v) ? '' : b.dataset.v;
-    document.querySelectorAll('#fMat button').forEach(x => x.classList.toggle('on', x.dataset.v === material));
   });
   document.getElementById('fReset').onclick = () => {
     S.filters = { kind: '', material: '', city: '', min: '', max: '', q: '' };
@@ -208,8 +185,6 @@ function openFilterSheet() {
   };
   document.getElementById('fApply').onclick = () => {
     S.filters.kind = kind;
-    S.filters.material = material;
-    S.filters.city = document.getElementById('fCity').value;
     S.filters.min = document.getElementById('fMin').value.trim();
     S.filters.max = document.getElementById('fMax').value.trim();
     closeSheet();
@@ -241,7 +216,7 @@ routes.l = async ({ parts, view }) => {
       ${imgs.length > 1 ? `<div class="gdots" id="gdots">${imgs.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
 
       <div class="detail-body">
-        <div class="d-price">${l.price ? `<b>${num(l.price)}</b><small>ج / طن</small>` : `<b style="font-size:22px">السعر بالاتفاق</b>`}</div>
+        <div class="d-price">${l.price ? `<b>${num(l.price)}</b><small>جنيه للطن</small>` : `<b style="font-size:22px">السعر بالاتفاق</b>`}</div>
         <div class="d-title">
           ${esc(l.kind)} ${esc(l.material)}
           <span class="tag ${sold ? 'sold' : ''}">${sold ? 'اتباع' : 'متاح'}</span>
@@ -249,9 +224,8 @@ routes.l = async ({ parts, view }) => {
 
         <div class="specs">
           <div class="spec"><span>الكمية</span><b>${num(l.quantity)} طن</b></div>
-          <div class="spec"><span>الإجمالي التقديري</span><b>${l.price ? num(Math.round(l.price * l.quantity)) + ' ج' : '—'}</b></div>
           <div class="spec"><span>المحافظة</span><b>${esc(l.city)}</b></div>
-          <div class="spec"><span>المنطقة</span><b>${esc(l.area || '—')}</b></div>
+          ${l.area ? `<div class="spec"><span>المنطقة</span><b>${esc(l.area)}</b></div>` : ''}
         </div>
 
         ${l.description ? `<div class="desc"><h4>تفاصيل البضاعة</h4><p>${esc(l.description)}</p></div>` : ''}
@@ -260,12 +234,12 @@ routes.l = async ({ parts, view }) => {
           <div class="av">${esc((l.owner_name || '؟').slice(0, 1))}</div>
           <div style="flex:1">
             <b>${esc(l.owner_name)}</b>
-            <span>عضو من ${dateShort(l.owner_since || l.created_at)} · ${num(l.views)} مشاهدة</span>
+            <span>على السوق من ${dateShort(l.owner_since || l.created_at)}</span>
           </div>
         </div>
 
         <div class="note" style="margin-bottom:90px">
-          <b>قبل ما تحوّل فلوس:</b> اتفق على المعاينة والوزن قبل الدفع. سوق البلاستيك بيعرض البضاعة والتواصل بس، ومش طرف في البيع.
+          <b>قبل ما تحوّل فلوس:</b> اتفق وعاين البضاعة قبل الدفع. سوق البلاستيك بيعرض البضاعة والتواصل بس، ومش طرف في البيع.
         </div>
       </div>
 

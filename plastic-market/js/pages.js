@@ -274,6 +274,7 @@ routes.how = async ({ view }) => {
       <div class="step"><div class="n">!</div><div><b>ردّ بسرعة</b><p>اللي بيدور بيبعت لكذا حد. اللي بيرد الأول بياخد البيعة.</p></div></div>
 
       <a class="btn btn-primary" href="#/new" style="text-decoration:none;margin-top:18px">ابدأ وأضف إعلانك</a>
+      <a class="btn btn-ghost" href="#/sub" style="text-decoration:none;margin-top:10px">شوف الاشتراك</a>
       <div style="height:26px"></div>
     </div>
   `;

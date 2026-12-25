@@ -15,76 +15,88 @@ async function renderForm(view, existing) {
         </button>
         <div>
           <h2>${isEdit ? 'تعديل الإعلان' : 'أضف بضاعتك'}</h2>
-          <p>${isEdit ? 'عدّل اللي تحب وأحفظ' : 'اكتب التفاصيل اللي التاجر محتاج يعرفها'}</p>
+          <p>٥ خانات وبس، وتنشر</p>
         </div>
       </div>
 
       <form id="lform" autocomplete="off">
         <div class="field">
-          <label>البضاعة إيه؟</label>
-          <div class="seg" id="fKind">
-            <button type="button" data-v="خرز" class="${(l.kind || 'خرز') === 'خرز' ? 'on' : ''}">خرز</button>
-            <button type="button" data-v="كسرة" class="${l.kind === 'كسرة' ? 'on' : ''}">كسرة</button>
-          </div>
-        </div>
-
-        <div class="field">
           <label>نوع البلاستيك</label>
           <div class="mat-grid" id="fMat">
             ${MATERIALS.map(m => `<button type="button" class="mat ${l.material === m ? 'on' : ''}" data-v="${m}">${m}</button>`).join('')}
           </div>
-          <div class="hint">لو النوع مش في اللستة اختار «أخرى» واكتبه في الوصف</div>
+          <div class="hint">عشان اللي بيدور يلاقيك وهو بيفلتر بالنوع.</div>
         </div>
 
         <div class="row2">
           <div class="field">
-            <label>الكمية (بالطن)</label>
+            <label>الكمية (طن)</label>
             <input class="input" id="fQty" type="number" inputmode="decimal" min="0" step="0.5" placeholder="20" value="${l.quantity != null ? l.quantity : ''}">
+            <div class="hint">يعرف على طول لو الكمية تكفيه.</div>
           </div>
           <div class="field">
-            <label>السعر للطن (جنيه)</label>
+            <label>السعر للطن</label>
             <input class="input" id="fPrice" type="number" inputmode="numeric" min="0" placeholder="24000" value="${l.price != null ? l.price : ''}">
-          </div>
-        </div>
-
-        <div class="row2">
-          <div class="field">
-            <label>المحافظة</label>
-            <select class="select" id="fCity">
-              <option value="">اختار</option>
-              ${GOVS.map(g => `<option value="${g}" ${l.city === g ? 'selected' : ''}>${g}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label>المنطقة / المركز</label>
-            <input class="input" id="fArea" placeholder="مثال: أبنوب" value="${esc(l.area || '')}">
+            <div class="hint">بالجنيه. سيبه فاضي لو مش عايز تحدده.</div>
           </div>
         </div>
 
         <div class="field">
-          <label>وصف البضاعة</label>
-          <textarea class="input" id="fDesc" placeholder="مثال: خرز PET شفاف، ناتج غسيل وطحن مواسير، معبأ في جامبو، جاهز للتحميل.">${esc(l.description || '')}</textarea>
-          <div class="hint">اكتب النضافة، المصدر، والتعبئة. الوصف الواضح بيجيب مكالمات جد.</div>
+          <label>المحافظة</label>
+          <select class="select" id="fCity">
+            <option value="">اختار</option>
+            ${GOVS.map(g => `<option value="${g}" ${l.city === g ? 'selected' : ''}>${g}</option>`).join('')}
+          </select>
+          <div class="hint">أغلب اللي بيدور بيفلتر بالمحافظة.</div>
         </div>
 
         <div class="field">
           <label>رقم التواصل</label>
           <input class="input" id="fPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(l.contact_phone || (S.user && S.user.phone) || '')}">
-          <div class="hint">ده الرقم اللي هيظهر في الإعلان، والواتساب هيفتح عليه.</div>
+          <div class="hint">عليه هتوصلك المكالمات والواتساب.</div>
         </div>
 
-        <div class="field">
-          <label>صور (اختياري، لحد ٣ صور)</label>
-          <div class="imgs-picker" id="imgs">
-            <button type="button" class="img-add" id="addImg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              صورة
-            </button>
+        <button type="button" class="more-toggle" id="moreBtn">
+          <span>تفاصيل إضافية (اختياري)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div id="moreBox" hidden>
+          <div class="field">
+            <label>البضاعة خرز ولا كسرة؟</label>
+            <div class="seg" id="fKind">
+              <button type="button" data-v="خرز" class="${(l.kind || 'خرز') === 'خرز' ? 'on' : ''}">خرز</button>
+              <button type="button" data-v="كسرة" class="${l.kind === 'كسرة' ? 'on' : ''}">كسرة</button>
+            </div>
+            <div class="hint">لو سبتها، بتنزل «خرز».</div>
           </div>
-          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+
+          <div class="field">
+            <label>المنطقة / المركز</label>
+            <input class="input" id="fArea" placeholder="مثال: أبنوب" value="${esc(l.area || '')}">
+            <div class="hint">بتقرّب المسافة على اللي بيدور قريب منك.</div>
+          </div>
+
+          <div class="field">
+            <label>وصف البضاعة</label>
+            <textarea class="input" id="fDesc" placeholder="مثال: نضيف، مغسول ومجفف، معبأ في جامبو، جاهز للتحميل.">${esc(l.description || '')}</textarea>
+            <div class="hint">النضافة والمصدر والتعبئة. الوصف الواضح بيجيب مكالمات جد.</div>
+          </div>
+
+          <div class="field">
+            <label>صور (لحد ٣)</label>
+            <div class="imgs-picker" id="imgs">
+              <button type="button" class="img-add" id="addImg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                صورة
+              </button>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            <div class="hint">الإعلان اللي فيه صورة بياخد مكالمات أكتر.</div>
+          </div>
         </div>
 
-        <button class="btn btn-primary" type="submit" id="saveBtn" style="margin-top:8px">
+        <button class="btn btn-primary" type="submit" id="saveBtn" style="margin-top:14px">
           ${isEdit ? 'احفظ التعديل' : 'انشر الإعلان'}
         </button>
         <div style="height:26px"></div>
@@ -104,6 +116,17 @@ async function renderForm(view, existing) {
     material = b.dataset.v;
     document.querySelectorAll('#fMat button').forEach(x => x.classList.toggle('on', x.dataset.v === material));
   });
+
+  const moreBox = document.getElementById('moreBox');
+  const moreBtn = document.getElementById('moreBtn');
+  if (isEdit || l.description || l.area || (l.images && l.images.length) || l.kind === 'كسرة') {
+    moreBox.hidden = false;
+    moreBtn.classList.add('open');
+  }
+  moreBtn.onclick = () => {
+    moreBox.hidden = !moreBox.hidden;
+    moreBtn.classList.toggle('open', !moreBox.hidden);
+  };
 
   const imgsEl = document.getElementById('imgs');
   const fileInput = document.getElementById('fileInput');
