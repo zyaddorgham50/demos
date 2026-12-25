@@ -105,17 +105,22 @@ async function paintAdminBody() {
     const rowHtml = (u, expired) => {
       const d = new Date(u.active_until);
       const dstr = d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+      const g = u.grace_until ? new Date(u.grace_until) : null;
+      const gstr = g ? g.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const inGrace = !!u.in_grace;
       const msg = expired
         ? `السلام عليكم ${u.name}، اشتراكك في سوق البلاستيك انتهى يوم ${dstr}. عشان ترجع إعلاناتك تظهر تاني، جدد الاشتراك: حوّل ${fee} جنيه على فودافون كاش ${vf} وابعتلنا صورة التحويل.`
-        : `السلام عليكم ${u.name}، اشتراكك في سوق البلاستيك هينتهي يوم ${dstr}. عشان إعلاناتك تفضل ظاهرة، جدد الاشتراك: حوّل ${fee} جنيه على فودافون كاش ${vf} وابعتلنا صورة التحويل.`;
+        : inGrace
+          ? `السلام عليكم ${u.name}، اشتراكك في سوق البلاستيك انتهى يوم ${dstr} وفاضلك مهلة لحد ${gstr}. جدد عشان إعلاناتك تفضل ظاهرة: حوّل ${fee} جنيه على فودافون كاش ${vf} وابعتلنا صورة التحويل.`
+          : `السلام عليكم ${u.name}، اشتراكك في سوق البلاستيك هينتهي يوم ${dstr}. عشان إعلاناتك تفضل ظاهرة، جدد الاشتراك: حوّل ${fee} جنيه على فودافون كاش ${vf} وابعتلنا صورة التحويل.`;
       return `
         <div class="admin-row">
           <div class="top">
             <b>${esc(u.name)}</b>
-            <span class="status-pill ${expired ? 'off' : 'on'}">${expired ? 'منتهي' : 'هينتهي'}</span>
+            <span class="status-pill ${expired ? 'off' : (inGrace ? 'warn' : 'on')}">${expired ? 'منتهي' : (inGrace ? 'مهلة سماح' : 'هينتهي')}</span>
           </div>
           <div class="sub" style="direction:ltr;text-align:right">${esc(u.phone)}</div>
-          <div class="sub">${expired ? 'انتهى يوم' : 'بينتهي يوم'} ${dstr}</div>
+          <div class="sub">${expired ? 'انتهى يوم' : 'بينتهي يوم'} ${dstr}${!expired && inGrace ? ' · فاضله لحد ' + gstr : ''}</div>
           <div class="row-btns" style="display:flex;gap:5px;margin-top:8px">
             <a class="pill-btn ok" href="${waLink(u.phone, msg)}" target="_blank" rel="noopener" style="text-decoration:none">واتساب تذكير</a>
             <button class="pill-btn" data-act="${u.id}" data-months="1">جدّد شهر</button>
@@ -199,6 +204,14 @@ async function paintAdminBody() {
         <div class="field"><label>رقم فودافون كاش</label><input class="input" id="sVf" value="${esc(c.vodafone_cash || '')}" style="direction:ltr;text-align:right"></div>
         <div class="field"><label>اسم التطبيق</label><input class="input" id="sName" value="${esc(c.app_name || '')}"></div>
         <div class="field">
+          <label>مهلة السماح بعد انتهاء الاشتراك (أيام)</label>
+          <div class="mat-grid" id="sGrace" style="grid-template-columns:repeat(4,1fr)">
+            ${['3','5','7','10'].map(g => `<button type="button" class="mat ${String(c.grace_days || '5') === g ? 'on' : ''}" data-v="${g}">${g}</button>`).join('')}
+          </div>
+          <input class="input" id="sGraceCustom" type="number" min="0" max="60" inputmode="numeric" placeholder="أو اكتب رقم" value="${esc(c.grace_days || '5')}" style="margin-top:8px">
+          <div class="hint">الحساب بيفضل شغال بعد تاريخ الانتهاء بالمدة دي، وبعدها بيتقفل ولو الإخفاء شغال إعلاناته تختفي.</div>
+        </div>
+        <div class="field">
           <label>إخفاء إعلانات الاشتراك غير المفعّل</label>
           <div class="seg" id="sEnforce">
             <button type="button" data-v="0" class="${c.enforce_subscription !== '1' ? 'on' : ''}">مقفول</button>
@@ -209,6 +222,15 @@ async function paintAdminBody() {
         <button class="btn btn-primary" id="saveCfg">احفظ</button>
       </div>
       <div class="note" style="margin-top:12px">الرقم ده هو اللي بيظهر للتجار في صفحة الاشتراك، وهو نفس الرقم اللي بيتبعت عليه طلب التفعيل على واتساب.</div>`;
+    document.getElementById('sGrace').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#sGrace button').forEach(x => x.classList.toggle('on', x === b));
+      document.getElementById('sGraceCustom').value = b.dataset.v;
+    });
+    document.getElementById('sGraceCustom').addEventListener('input', e => {
+      const v = e.target.value.trim();
+      document.querySelectorAll('#sGrace button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+    });
     document.getElementById('sEnforce').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       document.querySelectorAll('#sEnforce button').forEach(x => x.classList.toggle('on', x === b));
@@ -219,7 +241,8 @@ async function paintAdminBody() {
         ['monthly_fee', document.getElementById('sFee').value.trim()],
         ['vodafone_cash', document.getElementById('sVf').value.trim()],
         ['app_name', document.getElementById('sName').value.trim()],
-        ['enforce_subscription', enforceBtn ? enforceBtn.dataset.v : '0']
+        ['enforce_subscription', enforceBtn ? enforceBtn.dataset.v : '0'],
+        ['grace_days', document.getElementById('sGraceCustom').value.trim() || '5']
       ];
       try {
         for (const [k, v] of pairs) {

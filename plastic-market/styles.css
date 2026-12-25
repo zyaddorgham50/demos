@@ -479,3 +479,5 @@ textarea.input{min-height:96px; resize:vertical; line-height:1.65}
   flex:0 0 auto; background:#F5A623; color:#3A2600; font-weight:800; font-size:12.5px;
   padding:9px 12px; border-radius:11px; white-space:nowrap;
 }
+
+.status-pill.warn{background:var(--accent-soft); color:#8A5A00}

@@ -135,8 +135,12 @@ routes.account = async ({ view }) => {
   }
   await refreshUser();
   const u = S.user;
-  const active = u.is_active && (!u.active_until || new Date(u.active_until) > new Date());
-  const until = u.active_until ? new Date(u.active_until).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const graceDays = Number(S.cfg.grace_days || 5);
+  const exp = u.active_until ? new Date(u.active_until) : null;
+  const graceEnd = exp ? new Date(exp.getTime() + graceDays * 86400000) : null;
+  const inGrace = !!(u.is_active && exp && exp <= new Date() && graceEnd > new Date());
+  const active = !!(u.is_active && (!exp || graceEnd > new Date()));
+  const until = graceEnd ? graceEnd.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
   view.innerHTML = `
     <div class="page screen">
@@ -148,10 +152,14 @@ routes.account = async ({ view }) => {
             <div style="font-size:12.5px;color:var(--muted);direction:ltr;text-align:right">${esc(u.phone)}</div>
           </div>
         </div>
-        <div class="status-pill ${active ? 'on' : 'off'}">
-          ${active ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg> مشترك مفعّل` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/></svg> الاشتراك مش مفعّل`}
+        <div class="status-pill ${active ? (inGrace ? 'warn' : 'on') : 'off'}">
+          ${active
+            ? (inGrace
+                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/></svg> مهلة سماح`
+                : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg> مشترك مفعّل`)
+            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/></svg> الاشتراك مش مفعّل`}
         </div>
-        ${active && until ? `<div style="font-size:12px;color:var(--muted);margin-top:8px">الاشتراك ساري لحد ${until}</div>` : ''}
+        ${active && until ? `<div style="font-size:12px;color:var(--muted);margin-top:8px">${inGrace ? 'الاشتراك متأخر، وعندك لحد' : 'الاشتراك ساري لحد'} ${until}</div>` : ''}
         ${!active ? `<a href="#/sub" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--brand)">فعّل اشتراكك من هنا</a>` : ''}
       </div>
 
