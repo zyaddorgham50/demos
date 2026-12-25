@@ -153,6 +153,11 @@
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<span>' + b.label + '</span></a>';
   }
+  /* كل تنقّل بياخد رقم جيل جديد، وأي بيانات بترجع متأخرة لصفحة قديمة بتتطنّش
+     عشان ما ترسمش فوق الصفحة اللي المستخدم واقف عليها دلوقتي */
+  var paintGen = 0;
+  function alive(g) { return g === paintGen; }
+
   var scrollMemo = {};      /* مكان الوقوف في صفحة قائمة، عشان الرجوع يرجّعك لنفس المكان */
   var pendingScrollY = null; /* لسه هنرجع لليوزر لمكانه بعد ما الصفحة ترسم */
   var softNav = false;       /* تحديث في نفس المكان من غير سبينر ولا رجوع لفوق */
@@ -253,6 +258,7 @@
 
   /* ---------------- الراوتر ---------------- */
   function route() {
+    paintGen++;
     renderTabs();
     var hash = location.hash || '#/';
     var prev = state.routeHash || '';
@@ -300,11 +306,13 @@
   }
 
   function renderHome() {
+    var g = paintGen;
     loadingBox();
     Promise.all([
       rpc('bd_stats', {}).catch(function () { return { ok: false }; }),
       rpc('bd_public_requests', { p_limit: 8 }).catch(function () { return { requests: [] }; })
     ]).then(function (res) {
+      if (!alive(g)) return;
       var s = res[0] || {};
       var reqs = (res[1] && res[1].requests) || [];
       var me = state.me;
@@ -367,6 +375,7 @@
   function setTypeFilter(t) { filters.type = t || ''; }
 
   function renderRequests() {
+    var g = paintGen;
     loadingBox();
     if (!govDefaulted) {
       govDefaulted = true;
@@ -374,6 +383,7 @@
     }
     function load() {
       rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: 60 }).then(function (res) {
+        if (!alive(g)) return;
         var reqs = res.requests || [];
         var chips = '<div class="chips">' +
           '<button class="chip" data-type="" aria-pressed="' + (filters.type === '' ? 'true' : 'false') + '">كل الفصائل</button>' +
@@ -405,6 +415,7 @@
         var cf = $('#clear-f');
         if (cf) cf.addEventListener('click', function () { filters = { type: '', gov: '' }; load(); });
       }, function (e) {
+        if (!alive(g)) return;
         mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
       });
     }
@@ -414,6 +425,7 @@
   /* ---------------- صفحة الطلب ---------------- */
   var pledgedNow = {};   /* طلبات سجلت فيها استعدادي في الجلسة دي */
   function renderRequestDetail(id) {
+    var g = paintGen;
     loadingBox();
     /* لينك ناقص أو متعدل: منسيبش رسالة Postgres إنجليزي تطلع للمتبرع */
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''))) {
@@ -421,6 +433,7 @@
       return;
     }
     rpc('bd_public_request', { p_id: id }).then(function (res) {
+      if (!alive(g)) return;
       if (!res || !res.ok) {
         mount('<div class="card">' + emptyBox('الطلب مش موجود', 'يمكن اتقفل أو اتشال.') + '</div>');
         return;
@@ -482,6 +495,7 @@
       var pb = $('#pledge-btn');
       if (pb) pb.addEventListener('click', function () { openPledge(r); });
     }, function (e) {
+      if (!alive(g)) return;
       mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
       $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
@@ -746,11 +760,13 @@
   }
 
   function renderDonorHome() {
+    var g = paintGen;
     loadingBox();
     Promise.all([
       rpc('bd_matching_requests', { p_token: state.token }).catch(function () { return { requests: [] }; }),
       rpc('bd_my_pledges', { p_token: state.token }).catch(function () { return { pledges: [] }; })
     ]).then(function (res) {
+      if (!alive(g)) return;
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
       var me = state.me;
       var reqs = m.requests || [];
@@ -859,8 +875,10 @@
   function renderHospital() {
     if (!state.me) { go('#/login'); return; }
     if (!isHospital()) { go('#/me'); return; }
+    var g = paintGen;
     loadingBox();
     rpc('bd_my_requests', { p_token: state.token }).then(function (res) {
+      if (!alive(g)) return;
       var reqs = (res && res.requests) || [];
       var me = state.me;
       var open = reqs.filter(function (r) { return r.status === 'open'; }).length;
@@ -922,6 +940,7 @@
         b.addEventListener('click', function () { closeRequest(b.getAttribute('data-close')); });
       });
     }, function (e) {
+      if (!alive(g)) return;
       mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
     });
   }
@@ -1010,12 +1029,14 @@
   function pledgesSheet(id) {
     openSheet('<h3>المتبرعين اللي سجلوا</h3><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
     function plFail(msg) {
+      if (!$('#pl-box')) return;
       $('#pl-box').innerHTML = '<div class="err">' + esc(msg) + '</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
       $('#pl-retry').addEventListener('click', function () { pledgesSheet(id); });
     }
     rpc('bd_request_pledges', { p_token: state.token, p_id: id }).then(function (res) {
       var box = $('#pl-box');
+      if (!box) return;
       if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
       var list = res.pledges || [];
       if (!list.length) {
