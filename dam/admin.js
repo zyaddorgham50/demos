@@ -150,7 +150,7 @@
           '<td>' + (h.verified ? '<span class="pill pill-open">موثّق</span>' : '<span class="pill pill-urgent">مستني</span>') + '</td>' +
           '<td><div class="acts">' +
             '<button class="mini ' + (h.verified ? '' : 'on') + '" data-verify="' + h.id + '" data-v="' + (h.verified ? 'false' : 'true') + '">' + (h.verified ? 'إلغاء التوثيق' : 'تفعيل') + '</button>' +
-            '<button class="mini danger" data-active="' + h.id + '" data-a="false">إيقاف</button>' +
+            '<button class="mini ' + (h.is_active === false ? 'on' : 'danger') + '" data-active="' + h.id + '" data-a="' + (h.is_active === false ? 'true' : 'false') + '">' + (h.is_active === false ? 'تفعيل' : 'إيقاف') + '</button>' +
           '</div></td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>';
@@ -164,9 +164,10 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-active]'), function (b) {
       b.addEventListener('click', function () {
-        if (!confirm('إيقاف الحساب ده؟ مش هيقدر يدخل تاني.')) return;
-        rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-active'), p_active: false })
-          .then(function (r) { toast(r && r.ok ? 'اتوقف' : 'فشل'); load(); });
+        var on = b.getAttribute('data-a') === 'true';
+        if (!confirm(on ? 'تفعيل الحساب ده تاني؟' : 'إيقاف الحساب ده؟ مش هيقدر يدخل تاني.')) return;
+        rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-active'), p_active: on })
+          .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
       });
     });
   }
@@ -228,16 +229,17 @@
           '<td class="tiny">' + (d.last_donation ? arDate(d.last_donation) : '—') + '</td>' +
           '<td>' + (d.pledges || 0) + '</td>' +
           '<td class="tiny">' + arDate(d.created_at) + '</td>' +
-          '<td><div class="acts"><button class="mini danger" data-act="' + d.id + '">إيقاف</button></div></td>' +
+          '<td><div class="acts"><button class="mini ' + (d.is_active ? 'danger' : 'on') + '" data-act="' + d.id + '" data-a="' + (d.is_active ? 'false' : 'true') + '">' + (d.is_active ? 'إيقاف' : 'تفعيل') + '</button></div></td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>';
 
     labelTable(document.querySelector('#body table'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
       b.addEventListener('click', function () {
-        if (!confirm('إيقاف حساب المتبرع ده؟')) return;
-        rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-act'), p_active: false })
-          .then(function (r) { toast(r && r.ok ? 'اتوقف' : 'فشل'); load(); });
+        var on = b.getAttribute('data-a') === 'true';
+        if (!confirm(on ? 'تفعيل حساب المتبرع ده تاني؟' : 'إيقاف حساب المتبرع ده؟')) return;
+        rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-act'), p_active: on })
+          .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
       });
     });
   }
