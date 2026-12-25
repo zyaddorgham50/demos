@@ -165,21 +165,10 @@
 
   /* ---------------- التبويبات ---------------- */
   function renderTabs() {
-    var items;
-    if (isHospital()) {
-      items = [
-        { h: '#/', t: 'الرئيسية', i: 'home' },
-        { h: '#/hospital', t: 'طلباتي', i: 'list' },
-        { h: '#/requests', t: 'كل الطلبات', i: 'search' },
-        { h: '#/me', t: 'حسابي', i: 'user' }
-      ];
-    } else {
-      items = [
-        { h: '#/', t: 'الرئيسية', i: 'home' },
-        { h: '#/requests', t: 'الطلبات', i: 'list' },
-        { h: '#/me', t: isDonor() ? 'طلباتي' : 'حسابي', i: 'user' }
-      ];
-    }
+    var items = [
+      { h: '#/requests', t: 'الطلبات', i: 'list' },
+      { h: '#/me', t: isHospital() ? 'حسابي' : (isDonor() ? 'حسابي' : 'حسابي'), i: 'user' }
+    ];
     var icons = {
       home: '<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19v-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
       list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
@@ -207,10 +196,11 @@
     var page = parts[0] || '';
     closeSheet();
     if (page === '') return renderHome();
-    if (page === 'requests') return renderRequests();
+    if (page === 'requests') { if (parts[1]) filters.type = decodeURIComponent(parts[1]); return renderRequests(); }
     if (page === 'q') return renderRequestDetail(parts[1]);
     if (page === 'login') return renderLogin();
     if (page === 'register') return renderRegister(parts[1] || 'donor');
+    if (page === 'welcome') return renderWelcome();
     if (page === 'me') return renderMe();
     if (page === 'hospital') return renderHospital();
     if (page === 'privacy') return renderPrivacy();
@@ -239,61 +229,65 @@
     loadingBox();
     Promise.all([
       rpc('bd_stats', {}).catch(function () { return { ok: false }; }),
-      rpc('bd_public_requests', { p_limit: 4 }).catch(function () { return { requests: [] }; })
+      rpc('bd_public_requests', { p_limit: 8 }).catch(function () { return { requests: [] }; })
     ]).then(function (res) {
       var s = res[0] || {};
       var reqs = (res[1] && res[1].requests) || [];
+      var me = state.me;
+
+      var intro = me
+        ? '<div class="card row" style="gap:12px;align-items:center">' +
+            (isDonor() ? typeBadge(me.blood_type, '') : '<span class="type">' +
+              '<svg viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M4 21V8.5L12 4l8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10.5v6M9 13.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>') +
+            '<div class="grow"><div style="font-weight:800">' + esc(me.name) + '</div>' +
+            '<div class="tiny muted">' + esc(isDonor() ? (me.governorate || '') : (me.org_name || '')) + '</div></div>' +
+            '<a class="btn btn-sm btn-soft" href="' + (isHospital() ? '#/hospital' : '#/me') + '">حسابي</a>' +
+          '</div>'
+        : '<section class="card" style="padding:20px 16px">' +
+            '<div class="center" style="margin-bottom:16px">' +
+              '<div style="font-size:20px;font-weight:800;line-height:1.4">انت مين؟</div>' +
+              '<div class="small muted" style="margin-top:4px">اختار عشان نوديك على طول للمكان الصح.</div>' +
+            '</div>' +
+            '<div class="stack" style="gap:12px">' +
+              '<a class="btn btn-lg btn-block" href="#/register/donor" style="flex-direction:column;gap:2px;padding:14px">' +
+                '<span style="font-size:17px">أنا متبرع</span>' +
+                '<span style="font-size:11.5px;font-weight:600;opacity:.9">سجل بياناتك، وتشوف الطلبات اللي محتاجة فصيلتك</span>' +
+              '</a>' +
+              '<a class="btn btn-lg btn-block btn-outline" href="#/register/hospital" style="flex-direction:column;gap:2px;padding:14px">' +
+                '<span style="font-size:17px">أنا مستشفى أو بنك دم</span>' +
+                '<span style="font-size:11.5px;font-weight:600;color:var(--muted)">فعّل حسابك وانشر طلبات دم موثّقة</span>' +
+              '</a>' +
+              '<a class="btn btn-ghost btn-block btn-sm" href="#/login">عندي حساب — دخول</a>' +
+            '</div>' +
+          '</section>';
+
       var list = reqs.length
         ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
-        : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى تنشر طلب، هيظهر هنا على طول.',
-            '<a class="btn btn-soft btn-sm" href="#/register/hospital">سجّل مستشفى</a>') + '</div>';
+        : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>';
 
-      mount(
-        '<div class="stack">' +
-          '<section class="hero">' +
-            '<span class="hero-kicker">منصة موثّقة — المستشفيات بس هي اللي بتنشر</span>' +
-            '<h1>دم بيوصل لصاحبه في الوقت المناسب</h1>' +
-            '<p>المستشفى تنشر طلب الدم، والمنصة توصل الطلب للمتبرعين المتوافقين مع الفصيلة في نفس المحافظة.</p>' +
-            '<div class="hero-actions">' +
-              '<a class="btn btn-white" href="#/register/donor">سجّل كمتبرع</a>' +
-              '<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.10)" href="#/requests">شوف الطلبات</a>' +
-            '</div>' +
-            '<div class="hero-stats">' +
-              '<div class="s"><b>' + (s.donors || 0) + '</b><span>متبرع مسجل</span></div>' +
-              '<div class="s"><b>' + (s.open_requests || 0) + '</b><span>طلب مفتوح</span></div>' +
-              '<div class="s"><b>' + (s.hospitals || 0) + '</b><span>مستشفى موثّق</span></div>' +
-            '</div>' +
-          '</section>' +
-
-          '<div class="section-title"><h2>طلبات محتاجة دم</h2><a href="#/requests">كل الطلبات</a></div>' +
-          list +
-
-          '<div class="section-title"><h2>إزاي المنصة بتشتغل</h2></div>' +
-          '<div class="card stack" style="gap:14px">' +
-            '<div class="row" style="align-items:flex-start">' +
-              '<span class="type sm">١</span><div><b>المستشفى بتسجل حسابها</b><div class="small muted">بعد ما الإدارة تراجع بياناتها وتفعّلها، تقدر تنشر طلبات دم موثّقة.</div></div></div>' +
-            '<div class="row" style="align-items:flex-start">' +
-              '<span class="type sm">٢</span><div><b>الطلب بيتنشر ويتشارك</b><div class="small muted">صفحة الطلب بتفتح لأي حد من غير تسجيل، وفيها زرار مشاركة على واتساب.</div></div></div>' +
-            '<div class="row" style="align-items:flex-start">' +
-              '<span class="type sm">٣</span><div><b>المتبرع بيسجل استعداده</b><div class="small muted">المتبرع المسجل بيشوف الطلبات المتوافقة مع فصيلته، ويبعت رقمه للمستشفى بضغطة.</div></div></div>' +
-          '</div>' +
-
-          '<div class="card banner banner-info">' +
-            '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '<div><b>بياناتك محمية.</b> أرقام المتبرعين مش ظاهرة في أي قايمة عامة، والمتبرع هو اللي بيقرر يبعت رقمه لمين. <a href="#/privacy" style="color:inherit;text-decoration:underline">اقرأ سياسة الخصوصية</a></div>' +
-          '</div>' +
-
-          '<div class="card">' +
-            '<div class="row-between"><div><b>مستشفى أو بنك دم؟</b><div class="small muted">سجّل حسابك وابدأ تنشر طلبات موثّقة.</div></div>' +
-            '<a class="btn btn-soft btn-sm" href="#/register/hospital">تسجيل</a></div>' +
-          '</div>' +
-        '</div>'
-      );
+      mount('<div class="stack">' +
+        intro +
+        '<div class="section-title" style="margin-top:6px">' +
+          '<h2>طلبات محتاجة دم دلوقتي</h2>' +
+          '<a href="#/requests">الكل' + (s.open_requests ? ' (' + s.open_requests + ')' : '') + '</a>' +
+        '</div>' +
+        list +
+        '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
+          '<span>' + (s.donors || 0) + ' متبرع مسجل</span><span>·</span>' +
+          '<span>' + (s.hospitals || 0) + ' مستشفى موثّق</span><span>·</span>' +
+          '<span>' + (s.open_requests || 0) + ' طلب مفتوح</span>' +
+        '</div>' +
+        '<div class="card banner banner-info">' +
+          '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<div><b>بياناتك محمية.</b> أرقام المتبرعين مش ظاهرة لأي حد، والمتبرع هو اللي بيقرر يبعت رقمه لمين. <a href="#/privacy" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a></div>' +
+        '</div>' +
+      '</div>');
     });
   }
 
   /* ---------------- قايمة الطلبات ---------------- */
   var filters = { type: '', gov: '' };
+  function setTypeFilter(t) { filters.type = t || ''; }
 
   function renderRequests() {
     loadingBox();
@@ -581,7 +575,12 @@
 
     $('#r-go').addEventListener('click', function () {
       var b = this, err = $('#r-err'); err.innerHTML = '';
-      function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; window.scrollTo(0, 0); b.disabled = false; b.textContent = isHosp ? 'إنشاء حساب المستشفى' : 'إنشاء حساب متبرع'; }
+      function fail(m) {
+        var extra = (m.indexOf('متسجل') !== -1) ? ' <a href="#/login" style="color:inherit;text-decoration:underline;font-weight:800">ادخل بحسابك</a>' : '';
+        err.innerHTML = '<div class="err">' + esc(m) + extra + '</div>';
+        err.scrollIntoView({ block: 'center' });
+        b.disabled = false; b.textContent = isHosp ? 'إنشاء حساب المستشفى' : 'إنشاء حساب متبرع';
+      }
       b.disabled = true; b.textContent = 'بيحفظ...';
       var p;
       if (isHosp) {
@@ -622,7 +621,7 @@
           go('#/hospital');
         } else {
           toast('أهلاً بيك. حسابك جاهز');
-          go('#/me');
+          go('#/welcome');
         }
       }, function (e) { fail(errText(e)); });
     });
@@ -959,6 +958,30 @@
         err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
       });
     });
+  }
+
+
+  /* ---------------- شاشة بعد التسجيل ---------------- */
+  function renderWelcome() {
+    if (!isDonor()) { go(state.me ? '#/me' : '#/'); return; }
+    var me = state.me;
+    mount('<div class="stack" style="padding-top:18px">' +
+      '<div class="card center" style="padding:28px 18px">' +
+        '<div style="width:64px;height:64px;border-radius:50%;background:var(--ok-soft);display:grid;place-items:center;margin:0 auto 14px">' +
+          '<svg viewBox="0 0 24 24" fill="none" style="width:32px;height:32px;color:var(--ok)"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</div>' +
+        '<div style="font-size:21px;font-weight:800">تم تسجيلك كمتبرع</div>' +
+        '<div class="small muted" style="margin-top:6px">أهلاً ' + esc(me.name) + ' — حسابك جاهز، وأي مستشفى تنشر طلب لفصيلتك هتلاقيه في التطبيق.</div>' +
+        '<div class="row" style="justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap">' +
+          '<span class="pill pill-open">' + esc(me.blood_type) + '</span>' +
+          '<span class="pill">' + esc(me.governorate) + '</span>' +
+          '<span class="pill">' + esc(prettyPhone(me.phone)) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<a class="btn btn-lg btn-block" href="#/requests/' + encodeURIComponent(me.blood_type) + '">شوف الطلبات اللي محتاجة فصيلتك</a>' +
+      '<a class="btn btn-ghost btn-block" href="#/me">عدّل بياناتي</a>' +
+      '<div class="tiny muted center">رقمك مش بيظهر في أي قايمة عامة، وبيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
+    '</div>');
   }
 
   /* ---------------- الخصوصية ---------------- */
