@@ -46,6 +46,17 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
   }
+  /* لو النسخ فشل خالص بنعرض اللينك نفسه في خانة محددة عشان المستخدم ينسخه بإيده */
+  function showLink(text) {
+    var host = document.getElementById('copy-link');
+    if (!host || !host.parentNode) { window.prompt('انسخ اللينك', text); return; }
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.readOnly = true; inp.value = text; inp.className = 'link-out';
+    inp.setAttribute('aria-label', 'لينك الطلب');
+    host.parentNode.appendChild(inp);
+    inp.focus(); inp.select();
+    toast('اللينك اهو تحت — انسخه بإيدك');
+  }
   function copyText(text, okMsg) {
     /* نسخ نص: بنجرب clipboard، ولو اتأخر أو رفض بنرجع للطريقة القديمة.
        في متصفحات كتير writeText بيفضل معلّق من غير ما ينجح ولا يفشل،
@@ -61,7 +72,7 @@
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
       if (ok) done();
-      else { settled = true; toast('مش قادر أنسخ، اختار اللينك بإيدك'); }
+      else { settled = true; showLink(text); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       var t = setTimeout(fallback, 900);
