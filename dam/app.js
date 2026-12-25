@@ -503,8 +503,16 @@
       rpc('bd_pledge', { p_token: state.token || '', p_request_id: r.id, p_name: name, p_phone: phone, p_note: note })
         .then(function (res) {
           if (!res || !res.ok) {
+            var msg = res && res.error ? res.error : 'حصلت مشكلة';
+            /* لو المستشفى عندها رقمه بالفعل (مثلاً النت قطع وهو فاكر إنه ما بعتش)، ده مش خطأ */
+            if (msg.indexOf('مسجل في الطلب') !== -1) {
+              closeSheet();
+              toast('انت مسجل في الطلب ده خلاص — المستشفى عندها رقمك');
+              renderRequestDetail(r.id);
+              return;
+            }
             pledgeDone();
-            errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(res && res.error ? res.error : 'حصلت مشكلة') + '</div>';
+            errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(msg) + '</div>';
             return;
           }
           closeSheet();
