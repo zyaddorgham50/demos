@@ -719,8 +719,16 @@
       var back = busy(btn, 'بيتشال...');
       rpc('bd_unpledge', { p_token: state.token, p_request_id: r.id }).then(function (res) {
         if (!res || !res.ok) {
+          var msg = (res && res.error) || 'حصلت مشكلة';
+          /* المستشفى قفلت الطلب والمتبرع لسه على الصفحة: نقفل الشيت ونعرض حالة الطلب الحقيقية */
+          if (msg.indexOf('اتقفل') !== -1) {
+            closeSheet();
+            toast('الطلب ده اتقفل — مش هينفع تلغي استعدادك');
+            renderRequestDetail(r.id);
+            return;
+          }
           back();
-          errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc((res && res.error) || 'حصلت مشكلة') + '</div>';
+          errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(msg) + '</div>';
           return;
         }
         pledgedNow[r.id] = false;
