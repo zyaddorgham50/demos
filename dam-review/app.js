@@ -904,24 +904,29 @@
         '<button class="btn btn-block" data-st="fulfilled">اتغطى — لقينا متبرعين</button>' +
         '<button class="btn btn-outline btn-block" data-st="closed">إلغاء الطلب</button>' +
         '<button class="btn btn-ghost btn-block" id="c-cancel">رجوع</button>' +
-      '</div>');
+      '</div>' +
+      '<div id="c-err"></div>');
     $('#c-cancel').addEventListener('click', closeSheet);
     var closing = false;
     var statusBtns = document.querySelectorAll('[data-st]');
-    function unlock() {
+    var closeDone = null;
+    function unlock(msg) {
       closing = false;
-      Array.prototype.forEach.call(statusBtns, function (x) { x.disabled = false; });
+      if (closeDone) { closeDone(); closeDone = null; }
+      if (msg) $('#c-err').innerHTML = '<div class="err">' + esc(msg) + '</div>';
     }
     Array.prototype.forEach.call(statusBtns, function (b) {
       b.addEventListener('click', function () {
         if (closing) return;   /* ضغطة تانية مش هتبعت طلب تاني */
         closing = true;
-        Array.prototype.forEach.call(statusBtns, function (x) { x.disabled = true; });
+        $('#c-err').innerHTML = '';
+        closeDone = busy(b, 'بيتقفل...');
+        Array.prototype.forEach.call(statusBtns, function (x) { if (x !== b) x.disabled = true; });
         rpc('bd_set_request_status', { p_token: state.token, p_id: id, p_status: b.getAttribute('data-st') })
           .then(function (res) {
-            if (!res || !res.ok) { unlock(); toast(res && res.error ? res.error : 'مش قادر'); return; }
+            if (!res || !res.ok) { unlock(res && res.error ? res.error : 'مش قادر'); return; }
             closeSheet(); toast('اتقفل'); renderHospital();
-          }, function (e) { unlock(); toast(errText(e)); });
+          }, function (e) { unlock(errText(e)); });
       });
     });
   }
