@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOX · سوكس — طنطا | نسخة هادية</title>
+<meta name="description" content="SOX Fashion — براند ملابس في طنطا بثلاث فروع، شحن لكل مصر ودفع عند الاستلام. نسخة تجريبية هادية (ديمو).">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231f1d19'/><text x='50' y='68' font-size='52' font-family='Georgia,serif' fill='%23f7f4ee' text-anchor='middle'>S</text></svg>">
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+<div class="announce">
+  <div class="wrap announce-in">
+    <span data-i18n="announce">شحن لكل مصر · دفع عند الاستلام</span>
+    <span class="announce-r"><span data-i18n="announceR">٣ فروع في طنطا · خدمة العملاء</span> <bdi dir="ltr">0100 615 4743</bdi></span>
+  </div>
+</div>
+
+<header class="site-header" id="header">
+  <div class="wrap hdr-in">
+    <a class="wordmark" href="#top" aria-label="SOX">
+      <span class="wm-latin">SOX</span>
+      <span class="wm-ar" data-i18n="brandSub">سوكس · طنطا</span>
+    </a>
+
+    <nav class="nav" aria-label="main">
+      <a href="#shop" data-i18n="navShop">المتجر</a>
+      <a href="#story" data-i18n="navStory">الحكاية</a>
+      <a href="#branches" data-i18n="navBranches">الفروع</a>
+      <a href="#faq" data-i18n="navFaq">أسئلة</a>
+      <a href="#contact" data-i18n="navContact">تواصل</a>
+    </nav>
+
+    <div class="hdr-act">
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language"><span id="langLabel">EN</span></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme" aria-pressed="false">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn wish-btn" id="wishBtn" type="button" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.3-4.5-7.3-9.4A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.3 3c0 4.9-7.3 9.4-7.3 9.4z"/></svg>
+        <b class="count" id="wishCount" hidden>0</b>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.1 11.2a1.6 1.6 0 0 1-1.6 1.4H8.7a1.6 1.6 0 0 1-1.6-1.4L6 8z"/><path d="M9.2 8V6.4a2.8 2.8 0 0 1 5.6 0V8"/></svg>
+        <b class="count" id="cartCount" hidden>0</b>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu-in">
+    <a href="#shop" data-i18n="navShop">المتجر</a>
+    <a href="#story" data-i18n="navStory">الحكاية</a>
+    <a href="#look" data-i18n="navLook">لوك بوك</a>
+    <a href="#branches" data-i18n="navBranches">الفروع</a>
+    <a href="#faq" data-i18n="navFaq">أسئلة</a>
+    <a href="#contact" data-i18n="navContact">تواصل</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="tel:01006154743" dir="ltr">0100 615 4743</a>
+    <a href="tel:01039973902" dir="ltr">0103 997 3902</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="heroEyebrow">تشكيلة ٢٠٢٦ · طنطا</p>
+        <h1 class="hero-title">
+          <span class="line reveal" data-i18n="heroL1">هدوم هادية،</span>
+          <span class="line reveal" data-i18n="heroL2">بتتعاش مرة ورا مرة.</span>
+        </h1>
+        <p class="hero-lede reveal" data-i18n="heroLede">SOX براند ملابس في طنطا، بثلاث فروع، وبيشحن لكل مكان في مصر. اختار القطعة والمقاس، وطلبك يوصل لحد باب البيت بدفع عند الاستلام.</p>
+        <div class="hero-cta reveal">
+          <a class="link-arrow" href="#shop"><span data-i18n="heroCta1">اتفرج على الكولكشن</span><i></i></a>
+          <a class="link-quiet" href="tel:01006154743" data-i18n="heroCta2">كلمنا</a>
+        </div>
+        <ul class="hero-meta reveal">
+          <li><b id="metaN1">٣</b><span data-i18n="metaBranches">فروع في طنطا</span></li>
+          <li><b id="metaN2">٢٧</b><span data-i18n="metaGovs">محافظة بنشحن لها</span></li>
+          <li><b>COD</b><span data-i18n="metaCod">دفع عند الاستلام</span></li>
+        </ul>
+      </div>
+      <figure class="hero-media reveal">
+        <img src="img/hero.jpg" alt="صورة توضيحية — ستايل هادي" fetchpriority="high" width="1100" height="1500">
+        <figcaption data-i18n="heroCap">صورة توضيحية</figcaption>
+        <span class="hero-tag" data-i18n="heroTag">قطع لكل العيلة</span>
+      </figure>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span data-i18n="mq1">شحن لكل مصر</span><i>·</i><span data-i18n="mq2">دفع عند الاستلام</span><i>·</i><span data-i18n="mq3">٣ فروع في طنطا</span><i>·</i><span data-i18n="mq4">رجالي ونسائي وأطفال</span><i>·</i><span data-i18n="mq1">شحن لكل مصر</span><i>·</i><span data-i18n="mq2">دفع عند الاستلام</span><i>·</i><span data-i18n="mq3">٣ فروع في طنطا</span><i>·</i><span data-i18n="mq4">رجالي ونسائي وأطفال</span><i>·</i>
+    </div>
+  </div>
+
+  <section class="story" id="story">
+    <div class="wrap story-in">
+      <p class="eyebrow reveal" data-i18n="storyEyebrow">الحكاية</p>
+      <h2 class="story-text" id="storyText">
+        <span data-i18n="storyP1">بدأنا في يوليو ٢٠٢٦ بفرع واحد.</span>
+        <span data-i18n="storyP2">النهارده ٣ فروع في طنطا،</span>
+        <span data-i18n="storyP3">وبنشحن لكل مصر.</span>
+        <span class="muted" data-i18n="storyP4">الفكرة بسيطة: لبس نضيف، سعره معقول، وتجربة شراء محترمة من أول رسالة لآخر طلب.</span>
+      </h2>
+      <div class="story-grid">
+        <div class="story-item reveal">
+          <h3 data-i18n="storyA">تلات فروع</h3>
+          <p data-i18n="storyAd">حسان بن ثابت · مستشفى رمضان · شارع الجندي — كلهم في طنطا.</p>
+        </div>
+        <div class="story-item reveal">
+          <h3 data-i18n="storyB">لكل العيلة</h3>
+          <p data-i18n="storyBd">قسم رجالي وقسم نسائي وقسم أطفال، وتشكيلة إكسسوارات.</p>
+        </div>
+        <div class="story-item reveal">
+          <h3 data-i18n="storyC">عروض مستمرة</h3>
+          <p data-i18n="storyCd">٢ بواحد وخصم لحد ٧٠٪ على قطع مختارة، بتتعلن أول بأول على الصفحة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="look" id="look">
+    <div class="wrap look-head">
+      <p class="eyebrow reveal" data-i18n="lookEyebrow">لوك بوك</p>
+      <h2 class="sec-title reveal" data-i18n="lookTitle">من غير مجهود</h2>
+      <div class="look-nav">
+        <button class="round-btn" id="lookPrev" type="button" aria-label="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round-btn" id="lookNext" type="button" aria-label="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="look-track" id="lookTrack">
+      <figure class="look-card"><img src="img/store-2.jpg" alt="صورة توضيحية — داخل الفرع" loading="lazy"><figcaption><b data-i18n="look1">داخل الفرع</b><span data-i18n="look1s">رفوف مرتبة، وإضاءة هادية</span></figcaption></figure>
+      <figure class="look-card"><img src="img/p-dress.jpg" alt="صورة توضيحية — فستان" loading="lazy"><figcaption><b data-i18n="look2">سواريه</b><span data-i18n="look2s">لمناسبة بتحب تفتكرها</span></figcaption></figure>
+      <figure class="look-card"><img src="img/p-abaya.jpg" alt="صورة توضيحية — عباية" loading="lazy"><figcaption><b data-i18n="look3">عبايات</b><span data-i18n="look3s">قماش بيقع مظبوط</span></figcaption></figure>
+      <figure class="look-card"><img src="img/store-1.jpg" alt="صورة توضيحية — ركن في الفرع" loading="lazy"><figcaption><b data-i18n="look4">ركن الهدوم</b><span data-i18n="look4s">قطع قطنية بسيطة</span></figcaption></figure>
+      <figure class="look-card"><img src="img/p-knit.jpg" alt="صورة توضيحية — تريكو" loading="lazy"><figcaption><b data-i18n="look5">شتوي</b><span data-i18n="look5s">تريكو دافي بألوان هادية</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <p class="eyebrow reveal" data-i18n="shopEyebrow">المتجر</p>
+          <h2 class="sec-title reveal" data-i18n="shopTitle">الكولكشن</h2>
+        </div>
+        <p class="shop-note reveal" data-i18n="shopNote">الأسعار تقديرية للعرض، والمقاسات والألوان بتتأكد مع الفرع قبل الشحن.</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab on" data-cat="all" role="tab" aria-selected="true" data-i18n="catAll">الكل</button>
+          <button class="tab" data-cat="men" role="tab" aria-selected="false" data-i18n="catMen">رجالي</button>
+          <button class="tab" data-cat="women" role="tab" aria-selected="false" data-i18n="catWomen">نسائي</button>
+          <button class="tab" data-cat="kids" role="tab" aria-selected="false" data-i18n="catKids">أطفال</button>
+          <button class="tab" data-cat="acc" role="tab" aria-selected="false" data-i18n="catAcc">إكسسوارات</button>
+        </div>
+        <div class="tool-right">
+          <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="دوّر على قطعة…" aria-label="search">
+          </div>
+          <select id="sort" aria-label="sort">
+            <option value="feat" data-i18n="sortFeat">الترتيب المقترح</option>
+            <option value="low" data-i18n="sortLow">الأرخص أولاً</option>
+            <option value="high" data-i18n="sortHigh">الأغلى أولاً</option>
+            <option value="name" data-i18n="sortName">الاسم</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="emptyTxt">مفيش نتايج للبحث ده. جرّب كلمة تانية أو شوف الكل.</p>
+    </div>
+  </section>
+
+  <section class="atelier">
+    <div class="wrap atelier-in">
+      <figure class="atelier-media reveal">
+        <img src="img/atelier.jpg" alt="صورة توضيحية — قميص على علاقة" loading="lazy">
+        <figcaption data-i18n="atelierCap">صورة توضيحية</figcaption>
+      </figure>
+      <div class="atelier-copy">
+        <p class="eyebrow reveal" data-i18n="atelierEyebrow">ليه SOX</p>
+        <h2 class="sec-title reveal" data-i18n="atelierTitle">التفاصيل هي الفرق</h2>
+        <p class="reveal" data-i18n="atelierLede">بنختار القطعة اللي تلبسها أكتر من مرة، وبتفضل شبه جديدة. مش بنجري ورا الترند، بنجري ورا حاجة تعيش معاك.</p>
+        <ol class="feat-list">
+          <li class="reveal"><span>01</span><div><b data-i18n="feat1">خامات مريحة</b><p data-i18n="feat1d">قطن وتريكو بيتحمل الغسيل واللبس اليومي.</p></div></li>
+          <li class="reveal"><span>02</span><div><b data-i18n="feat2">مقاسات لكل جسم</b><p data-i18n="feat2d">من S لـ 2XL، ومقاسات أطفال بالسنين.</p></div></li>
+          <li class="reveal"><span>03</span><div><b data-i18n="feat3">طلب من البيت</b><p data-i18n="feat3d">اختار وابعت الطلب، وإحنا نكلمك نأكد المقاس والعنوان.</p></div></li>
+          <li class="reveal"><span>04</span><div><b data-i18n="feat4">تغليف نضيف</b><p data-i18n="feat4d">الطلب بيوصلك مغلف، وجاهز يتلبس أو يتهادى.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="wrap">
+      <div class="rev-head">
+        <p class="eyebrow reveal" data-i18n="revEyebrow">كلام الناس</p>
+        <h2 class="sec-title reveal" data-i18n="revTitle">آراء العملاء</h2>
+      </div>
+      <div class="rev-grid">
+        <blockquote class="rev reveal">
+          <p data-i18n="rev1">"طلبت تيشيرتات لولادي، وصلوا في يومين والمقاس زي ما قلت بالظبط. تعاملهم محترم جدًا على التليفون."</p>
+          <footer><b data-i18n="rev1n">منى ع.</b><span data-i18n="rev1c">طنطا · عميلة</span></footer>
+        </blockquote>
+        <blockquote class="rev reveal">
+          <p data-i18n="rev2">"أحسن حاجة إن الواحد يلاقي مقاسه. دخلت فرع حسان بن ثابت ولقيت اللي عايزه في أول دقيقة."</p>
+          <footer><b data-i18n="rev2n">أحمد ص.</b><span data-i18n="rev2c">المحلة · عميل</span></footer>
+        </blockquote>
+        <blockquote class="rev reveal">
+          <p data-i18n="rev3">"العباية القماش بتاعها حلو وثقيل مش خفيف. طلبت تانية لأختي بعدها."</p>
+          <footer><b data-i18n="rev3n">هبة م.</b><span data-i18n="rev3c">القاهرة · عميلة</span></footer>
+        </blockquote>
+      </div>
+      <p class="rev-note reveal" data-i18n="revNote">آراء توضيحية للعرض التجريبي.</p>
+    </div>
+  </section>
+
+
+  <section class="band">
+    <img src="img/band.jpg" alt="صورة توضيحية — تشكيلة الشتاء" loading="lazy">
+    <div class="band-in">
+      <p class="eyebrow" data-i18n="bandEyebrow">الشتوي</p>
+      <h2 data-i18n="bandTitle">القطع اللي بتفضل معاك</h2>
+      <a class="link-arrow light" href="#shop"><span data-i18n="bandCta">شوف الكولكشن</span><i></i></a>
+    </div>
+  </section>
+
+  <section class="branches" id="branches">
+    <div class="wrap">
+      <div class="br-head">
+        <p class="eyebrow reveal" data-i18n="brEyebrow">الفروع</p>
+        <h2 class="sec-title reveal" data-i18n="brTitle">تلات فروع في طنطا</h2>
+        <p class="br-note reveal" data-i18n="brNote">المواعيد من صفحة البراند — الأفضل تتأكد بالتليفون قبل ما تروح.</p>
+      </div>
+      <ul class="br-list">
+        <li class="reveal">
+          <span class="br-no">01</span>
+          <div class="br-body">
+            <h3 data-i18n="br1">فرع حسان بن ثابت</h3>
+            <p data-i18n="br1d">شارع حسان بن ثابت مع ممتاز غرابة، بجوار ميسي — طنطا</p>
+          </div>
+          <a class="link-arrow sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9+%D8%AD%D8%B3%D8%A7%D9%86+%D8%A8%D9%86+%D8%AB%D8%A7%D8%A8%D8%AA+%D9%85%D9%85%D8%AA%D8%A7%D8%B2+%D8%BA%D8%B1%D8%A7%D8%A8%D8%A9+%D8%B7%D9%86%D8%B7%D8%A7"><span data-i18n="mapLink">الخريطة</span><i></i></a>
+        </li>
+        <li class="reveal">
+          <span class="br-no">02</span>
+          <div class="br-body">
+            <h3 data-i18n="br2">فرع مستشفى رمضان</h3>
+            <p data-i18n="br2d">شارع مستشفى رمضان مع حسان بن ثابت — طنطا</p>
+          </div>
+          <a class="link-arrow sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89+%D8%B1%D9%85%D8%B6%D8%A7%D9%86+%D8%B7%D9%86%D8%B7%D8%A7"><span data-i18n="mapLink">الخريطة</span><i></i></a>
+        </li>
+        <li class="reveal">
+          <span class="br-no">03</span>
+          <div class="br-body">
+            <h3 data-i18n="br3">فرع شارع الجندي</h3>
+            <p data-i18n="br3d">شارع الجندي مع ممتاز غرابة، بجوار بويكا — طنطا</p>
+          </div>
+          <a class="link-arrow sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%AC%D9%86%D8%AF%D9%8A+%D9%85%D9%85%D8%AA%D8%A7%D8%B2+%D8%BA%D8%B1%D8%A7%D8%A8%D8%A9+%D8%B7%D9%86%D8%B7%D8%A7"><span data-i18n="mapLink">الخريطة</span><i></i></a>
+        </li>
+      </ul>
+      <div class="br-foot reveal">
+        <span data-i18n="brPhone">أرقام البراند</span>
+        <a href="tel:01006154743" dir="ltr">0100 615 4743</a>
+        <a href="tel:01039973902" dir="ltr">0103 997 3902</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap faq-in">
+      <div class="faq-side">
+        <p class="eyebrow reveal" data-i18n="faqEyebrow">أسئلة متكررة</p>
+        <h2 class="sec-title reveal" data-i18n="faqTitle">قبل ما تسأل</h2>
+        <p class="reveal" data-i18n="faqSide">مش لاقي إجابتك؟ كلمنا على 0100 615 4743 وإحنا نساعدك.</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="qa reveal">
+          <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="q1">الشحن بيوصل في كام يوم؟</span><i></i></button>
+          <div class="qa-a"><p data-i18n="a1">داخل طنطا من يوم ليومين، وباقي المحافظات من ٢ لـ ٤ أيام عمل. بنكلمك نأكد الطلب قبل الشحن.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="q2">الدفع إزاي؟</span><i></i></button>
+          <div class="qa-a"><p data-i18n="a2">دفع عند الاستلام. بتدفع للمندوب لما الطلب يوصلك وتشوفه.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="q3">لو المقاس مش مظبوط؟</span><i></i></button>
+          <div class="qa-a"><p data-i18n="a3">كلمنا في نفس اليوم وقولنا، وبنستبدل المقاس من الفرع أو بالمندوب حسب المحافظة.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="q4">في مقاسات كبيرة؟</span><i></i></button>
+          <div class="qa-a"><p data-i18n="a4">أغلب الموديلات بتنزل لحد 2XL، ومقاسات الأطفال بالسنين. دليل المقاسات موجود في صفحة كل قطعة.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="q5">أقدر أستلم من الفرع؟</span><i></i></button>
+          <div class="qa-a"><p data-i18n="a5">أيوه. اختار "استلام من الفرع" في الطلب، وحدد الفرع، وإحنا نجهزه ونكلمك.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div class="contact-copy">
+        <p class="eyebrow reveal" data-i18n="ctEyebrow">تواصل</p>
+        <h2 class="sec-title reveal" data-i18n="ctTitle">خلينا نكلم بعض</h2>
+        <p class="reveal" data-i18n="ctLede">للطلبات والاستفسارات، التليفون أسرع طريقة. ولو عندك سؤال عن مقاس أو متاح في أي فرع، اسأل براحتك.</p>
+        <div class="ct-links reveal">
+          <a href="tel:01006154743"><span data-i18n="ctCall">اتصال</span><b dir="ltr">0100 615 4743</b></a>
+          <a href="tel:01039973902"><span data-i18n="ctCall2">اتصال</span><b dir="ltr">0103 997 3902</b></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener"><span data-i18n="ctFb">فيسبوك</span><b>SOX Fashion</b></a>
+        </div>
+      </div>
+      <form class="news reveal" id="newsForm" novalidate>
+        <p class="news-t" data-i18n="newsT">عايز تعرف الجديد الأول؟</p>
+        <p class="news-s" data-i18n="newsS">سيب رقمك أو إيميلك، ونبعتلك التشكيلات الجديدة والعروض.</p>
+        <div class="news-row">
+          <input id="newsInput" type="text" required data-i18n-ph="newsPh" placeholder="01xxxxxxxxx أو name@mail.com">
+          <button class="btn-ink" type="submit" data-i18n="newsBtn">اشترك</button>
+        </div>
+        <p class="news-ok" id="newsOk" hidden data-i18n="newsOk">تمام، سجلناك. (نموذج تجريبي)</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="foot-wm">SOX</span>
+      <span class="foot-ar" data-i18n="brandSub">سوكس · طنطا</span>
+    </div>
+    <nav class="foot-nav">
+      <a href="#shop" data-i18n="navShop">المتجر</a>
+      <a href="#story" data-i18n="navStory">الحكاية</a>
+      <a href="#branches" data-i18n="navBranches">الفروع</a>
+      <a href="#faq" data-i18n="navFaq">أسئلة</a>
+      <a href="#contact" data-i18n="navContact">تواصل</a>
+    </nav>
+    <p class="foot-note" data-i18n="footNote">نسخة تجريبية (ديمو) اتعملت لـ SOX Fashion — الصور توضيحية، الأسعار تقديرية، والطلب شكلي ومش بيتبعت لأي مكان.</p>
+    <p class="foot-copy">© 2026 SOX · Tanta, Egypt</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="cart">
+  <header class="dr-head">
+    <h2 data-i18n="cartTitle">السلة</h2>
+    <button class="x" id="cartClose" type="button" aria-label="close">&times;</button>
+  </header>
+  <div class="dr-body" id="cartBody"></div>
+  <footer class="dr-foot" id="cartFoot">
+    <div class="ship-bar"><span id="shipTxt"></span><div class="ship-line"><i id="shipFill"></i></div></div>
+    <div class="sum-row"><span data-i18n="subtotal">الإجمالي</span><b id="cartTotal">0</b></div>
+    <p class="dr-note" data-i18n="cartNote">الشحن بيتحدد حسب المحافظة، والدفع عند الاستلام.</p>
+    <button class="btn-ink wide" id="checkoutBtn" type="button" data-i18n="checkout">كمّل الطلب</button>
+    <button class="link-quiet wide" id="keepShopping" type="button" data-i18n="keepShopping">كمّل تسوق</button>
+  </footer>
+</aside>
+
+<aside class="drawer" id="wishDrawer" aria-hidden="true" aria-label="wishlist">
+  <header class="dr-head">
+    <h2 data-i18n="wishTitle">المفضلة</h2>
+    <button class="x" id="wishClose" type="button" aria-label="close">&times;</button>
+  </header>
+  <div class="dr-body" id="wishBody"></div>
+</aside>
+
+<div class="modal" id="pModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-box pv" id="pModalBox">
+    <button class="x modal-x" id="pClose" type="button" aria-label="close">&times;</button>
+    <div class="pv-media"><img id="pvImg" src="" alt=""><span class="pv-tag" data-i18n="illus">صورة توضيحية</span></div>
+    <div class="pv-info">
+      <p class="pv-cat" id="pvCat"></p>
+      <h3 id="pvName"></h3>
+      <p class="pv-price"><span id="pvPrice"></span><small data-i18n="egp">ج.م</small> <em data-i18n="estPrice">سعر تقديري</em></p>
+      <p class="pv-desc" id="pvDesc"></p>
+      <div class="pv-block">
+        <div class="pv-label"><span data-i18n="size">المقاس</span><button class="mini-link" id="sizeBtn" type="button" data-i18n="sizeGuide">دليل المقاسات</button></div>
+        <div class="size-row" id="pvSizes"></div>
+      </div>
+      <div class="pv-block">
+        <div class="pv-label"><span data-i18n="color">اللون</span></div>
+        <div class="color-row" id="pvColors"></div>
+      </div>
+      <div class="pv-block">
+        <div class="pv-label"><span data-i18n="qty">الكمية</span></div>
+        <div class="stepper" id="pvQty"><button type="button" data-step="-1">−</button><span>1</span><button type="button" data-step="1">+</button></div>
+      </div>
+      <button class="btn-ink wide" id="pvAdd" type="button" data-i18n="addCart">أضف للسلة</button>
+      <p class="pv-note" data-i18n="pvNote">الطلب بيتم بالتليفون أو رسالة على الصفحة لحد ما الشحن يتفعّل.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="sizeModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-box size-box">
+    <button class="x modal-x" id="sizeClose" type="button" aria-label="close">&times;</button>
+    <h3 data-i18n="sizeGuide">دليل المقاسات</h3>
+    <p class="size-sub" data-i18n="sizeSub">المقاسات بالسنتيمتر — الصدر / الطول. لو بين مقاسين خد الأكبر.</p>
+    <table class="size-table">
+      <thead><tr><th data-i18n="sizeCol1">المقاس</th><th data-i18n="sizeCol2">الصدر</th><th data-i18n="sizeCol3">الطول</th><th data-i18n="sizeCol4">الوزن المناسب</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>96</td><td>68</td><td>50–60</td></tr>
+        <tr><td>M</td><td>102</td><td>70</td><td>60–70</td></tr>
+        <tr><td>L</td><td>108</td><td>72</td><td>70–80</td></tr>
+        <tr><td>XL</td><td>114</td><td>74</td><td>80–90</td></tr>
+        <tr><td>2XL</td><td>120</td><td>76</td><td>90–100</td></tr>
+      </tbody>
+    </table>
+    <p class="size-foot" data-i18n="sizeFoot">القياسات تقريبية للعرض التجريبي.</p>
+  </div>
+</div>
+
+<div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-box order-box">
+    <button class="x modal-x" id="orderClose" type="button" aria-label="close">&times;</button>
+    <div id="orderFormWrap">
+      <h3 data-i18n="orderTitle">بيانات الطلب</h3>
+      <p class="order-sub" data-i18n="orderSub">اكتب بياناتك، وإحنا نكلمك نأكد الطلب. (نموذج تجريبي — مفيش حاجة بتتبعت)</p>
+      <form id="orderForm" novalidate>
+        <label><span data-i18n="fName">الاسم</span><input name="name" required autocomplete="name"></label>
+        <label><span data-i18n="fPhone">التليفون</span><input name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="fGov">المحافظة</span><select name="gov" id="govSel" required></select></label>
+        <label class="full"><span data-i18n="fAddr">العنوان بالتفصيل</span><input name="addr" required autocomplete="street-address"></label>
+        <label class="full"><span data-i18n="fNote">ملاحظة (اختياري)</span><input name="note"></label>
+        <div class="delivery">
+          <label class="radio"><input type="radio" name="ship" value="delivery" checked><span data-i18n="shipDel">شحن للعنوان</span></label>
+          <label class="radio"><input type="radio" name="ship" value="pickup"><span data-i18n="shipPick">استلام من الفرع</span></label>
+        </div>
+        <div class="order-sum">
+          <div class="os-row"><span data-i18n="osItems">القطع</span><b id="osCount">0</b></div>
+          <div class="os-row"><span data-i18n="osTotal">الإجمالي</span><b id="osTotal">0</b></div>
+          <div class="os-row"><span data-i18n="osShip">الشحن</span><b data-i18n="osShipVal">يتحدد بالتليفون</b></div>
+        </div>
+        <p class="err" id="orderErr" hidden data-i18n="orderErr">لازم تكتب الاسم والتليفون والعنوان.</p>
+        <button class="btn-ink wide" type="submit" data-i18n="orderSend">أكّد الطلب</button>
+        <div class="order-alt">
+          <button class="link-quiet" id="copyOrder" type="button" data-i18n="copyOrder">انسخ ملخص الطلب</button>
+          <a class="link-quiet" href="tel:01006154743" data-i18n="orCall">أو كلمنا 0100 615 4743</a>
+        </div>
+      </form>
+    </div>
+    <div class="order-done" id="orderDone" hidden>
+      <div class="done-mark">✓</div>
+      <h3 data-i18n="doneT">وصلنا طلبك</h3>
+      <p data-i18n="doneD">ده رقم الطلب بتاعك، وهنكلمك على الرقم اللي كتبته نأكد المقاس والعنوان.</p>
+      <p class="done-no" id="doneNo">#SOX-0000</p>
+      <p class="size-foot" data-i18n="doneDemo">نسخة تجريبية — الطلب مش بيوصل لأي حد فعلياً.</p>
+      <button class="btn-ink wide" id="doneClose" type="button" data-i18n="doneBtn">تمام</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="lookModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-box look-box">
+    <button class="x modal-x" id="lookClose" type="button" aria-label="close">&times;</button>
+    <img id="lookImg" src="" alt="">
+    <p id="lookCap"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="top"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6"/></svg></button>
+
+<script src="app.js"></script>
+</body>
+</html>
