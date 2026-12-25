@@ -1,7 +1,7 @@
 /* ============================================================
    لوحة الإدارة
    ============================================================ */
-const ADMIN = { code: sessionStorage.getItem('pm_admin_code') || '', tab: 'users' };
+const ADMIN = { code: sessionStorage.getItem('pm_admin_code') || '', tab: 'subs' };
 
 routes.admin = async ({ view }) => {
   if (!ADMIN.code) { paintAdminGate(view); return; }
@@ -70,6 +70,7 @@ async function paintAdmin(view, stats) {
       </div>
 
       <div class="tabs" id="adminTabs">
+        <button data-t="subs" class="${ADMIN.tab === 'subs' ? 'on' : ''}">الاشتراكات</button>
         <button data-t="users" class="${ADMIN.tab === 'users' ? 'on' : ''}">المستخدمين</button>
         <button data-t="listings" class="${ADMIN.tab === 'listings' ? 'on' : ''}">الإعلانات</button>
         <button data-t="settings" class="${ADMIN.tab === 'settings' ? 'on' : ''}">الإعدادات</button>
@@ -95,6 +96,54 @@ async function paintAdminBody() {
   const body = document.getElementById('adminBody');
   if (!body) return;
   body.innerHTML = '<div class="skel" style="height:80px;margin-bottom:8px"></div><div class="skel" style="height:80px"></div>';
+
+  if (ADMIN.tab === 'subs') {
+    const r = await rpc('pm_admin_subs', { p_code: ADMIN.code });
+    if (!r || !r.ok) { body.innerHTML = '<div class="empty"><b>مش قادر أجيب الاشتراكات</b></div>'; return; }
+    const fee = S.cfg.monthly_fee || '1000';
+    const vf = S.cfg.vodafone_cash || '';
+    const rowHtml = (u, expired) => {
+      const d = new Date(u.active_until);
+      const dstr = d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+      const msg = expired
+        ? `السلام عليكم ${u.name}، اشتراكك في سوق البلاستيك انتهى يوم ${dstr}. عشان ترجع إعلاناتك تظهر تاني، جدد الاشتراك: حوّل ${fee} جنيه على فودافون كاش ${vf} وابعتلنا صورة التحويل.`
+        : `السلام عليكم ${u.name}، اشتراكك في سوق البلاستيك هينتهي يوم ${dstr}. عشان إعلاناتك تفضل ظاهرة، جدد الاشتراك: حوّل ${fee} جنيه على فودافون كاش ${vf} وابعتلنا صورة التحويل.`;
+      return `
+        <div class="admin-row">
+          <div class="top">
+            <b>${esc(u.name)}</b>
+            <span class="status-pill ${expired ? 'off' : 'on'}">${expired ? 'منتهي' : 'هينتهي'}</span>
+          </div>
+          <div class="sub" style="direction:ltr;text-align:right">${esc(u.phone)}</div>
+          <div class="sub">${expired ? 'انتهى يوم' : 'بينتهي يوم'} ${dstr}</div>
+          <div class="row-btns" style="display:flex;gap:5px;margin-top:8px">
+            <a class="pill-btn ok" href="${waLink(u.phone, msg)}" target="_blank" rel="noopener" style="text-decoration:none">واتساب تذكير</a>
+            <button class="pill-btn" data-act="${u.id}" data-months="1">جدّد شهر</button>
+          </div>
+        </div>`;
+    };
+    const expiring = r.expiring || [];
+    const expired = r.expired || [];
+    body.innerHTML = `
+      <div class="kpi" style="grid-template-columns:1fr 1fr">
+        <div><b>${num(r.active_count)}</b><span>مشترك مفعّل</span></div>
+        <div><b>${num(r.expired_count)}</b><span>اشتراك منتهي</span></div>
+      </div>
+
+      <div class="sec-title" style="margin-top:6px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+        هتنتهي خلال ٧ أيام
+      </div>
+      <div>${expiring.length ? expiring.map(u => rowHtml(u, false)).join('') : '<div class="empty" style="padding:24px 16px"><p style="margin:0">مفيش اشتراكات هتنتهي الأسبوع ده.</p></div>'}</div>
+
+      <div class="sec-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+        اشتراكات منتهية
+      </div>
+      <div>${expired.length ? expired.map(u => rowHtml(u, true)).join('') : '<div class="empty" style="padding:24px 16px"><p style="margin:0">مفيش اشتراكات منتهية.</p></div>'}</div>
+    `;
+    bindUserButtons([]);
+  }
 
   if (ADMIN.tab === 'users') {
     const r = await rpc('pm_admin_users', { p_code: ADMIN.code });
