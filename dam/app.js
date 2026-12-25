@@ -163,10 +163,10 @@
     var box = document.getElementById('n-box');
     if (!box) return;
     var items = notifState.items || [];
-    var head = '<div class="row-between" style="margin-bottom:4px">' +
+    var head = items.length ? '<div class="row-between" style="margin-bottom:4px">' +
       '<span class="small muted">' + (notifState.unread ? notifState.unread + ' غير مقروء' : 'كله مقروء') + '</span>' +
       (notifState.unread ? '<button class="btn btn-sm btn-soft" id="n-read-all">تعليم الكل كمقروء</button>' : '') +
-      '</div>';
+      '</div>' : '';
 
     var list = items.length ? items.map(function (it) {
       return '<a class="notif-item" href="' + notifTarget(it) + '" data-nid="' + esc(it.id) + '" data-rid="' + esc(it.request_id || '') + '">' +
