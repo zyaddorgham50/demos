@@ -167,7 +167,22 @@
 
   /* ---------------- تنقل ---------------- */
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
-  function mount(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+  var BACK = {
+    q: { href: '#/requests', label: 'الطلبات' },
+    help: { href: '#/', label: 'الرئيسية' },
+    privacy: { href: '#/', label: 'الرئيسية' },
+    login: { href: '#/', label: 'الرئيسية' },
+    register: { href: '#/', label: 'الرئيسية' }
+  };
+  function backLink() {
+    var page = (location.hash || '#/').replace(/^#\/?/, '').split('/')[0] || '';
+    var b = BACK[page];
+    if (!b) return '';
+    return '<a class="backlink" href="' + b.href + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span>' + b.label + '</span></a>';
+  }
+  function mount(html) { app.innerHTML = backLink() + html; window.scrollTo(0, 0); }
   function loadingBox() { mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>'); }
   function emptyBox(title, sub, cta) {
     return '<div class="empty">' +
@@ -211,7 +226,9 @@
     tabbar.style.gridTemplateColumns = 'repeat(' + items.length + ',1fr)';
     var cur = location.hash || '#/';
     tabbar.innerHTML = items.map(function (it) {
-      var active = (it.h === '#/' ? (cur === '#/' || cur === '') : cur.indexOf(it.h) === 0);
+      var active = it.h === '#/'
+        ? (cur === '#/' || cur === '')
+        : (cur.indexOf(it.h) === 0 || (it.h === '#/me' && isHospital() && cur.indexOf('#/hospital') === 0));
       return '<a href="' + it.h + '" class="' + (active ? 'active' : '') + '">' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + icons[it.i] + '</svg><span>' + it.t + '</span></a>';
     }).join('');
