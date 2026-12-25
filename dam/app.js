@@ -13,6 +13,8 @@
   var app = document.getElementById('app');
   var tabbar = document.getElementById('tabbar');
   var topAction = document.getElementById('topbar-action');
+  var bellEl = document.getElementById('bell');
+  var bellCount = document.getElementById('bell-count');
   var toastEl = document.getElementById('toast');
   var sheetWrap = document.getElementById('sheet-wrap');
   var sheetBody = document.getElementById('sheet-body');
@@ -108,9 +110,131 @@
     var t = state.token;
     saveToken(null); state.me = null;
     if (t) rpc('bd_logout', { p_token: t }).catch(function () {});
+    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+    renderBell();
     toast('خرجت من الحساب');
     go('#/');
     renderTabs();
+  }
+
+  /* ---------------- الإشعارات ---------------- */
+  var notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+
+  function renderBell() {
+    if (!bellEl) return;
+    bellEl.hidden = !state.me;
+    var n = notifState.unread || 0;
+    if (bellCount) { bellCount.hidden = n === 0; bellCount.textContent = n > 9 ? '9+' : String(n); }
+  }
+
+  /* إشعار المتصفح: بيشتغل من غير أي سيرفر، بس لما الصفحة تكون مفتوحة في الخلفية */
+  function browserNotify(item) {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (!document.hidden) return;
+      new Notification(item.title, { body: item.body || '', icon: 'assets/icon-192.png', tag: 'dam-' + item.id });
+    } catch (e) {}
+  }
+
+  function fetchNotifs(opts) {
+    opts = opts || {};
+    if (!state.token) { notifState.items = []; notifState.unread = 0; renderBell(); return Promise.resolve(); }
+    return rpc('bd_notifications', { p_token: state.token, p_limit: 30 }).then(function (res) {
+      if (!res || !res.ok) return;
+      var items = res.items || [];
+      if (notifState.loadedOnce) {
+        items.forEach(function (it) { if (!it.is_read && !notifState.seen[it.id]) browserNotify(it); });
+      }
+      items.forEach(function (it) { notifState.seen[it.id] = true; });
+      notifState.items = items;
+      notifState.unread = res.unread || 0;
+      notifState.loadedOnce = true;
+      renderBell();
+      if (opts.sheet) paintNotifsSheet();
+    }).catch(function () {});
+  }
+
+  function notifTarget(it) {
+    if (isHospital()) return '#/hospital';
+    return it.request_id ? '#/q/' + it.request_id : '#/requests';
+  }
+
+  function paintNotifsSheet() {
+    var box = document.getElementById('n-box');
+    if (!box) return;
+    var items = notifState.items || [];
+    var head = '<div class="row-between" style="margin-bottom:4px">' +
+      '<span class="small muted">' + (notifState.unread ? notifState.unread + ' غير مقروء' : 'كله مقروء') + '</span>' +
+      (notifState.unread ? '<button class="btn btn-sm btn-soft" id="n-read-all">تعليم الكل كمقروء</button>' : '') +
+      '</div>';
+
+    var list = items.length ? items.map(function (it) {
+      return '<a class="notif-item" href="' + notifTarget(it) + '" data-nid="' + esc(it.id) + '" data-rid="' + esc(it.request_id || '') + '">' +
+        '<span class="notif-dot' + (it.is_read ? ' read' : '') + '"></span>' +
+        '<span class="grow"><span class="notif-t">' + esc(it.title) + '</span>' +
+        (it.body ? '<div class="notif-b">' + esc(it.body) + '</div>' : '') +
+        '<div class="notif-w">' + timeAgo(it.created_at) + '</div></span></a>';
+    }).join('') : '<div class="center small muted" style="padding:22px 0">مفيش إشعارات لسه.<br>أول ما يحصل جديد على حسابك هيظهر هنا.</div>';
+
+    box.innerHTML = head + list + '<div style="margin-top:14px">' + browserNotifHTML() + '</div>';
+
+    var ra = document.getElementById('n-read-all');
+    if (ra) ra.addEventListener('click', function () {
+      ra.disabled = true;
+      rpc('bd_notifications_read', { p_token: state.token, p_id: null }).then(function (res) {
+        if (res && res.ok) { notifState.unread = res.unread || 0; }
+        fetchNotifs({ sheet: true });
+      }, function () { ra.disabled = false; });
+    });
+
+    Array.prototype.forEach.call(box.querySelectorAll('.notif-item'), function (a) {
+      a.addEventListener('click', function () {
+        var id = a.getAttribute('data-nid');
+        rpc('bd_notifications_read', { p_token: state.token, p_id: id }).then(function () {
+          notifState.unread = Math.max(0, notifState.unread - 1); renderBell();
+        }, function () {});
+        closeSheet();
+      });
+    });
+
+    var en = document.getElementById('n-enable');
+    if (en) en.addEventListener('click', function () {
+      try {
+        Notification.requestPermission().then(function () {
+          fetchNotifs({ sheet: true });
+        });
+      } catch (e) { fetchNotifs({ sheet: true }); }
+    });
+  }
+
+  function browserNotifHTML() {
+    if (!('Notification' in window)) {
+      return '<div class="tiny muted center">المتصفح ده مش بيدعم إشعارات المتصفح — الإشعارات هتوصلك جوه التطبيق.</div>';
+    }
+    if (Notification.permission === 'granted') {
+      return '<div class="tiny muted center">إشعارات المتصفح مفعّلة.</div>';
+    }
+    if (Notification.permission === 'denied') {
+      return '<div class="tiny muted center">إشعارات المتصفح مقفولة من إعدادات المتصفح. تقدر تفتحها من إعدادات الموقع.</div>';
+    }
+    return '<button class="btn btn-soft btn-block" id="n-enable">فعّل إشعارات المتصفح</button>' +
+      '<div class="tiny muted center" style="margin-top:6px">هنطلب إذن المتصفح مرة واحدة، والإشعار هيظهر وانت في تطبيق تاني.</div>';
+  }
+
+  function openNotifs() {
+    if (!state.me) { go('#/login'); return; }
+    openSheet('<h3>الإشعارات</h3><div id="n-box" style="margin-top:10px"><div class="spinner"></div></div>');
+    fetchNotifs({ sheet: true });
+  }
+
+  var notifTimer = null;
+  function startNotifPolling() {
+    clearInterval(notifTimer);
+    notifTimer = setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      if (!state.token) return;
+      fetchNotifs({});
+    }, 30000);
   }
 
   /* ---------------- شيت ---------------- */
@@ -135,6 +259,7 @@
     closeSheet();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+  if (bellEl) bellEl.addEventListener('click', openNotifs);
 
   /* ---------------- تنقل ---------------- */
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -250,6 +375,7 @@
       return '<a href="' + it.h + '" class="' + (active ? 'active' : '') + '">' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + icons[it.i] + '</svg><span>' + it.t + '</span></a>';
     }).join('');
+    renderBell();
     if (state.me) topAction.textContent = 'حسابي';
     else topAction.textContent = 'دخول';
     topAction.setAttribute('href', state.me ? '#/me' : '#/login');
@@ -636,6 +762,7 @@
         saveToken(res.token); state.me = res.user;
         toast('أهلاً ' + (res.user.name || ''));
         renderTabs();
+        fetchNotifs({});
         go(res.user.role === 'hospital' ? '#/hospital' : '#/me');
       }, function (e) {
         loginDone();
@@ -753,6 +880,7 @@
         if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أسجل');
         saveToken(res.token); state.me = res.user;
         renderTabs();
+        fetchNotifs({});
         if (isHosp) {
           toast('اتسجلت. حسابك مستني تفعيل من الإدارة');
           go('#/hospital');
@@ -1300,6 +1428,7 @@
     if (focused && /^(INPUT|TEXTAREA|SELECT)$/.test(focused.tagName)) return;
     if (Date.now() - lastVisible < 4000) return;
     lastVisible = Date.now();
+    fetchNotifs({});
     var h = location.hash || '#/';
     if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0) { softNav = true; route(); }
   });
@@ -1317,8 +1446,10 @@
        على نت ضعيف كان المستخدم بيقعد قدام شاشة فاضية لحد ما السيرفر يرد */
     renderTabs();
     route();
+    startNotifPolling();
     refreshMe().then(function () {
       renderTabs();
+      fetchNotifs({});
       var h = location.hash || '#/';
       if (h === '#/' || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0) {
         softNav = true;
