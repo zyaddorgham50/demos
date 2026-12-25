@@ -177,6 +177,23 @@
     return function () { return picked; };
   }
 
+  /* حقل جاهز: تسمية + عنصر الإدخال (+ تلميح اختياري) */
+  function field(label, control, hint) {
+    return '<div class="field"><label class="label">' + label + '</label>' + control + (hint || '') + '</div>';
+  }
+  /* إدخال نصي بمواصفاته: inp('id', {type,mode,ac,ph,value,max}) */
+  function inp(id, o) {
+    o = o || {};
+    var html = '<input class="input" id="' + id + '"';
+    if (o.type) html += ' type="' + o.type + '"';
+    if (o.mode) html += ' inputmode="' + o.mode + '"';
+    if (o.ac) html += ' autocomplete="' + o.ac + '"';
+    if (o.ph) html += ' placeholder="' + esc(o.ph) + '"';
+    if (o.value != null) html += ' value="' + esc(o.value) + '"';
+    if (o.max) html += ' max="' + o.max + '"';
+    return html + '>';
+  }
+
   function typeBadge(t, cls) { return '<span class="type ' + (cls || '') + '">' + esc(t || '—') + '</span>'; }
   function urgencyPill(u) {
     var cls = u === 'critical' ? 'pill-critical' : (u === 'urgent' ? 'pill-urgent' : 'pill-normal');
@@ -347,9 +364,11 @@
 
         var body = reqs.length
           ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
-          : '<div class="card">' + emptyBox('مفيش طلبات مطابقة',
-              filters.gov ? 'مفيش طلبات مفتوحة في ' + filters.gov + ' دلوقتي. جرب تشوف كل المحافظات.' : 'جرب تغيّر الفصيلة أو المحافظة، أو شوف كل الطلبات.',
-              '<button class="btn btn-soft btn-sm" id="clear-f">' + (filters.gov ? 'شوف كل المحافظات' : 'مسح الفلاتر') + '</button>') + '</div>';
+          : (filters.gov || filters.type)
+            ? '<div class="card">' + emptyBox('مفيش طلبات مطابقة',
+                filters.gov ? 'مفيش طلبات مفتوحة في ' + filters.gov + ' دلوقتي. جرب تشوف كل المحافظات.' : 'جرب تغيّر الفصيلة، أو شوف كل الطلبات.',
+                '<button class="btn btn-soft btn-sm" id="clear-f">' + (filters.gov ? 'شوف كل المحافظات' : 'مسح الفلاتر') + '</button>') + '</div>'
+            : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>';
 
         mount('<div class="stack">' +
           '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
@@ -460,9 +479,9 @@
       openSheet('<h3>أنا متبرع</h3>' +
         '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. لو عملت حساب متبرع، رقمك مش هيظهر غير للمستشفيات اللي تختار تساعدها.</p>' +
         '<div class="stack">' +
-          '<div class="field"><label class="label">الاسم</label><input class="input" id="p-name" autocomplete="name"></div>' +
-          '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="p-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
-          '<div class="field"><label class="label">ملاحظة (اختياري)</label><input class="input" id="p-note" placeholder="مثلاً: فصيلتي O+"></div>' +
+          field('الاسم', inp('p-name', { ac: 'name' })) +
+          field('رقم الموبايل', inp('p-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
+          field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي O+' })) +
         '</div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:14px">ابعت للمستشفى</button>' +
@@ -504,8 +523,8 @@
       '<div><h1 style="font-size:21px;font-weight:800">دخول</h1>' +
       '<div class="small muted">برقم الموبايل وكلمة السر.</div></div>' +
       '<div class="card stack">' +
-        '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="l-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
-        '<div class="field"><label class="label">كلمة السر</label><input class="input" id="l-pass" type="password" autocomplete="current-password"></div>' +
+        field('رقم الموبايل', inp('l-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
+        field('كلمة السر', inp('l-pass', { type: 'password', ac: 'current-password' })) +
         '<div id="l-err"></div>' +
         '<button class="btn btn-lg btn-block" id="l-go">دخول</button>' +
       '</div>' +
@@ -560,33 +579,33 @@
       '<button type="button" data-k="hospital" aria-pressed="' + isHosp + '">مستشفى / بنك دم</button></div>';
 
     var donorForm = '<div class="stack">' +
-      '<div class="field"><label class="label">اسمك</label><input class="input" id="r-name" autocomplete="name" placeholder="الاسم بالكامل"></div>' +
+      field('اسمك', inp('r-name', { ac: 'name', ph: 'الاسم بالكامل' })) +
       '<div class="field"><label class="label">فصيلتك</label>' + typePicker('') + '</div>' +
       '<div class="field"><label class="label">محافظتك</label>' + govSelect('r-gov', '') + '</div>' +
-      '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
-      '<div class="field"><label class="label">كلمة السر</label><input class="input" id="r-pass" type="password" autocomplete="new-password">' +
-        '<div class="hint">٦ حروف أو أرقام على الأقل، وانت اللي هتفتح بيها تاني.</div></div>' +
+      field('رقم الموبايل', inp('r-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
+      field('كلمة السر', inp('r-pass', { type: 'password', ac: 'new-password' }),
+        '<div class="hint">٦ حروف أو أرقام على الأقل، وانت اللي هتفتح بيها تاني.</div>') +
       '<div class="banner banner-info small">بكده خلصت. تقدر بعدين تضيف منطقتك ووزنك وتاريخ آخر تبرع من «حسابي».<br>رقمك مش بيظهر لأي حد، وبيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
       '<div id="r-err"></div>' +
       '<button class="btn btn-lg btn-block" id="r-go">إنشاء الحساب</button>' +
     '</div>';
 
     var hospForm = '<div class="stack">' +
-      '<div class="field"><label class="label">اسم المستشفى أو بنك الدم</label><input class="input" id="h-org" placeholder="مثلاً: مستشفى أسيوط الجامعي"></div>' +
+      field('اسم المستشفى أو بنك الدم', inp('h-org', { ph: 'مثلاً: مستشفى أسيوط الجامعي' })) +
       '<div class="grid-2">' +
         '<div class="field"><label class="label">النوع</label><select class="select" id="h-kind">' +
           '<option value="hospital">مستشفى</option><option value="bloodbank">بنك دم</option><option value="center">مركز تجميع</option></select></div>' +
         '<div class="field"><label class="label">المحافظة</label>' + govSelect('h-gov', '') + '</div>' +
       '</div>' +
       '<div class="grid-2">' +
-        '<div class="field"><label class="label">المنطقة</label><input class="input" id="h-area"></div>' +
-        '<div class="field"><label class="label">رقم التواصل للطلبات</label><input class="input" id="h-contact" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
+        field('المنطقة', inp('h-area')) +
+        field('رقم التواصل للطلبات', inp('h-contact', { mode: 'tel', ph: '01xxxxxxxxx' })) +
       '</div>' +
-      '<div class="field"><label class="label">العنوان بالتفصيل</label><input class="input" id="h-address" placeholder="الشارع، أقرب علامة"></div>' +
-      '<div class="field"><label class="label">رقم الترخيص / كود المنشأة (اختياري)</label><input class="input" id="h-license"></div>' +
+      field('العنوان بالتفصيل', inp('h-address', { ph: 'الشارع، أقرب علامة' })) +
+      field('رقم الترخيص / كود المنشأة (اختياري)', inp('h-license')) +
       '<div class="divider"></div>' +
-      '<div class="field"><label class="label">رقم الموبايل للدخول</label><input class="input" id="h-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
-      '<div class="field"><label class="label">كلمة السر</label><input class="input" id="h-pass" type="password" autocomplete="new-password"></div>' +
+      field('رقم الموبايل للدخول', inp('h-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
+      field('كلمة السر', inp('h-pass', { type: 'password', ac: 'new-password' })) +
       '<div class="banner banner-warn small"><b>الحساب بيتفعّل من إدارة المنصة.</b> بعد المراجعة تقدر تنشر طلبات دم موثّقة، وده اللي بيمنع الطلبات الكاذبة.</div>' +
       '<div id="r-err"></div>' +
       '<button class="btn btn-lg btn-block" id="r-go">إنشاء حساب المستشفى</button>' +
@@ -737,17 +756,17 @@
     var me = state.me;
     openSheet('<h3>تعديل بياناتي</h3>' +
       '<div class="stack" style="margin-top:12px">' +
-        '<div class="field"><label class="label">الاسم</label><input class="input" id="e-name" value="' + esc(me.name) + '"></div>' +
+        field('الاسم', inp('e-name', { value: me.name })) +
         '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker(me.blood_type) + '</div>' +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">المحافظة</label>' + govSelect('e-gov', me.governorate) + '</div>' +
-          '<div class="field"><label class="label">المنطقة</label><input class="input" id="e-area" value="' + esc(me.area || '') + '"></div>' +
+          field('المنطقة', inp('e-area', { value: me.area || '' })) +
         '</div>' +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">سنة الميلاد</label>' + yearsSelect('e-year', me.birth_year) + '</div>' +
-          '<div class="field"><label class="label">الوزن</label><input class="input" id="e-weight" inputmode="numeric" value="' + (me.weight || '') + '"></div>' +
+          field('الوزن', inp('e-weight', { mode: 'numeric', value: me.weight || '' })) +
         '</div>' +
-        '<div class="field"><label class="label">آخر تبرع</label><input class="input" id="e-last" type="date" max="' + todayISO() + '" value="' + (me.last_donation || '') + '">' +
+        field('آخر تبرع', inp('e-last', { type: 'date', max: todayISO(), value: me.last_donation || '' })) +
           '<div class="hint">كل ما تسجل تبرع جديد، المنصة تحسب لك الميعاد المسموح للتبرع اللي بعده.</div></div>' +
         '<div id="e-err"></div>' +
         '<button class="btn btn-lg btn-block" id="e-go">حفظ</button>' +
@@ -888,16 +907,16 @@
       '<div class="stack" style="margin-top:12px">' +
         '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
         '<div class="grid-2">' +
-          '<div class="field"><label class="label">عدد الأكياس</label><input class="input" id="n-units" inputmode="numeric" value="1"></div>' +
+          field('عدد الأكياس', inp('n-units', { mode: 'numeric', value: 1 })) +
           '<div class="field"><label class="label">درجة الاستعجال</label><select class="select" id="n-urg"><option value="normal">عادي</option><option value="urgent">مستعجل</option><option value="critical">حالة حرجة</option></select></div>' +
         '</div>' +
-        '<div class="field"><label class="label">لصالح مريض (اختياري)</label><input class="input" id="n-patient" placeholder="اسم المريض أو رقم الملف"></div>' +
+        field('لصالح مريض (اختياري)', inp('n-patient', { ph: 'اسم المريض أو رقم الملف' })) +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">المحافظة</label>' + govSelect('n-gov', me.governorate) + '</div>' +
-          '<div class="field"><label class="label">المنطقة</label><input class="input" id="n-area" value="' + esc(me.area || '') + '"></div>' +
+          field('المنطقة', inp('n-area', { value: me.area || '' })) +
         '</div>' +
-        '<div class="field"><label class="label">العنوان</label><input class="input" id="n-address" value="' + esc(me.address || '') + '"></div>' +
-        '<div class="field"><label class="label">رقم التواصل</label><input class="input" id="n-contact" inputmode="tel" value="' + esc(me.contact_phone || '') + '"></div>' +
+        field('العنوان', inp('n-address', { value: me.address || '' })) +
+        field('رقم التواصل', inp('n-contact', { mode: 'tel', value: me.contact_phone || '' })) +
         '<div class="field"><label class="label">ملاحظات</label><textarea class="input" id="n-note" placeholder="مثلاً: الحالة في الرعاية، محتاجين التبرع النهاردة"></textarea></div>' +
         '<div id="n-err"></div>' +
         '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
@@ -949,7 +968,7 @@
     var me = state.me;
     openSheet('<h3>بيانات المستشفى</h3>' +
       '<div class="stack" style="margin-top:12px">' +
-        '<div class="field"><label class="label">الاسم</label><input class="input" id="he-org" value="' + esc(me.org_name || '') + '"></div>' +
+        field('الاسم', inp('he-org', { value: me.org_name || '' })) +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">النوع</label><select class="select" id="he-kind">' +
             '<option value="hospital"' + (me.kind === 'hospital' ? ' selected' : '') + '>مستشفى</option>' +
@@ -958,11 +977,11 @@
           '<div class="field"><label class="label">المحافظة</label>' + govSelect('he-gov', me.governorate) + '</div>' +
         '</div>' +
         '<div class="grid-2">' +
-          '<div class="field"><label class="label">المنطقة</label><input class="input" id="he-area" value="' + esc(me.area || '') + '"></div>' +
-          '<div class="field"><label class="label">رقم التواصل</label><input class="input" id="he-contact" inputmode="tel" value="' + esc(me.contact_phone || '') + '"></div>' +
+          field('المنطقة', inp('he-area', { value: me.area || '' })) +
+          field('رقم التواصل', inp('he-contact', { mode: 'tel', value: me.contact_phone || '' })) +
         '</div>' +
-        '<div class="field"><label class="label">العنوان</label><input class="input" id="he-address" value="' + esc(me.address || '') + '"></div>' +
-        '<div class="field"><label class="label">رقم الترخيص</label><input class="input" id="he-license" value="' + esc(me.license_no || '') + '"></div>' +
+        field('العنوان', inp('he-address', { value: me.address || '' })) +
+        field('رقم الترخيص', inp('he-license', { value: me.license_no || '' })) +
         '<div id="he-err"></div>' +
         '<button class="btn btn-lg btn-block" id="he-go">حفظ</button>' +
       '</div>');
