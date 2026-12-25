@@ -58,18 +58,26 @@
     catch (e) { return d.toISOString().slice(0, 10); }
   }
 
+  /* صيغة العدد بالعربي: واحد / اتنين / من ٣ لـ ١٠ / ١١ واكتر */
+  function arCount(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few.replace('%n', n);
+    return many.replace('%n', n);
+  }
+
   function timeAgo(iso, nowMs) {
     var t = new Date(iso).getTime();
     if (!t) return '';
     var now = typeof nowMs === 'number' ? nowMs : Date.now();
     var m = Math.floor((now - t) / 60000);
     if (m < 1) return 'الآن';
-    if (m < 60) return 'من ' + m + ' دقيقة';
+    if (m < 60) return 'من ' + arCount(m, 'دقيقة', 'دقيقتين', '%n دقايق', '%n دقيقة');
     var h = Math.floor(m / 60);
-    if (h < 24) return 'من ' + h + ' ساعة';
+    if (h < 24) return 'من ' + arCount(h, 'ساعة', 'ساعتين', '%n ساعات', '%n ساعة');
     var d = Math.floor(h / 24);
     if (d === 1) return 'امبارح';
-    if (d < 30) return 'من ' + d + ' يوم';
+    if (d < 30) return 'من ' + arCount(d, 'يوم', 'يومين', '%n أيام', '%n يوم');
     return arDate(iso);
   }
 
@@ -80,7 +88,17 @@
     if (n === 0) return 'لسه محدش سجل';
     if (n === 1) return 'متبرع واحد سجل استعداده';
     if (n === 2) return 'متبرعين سجلوا استعدادهم';
-    return n + ' متبرعين سجلوا استعدادهم';
+    if (n <= 10) return n + ' متبرعين سجلوا استعدادهم';
+    return n + ' متبرع سجلوا استعدادهم';
+  }
+
+  /* عدد الأكياس بالعربي: كيس واحد / كيسين / ٣ أكياس / ١٢ كيس */
+  function unitsText(n) {
+    n = parseInt(n, 10) || 0;
+    if (n === 1) return 'كيس واحد';
+    if (n === 2) return 'كيسين';
+    if (n >= 3 && n <= 10) return n + ' أكياس';
+    return n + ' كيس';
   }
 
   function waLink(phone, text) {
@@ -104,6 +122,8 @@
     timeAgo: timeAgo,
     todayISO: todayISO,
     pledgeText: pledgeText,
+    unitsText: unitsText,
+    arCount: arCount,
     waLink: waLink
   };
 }));
