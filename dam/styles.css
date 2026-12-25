@@ -352,3 +352,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   border: 1px solid var(--line); border-radius: 10px;
   background: #fff; color: var(--ink); font-size: 12.5px; direction: ltr; text-align: left;
 }
+
+/* نصوص طويلة (أسماء/ملاحظات) ماتطلعش برة الكارت أو الصف */
+.t1, .t2, .notif-t, .notif-b { overflow-wrap: anywhere; word-break: break-word; }
