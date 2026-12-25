@@ -843,8 +843,9 @@
               : '<a class="btn btn-sm btn-outline" href="#/q/' + r.id + '">صفحة الطلب</a>') +
           '</div>' +
         '</div>';
-      }).join('') : '<div class="card">' + emptyBox('مفيش طلبات لسه', 'اعمل أول طلب دم، وهيظهر للمتبرعين المتوافقين في نفس المحافظة.',
-          me.verified ? '<button class="btn btn-soft btn-sm" id="h-new2">طلب دم جديد</button>' : '') + '</div>';
+      }).join('') : '<div class="card">' + emptyBox('مفيش طلبات لسه',
+          me.verified ? 'اضغط «+ طلب دم جديد» فوق، والطلب هيظهر للمتبرعين المتوافقين في نفس المحافظة.'
+                      : 'أول ما يتفعّل حسابك هتقدر تنشر طلبات.') + '</div>';
 
       mount('<div class="stack">' +
         '<div class="card">' +
