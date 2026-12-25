@@ -674,7 +674,10 @@
             : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>') +
           '<div class="grid-2">' +
             '<a class="btn btn-outline" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
-            '<a class="btn btn-outline" target="_blank" rel="noopener" href="' + waLink(r.contact_phone, 'بخصوص طلب الدم ' + r.blood_type) + '">واتساب</a>' +
+            /* واتساب بيشتغل على الموبايل بس؛ رقم أرضي مالوش واتساب فمنعرضش زرار ميت */
+            (validMobile(r.contact_phone)
+              ? '<a class="btn btn-outline" target="_blank" rel="noopener" href="' + waLink(r.contact_phone, 'بخصوص طلب الدم ' + r.blood_type) + '">واتساب</a>'
+              : '') +
           '</div>' +
         '</div>') +
 
