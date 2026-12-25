@@ -1,1261 +1,1053 @@
-/* ================= دم — app ================= */
+/* ================= دم — التطبيق (نسخة السيرفر) ================= */
 (function () {
   'use strict';
 
-  /* ---------- إعدادات ---------- */
   var SB_URL = 'https://kibpwrwjhmvtuyecuwur.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtpYnB3cndqaG12dHV5ZWN1d3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjA4OTIsImV4cCI6MjExMzYzNjg5Mn0.v3EjW-LMwzhG03Da_a3IvA7Y1Q84_USlO7x2vU3gP78';
 
   var TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
-
-  /* الفصائل اللي ينفع صاحبها يتبرع لصاحب الفصيلة دي */
-  var CAN_GIVE_TO = {
-    'O-':  ['O-'],
-    'O+':  ['O-', 'O+'],
-    'A-':  ['O-', 'A-'],
-    'A+':  ['O-', 'O+', 'A-', 'A+'],
-    'B-':  ['O-', 'B-'],
-    'B+':  ['O-', 'O+', 'B-', 'B+'],
-    'AB-': ['O-', 'A-', 'B-', 'AB-'],
-    'AB+': ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+']
-  };
-
-  var COOLDOWN = 90;                 /* ٣ شهور بين كل تبرعين */
-  var K_ME = 'dam.me.v2';
-  var K_REQS = 'dam.requests.v2';
+  var GOVS = ['أسيوط','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القلوبية','كفر الشيخ','الغربية','المنوفية','البحيرة','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+  var K_TOKEN = 'dam.v2.token';
+  var URG = { normal: 'عادي', urgent: 'مستعجل', critical: 'حالة حرجة' };
+  var STATUS = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
 
   var app = document.getElementById('app');
+  var tabbar = document.getElementById('tabbar');
+  var topAction = document.getElementById('topbar-action');
   var toastEl = document.getElementById('toast');
+  var sheetWrap = document.getElementById('sheet-wrap');
+  var sheetBody = document.getElementById('sheet-body');
 
-  /* ---------- تخزين محلي (معرّفات بس) ---------- */
-  function read(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) { return fallback; }
-  }
-  function write(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-  }
-  function myId() { return read(K_ME, ''); }
-  function myReqs() { var r = read(K_REQS, []); return Array.isArray(r) ? r : []; }
+  var state = { token: null, me: null, booted: false };
 
-  /* ---------- Supabase REST ---------- */
-  function api(path, opts) {
-    opts = opts || {};
-    var headers = {
-      'apikey': SB_KEY,
-      'Authorization': 'Bearer ' + SB_KEY,
-      'Content-Type': 'application/json'
-    };
-    if (opts.prefer) headers['Prefer'] = opts.prefer;
-    return fetch(SB_URL + '/rest/v1/' + path, {
-      method: opts.method || 'GET',
-      headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-      cache: 'no-store'
-    }).then(function (r) {
-      if (!r.ok) {
-        return r.text().then(function (t) {
-          throw new Error('API ' + r.status + ': ' + t.slice(0, 300));
-        });
-      }
-      if (r.status === 204) return null;
-      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
-    });
-  }
-
-  /* ---------- أدوات ---------- */
+  /* ---------------- أدوات ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
   function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
-  function intlPhone(raw) {
-    var d = digits(raw);
-    if (d.indexOf('00') === 0) d = d.slice(2);
-    if (d.length === 11 && d.charAt(0) === '0') return '2' + d;
-    if (d.length === 10 && d.charAt(0) === '1') return '20' + d;
-    return d;
-  }
-  function prettyPhone(raw) {
-    var d = digits(raw);
-    return d.length === 11 ? d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7) : d;
-  }
-  function validPhone(raw) {
-    var d = digits(raw);
-    return (d.length === 11 && /^01[0125]/.test(d)) || (d.length >= 10 && d.length <= 15);
-  }
-  function todayISO() {
-    var d = new Date();
-    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  }
+  function validPhone(raw) { var d = digits(raw); if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2); return /^01\d{9}$/.test(d); }
+  function normPhone(raw) { var d = digits(raw); if (d.indexOf('0020') === 0) d = '0' + d.slice(4); else if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2); return d; }
+  function prettyPhone(raw) { var d = normPhone(raw); return d.length === 11 ? d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7) : raw; }
   function arDate(iso) {
     if (!iso) return '';
-    try {
-      return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })
-        .format(new Date(String(iso).length <= 10 ? iso + 'T00:00:00' : iso));
-    } catch (e) { return iso; }
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return d.toISOString().slice(0, 10); }
   }
   function timeAgo(iso) {
-    var mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-    if (mins < 1) return 'دلوقتي';
-    if (mins < 60) return 'من ' + mins + ' دقيقة';
-    var h = Math.round(mins / 60);
+    var t = new Date(iso).getTime();
+    if (!t) return '';
+    var m = Math.floor((Date.now() - t) / 60000);
+    if (m < 1) return 'الآن';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.floor(m / 60);
     if (h < 24) return 'من ' + h + ' ساعة';
-    var d = Math.round(h / 24);
-    if (d === 1) return 'من يوم';
-    if (d < 30) return 'من ' + d + ' أيام';
-    return 'من ' + Math.round(d / 30) + ' شهر';
+    var d = Math.floor(h / 24);
+    if (d === 1) return 'امبارح';
+    if (d < 30) return 'من ' + d + ' يوم';
+    return arDate(iso);
   }
-  function donorState(donor) {
-    var last = donor.last_donation_date || donor.last;
-    if (!last) return { ok: true, days: 0, next: '' };
-    var next = new Date(String(last).slice(0, 10) + 'T00:00:00');
-    next.setDate(next.getDate() + COOLDOWN);
-    var diff = Math.ceil((next - new Date()) / 86400000);
-    if (diff <= 0) return { ok: true, days: 0, next: next.toISOString().slice(0, 10) };
-    return { ok: false, days: diff, next: next.toISOString().slice(0, 10) };
-  }
-  function typeClass(t) {
-    var g = String(t).slice(0, 2) === 'AB' ? 'AB' : String(t).charAt(0);
-    return 'tbadge tbadge--' + g;
-  }
+  function todayISO() { var d = new Date(); return d.toISOString().slice(0, 10); }
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
   }
   function copyText(text, okMsg) {
     function done() { toast(okMsg || 'اتنسخ'); }
     function fallback() {
       var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('مش عارف أنسخ — انسخ اللينك بإيدك'); }
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر أنسخ، اختار اللينك بإيدك'); }
       document.body.removeChild(ta);
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
   }
-  function shareLink(url, text) {
-    if (navigator.share) {
-      navigator.share({ title: 'طلب دم', text: text || '', url: url }).catch(function () {});
-    } else {
-      copyText(url, 'اللينك اتنسخ — ابعته في الجروب');
-    }
-  }
-
-  function baseURL() { return location.origin + location.pathname; }
+  function baseURL() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
   function requestURL(id) { return baseURL() + '#/q/' + id; }
 
-  function groupMessage(r) {
-    var lines = [];
-    lines.push('🚨 طلب دم');
-    lines.push('الفصيلة: ' + r.blood_type + ' — عدد الأكياس: ' + r.units);
-    lines.push('المستشفى: ' + r.hospital);
-    if (r.address) lines.push('العنوان: ' + r.address);
-    if (r.note) lines.push('ملاحظة: ' + r.note);
-    lines.push('للتواصل: ' + r.contact_phone);
-    lines.push('الطلب والتفاصيل: ' + requestURL(r.id));
-    lines.push('اللي فصيلته تنفع يفتح اللينك ويكلم صاحب الطلب.');
-    return lines.join('\n');
-  }
-
-  /* ---------- تنقل ---------- */
-  function setTab(name) {
-    var links = document.querySelectorAll('.tabbar a');
-    for (var i = 0; i < links.length; i++) {
-      if (links[i].getAttribute('data-tab') === name) links[i].setAttribute('aria-current', 'page');
-      else links[i].removeAttribute('aria-current');
-    }
-  }
-  function go(hash) { location.hash = hash; }
-  function mount(html) {
-    app.innerHTML = '<div class="view">' + html + '</div>';
-  }
-  function loading(text) {
-    mount('<div class="empty" style="margin-top:36px"><h3>' + esc(text || 'بنجهز البيانات…') + '</h3></div>');
-  }
-  function errorBox(err, retryHash) {
-    return '<div class="empty" style="margin-top:24px">' +
-      '<h3>مش قادر أوصل للسيرفر</h3>' +
-      '<p>اتأكد إن النت شغال وجرب تاني.</p>' +
-      '<a class="btn btn--ghost" href="' + esc(retryHash || '#/') + '" style="margin-top:14px">جرب تاني</a>' +
-      '</div>';
-  }
-  function lastRoute() { return location.hash || '#/'; }
-
-  var lastCreated = null;
-  var currentReq = null;
-
-  function route() {
-    var h = location.hash.replace(/^#\/?/, '');
-    window.scrollTo(0, 0);
-    if (h.indexOf('q/') === 0) { setTab(''); renderRequestPage(h.slice(2)); return; }
-    if (h.indexOf('r/') === 0) { setTab(''); renderLegacy(h.slice(2)); return; }
-    switch (h) {
-      case '': case 'home': setTab('home'); renderHome(); break;
-      case 'request': setTab('request'); renderRequestForm(); break;
-      case 'created': setTab('request'); renderCreated(); break;
-      case 'donor': setTab('donor'); renderDonorForm(); break;
-      case 'donors': setTab('donors'); renderDonors(); break;
-      case 'how': setTab('how'); renderHow(); break;
-      default: setTab(''); renderNotFound();
-    }
-  }
-
-  /* ---------- جلب البيانات ---------- */
-  var DONOR_FIELDS = 'select=id,blood_type,governorate,area,last_donation_date&order=created_at.desc&limit=1000';
-  var REQ_FIELDS = 'select=id,blood_type,units,hospital,address,contact_phone,note,status,created_at';
-
-  function fetchDonors() {
-    return api('donors_public?' + DONOR_FIELDS).then(function (rows) { return rows || []; });
-  }
-  function fetchOpenRequests() {
-    return api('requests?' + REQ_FIELDS + '&status=eq.open&order=created_at.desc&limit=30')
-      .then(function (rows) { return rows || []; });
-  }
-  function fetchRequest(id) {
-    return api('requests?' + REQ_FIELDS + '&id=eq.' + encodeURIComponent(id) + '&limit=1')
-      .then(function (rows) { return rows && rows[0] ? rows[0] : null; });
-  }
-
-  /* ================= الرئيسية ================= */
-  function renderHome() {
-    var reqs = myReqs();
-
-    var mine = reqs.length ? ('<section class="section">' +
-      '<div class="section-head"><h2>طلباتي</h2><span class="tiny muted">' + reqs.length + ' طلب</span></div>' +
-      '<div class="stack">' + reqs.slice(0, 3).map(function (r) {
-        return '<div class="card card--tight">' +
-            '<div class="row" style="align-items:center;gap:12px">' +
-              '<span class="' + typeClass(r.blood_type) + '">' + esc(r.blood_type) + '</span>' +
-              '<div style="flex:1;min-width:0">' +
-                '<strong style="display:block;font-size:14px;font-weight:800">' + esc(r.hospital) + '</strong>' +
-                '<span class="tiny muted">' + esc(r.units) + ' كيس · ' + timeAgo(r.created_at) + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="btn-row" style="margin-top:11px">' +
-              '<a class="btn btn--ghost btn--sm" href="#/q/' + esc(r.id) + '">افتح الطلب</a>' +
-              '<button class="btn btn--soft btn--sm" data-action="share-mine" data-id="' + esc(r.id) + '">شارك الطلب</button>' +
-            '</div>' +
-          '</div>';
-      }).join('') + '</div></section>') : '';
-
-    mount('' +
-      '<section class="hero">' +
-        '<span class="eyebrow"><span class="dot"></span>طلب دم في دقيقة</span>' +
-        '<h1>كل كيس دم <mark>بينقذ حياة</mark>.</h1>' +
-        '<p>محتاج دم لمريض؟ اعمل طلب وطلع لينك يفتح لأي حد، وابعته في جروبات الواتساب. ولو جاهز تتبرع، سجل نفسك عشان اللي محتاج يلاقيك.</p>' +
-        '<div class="actions">' +
-          '<a class="act act--primary" href="#/request">' +
-            '<span class="act-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.4v6M9 13.4h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
-            '<span class="act-body"><strong>محتاج دم</strong><span>اعمل طلب وطلع لينك تبعته</span></span>' +
-            '<span class="act-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-          '</a>' +
-          '<a class="act act--ghost" href="#/donor">' +
-            '<span class="act-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
-            '<span class="act-body"><strong>أنا متبرع</strong><span>سجل فصيلتك ومنطقتك</span></span>' +
-            '<span class="act-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-          '</a>' +
-        '</div>' +
-        '<div class="stats">' +
-          '<div class="stat"><b id="stat-donors">—</b><span>متبرع مسجل</span></div>' +
-          '<div class="stat"><b id="stat-reqs">—</b><span>طلب دم مفتوح</span></div>' +
-        '</div>' +
-      '</section>' +
-
-      '<section class="section">' +
-        '<div class="section-head"><h2>طلبات محتاجة فصيلتك</h2><a href="#/donors">المتبرعين</a></div>' +
-        '<div class="stack" id="my-reqs"><div class="card card--tight tiny muted">بنجهز الطلبات…</div></div>' +
-      '</section>' +
-
-      '<section class="section" id="open-reqs">' +
-        '<div class="section-head"><h2 id="all-reqs">كل الطلبات المفتوحة</h2><a href="#/how">إزاي تنشر</a></div>' +
-        '<div class="stack" id="open-reqs-list"><div class="card card--tight tiny muted">بنجيب الطلبات…</div></div>' +
-      '</section>' +
-
-      mine +
-
-      '<section class="section">' +
-        '<div class="section-head"><h2>إزاي بيشتغل</h2></div>' +
-        '<ol class="steps">' +
-          '<li class="step"><span class="step-n">1</span><span class="step-t"><strong>اكتب الطلب</strong><span>الفصيلة، عدد الأكياس، المستشفى، ورقم للتواصل.</span></span></li>' +
-          '<li class="step"><span class="step-n">2</span><span class="step-t"><strong>طلع اللينك</strong><span>لينك يفتح لأي حد على أي موبايل من غير تحميل ولا تسجيل.</span></span></li>' +
-          '<li class="step"><span class="step-n">3</span><span class="step-t"><strong>ابعته في الجروبات</strong><span>اللي فصيلته تنفع يدوس «أنا متبرع» فيكلم صاحب الطلب على واتساب على طول.</span></span></li>' +
-        '</ol>' +
-      '</section>' +
-
-      '<section class="section">' +
-        '<div class="section-head"><h2>قبل ما تتبرع</h2></div>' +
-        '<div class="card">' +
-          '<h3>التبرع آمن للشخص السليم</h3>' +
-          '<p>السن من 18 لـ65 سنة، والوزن أكتر من 50 كجم، وفاصل 3 شهور على الأقل بين كل تبرعين. الكيس بياخد حوالي 10 دقايق، والجسم بيرجع الكمية اللي اتبرعت بيها في خلال يومين لثلاثة.</p>' +
-          '<div class="divider"></div>' +
-          '<h3>لو عندك أنيميا أو مرض مزمن</h3>' +
-          '<p>اسأل دكتور المستشفى قبل ما تتبرع. بنك الدم بيفحص كل متبرع قبل السحب، ولو مش مناسب بيرفض بأدب.</p>' +
-        '</div>' +
-      '</section>' +
-
-      '<section class="section">' +
-        '<div class="note">' +
-          '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6 5 6.5v5c0 4.2 2.9 7.7 7 8.9 4.1-1.2 7-4.7 7-8.9v-5l-7-2.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 12.2l1.9 1.9 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-          '<p>أرقام المتبرعين مش ظاهرة لأي حد. اللي بيفتح لينك طلب بيشوف الطلب وصاحب الطلب بس، والمتبرع هو اللي بيقرر يكلم مين.</p>' +
-        '</div>' +
-      '</section>'
-    );
-
-    Promise.all([fetchDonors(), fetchOpenRequests()]).then(function (res) {
-      var donors = res[0], reqsList = res[1];
-      var dEl = document.getElementById('stat-donors');
-      var rEl = document.getElementById('stat-reqs');
-      if (dEl) dEl.textContent = donors.length;
-      if (rEl) rEl.textContent = reqsList.length;
-      var me = read(K_ME, null);
-      var mine = (me && me.blood_type)
-        ? reqsList.filter(function (r) { return (CAN_GIVE_TO[r.blood_type] || []).indexOf(me.blood_type) !== -1; })
-        : [];
-      mine.sort(function (a, b) {
-        var ag = (a.address || '').indexOf(me ? me.governorate : '') !== -1 ? 0 : 1;
-        var bg = (b.address || '').indexOf(me ? me.governorate : '') !== -1 ? 0 : 1;
-        if (ag !== bg) return ag - bg;
-        return new Date(b.created_at) - new Date(a.created_at);
+  /* ---------------- API ---------------- */
+  function rpc(fn, args) {
+    return fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+        if (!res.ok) {
+          var msg = (data && (data.message || data.hint || data.error)) || 'حصلت مشكلة في الاتصال بالسيرفر';
+          if (data && data.code === '42883') msg = 'الخدمة مش متاحة دلوقتي، جرب تاني';
+          throw new Error(msg);
+        }
+        return data;
       });
+    }, function () { throw new Error('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.'); });
+  }
+  function errText(e) { return (e && e.message) ? e.message : 'حصلت مشكلة، جرب تاني'; }
 
-      var mineBox = document.getElementById('my-reqs');
-      if (mineBox) {
-        if (!me || !me.blood_type) {
-          mineBox.innerHTML = '<div class="note">' +
-            '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>' +
-            '<p>سجل فصيلتك وهنوريك الطلبات اللي ينفع تتبرع لها أول ما تفتح التطبيق. <a href="#/donor" style="color:var(--red-deep);font-weight:800">سجل دلوقتي</a></p></div>';
-        } else if (!mine.length) {
-          mineBox.innerHTML = '<div class="empty"><h3>مفيش طلبات محتاجة فصيلتك دلوقتي</h3>' +
-            '<p>هنوريك هنا أول ما حد ينشر طلب فصيلتك تنفع له.</p>' +
-            '<a class="btn btn--ghost" href="#all-reqs" style="margin-top:14px">شوف كل الطلبات</a></div>';
-        } else {
-          mineBox.innerHTML = mine.slice(0, 6).map(function (r) {
-            return '<a class="card card--tight" href="#/q/' + esc(r.id) + '" style="text-decoration:none;display:block;border-color:rgba(207,31,49,.22)">' +
-                '<div class="row" style="align-items:center;gap:12px">' +
-                  '<span class="' + typeClass(r.blood_type) + '">' + esc(r.blood_type) + '</span>' +
-                  '<div style="flex:1;min-width:0">' +
-                    '<strong style="display:block;font-size:14px;font-weight:800">' + esc(r.hospital) + '</strong>' +
-                    '<span class="tiny muted">' + esc(r.units) + ' كيس · ' + esc(r.address || '') + ' · ' + timeAgo(r.created_at) + '</span>' +
-                  '</div>' +
-                  '<span class="pill pill--ok" style="margin:0">ينفع لك</span>' +
-                '</div>' +
-              '</a>';
-          }).join('');
-        }
-      }
+  /* ---------------- الجلسة ---------------- */
+  function saveToken(t) { state.token = t || null; try { if (t) localStorage.setItem(K_TOKEN, t); else localStorage.removeItem(K_TOKEN); } catch (e) {} }
+  function loadToken() { try { return localStorage.getItem(K_TOKEN); } catch (e) { return null; } }
+  function isDonor() { return state.me && state.me.role === 'donor'; }
+  function isHospital() { return state.me && state.me.role === 'hospital'; }
 
-      var box = document.getElementById('open-reqs-list');
-      if (!box) return;
-      if (!reqsList.length) {
-        box.innerHTML = '<div class="empty"><h3>مفيش طلبات مفتوحة دلوقتي</h3><p>لو محتاج دم، اعمل طلب وابعته في جروبات منطقتك.</p><a class="btn btn--primary" href="#/request" style="margin-top:14px">اعمل طلب دم</a></div>';
-        return;
-      }
-      box.innerHTML = reqsList.slice(0, 8).map(function (r) {
-        return '<a class="card card--tight" href="#/q/' + esc(r.id) + '" style="text-decoration:none;display:block">' +
-            '<div class="row" style="align-items:center;gap:12px">' +
-              '<span class="' + typeClass(r.blood_type) + '">' + esc(r.blood_type) + '</span>' +
-              '<div style="flex:1;min-width:0">' +
-                '<strong style="display:block;font-size:14px;font-weight:800">' + esc(r.hospital) + '</strong>' +
-                '<span class="tiny muted">' + esc(r.units) + ' كيس · ' + esc(r.address || '') + ' · ' + timeAgo(r.created_at) + '</span>' +
-              '</div>' +
-              '<span class="act-arrow"><svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-            '</div>' +
-          '</a>';
-      }).join('');
-    }).catch(function (err) {
-      var box = document.getElementById('open-reqs-list');
-      if (box) box.innerHTML = errorBox(err, '#/');
-    });
+  function refreshMe() {
+    if (!state.token) { state.me = null; state.booted = true; return Promise.resolve(null); }
+    return rpc('bd_me_json', { p_token: state.token }).then(function (r) {
+      if (!r || !r.ok) { saveToken(null); state.me = null; state.booted = true; return null; }
+      state.me = r.user; state.booted = true; return state.me;
+    }, function () { state.booted = true; return state.me; });
+  }
+  function logout() {
+    var t = state.token;
+    saveToken(null); state.me = null;
+    if (t) rpc('bd_logout', { p_token: t }).catch(function () {});
+    toast('خرجت من الحساب');
+    go('#/');
+    renderTabs();
   }
 
-  /* ================= عمل طلب ================= */
-  function renderRequestForm() {
-    var chips = TYPES.map(function (t) {
-      return '<button type="button" class="type-chip" data-type="' + t + '" aria-pressed="false">' + t + '</button>';
-    }).join('');
+  /* ---------------- شيت ---------------- */
+  function openSheet(html) {
+    sheetBody.innerHTML = html;
+    sheetWrap.classList.add('open');
+    sheetWrap.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    sheetWrap.classList.remove('open');
+    sheetWrap.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    sheetBody.innerHTML = '';
+  }
+  document.getElementById('sheet-bg').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
 
-    mount('' +
-      '<div class="page-head">' +
-        '<h1>محتاج دم</h1>' +
-        '<p>اكتب بيانات الطلب مرة واحدة، وخد لينك تبعته في الجروبات. اللينك بيفتح عند أي حد على طول.</p>' +
-      '</div>' +
-      '<form class="form" id="req-form" novalidate>' +
-        '<div class="field" data-field="type">' +
-          '<span class="field-label">الفصيلة المطلوبة</span>' +
-          '<div class="types" role="group" aria-label="الفصيلة">' + chips + '</div>' +
-          '<span class="err">اختار الفصيلة المطلوبة</span>' +
-        '</div>' +
-        '<div class="field" data-field="bags">' +
-          '<span class="field-label">عدد الأكياس</span>' +
-          '<div class="stepper">' +
-            '<button type="button" data-step="-1" aria-label="أقل">−</button>' +
-            '<output id="bags-out">1</output>' +
-            '<button type="button" data-step="1" aria-label="أكتر">+</button>' +
-          '</div>' +
-          '<span class="hint">الكيس الواحد حوالي 450 مللي.</span>' +
-        '</div>' +
-        '<div class="field" data-field="hospital">' +
-          '<label for="f-hospital">المستشفى</label>' +
-          '<input id="f-hospital" type="text" placeholder="مثال: مستشفى أسيوط الجامعي" autocomplete="off">' +
-          '<span class="err">اكتب اسم المستشفى</span>' +
-        '</div>' +
-        '<div class="field" data-field="address">' +
-          '<label for="f-address">العنوان أو المنطقة</label>' +
-          '<input id="f-address" type="text" placeholder="مثال: شارع الجمهورية، الدور الثالث، بنك الدم" autocomplete="off">' +
-          '<span class="err">اكتب العنوان أو المنطقة</span>' +
-        '</div>' +
-        '<div class="field" data-field="phone">' +
-          '<label for="f-phone">رقم للتواصل (واتساب)</label>' +
-          '<input id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:left">' +
-          '<span class="hint">الرقم ده هيظهر للمتبرعين عشان يكلموك — متكتبش رقم حد غيرك من غير إذنه.</span>' +
-          '<span class="err">اكتب رقم موبايل صحيح</span>' +
-        '</div>' +
-        '<div class="field" data-field="note">' +
-          '<label for="f-note">ملاحظة <span class="hint">(اختياري)</span></label>' +
-          '<textarea id="f-note" maxlength="200" placeholder="مثال: الحالة في الرعاية، محتاجين النهاردة قبل المغرب"></textarea>' +
-        '</div>' +
-        '<button class="btn btn--primary" type="submit" id="req-submit">' +
-          '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
-          'اعمل الطلب وطلع اللينك' +
-        '</button>' +
-      '</form>'
-    );
-
-    var bags = 1;
-    var form = document.getElementById('req-form');
-    var out = document.getElementById('bags-out');
-    var chosen = '';
-
-    form.addEventListener('click', function (e) {
-      var chip = e.target.closest('.type-chip');
-      if (chip) {
-        chosen = chip.getAttribute('data-type');
-        var all = form.querySelectorAll('.type-chip');
-        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === chip ? 'true' : 'false');
-        form.querySelector('[data-field="type"]').classList.remove('invalid');
-      }
-      var step = e.target.closest('[data-step]');
-      if (step) {
-        bags = Math.min(10, Math.max(1, bags + Number(step.getAttribute('data-step'))));
-        out.textContent = bags;
-        form.querySelector('[data-step="-1"]').disabled = bags <= 1;
-        form.querySelector('[data-step="1"]').disabled = bags >= 10;
-      }
-    });
-    form.querySelector('[data-step="-1"]').disabled = true;
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true;
-      function bad(name, test) {
-        var wrap = form.querySelector('[data-field="' + name + '"]');
-        if (!wrap) return;
-        wrap.classList.toggle('invalid', !test);
-        if (!test && ok) ok = false;
-      }
-      var hospital = document.getElementById('f-hospital').value.trim();
-      var address = document.getElementById('f-address').value.trim();
-      var phone = document.getElementById('f-phone').value.trim();
-      var note = document.getElementById('f-note').value.trim();
-
-      bad('type', !!chosen);
-      bad('hospital', hospital.length >= 3);
-      bad('address', address.length >= 3);
-      bad('phone', validPhone(phone));
-      if (!ok) {
-        var first = form.querySelector('.field.invalid');
-        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-
-      var btn = document.getElementById('req-submit');
-      btn.disabled = true;
-      btn.textContent = 'بنسجل الطلب…';
-
-      api('requests', {
-        method: 'POST',
-        prefer: 'return=representation',
-        body: {
-          blood_type: chosen, units: bags, hospital: hospital, address: address,
-          contact_phone: digits(phone), note: note || null, status: 'open'
-        }
-      }).then(function (rows) {
-        var row = rows && rows[0];
-        if (!row) throw new Error('no row');
-        var list = myReqs();
-        list.unshift({
-          id: row.id, blood_type: row.blood_type, units: row.units,
-          hospital: row.hospital, created_at: row.created_at
-        });
-        write(K_REQS, list.slice(0, 20));
-        lastCreated = row;
-        go('#/created');
-      }).catch(function (err) {
-        btn.disabled = false;
-        btn.textContent = 'اعمل الطلب وطلع اللينك';
-        toast('مش قادر أسجل الطلب — اتأكد من النت وجرب تاني');
-      });
-    });
+  /* ---------------- تنقل ---------------- */
+  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  function mount(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+  function loadingBox() { mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>'); }
+  function emptyBox(title, sub, cta) {
+    return '<div class="empty">' +
+      '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.6"/></svg>' +
+      '<b>' + esc(title) + '</b><div class="small">' + esc(sub || '') + '</div>' +
+      (cta ? '<div style="margin-top:14px">' + cta + '</div>' : '') + '</div>';
+  }
+  function typeBadge(t, cls) { return '<span class="type ' + (cls || '') + '">' + esc(t || '—') + '</span>'; }
+  function urgencyPill(u) {
+    var cls = u === 'critical' ? 'pill-critical' : (u === 'urgent' ? 'pill-urgent' : 'pill-normal');
+    return '<span class="pill ' + cls + '"><span class="pill-dot"></span>' + (URG[u] || URG.normal) + '</span>';
+  }
+  function pledgeText(n) {
+    n = n || 0;
+    if (n === 0) return 'لسه محدش سجل';
+    if (n === 1) return 'متبرع واحد سجل استعداده';
+    if (n === 2) return 'متبرعين سجلوا استعدادهم';
+    return n + ' متبرعين سجلوا استعدادهم';
+  }
+  function statusPill(s) {
+    return '<span class="pill ' + (s === 'open' ? 'pill-open' : 'pill-done') + '">' + (STATUS[s] || s) + '</span>';
+  }
+  function waLink(phone, text) {
+    var p = normPhone(phone);
+    if (p.indexOf('0') === 0) p = '20' + p.slice(1);
+    return 'https://wa.me/' + p + (text ? '?text=' + encodeURIComponent(text) : '');
   }
 
-  /* ================= الطلب اتكون ================= */
-  function renderCreated() {
-    var r = lastCreated;
-    if (!r) { go('#/'); return; }
-    var link = requestURL(r.id);
-
-    mount('' +
-      '<div class="page-head">' +
-        '<h1>الطلب جاهز</h1>' +
-        '<p>دلوقتي ابعت اللينك في جروبات الواتساب اللي فيها ناس من منطقتك. اللي يقدر يتبرع بيفتحه ويكلمك على طول.</p>' +
-      '</div>' +
-      '<div class="card" style="margin-bottom:14px">' +
-        '<div class="row" style="align-items:center;gap:12px">' +
-          '<span class="' + typeClass(r.blood_type) + '">' + esc(r.blood_type) + '</span>' +
-          '<div style="flex:1;min-width:0">' +
-            '<strong style="display:block;font-size:15px;font-weight:800">' + esc(r.hospital) + '</strong>' +
-            '<span class="tiny muted">' + esc(r.units) + ' كيس · ' + esc(r.address || '') + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="linkbox" style="margin-top:14px">' +
-          '<input id="share-url" type="text" readonly value="' + esc(link) + '">' +
-          '<button type="button" data-action="copy-link">نسخ</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="stack">' +
-        '<button class="btn btn--primary" data-action="share-link">' +
-          '<svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
-          'شارك الطلب' +
-        '</button>' +
-        '<button class="btn btn--wa" data-action="share-wa">' +
-          '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.7-4.9c-.4-.7-.7-1.5-.7-2.2 0-.6.4-1.4.8-1.7.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.3.6.7 1.2 1.2 1.7.5.4 1 .7 1.6 1 .2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.3 0 .9-.2 1.4Z"/></svg>' +
-          'ابعته على واتساب' +
-        '</button>' +
-        '<button class="btn btn--ghost" data-action="copy-group">' +
-          '<svg viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="11" height="12" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M16 5.5H6.5A1.5 1.5 0 0 0 5 7v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
-          'انسخ رسالة الجروبات' +
-        '</button>' +
-        '<a class="btn btn--soft" href="#/q/' + esc(r.id) + '">شوف الطلب زي ما الناس شايفينه</a>' +
-      '</div>' +
-      '<section class="section">' +
-        '<div class="note">' +
-          '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h.01M11 12h1v4h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
-          '<p>ابعت اللينك مش صورة. الصورة بتتقري مرة واللينك بيفضل شغال، وأي حد يفتحه يشوف الطلب والمستشفى ورقم التواصل.</p>' +
-        '</div>' +
-      '</section>' +
-      '<section class="section"><a class="btn btn--ghost" href="#/how">إزاي تنشر الطلب صح؟</a></section>'
-    );
-  }
-
-  /* ================= صفحة الطلب ================= */
-  function renderRequestPage(id) {
-    loading('بنجيب الطلب…');
-    fetchRequest(id).then(function (r) {
-      if (!r) {
-        mount('<div class="empty" style="margin-top:40px"><h3>الطلب مش موجود</h3><p>يمكن اللينك قديم أو الطلب اتحذف.</p><a class="btn btn--ghost" href="#/" style="margin-top:14px">ارجع للرئيسية</a></div>');
-        return;
-      }
-      renderRequestData(r, true);
-    }).catch(function () {
-      mount(errorBox(null, '#/q/' + id));
-    });
-  }
-
-  function renderRequestData(r, fromServer) {
-    currentReq = r;
-    var compat = CAN_GIVE_TO[r.blood_type] || [];
-    var me = read(K_ME, null);
-    var mine = myReqs().filter(function (x) { return String(x.id) === String(r.id); }).length > 0;
-    var closed = r.status && r.status !== 'open';
-
-    var waMsg = 'السلام عليكم، شفت طلب الدم على «دم».\n';
-    if (me && me.name) waMsg += 'أنا ' + me.name + '، فصيلتي ' + me.blood_type + '، من ' + me.area + ' - ' + me.governorate + '.\n';
-    waMsg += 'أنا جاهز أتبرع لطلب ' + r.hospital + ' (' + r.blood_type + ' · ' + r.units + ' كيس).\n';
-    waMsg += 'قولولي إمتى ومكان إيه.';
-    var waURL = 'https://wa.me/' + intlPhone(r.contact_phone) + '?text=' + encodeURIComponent(waMsg);
-
-    var meNote = '';
-    if (me && me.blood_type && compat.indexOf(me.blood_type) === -1) {
-      meNote = '<div class="note" style="margin-top:12px">' +
-        '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h.01M11 12h1v4h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
-        '<p>فصيلتك (' + esc(me.blood_type) + ') مش من الفصائل اللي تنفع للطلب ده، بس لو حابب كلم صاحب الطلب.</p></div>';
-    }
-
-    mount('' +
-      '<div class="req-hero">' +
-        '<div class="req-hero-top">' +
-          '<span class="urgent"><span class="dot"></span>' + (closed ? 'الطلب اتقفل' : 'طلب دم') + '</span>' +
-          '<span class="req-time">' + (r.created_at ? timeAgo(r.created_at) : '') + '</span>' +
-        '</div>' +
-        '<div class="req-main">' +
-          '<span class="req-type">' + esc(r.blood_type) + '</span>' +
-          '<span class="req-meta">' +
-            '<strong>' + esc(r.hospital) + '</strong>' +
-            '<span>' + esc(r.address || '') + '</span>' +
-            '<span class="req-bags"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' + esc(r.units) + ' كيس</span>' +
-          '</span>' +
-        '</div>' +
-      '</div>' +
-
-      '<div style="margin-top:14px" class="facts">' +
-        '<div class="fact">' +
-          '<span class="fact-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9.6L12 4l8 5.6V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-5h4v5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>' +
-          '<span class="fact-b"><strong>المستشفى</strong><span>' + esc(r.hospital) + '</span>' + (r.address ? '<span class="sub">' + esc(r.address) + '</span>' : '') + '</span>' +
-        '</div>' +
-        '<div class="fact">' +
-          '<span class="fact-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4h3l1.6 4-2 1.4a11 11 0 0 0 5 5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16 16 0 0 1 5 6.2 2 2 0 0 1 7 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>' +
-          '<span class="fact-b"><strong>للتواصل</strong><span dir="ltr" style="text-align:right">' + esc(prettyPhone(r.contact_phone)) + '</span></span>' +
-        '</div>' +
-        (r.note ? '<div class="fact">' +
-          '<span class="fact-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v10H9.5L5 19V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>' +
-          '<span class="fact-b"><strong>ملاحظة</strong><span>' + esc(r.note) + '</span></span>' +
-        '</div>' : '') +
-      '</div>' +
-
-      '<section class="section">' +
-        '<div class="section-head"><h2>مين ينفع يتبرع للطلب ده؟</h2></div>' +
-        '<div class="card card--tight">' +
-          '<div class="compat">' + compat.map(function (t) { return '<span class="' + typeClass(t) + '">' + t + '</span>'; }).join('') + '</div>' +
-          '<p class="tiny muted" style="margin-top:10px">دي الفصائل اللي ينفع صاحبها يتبرع لصاحب الطلب (كيس دم كامل). الفحص النهائي بيعمله بنك الدم.</p>' +
-        '</div>' +
-      '</section>' +
-
-      (closed ? '<section class="section"><div class="card"><h3>الطلب اتقفل</h3><p>صاحب الطلب علّم إنه مش محتاج تبرع دلوقتي. شكرًا لكل اللي سأل.</p></div></section>' :
-      '<section class="section stack">' +
-        '<a class="btn btn--primary" href="' + esc(waURL) + '" rel="noopener">' +
-          '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.7-4.9c-.4-.7-.7-1.5-.7-2.2 0-.6.4-1.4.8-1.7.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.3.6.7 1.2 1.2 1.7.5.4 1 .7 1.6 1 .2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.3 0 .9-.2 1.4Z"/></svg>' +
-          'أنا متبرع — كلم صاحب الطلب' +
-        '</a>' +
-        '<p class="tiny muted" style="text-align:center">الزرار بيفتح واتساب على رقم صاحب الطلب برسالة جاهزة فيها فصيلتك ومنطقتك — انت اللي بتبعت، ورقمك بيوصل لصاحب الطلب بس.</p>' +
-        meNote +
-        '<div class="btn-row">' +
-          '<a class="btn btn--ghost" href="tel:' + esc(r.contact_phone) + '">' +
-            '<svg viewBox="0 0 24 24" fill="none"><path d="M7 4h3l1.6 4-2 1.4a11 11 0 0 0 5 5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16 16 0 0 1 5 6.2 2 2 0 0 1 7 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>' +
-            'اتصل' +
-          '</a>' +
-          '<button class="btn btn--ghost" data-action="share-current">' +
-            '<svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
-            'شارك الطلب' +
-          '</button>' +
-        '</div>' +
-        '<button class="btn btn--soft" data-action="copy-current-group">انسخ رسالة الطلب للجروبات</button>' +
-        '<button class="btn btn--ghost" data-action="save-image">' +
-          '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.4" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16.5l4.2-3.6 3.4 2.9 2.7-2.2 4.7 4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>' +
-          'احفظ الطلب كصورة' +
-        '</button>' +
-        (mine && fromServer ? '<button class="btn btn--ghost" data-action="close-req" data-id="' + esc(r.id) + '">الطلب اتغطى — اقفله</button>' : '') +
-      '</section>') +
-
-      '<section class="section">' +
-        '<div class="note">' +
-          '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6 5 6.5v5c0 4.2 2.9 7.7 7 8.9 4.1-1.2 7-4.7 7-8.9v-5l-7-2.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>' +
-          '<p>الصفحة دي فيها بيانات الطلب بس. مفيش أرقام متبرعين ظاهرة لأي حد — المتبرع هو اللي بيكلم صاحب الطلب بنفسه لما يقرر.</p>' +
-        '</div>' +
-      '</section>' +
-
-      '<section class="section"><a class="btn btn--ghost" href="#/donor">عندك فصيلة تنفع؟ سجل نفسك متبرع</a></section>'
-    );
-  }
-
-  function renderLegacy(encoded) {
-    try {
-      var t = String(encoded).replace(/-/g, '+').replace(/_/g, '/');
-      while (t.length % 4) t += '=';
-      var bin = atob(t), bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var p = JSON.parse(new TextDecoder().decode(bytes));
-      if (!p || !p.t || !p.h) throw new Error('bad');
-      renderRequestData({
-        blood_type: p.t, units: p.b, hospital: p.h, address: p.a || '',
-        contact_phone: p.p, note: p.no || '', status: 'open', created_at: p.c
-      }, false);
-    } catch (e) {
-      mount('<div class="empty" style="margin-top:40px"><h3>اللينك مش مظبوط</h3><p>اطلب من صاحب الطلب يبعته تاني كامل.</p><a class="btn btn--ghost" href="#/" style="margin-top:14px">ارجع للرئيسية</a></div>');
-    }
-  }
-
-  /* ================= تسجيل متبرع ================= */
-  function renderDonorForm() {
-    var me = read(K_ME, null);
-    var chips = TYPES.map(function (t) {
-      return '<button type="button" class="type-chip" data-type="' + t + '" aria-pressed="false">' + t + '</button>';
-    }).join('');
-
-    mount('' +
-      '<div class="page-head">' +
-        '<h1>أنا متبرع</h1>' +
-        '<p>سجل فصيلتك ومنطقتك عشان تشوف طلبات الدم اللي محتاجة فصيلتك، وتقرر انت مين تكلمه.</p>' +
-      '</div>' +
-      '<form class="form" id="donor-form" novalidate>' +
-        '<div class="field" data-field="name">' +
-          '<label for="d-name">الاسم</label>' +
-          '<input id="d-name" type="text" placeholder="اسمك" autocomplete="name" value="' + esc(me ? me.name : '') + '">' +
-          '<span class="err">اكتب اسمك</span>' +
-        '</div>' +
-        '<div class="field" data-field="type">' +
-          '<span class="field-label">فصيلتك</span>' +
-          '<div class="types" role="group" aria-label="الفصيلة">' + chips + '</div>' +
-          '<span class="err">اختار فصيلتك</span>' +
-        '</div>' +
-        '<div class="two">' +
-          '<div class="field" data-field="gov">' +
-            '<label for="d-gov">المحافظة</label>' +
-            '<input id="d-gov" type="text" placeholder="مثال: أسيوط" value="' + esc(me ? me.governorate : '') + '">' +
-            '<span class="err">اكتب المحافظة</span>' +
-          '</div>' +
-          '<div class="field" data-field="area">' +
-            '<label for="d-area">المنطقة / الحي</label>' +
-            '<input id="d-area" type="text" placeholder="مثال: الوليدية" value="' + esc(me ? me.area : '') + '">' +
-            '<span class="err">اكتب المنطقة</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="field" data-field="phone">' +
-          '<label for="d-phone">رقم الموبايل (واتساب)</label>' +
-          '<input id="d-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:left">' +
-          '<span class="hint">رقمك مش بيظهر في التطبيق لأي حد. بيوصل لصاحب الطلب بس لما انت بنفسك تدوس «أنا متبرع» وتبعتله على واتساب.</span>' +
-          '<span class="err">اكتب رقم موبايل صحيح</span>' +
-        '</div>' +
-        '<div class="field" data-field="last">' +
-          '<label for="d-last">آخر مرة تبرعت <span class="hint">(اختياري)</span></label>' +
-          '<input id="d-last" type="date" max="' + todayISO() + '">' +
-          '<span class="hint">بنحسب منها ميعاد التبرع الجاي: بعد 3 شهور.</span>' +
-        '</div>' +
-        '<button class="btn btn--primary" type="submit" id="donor-submit">' +
-          '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          'سجلني متبرع' +
-        '</button>' +
-      '</form>'
-    );
-
-    var form = document.getElementById('donor-form');
-    var chosen = me ? me.blood_type : '';
-    if (chosen) {
-      var c = form.querySelector('.type-chip[data-type="' + chosen + '"]');
-      if (c) c.setAttribute('aria-pressed', 'true');
-    }
-
-    form.addEventListener('click', function (e) {
-      var chip = e.target.closest('.type-chip');
-      if (!chip) return;
-      chosen = chip.getAttribute('data-type');
-      var all = form.querySelectorAll('.type-chip');
-      for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === chip ? 'true' : 'false');
-      form.querySelector('[data-field="type"]').classList.remove('invalid');
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true;
-      function bad(name, test) {
-        var wrap = form.querySelector('[data-field="' + name + '"]');
-        if (!wrap) return;
-        wrap.classList.toggle('invalid', !test);
-        if (!test && ok) ok = false;
-      }
-      var name = document.getElementById('d-name').value.trim();
-      var gov = document.getElementById('d-gov').value.trim();
-      var area = document.getElementById('d-area').value.trim();
-      var phone = document.getElementById('d-phone').value.trim();
-      var last = document.getElementById('d-last').value;
-
-      bad('name', name.length >= 2);
-      bad('type', !!chosen);
-      bad('gov', gov.length >= 2);
-      bad('area', area.length >= 2);
-      bad('phone', validPhone(phone));
-      bad('last', !last || last <= todayISO());
-      if (!ok) {
-        var first = form.querySelector('.field.invalid');
-        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-
-      var btn = document.getElementById('donor-submit');
-      btn.disabled = true;
-      btn.textContent = 'بنسجل…';
-
-      api('rpc/donor_register', {
-        method: 'POST',
-        body: {
-          p_phone: digits(phone), p_name: name, p_type: chosen,
-          p_gov: gov, p_area: area, p_last: last || null
-        }
-      })
-        .then(function (row) {
-          if (!row || !row.id || !row.token) throw new Error('no row');
-          write(K_ME, {
-            id: row.id, token: row.token, name: name, blood_type: chosen,
-            governorate: gov, area: area
-          });
-          toast('تم التسجيل — شكرًا إنك متبرع');
-          go('#/donors');
-        })
-        .catch(function () {
-          btn.disabled = false;
-          btn.textContent = 'سجلني متبرع';
-          toast('مش قادر أسجل دلوقتي — اتأكد من النت وجرب تاني');
-        });
-    });
-  }
-
-  /* ================= المتبرعين ================= */
-  var donorsFilter = 'all';
-
-  function renderDonors() {
-    loading('بنجيب المتبرعين…');
-    fetchDonors().then(function (list) {
-      var me = read(K_ME, null);
-      var shown = donorsFilter === 'all' ? list : list.filter(function (d) { return d.blood_type === donorsFilter; });
-
-      var filters = ['all'].concat(TYPES).map(function (t) {
-        return '<button type="button" class="fchip" data-filter="' + t + '" aria-pressed="' + (donorsFilter === t ? 'true' : 'false') + '">' + (t === 'all' ? 'كل الفصائل' : t) + '</button>';
-      }).join('');
-
-      var cards = shown.map(function (d) {
-        var st = donorState(d);
-        var pill = st.ok
-          ? '<span class="pill pill--ok"><svg viewBox="0 0 24 24" width="11" height="11" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>متاح يتبرع</span>'
-          : '<span class="pill pill--wait">مش متاح دلوقتي — فاضل ' + st.days + ' يوم</span>';
-        var sub = d.last_donation_date
-          ? 'آخر تبرع: ' + arDate(d.last_donation_date)
-          : 'لسه مسجل، مفيش تبرع متسجل';
-        var isMine = me && String(me.id) === String(d.id);
-        var acts = isMine
-          ? '<div class="row" style="gap:7px;margin-top:9px;flex-wrap:wrap">' +
-              '<button class="btn btn--soft btn--sm" data-action="donated" data-id="' + esc(d.id) + '">تبرعت النهاردة</button>' +
-              '<button class="btn btn--ghost btn--sm" data-action="remove-donor" data-id="' + esc(d.id) + '">حذف تسجيلي</button>' +
-            '</div>'
-          : '';
-        return '' +
-          '<div class="donor">' +
-            '<span class="donor-type ' + typeClass(d.blood_type).replace('tbadge ', '') + '">' + esc(d.blood_type) + '</span>' +
-            '<div class="donor-body">' +
-              '<strong>' + esc(d.area || '') + (d.governorate ? '، ' + esc(d.governorate) : '') + '</strong>' +
-              '<span class="sub">' + esc(sub) + '</span>' +
-              pill + acts +
-            '</div>' +
-          '</div>';
-      }).join('');
-
-      var body;
-      if (!list.length) {
-        body = '<div class="empty">' +
-          '<div class="empty-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>' +
-          '<h3>لسه مفيش متبرعين مسجلين</h3>' +
-          '<p>كن أول واحد. سجل فصيلتك ومنطقتك، وهتشوف طلبات الدم اللي محتاجة فصيلتك.</p>' +
-          '<a class="btn btn--primary" href="#/donor" style="margin-top:14px">سجلني متبرع</a>' +
-          '</div>';
-      } else if (!shown.length) {
-        body = '<div class="empty"><h3>مفيش متبرعين بالفصيلة دي</h3><p>جرب فصيلة تانية.</p></div>';
-      } else {
-        body = '<div class="stack">' + cards + '</div>';
-      }
-
-      mount('' +
-        '<div class="page-head">' +
-          '<h1>المتبرعين</h1>' +
-          '<p>' + (list.length ? list.length + ' متبرع مسجل. الفصيلة والمنطقة وحالة الإتاحة بس — مفيش أسماء ولا أرقام.' : 'كل متبرع مسجل بيظهر بفصيلته ومنطقته.') + '</p>' +
-        '</div>' +
-        (list.length ? '<div class="filter-chips" id="donor-filters">' + filters + '</div>' : '') +
-        '<div style="margin-top:14px">' + body + '</div>' +
-        '<section class="section">' +
-          '<div class="note">' +
-            '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6 5 6.5v5c0 4.2 2.9 7.7 7 8.9 4.1-1.2 7-4.7 7-8.9v-5l-7-2.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 12.2l1.9 1.9 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-            '<p>أرقام المتبرعين مخفية. المتبرع هو اللي بيكلم صاحب الطلب بنفسه لما يقرر، وساعتها رقمه بيوصل لصاحب الطلب بس.</p>' +
-          '</div>' +
-        '</section>'
-      );
-
-      var f = document.getElementById('donor-filters');
-      if (f) {
-        f.addEventListener('click', function (e) {
-          var b = e.target.closest('[data-filter]');
-          if (!b) return;
-          donorsFilter = b.getAttribute('data-filter');
-          renderDonors();
-        });
-      }
-    }).catch(function () {
-      mount(errorBox(null, '#/donors'));
-    });
-  }
-
-
-  /* ---------- صورة الطلب ---------- */
-  function wrapText(ctx, text, maxWidth) {
-    var words = String(text).split(' ');
-    var lines = [], line = '';
-    for (var i = 0; i < words.length; i++) {
-      var test = line ? line + ' ' + words[i] : words[i];
-      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = words[i]; }
-      else line = test;
-    }
-    if (line) lines.push(line);
-    return lines.slice(0, 3);
-  }
-
-  function requestImageBlob(r, cb) {
-    var W = 1080, H = 1400;
-    var c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    var x = c.getContext('2d');
-    var url = requestURL(r.id);
-
-    function draw() {
-      x.fillStyle = '#faf6f5'; x.fillRect(0, 0, W, H);
-
-      var g = x.createLinearGradient(0, 0, W, 430);
-      g.addColorStop(0, '#d9253a'); g.addColorStop(.6, '#a8121f'); g.addColorStop(1, '#820c17');
-      x.fillStyle = g; x.fillRect(0, 0, W, 430);
-
-      x.direction = 'rtl'; x.textAlign = 'right';
-      x.fillStyle = 'rgba(255,255,255,.92)';
-      x.font = '700 38px Cairo, system-ui, sans-serif';
-      x.fillText('طلب دم', W - 70, 92);
-
-      x.direction = 'ltr'; x.textAlign = 'right';
-      x.fillStyle = '#ffffff';
-      x.font = '800 170px Cairo, system-ui, sans-serif';
-      x.fillText(r.blood_type, W - 70, 300);
-
-      x.direction = 'rtl';
-      x.font = '700 44px Cairo, system-ui, sans-serif';
-      x.fillStyle = 'rgba(255,255,255,.95)';
-      x.fillText(r.units + ' كيس', W - 70, 385);
-
-      // white card
-      x.fillStyle = '#ffffff';
-      x.beginPath();
-      var cx = 60, cy = 460, cw = W - 120, ch = 440, rr = 36;
-      x.moveTo(cx + rr, cy);
-      x.arcTo(cx + cw, cy, cx + cw, cy + ch, rr);
-      x.arcTo(cx + cw, cy + ch, cx, cy + ch, rr);
-      x.arcTo(cx, cy + ch, cx, cy, rr);
-      x.arcTo(cx, cy, cx + cw, cy, rr);
-      x.closePath(); x.fill();
-
-      x.direction = 'rtl'; x.textAlign = 'right';
-      x.fillStyle = '#8a7c80';
-      x.font = '600 28px Cairo, system-ui, sans-serif';
-      x.fillText('المستشفى', W - 110, 528);
-
-      x.fillStyle = '#1b1114';
-      x.font = '800 46px Cairo, system-ui, sans-serif';
-      var lines = wrapText(x, r.hospital, W - 220);
-      var ty = 592;
-      for (var i = 0; i < lines.length; i++) { x.fillText(lines[i], W - 110, ty); ty += 60; }
-
-      if (r.address) {
-        x.fillStyle = '#6f6266';
-        x.font = '500 32px Cairo, system-ui, sans-serif';
-        var al = wrapText(x, r.address, W - 220);
-        for (var j = 0; j < al.length; j++) { x.fillText(al[j], W - 110, ty + 4); ty += 44; }
-      }
-
-      x.fillStyle = '#8a7c80';
-      x.font = '600 28px Cairo, system-ui, sans-serif';
-      x.fillText('للتواصل', W - 110, 812);
-
-      x.direction = 'ltr'; x.textAlign = 'right';
-      x.fillStyle = '#a8121f';
-      x.font = '800 54px Cairo, system-ui, sans-serif';
-      x.fillText(prettyPhone(r.contact_phone), W - 110, 872);
-      x.direction = 'rtl';
-
-      // QR centered
-      var qrSize = 300, qx = (W - qrSize) / 2, qy = 940;
-      try {
-        var q = qrcode(0, 'M');
-        q.addData(url);
-        q.make();
-        var n = q.getModuleCount();
-        var pad = 16, cell = (qrSize - pad * 2) / n;
-        x.fillStyle = '#ffffff';
-        x.fillRect(qx - 8, qy - 8, qrSize + 16, qrSize + 16);
-        x.fillStyle = '#1b1114';
-        for (var row = 0; row < n; row++) {
-          for (var col = 0; col < n; col++) {
-            if (q.isDark(row, col)) x.fillRect(qx + pad + col * cell, qy + pad + row * cell, Math.ceil(cell), Math.ceil(cell));
-          }
-        }
-      } catch (e) {}
-
-      x.direction = 'rtl'; x.textAlign = 'center';
-      x.fillStyle = '#1b1114';
-      x.font = '700 32px Cairo, system-ui, sans-serif';
-      x.fillText('امسح الكود أو افتح اللينك', W / 2, 1290);
-
-      x.direction = 'ltr'; x.textAlign = 'center';
-      x.fillStyle = '#3d2f33';
-      x.font = '500 24px Cairo, system-ui, sans-serif';
-      var shortUrl = url.length > 62 ? url.slice(0, 59) + '…' : url;
-      x.fillText(shortUrl, W / 2, 1330);
-
-      x.direction = 'rtl'; x.textAlign = 'center';
-      x.fillStyle = '#b3a6a9';
-      x.font = '600 22px Cairo, system-ui, sans-serif';
-      x.fillText("دم — طلبات الدم والمتبرعين", W / 2, 1372);
-
-      c.toBlob(function (b) { cb(b); }, 'image/png');
-    }
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { setTimeout(draw, 30); });
+  /* ---------------- التبويبات ---------------- */
+  function renderTabs() {
+    var items;
+    if (isHospital()) {
+      items = [
+        { h: '#/', t: 'الرئيسية', i: 'home' },
+        { h: '#/hospital', t: 'طلباتي', i: 'list' },
+        { h: '#/requests', t: 'كل الطلبات', i: 'search' },
+        { h: '#/me', t: 'حسابي', i: 'user' }
+      ];
     } else {
-      draw();
+      items = [
+        { h: '#/', t: 'الرئيسية', i: 'home' },
+        { h: '#/requests', t: 'الطلبات', i: 'list' },
+        { h: '#/me', t: isDonor() ? 'طلباتي' : 'حسابي', i: 'user' }
+      ];
     }
+    var icons = {
+      home: '<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19v-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+      list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+      search: '<circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+      user: '<circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+    };
+    tabbar.style.gridTemplateColumns = 'repeat(' + items.length + ',1fr)';
+    var cur = location.hash || '#/';
+    tabbar.innerHTML = items.map(function (it) {
+      var active = (it.h === '#/' ? (cur === '#/' || cur === '') : cur.indexOf(it.h) === 0);
+      return '<a href="' + it.h + '" class="' + (active ? 'active' : '') + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + icons[it.i] + '</svg><span>' + it.t + '</span></a>';
+    }).join('');
+    if (state.me) topAction.textContent = 'حسابي';
+    else topAction.textContent = 'دخول';
+    topAction.setAttribute('href', state.me ? '#/me' : '#/login');
+  }
+  window.addEventListener('hashchange', function () { route(); });
+
+  /* ---------------- الراوتر ---------------- */
+  function route() {
+    renderTabs();
+    var hash = location.hash || '#/';
+    var parts = hash.replace(/^#\/?/, '').split('/');
+    var page = parts[0] || '';
+    closeSheet();
+    if (page === '') return renderHome();
+    if (page === 'requests') return renderRequests();
+    if (page === 'q') return renderRequestDetail(parts[1]);
+    if (page === 'login') return renderLogin();
+    if (page === 'register') return renderRegister(parts[1] || 'donor');
+    if (page === 'me') return renderMe();
+    if (page === 'hospital') return renderHospital();
+    if (page === 'privacy') return renderPrivacy();
+    renderHome();
   }
 
-  /* ================= إزاي تنشر ================= */
-  function renderHow() {
-    mount('' +
-      '<div class="page-head">' +
-        '<h1>انشر الطلب صح</h1>' +
-        '<p>الطلب بيلاقي متبرعين في ساعات لو اتنشر صح. دي أسرع طريقة.</p>' +
-      '</div>' +
-      '<ol class="steps">' +
-        '<li class="step"><span class="step-n">1</span><span class="step-t"><strong>اعمل الطلب</strong><span>الفصيلة، عدد الأكياس، المستشفى، ورقم للتواصل.</span></span></li>' +
-        '<li class="step"><span class="step-n">2</span><span class="step-t"><strong>دوس «شارك الطلب»</strong><span>هيفتحلك الواتساب واختار الجروبات اللي فيها ناس من منطقتك.</span></span></li>' +
-        '<li class="step"><span class="step-n">3</span><span class="step-t"><strong>أو انسخ اللينك</strong><span>لو الشير مش شغال على تليفونك، انسخ اللينك وابعته بنفسك.</span></span></li>' +
-        '<li class="step"><span class="step-n">4</span><span class="step-t"><strong>اللي يقدر يتبرع بيكلمك</strong><span>بيفتح اللينك ويشوف المستشفى ويبعتلك على واتساب على طول.</span></span></li>' +
-      '</ol>' +
-      '<section class="section">' +
-        '<div class="card">' +
-          '<h3>حاجات بتفرق</h3>' +
-          '<div class="divider" style="margin:12px 0"></div>' +
-          '<p style="margin:0 0 10px">• اكتب الفصيلة والمستشفى في أول سطر — الناس بتقرا أول سطر بس.</p>' +
-          '<p style="margin:0 0 10px">• ابعت اللينك مش صورة. الصورة بتتهرس في الجروب واللينك بيفضل شغال.</p>' +
-          '<p style="margin:0 0 10px">• ابدأ بجروبات منطقتك وجروب مستشفى المدينة — أقرب من الجروبات العامة.</p>' +
-          '<p style="margin:0 0 10px">• لو الطلب اتغطى، اقفله من صفحة الطلب، عشان محدش يفضل يجري وراه.</p>' +
-          '<p style="margin:0">• متبعتش رقم حد تاني من غير ما تسأله.</p>' +
+
+  /* ---------------- الرئيسية ---------------- */
+  function reqCard(r) {
+    return '<a class="req" href="#/q/' + r.id + '">' +
+      typeBadge(r.blood_type) +
+      '<div class="req-body">' +
+        '<div class="req-title">' + esc(r.hospital_name) + '</div>' +
+        '<div class="req-meta">' +
+          '<span>' + esc(r.governorate) + (r.area ? ' — ' + esc(r.area) : '') + '</span>' +
+          '<span>·</span><span>' + timeAgo(r.created_at) + '</span>' +
         '</div>' +
-      '</section>' +
-      '<section class="section">' +
-        '<div class="note">' +
-          '<span class="note-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6 5 6.5v5c0 4.2 2.9 7.7 7 8.9 4.1-1.2 7-4.7 7-8.9v-5l-7-2.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>' +
-          '<p>رقم صاحب الطلب بيظهر في اللينك لأنه هو اللي بيتكلم مع المتبرعين. مفيش أرقام متبرعين بتظهر لأي حد.</p>' +
+        '<div class="req-tags">' + urgencyPill(r.urgency) +
+          '<span class="pill">' + r.units + ' كيس</span>' +
+          (r.pledges ? '<span class="pill pill-open">' + r.pledges + ' متبرع سجل</span>' : '') +
         '</div>' +
-      '</section>' +
-      '<section class="section"><a class="btn btn--primary" href="#/request">اعمل طلب دم</a></section>'
-    );
+      '</div></a>';
   }
 
-  function renderNotFound() {
-    mount('<div class="empty" style="margin-top:40px"><h3>الصفحة مش موجودة</h3><p>يمكن اللينك قديم أو مكتوب غلط.</p><a class="btn btn--ghost" href="#/" style="margin-top:14px">ارجع للرئيسية</a></div>');
+  function renderHome() {
+    loadingBox();
+    Promise.all([
+      rpc('bd_stats', {}).catch(function () { return { ok: false }; }),
+      rpc('bd_public_requests', { p_limit: 4 }).catch(function () { return { requests: [] }; })
+    ]).then(function (res) {
+      var s = res[0] || {};
+      var reqs = (res[1] && res[1].requests) || [];
+      var list = reqs.length
+        ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+        : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى تنشر طلب، هيظهر هنا على طول.',
+            '<a class="btn btn-soft btn-sm" href="#/register/hospital">سجّل مستشفى</a>') + '</div>';
+
+      mount(
+        '<div class="stack">' +
+          '<section class="hero">' +
+            '<span class="hero-kicker">منصة موثّقة — المستشفيات بس هي اللي بتنشر</span>' +
+            '<h1>دم بيوصل لصاحبه في الوقت المناسب</h1>' +
+            '<p>المستشفى تنشر طلب الدم، والمنصة توصل الطلب للمتبرعين المتوافقين مع الفصيلة في نفس المحافظة.</p>' +
+            '<div class="hero-actions">' +
+              '<a class="btn btn-white" href="#/register/donor">سجّل كمتبرع</a>' +
+              '<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.10)" href="#/requests">شوف الطلبات</a>' +
+            '</div>' +
+            '<div class="hero-stats">' +
+              '<div class="s"><b>' + (s.donors || 0) + '</b><span>متبرع مسجل</span></div>' +
+              '<div class="s"><b>' + (s.open_requests || 0) + '</b><span>طلب مفتوح</span></div>' +
+              '<div class="s"><b>' + (s.hospitals || 0) + '</b><span>مستشفى موثّق</span></div>' +
+            '</div>' +
+          '</section>' +
+
+          '<div class="section-title"><h2>طلبات محتاجة دم</h2><a href="#/requests">كل الطلبات</a></div>' +
+          list +
+
+          '<div class="section-title"><h2>إزاي المنصة بتشتغل</h2></div>' +
+          '<div class="card stack" style="gap:14px">' +
+            '<div class="row" style="align-items:flex-start">' +
+              '<span class="type sm">١</span><div><b>المستشفى بتسجل حسابها</b><div class="small muted">بعد ما الإدارة تراجع بياناتها وتفعّلها، تقدر تنشر طلبات دم موثّقة.</div></div></div>' +
+            '<div class="row" style="align-items:flex-start">' +
+              '<span class="type sm">٢</span><div><b>الطلب بيتنشر ويتشارك</b><div class="small muted">صفحة الطلب بتفتح لأي حد من غير تسجيل، وفيها زرار مشاركة على واتساب.</div></div></div>' +
+            '<div class="row" style="align-items:flex-start">' +
+              '<span class="type sm">٣</span><div><b>المتبرع بيسجل استعداده</b><div class="small muted">المتبرع المسجل بيشوف الطلبات المتوافقة مع فصيلته، ويبعت رقمه للمستشفى بضغطة.</div></div></div>' +
+          '</div>' +
+
+          '<div class="card banner banner-info">' +
+            '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '<div><b>بياناتك محمية.</b> أرقام المتبرعين مش ظاهرة في أي قايمة عامة، والمتبرع هو اللي بيقرر يبعت رقمه لمين. <a href="#/privacy" style="color:inherit;text-decoration:underline">اقرأ سياسة الخصوصية</a></div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<div class="row-between"><div><b>مستشفى أو بنك دم؟</b><div class="small muted">سجّل حسابك وابدأ تنشر طلبات موثّقة.</div></div>' +
+            '<a class="btn btn-soft btn-sm" href="#/register/hospital">تسجيل</a></div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
   }
 
-  /* ================= أزرار عامة ================= */
-  function findMine(id) {
-    var list = myReqs();
-    for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
-    return null;
-  }
+  /* ---------------- قايمة الطلبات ---------------- */
+  var filters = { type: '', gov: '' };
 
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-action]');
-    if (!el) return;
-    var action = el.getAttribute('data-action');
-    var id = el.getAttribute('data-id');
+  function renderRequests() {
+    loadingBox();
+    function load() {
+      rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: 60 }).then(function (res) {
+        var reqs = res.requests || [];
+        var chips = '<div class="chips">' +
+          '<button class="chip" data-type="" aria-pressed="' + (filters.type === '' ? 'true' : 'false') + '">كل الفصائل</button>' +
+          TYPES.map(function (t) {
+            return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '">' + t + '</button>';
+          }).join('') + '</div>';
+        var govSel = '<select class="select" id="f-gov"><option value="">كل المحافظات</option>' +
+          GOVS.map(function (g) { return '<option value="' + esc(g) + '"' + (filters.gov === g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
 
-    if (action === 'copy-link') {
-      var input = document.getElementById('share-url');
-      if (input) copyText(input.value, 'اللينك اتنسخ');
-    } else if (action === 'share-link') {
-      if (lastCreated) shareLink(requestURL(lastCreated.id), groupMessage(lastCreated));
-    } else if (action === 'share-wa') {
-      if (lastCreated) window.open('https://wa.me/?text=' + encodeURIComponent(groupMessage(lastCreated)), '_blank', 'noopener');
-    } else if (action === 'copy-group') {
-      if (lastCreated) copyText(groupMessage(lastCreated), 'رسالة الجروبات اتنسخت');
-    } else if (action === 'share-mine') {
-      var r = findMine(id);
-      if (r) shareLink(requestURL(r.id), groupMessage(r));
-    } else if (action === 'share-current') {
-      if (currentReq) shareLink(requestURL(currentReq.id), groupMessage(currentReq));
-    } else if (action === 'copy-current-group') {
-      if (currentReq) copyText(groupMessage(currentReq), 'رسالة الطلب اتنسخت');
-    } else if (action === 'donated') {
-      el.disabled = true;
-      var meD = read(K_ME, null);
-      api('rpc/donor_update_last', {
-        method: 'POST', body: { p_token: (meD && meD.token) || '', p_date: todayISO() }
-      }).then(function (ok) {
-        if (ok === false) { el.disabled = false; toast('سجل بياناتك تاني عشان أحدّث التبرع'); return; }
-        toast('ربنا يبارك فيك — التبرع الجاي بعد 3 شهور');
-        renderDonors();
-      }).catch(function () {
-        el.disabled = false;
-        toast('مش قادر أحدّث دلوقتي — جرب تاني');
+        var body = reqs.length
+          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+          : '<div class="card">' + emptyBox('مفيش طلبات مطابقة', 'جرب تغيّر الفصيلة أو المحافظة، أو شوف كل الطلبات.',
+              '<button class="btn btn-soft btn-sm" id="clear-f">مسح الفلاتر</button>') + '</div>';
+
+        mount('<div class="stack">' +
+          '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
+          '<div class="small muted">' + reqs.length + ' طلب متاح دلوقتي</div></div>' +
+          chips + govSel + body + '</div>');
+
+        Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+          b.addEventListener('click', function () { filters.type = b.getAttribute('data-type'); load(); });
+        });
+        $('#f-gov').addEventListener('change', function () { filters.gov = this.value; load(); });
+        var cf = $('#clear-f');
+        if (cf) cf.addEventListener('click', function () { filters = { type: '', gov: '' }; load(); });
+      }, function (e) {
+        mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
       });
-    } else if (action === 'remove-donor') {
-      if (el.getAttribute('data-confirm') !== '1') {
-        el.setAttribute('data-confirm', '1');
-        el.textContent = 'متأكد؟ اضغط تاني';
-        setTimeout(function () {
-          if (el.isConnected) { el.removeAttribute('data-confirm'); el.textContent = 'حذف تسجيلي'; }
-        }, 5000);
+    }
+    load();
+  }
+
+  /* ---------------- صفحة الطلب ---------------- */
+  function renderRequestDetail(id) {
+    loadingBox();
+    rpc('bd_public_request', { p_id: id }).then(function (res) {
+      if (!res || !res.ok) {
+        mount('<div class="card">' + emptyBox('الطلب مش موجود', 'يمكن اتقفل أو اتشال.') + '</div>');
         return;
       }
-      var meX = read(K_ME, null);
-      api('rpc/donor_delete', { method: 'POST', body: { p_token: (meX && meX.token) || '' } }).then(function (ok) {
-        if (ok === false) {
-          toast('مش لاقي تسجيلك على السيرفر — سجل تاني وبعدها اقدر أحذفه');
-          return;
-        }
-        write(K_ME, null);
-        toast('اتحذف تسجيلك');
-        renderDonors();
-      }).catch(function () { toast('مش قادر أحذف دلوقتي — جرب تاني'); });
-    } else if (action === 'save-image') {
-      if (!currentReq) return;
-      toast('بنجهز الصورة…');
-      requestImageBlob(currentReq, function (blob) {
-        if (!blob) { toast('مش قادر أطلع الصورة على المتصفح ده'); return; }
-        var file = null;
-        try { file = new File([blob], 'طلب-دم.png', { type: 'image/png' }); } catch (e) {}
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: 'طلب دم', text: groupMessage(currentReq) }).catch(function () {});
-          return;
-        }
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'طلب-دم-' + currentReq.id + '.png';
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-        toast('الصورة اتنزلت — ابعتها في الجروبات');
-      });
-    } else if (action === 'close-req') {
-      api('requests?id=eq.' + encodeURIComponent(id), {
-        method: 'PATCH', prefer: 'return=representation', body: { status: 'closed' }
-      }).then(function () {
-        toast('الطلب اتقفل');
-        renderRequestPage(id);
-      }).catch(function () { toast('مش قادر أقفل الطلب دلوقتي'); });
-    }
-  });
+      var r = res.request;
+      var closed = r.status !== 'open';
+      var shareText = 'طلب دم ' + r.blood_type + ' — ' + r.hospital_name + '، ' + r.governorate +
+        (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + r.units + ' كيس' +
+        (r.note ? '\n' + r.note : '') + '\n' + requestURL(r.id);
 
+      mount('<div class="stack">' +
+        '<div class="detail-hero">' +
+          '<div class="detail-top">' + typeBadge(r.blood_type, 'lg') +
+            '<div><h1>' + esc(r.hospital_name) + '</h1>' +
+            '<div class="req-tags">' + urgencyPill(r.urgency) + statusPill(r.status) + '</div></div>' +
+          '</div>' +
+          '<div class="divider"></div>' +
+          '<dl class="kv">' +
+            '<dt>الفصيلة المطلوبة</dt><dd>' + esc(r.blood_type) + '</dd>' +
+            '<dt>عدد الأكياس</dt><dd>' + r.units + ' كيس</dd>' +
+            '<dt>المكان</dt><dd>' + esc(r.governorate) + (r.area ? ' — ' + esc(r.area) : '') + '</dd>' +
+            '<dt>العنوان</dt><dd>' + esc(r.address) + '</dd>' +
+            '<dt>رقم التواصل</dt><dd dir="ltr" style="text-align:right">' + esc(prettyPhone(r.contact_phone)) + '</dd>' +
+            (r.patient_name ? '<dt>لصالح</dt><dd>' + esc(r.patient_name) + '</dd>' : '') +
+            '<dt>وقت النشر</dt><dd>' + timeAgo(r.created_at) + '</dd>' +
+            (r.note ? '<dt>ملاحظات</dt><dd>' + esc(r.note) + '</dd>' : '') +
+          '</dl>' +
+          '<div class="divider"></div>' +
+          '<div class="row small muted"><span class="pill pill-open">' + pledgeText(r.pledges) + '</span>' +
+          (res.hospital_verified ? '<span class="pill">حساب المستشفى موثّق</span>' : '') + '</div>' +
+        '</div>' +
 
-  /* ================= تطبيق قابل للتثبيت (PWA) ================= */
-  var installEvent = null;
+        (closed ? '<div class="card banner banner-ok"><b>الطلب ده اتقفل.</b> شكراً لكل اللي سجلوا.</div>' :
+        '<div class="stack">' +
+          '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>' +
+          '<div class="grid-2">' +
+            '<a class="btn btn-outline" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
+            '<a class="btn btn-outline" target="_blank" rel="noopener" href="' + waLink(r.contact_phone, 'بخصوص طلب الدم ' + r.blood_type) + '">واتساب</a>' +
+          '</div>' +
+        '</div>') +
 
-  function isStandalone() {
-    try {
-      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-             window.navigator.standalone === true;
-    } catch (e) { return false; }
+        '<div class="card stack">' +
+          '<b>ساعد الطلب يوصل</b>' +
+          '<div class="grid-2">' +
+            '<a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">مشاركة على واتساب</a>' +
+            '<button class="btn btn-outline" id="copy-link">نسخ اللينك</button>' +
+          '</div>' +
+          '<div class="tiny muted">اللينك بيفتح لأي حد من غير تسجيل، فتقدر تبعته في جروبات الواتساب.</div>' +
+        '</div>' +
+
+        '<div class="card banner banner-info" style="display:block">' +
+          '<b>قبل ما تتبرع:</b><div class="small" style="margin-top:4px">لازم يكون سنك من ١٨ لـ ٦٥ سنة، ووزنك ٥٠ كيلو أو أكتر، وفاضل ٣ شهور على آخر تبرع.</div>' +
+        '</div>' +
+      '</div>');
+
+      var cb = $('#copy-link');
+      if (cb) cb.addEventListener('click', function () { copyText(requestURL(r.id), 'لينك الطلب اتنسخ'); });
+      var pb = $('#pledge-btn');
+      if (pb) pb.addEventListener('click', function () { openPledge(r); });
+    }, function (e) {
+      mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
+    });
   }
 
-  function uaInfo() {
-    var ua = navigator.userAgent || '';
-    var ios = /iPad|iPhone|iPod/.test(ua) ||
-              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var android = /Android/i.test(ua);
-    var inApp = /FBAN|FBAV|FB_IAB|FB4A|Instagram|Line\/|Twitter|TikTok|musical_ly|Snapchat|Pinterest|LinkedInApp|WhatsApp|MicroMessenger|GSA\//i.test(ua);
-    var safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome/i.test(ua);
-    var mobile = ios || android || /Mobile|Tablet/i.test(ua);
-    return { ios: ios, android: android, inApp: inApp, safari: safari, mobile: mobile };
-  }
-
-  function setInstallBar(text, btn, mode) {
-    var bar = document.getElementById('install-bar');
-    var txt = document.getElementById('install-txt');
-    var go = document.getElementById('install-go');
-    if (!bar || !txt || !go) return;
-    txt.textContent = text;
-    go.textContent = btn;
-    go.setAttribute('data-mode', mode);
-    go.style.display = '';
-    bar.classList.add('show');
-  }
-
-  function hideInstallBar() {
-    var bar = document.getElementById('install-bar');
-    if (bar) bar.classList.remove('show');
-  }
-
-  function refreshInstallBar() {
-    if (isStandalone()) { hideInstallBar(); return; }
-    try { if (sessionStorage.getItem('dam.install.hidden') === '1') return; } catch (e) {}
-
-    var u = uaInfo();
-    if (!u.mobile && window.innerWidth > 820 && !('ontouchstart' in window)) { hideInstallBar(); return; }
-
-    var link = baseURL();
-
-    if (u.inApp) {
-      setInstallBar('انت فاتح اللينك من جوه تطبيق (فيسبوك أو إنستجرام) والتثبيت مش بيشتغل جواه. اضغط ⋯ فوق واختار «فتح في المتصفح»، أو انسخ اللينك وافتحه في كروم.', 'انسخ اللينك', 'copy');
+  /* ---------------- التسجيل كمتبرع على طلب ---------------- */
+  function openPledge(r) {
+    if (isHospital()) { toast('انت داخل بحساب مستشفى'); return; }
+    var donor = isDonor() ? state.me : null;
+    if (donor && !donor.can_donate) {
+      openSheet('<h3>مش مسموح دلوقتي</h3>' +
+        '<p class="small muted" style="margin-bottom:14px">لسه فاضل ' + donor.days_left + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.</p>' +
+        '<button class="btn btn-block btn-outline" onclick="document.getElementById(\'sheet-bg\').click()">تمام</button>');
       return;
     }
-    if (u.ios) {
-      if (!u.safari) {
-        setInstallBar('التثبيت على الآيفون من Safari بس. افتح اللينك في Safari، وبعدها: زرار المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».', 'انسخ اللينك', 'copy');
-      } else {
-        setInstallBar('ثبّت «دم» على موبايلك: اضغط زرار المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية».', 'تمام', 'ok');
+    if (donor) {
+      openSheet('<h3>تأكيد استعدادك للتبرع</h3>' +
+        '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (' + esc(prettyPhone(donor.phone)) + ') للمستشفى، وهما هيكلموك.</p>' +
+        '<div class="field" style="margin-bottom:14px"><label class="label">ملاحظة (اختياري)</label>' +
+        '<input class="input" id="p-note" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
+        '<div id="p-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:10px">ابعت للمستشفى</button>');
+    } else {
+      openSheet('<h3>أنا متبرع</h3>' +
+        '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. لو عملت حساب متبرع، رقمك مش هيظهر غير للمستشفيات اللي تختار تساعدها.</p>' +
+        '<div class="stack">' +
+          '<div class="field"><label class="label">الاسم</label><input class="input" id="p-name" autocomplete="name"></div>' +
+          '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="p-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+          '<div class="field"><label class="label">ملاحظة (اختياري)</label><input class="input" id="p-note" placeholder="مثلاً: فصيلتي O+"></div>' +
+        '</div>' +
+        '<div id="p-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:14px">ابعت للمستشفى</button>' +
+        '<div class="tiny muted center" style="margin-top:10px"><a href="#/register/donor" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>');
+    }
+    $('#p-go').addEventListener('click', function () {
+      var btn = this;
+      var note = ($('#p-note') && $('#p-note').value.trim()) || '';
+      var name = donor ? '' : (($('#p-name') && $('#p-name').value.trim()) || '');
+      var phone = donor ? '' : (($('#p-phone') && $('#p-phone').value.trim()) || '');
+      var errBox = $('#p-err');
+      errBox.innerHTML = '';
+      if (!donor) {
+        if (!name) { errBox.innerHTML = '<div class="err" style="margin-top:10px">اكتب اسمك</div>'; return; }
+        if (!validPhone(phone)) { errBox.innerHTML = '<div class="err" style="margin-top:10px">رقم الموبايل مش مظبوط</div>'; return; }
       }
-      return;
-    }
-    if (installEvent) {
-      setInstallBar('ثبّت «دم» على موبايلك عشان يفتح بضغطة من الشاشة الأساسية.', 'تثبيت', 'install');
-      return;
-    }
-    if (u.android) {
-      setInstallBar('عشان تثبّت «دم»: من قائمة كروم (⋮) فوق يمين اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 'فهمت', 'ok');
-      return;
-    }
-    setInstallBar('تثبيت «دم» على موبايلك: افتح اللينك في كروم أو سفاري واختار «إضافة إلى الشاشة الرئيسية».', 'انسخ اللينك', 'copy');
+      btn.disabled = true; btn.textContent = 'بيبعت...';
+      rpc('bd_pledge', { p_token: state.token || '', p_request_id: r.id, p_name: name, p_phone: phone, p_note: note })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            btn.disabled = false; btn.textContent = 'ابعت للمستشفى';
+            errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(res && res.error ? res.error : 'حصلت مشكلة') + '</div>';
+            return;
+          }
+          closeSheet();
+          toast(res.message || 'تم');
+          renderRequestDetail(r.id);
+        }, function (e) {
+          btn.disabled = false; btn.textContent = 'ابعت للمستشفى';
+          errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(errText(e)) + '</div>';
+        });
+    });
   }
 
+  /* ---------------- دخول ---------------- */
+  function renderLogin() {
+    if (state.me) { go('#/me'); return; }
+    mount('<div class="stack">' +
+      '<div><h1 style="font-size:21px;font-weight:800">دخول</h1>' +
+      '<div class="small muted">برقم الموبايل وكلمة السر.</div></div>' +
+      '<div class="card stack">' +
+        '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="l-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+        '<div class="field"><label class="label">كلمة السر</label><input class="input" id="l-pass" type="password" autocomplete="current-password"></div>' +
+        '<div id="l-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="l-go">دخول</button>' +
+      '</div>' +
+      '<div class="card center small">معندكش حساب؟ <a href="#/register/donor" style="color:var(--red);font-weight:800">سجّل كمتبرع</a> أو <a href="#/register/hospital" style="color:var(--red);font-weight:800">كمستشفى</a></div>' +
+    '</div>');
+    function submit() {
+      var phone = $('#l-phone').value.trim(), pass = $('#l-pass').value;
+      var err = $('#l-err'); err.innerHTML = '';
+      if (!validPhone(phone)) { err.innerHTML = '<div class="err">رقم الموبايل مش مظبوط</div>'; return; }
+      if (!pass) { err.innerHTML = '<div class="err">اكتب كلمة السر</div>'; return; }
+      var b = $('#l-go'); b.disabled = true; b.textContent = 'بيدخل...';
+      rpc('bd_login', { p_phone: phone, p_password: pass }).then(function (res) {
+        if (!res || !res.ok) {
+          b.disabled = false; b.textContent = 'دخول';
+          err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أدخل') + '</div>';
+          return;
+        }
+        saveToken(res.token); state.me = res.user;
+        toast('أهلاً ' + (res.user.name || ''));
+        renderTabs();
+        go(res.user.role === 'hospital' ? '#/hospital' : '#/me');
+      }, function (e) {
+        b.disabled = false; b.textContent = 'دخول';
+        err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
+      });
+    }
+    $('#l-go').addEventListener('click', submit);
+    $('#l-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+  }
+
+  /* ---------------- تسجيل ---------------- */
+  function typePicker(sel) {
+    return '<div class="type-picker" id="tp">' + TYPES.map(function (t) {
+      return '<button type="button" data-t="' + t + '" aria-pressed="' + (sel === t ? 'true' : 'false') + '">' + t + '</button>';
+    }).join('') + '</div>';
+  }
+  function govSelect(id, sel) {
+    return '<select class="select" id="' + id + '"><option value="">اختار المحافظة</option>' +
+      GOVS.map(function (g) { return '<option value="' + esc(g) + '"' + (sel === g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
+  }
+  function yearsSelect(id, sel) {
+    var out = '<select class="select" id="' + id + '"><option value="">اختار سنة الميلاد</option>';
+    for (var y = 2008; y >= 1961; y--) out += '<option value="' + y + '"' + (String(sel) === String(y) ? ' selected' : '') + '>' + y + '</option>';
+    return out + '</select>';
+  }
+
+  function renderRegister(kind) {
+    if (state.me) { go('#/me'); return; }
+    var isHosp = kind === 'hospital';
+    var seg = '<div class="seg" style="margin-bottom:6px">' +
+      '<button type="button" data-k="donor" aria-pressed="' + (!isHosp) + '">متبرع</button>' +
+      '<button type="button" data-k="hospital" aria-pressed="' + isHosp + '">مستشفى / بنك دم</button></div>';
+
+    var donorForm = '<div class="stack">' +
+      '<div class="field"><label class="label">الاسم بالكامل</label><input class="input" id="r-name" autocomplete="name"></div>' +
+      '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker('') + '</div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="label">المحافظة</label>' + govSelect('r-gov', '') + '</div>' +
+        '<div class="field"><label class="label">المنطقة / المدينة</label><input class="input" id="r-area" placeholder="مثلاً: الوليدية"></div>' +
+      '</div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="label">سنة الميلاد</label>' + yearsSelect('r-year', '') + '</div>' +
+        '<div class="field"><label class="label">الوزن (كجم)</label><input class="input" id="r-weight" inputmode="numeric" placeholder="مثلاً: 70"></div>' +
+      '</div>' +
+      '<div class="field"><label class="label">آخر تبرع (اختياري)</label><input class="input" id="r-last" type="date" max="' + todayISO() + '">' +
+        '<div class="hint">سيبها فاضية لو ما تبرعتش قبل كده.</div></div>' +
+      '<div class="divider"></div>' +
+      '<div class="field"><label class="label">رقم الموبايل</label><input class="input" id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+      '<div class="field"><label class="label">كلمة السر</label><input class="input" id="r-pass" type="password" autocomplete="new-password">' +
+        '<div class="hint">٦ حروف أو أرقام على الأقل.</div></div>' +
+      '<div class="banner banner-info small">رقمك مش بيظهر في أي قايمة عامة. بيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
+      '<div id="r-err"></div>' +
+      '<button class="btn btn-lg btn-block" id="r-go">إنشاء حساب متبرع</button>' +
+    '</div>';
+
+    var hospForm = '<div class="stack">' +
+      '<div class="field"><label class="label">اسم المستشفى أو بنك الدم</label><input class="input" id="h-org" placeholder="مثلاً: مستشفى أسيوط الجامعي"></div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="label">النوع</label><select class="select" id="h-kind">' +
+          '<option value="hospital">مستشفى</option><option value="bloodbank">بنك دم</option><option value="center">مركز تجميع</option></select></div>' +
+        '<div class="field"><label class="label">المحافظة</label>' + govSelect('h-gov', '') + '</div>' +
+      '</div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label class="label">المنطقة</label><input class="input" id="h-area"></div>' +
+        '<div class="field"><label class="label">رقم التواصل للطلبات</label><input class="input" id="h-contact" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
+      '</div>' +
+      '<div class="field"><label class="label">العنوان بالتفصيل</label><input class="input" id="h-address" placeholder="الشارع، أقرب علامة"></div>' +
+      '<div class="field"><label class="label">رقم الترخيص / كود المنشأة (اختياري)</label><input class="input" id="h-license"></div>' +
+      '<div class="divider"></div>' +
+      '<div class="field"><label class="label">رقم الموبايل للدخول</label><input class="input" id="h-phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+      '<div class="field"><label class="label">كلمة السر</label><input class="input" id="h-pass" type="password" autocomplete="new-password"></div>' +
+      '<div class="banner banner-warn small"><b>الحساب بيتفعّل من إدارة المنصة.</b> بعد المراجعة تقدر تنشر طلبات دم موثّقة، وده اللي بيمنع الطلبات الكاذبة.</div>' +
+      '<div id="r-err"></div>' +
+      '<button class="btn btn-lg btn-block" id="r-go">إنشاء حساب المستشفى</button>' +
+    '</div>';
+
+    mount('<div class="stack">' +
+      '<div><h1 style="font-size:21px;font-weight:800">حساب جديد</h1>' +
+      '<div class="small muted">اختار نوع الحساب واملأ البيانات.</div></div>' +
+      '<div class="card stack">' + seg + (isHosp ? hospForm : donorForm) + '</div>' +
+    '</div>');
+
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+      b.addEventListener('click', function () { go('#/register/' + b.getAttribute('data-k')); });
+    });
+    var picked = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (b) {
+      b.addEventListener('click', function () {
+        picked = b.getAttribute('data-t');
+        Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+
+    $('#r-go').addEventListener('click', function () {
+      var b = this, err = $('#r-err'); err.innerHTML = '';
+      function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; window.scrollTo(0, 0); b.disabled = false; b.textContent = isHosp ? 'إنشاء حساب المستشفى' : 'إنشاء حساب متبرع'; }
+      b.disabled = true; b.textContent = 'بيحفظ...';
+      var p;
+      if (isHosp) {
+        p = {
+          p_phone: $('#h-phone').value.trim(), p_password: $('#h-pass').value,
+          p_org: $('#h-org').value.trim(), p_kind: $('#h-kind').value,
+          p_gov: $('#h-gov').value, p_area: $('#h-area').value.trim(),
+          p_address: $('#h-address').value.trim(), p_contact: $('#h-contact').value.trim(),
+          p_license: $('#h-license').value.trim()
+        };
+        if (!p.p_org) return fail('اكتب اسم المستشفى');
+        if (!p.p_gov) return fail('اختار المحافظة');
+        if (!p.p_address) return fail('اكتب العنوان');
+        if (!validPhone(p.p_contact)) return fail('رقم التواصل مش مظبوط');
+      } else {
+        p = {
+          p_phone: $('#r-phone').value.trim(), p_password: $('#r-pass').value,
+          p_name: $('#r-name').value.trim(), p_blood: picked,
+          p_gov: $('#r-gov').value, p_area: $('#r-area').value.trim(),
+          p_birth_year: $('#r-year').value ? parseInt($('#r-year').value, 10) : null,
+          p_weight: $('#r-weight').value ? parseInt($('#r-weight').value, 10) : null,
+          p_last_donation: $('#r-last').value || null, p_notes: ''
+        };
+        if (!p.p_name) return fail('اكتب اسمك');
+        if (!p.p_blood) return fail('اختار فصيلة الدم');
+        if (!p.p_gov) return fail('اختار المحافظة');
+        if (!p.p_birth_year) return fail('اختار سنة الميلاد');
+        if (!p.p_weight) return fail('اكتب وزنك');
+        if (!validPhone(p.p_phone)) return fail('رقم الموبايل مش مظبوط');
+        if (!p.p_password || p.p_password.length < 6) return fail('كلمة السر ٦ حروف على الأقل');
+      }
+      rpc(isHosp ? 'bd_register_hospital' : 'bd_register_donor', p).then(function (res) {
+        if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أسجل');
+        saveToken(res.token); state.me = res.user;
+        renderTabs();
+        if (isHosp) {
+          toast('اتسجلت. حسابك مستني تفعيل من الإدارة');
+          go('#/hospital');
+        } else {
+          toast('أهلاً بيك. حسابك جاهز');
+          go('#/me');
+        }
+      }, function (e) { fail(errText(e)); });
+    });
+  }
+
+  /* ---------------- حسابي ---------------- */
+  function renderMe() {
+    if (!state.me) {
+      mount('<div class="stack">' +
+        '<div class="card">' +
+          '<div class="center" style="padding:8px 0 14px">' +
+            '<div class="brand-mark" style="margin:0 auto 12px;width:52px;height:52px;border-radius:16px">' +
+            '<svg viewBox="0 0 24 24" fill="none" style="width:28px;height:28px"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" fill="currentColor"/><path d="M12 10.6v6M9 13.6h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>' +
+            '<b style="font-size:17px">سجّل حسابك</b>' +
+            '<div class="small muted" style="margin-top:4px">حساب المتبرع بيوريك الطلبات المتوافقة مع فصيلتك في محافظتك، وحساب المستشفى بيسمح بنشر طلبات موثّقة.</div>' +
+          '</div>' +
+          '<div class="stack">' +
+            '<a class="btn btn-lg btn-block" href="#/register/donor">تسجيل متبرع</a>' +
+            '<a class="btn btn-block btn-outline" href="#/register/hospital">تسجيل مستشفى / بنك دم</a>' +
+            '<a class="btn btn-block btn-ghost" href="#/login">عندي حساب — دخول</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card banner banner-info"><b>ليه حساب؟</b><div class="small" style="margin-top:4px">عشان الطلبات توصلك على طول حسب فصيلتك ومحافظتك، وعشان المستشفى تعرف إنك متبرع حقيقي.</div></div>' +
+      '</div>');
+      return;
+    }
+    if (isHospital()) { go('#/hospital'); return; }
+    renderDonorHome();
+  }
+
+  function renderDonorHome() {
+    loadingBox();
+    Promise.all([
+      rpc('bd_matching_requests', { p_token: state.token }).catch(function () { return { requests: [] }; }),
+      rpc('bd_my_pledges', { p_token: state.token }).catch(function () { return { pledges: [] }; })
+    ]).then(function (res) {
+      var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
+      var me = state.me;
+      var reqs = m.requests || [];
+      var elig = me.can_donate
+        ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
+        : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + me.days_left + ' يوم</span>';
+
+      var list = reqs.length
+        ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+        : '<div class="card">' + emptyBox('مفيش طلبات متوافقة دلوقتي', 'أول ما مستشفى تنشر طلب لفصيلتك، هيظهر هنا.') + '</div>';
+
+      var plist = pledges.length
+        ? '<div class="card flush">' + pledges.map(function (p) {
+            var r = p.request || {};
+            return '<a class="rowitem" href="#/q/' + r.id + '">' + typeBadge(r.blood_type, 'sm') +
+              '<div class="grow"><div class="t1">' + esc(r.hospital_name || '') + '</div>' +
+              '<div class="t2">' + esc(r.governorate || '') + ' · ' + timeAgo(p.created_at) + '</div></div>' +
+              statusPill(r.status) + '</a>';
+          }).join('') + '</div>'
+        : '<div class="card small muted center" style="padding:18px">لسه ما سجلتش استعدادك في أي طلب.</div>';
+
+      mount('<div class="stack">' +
+        '<div class="card">' +
+          '<div class="row">' + typeBadge(me.blood_type, 'lg') +
+            '<div class="grow"><div style="font-size:17px;font-weight:800">' + esc(me.name) + '</div>' +
+            '<div class="small muted">' + esc(me.governorate) + (me.area ? ' — ' + esc(me.area) : '') + '</div></div>' +
+            '<button class="icon-btn" id="d-edit" aria-label="تعديل البيانات"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10-10-4-4L4 16v4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>' +
+          '</div>' +
+          '<div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px">' + elig +
+            '<span class="pill">' + esc(prettyPhone(me.phone)) + '</span>' +
+            (me.last_donation ? '<span class="pill">آخر تبرع: ' + arDate(me.last_donation) + '</span>' : '<span class="pill">مفيش تبرع مسجل</span>') +
+          '</div>' +
+          (me.can_donate ? '' : '<div class="banner banner-warn small" style="margin-top:12px">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + me.days_left + ' يوم.</div>') +
+        '</div>' +
+        '<div class="section-title"><h2>طلبات متوافقة مع ' + esc(me.blood_type) + '</h2><a href="#/requests">كل الطلبات</a></div>' +
+        '<div class="tiny muted" style="margin:-6px 2px 0">مرتبة بالأولوية: نفس المحافظة الأول، وبعدها درجة الاستعجال.</div>' +
+        list +
+        '<div class="section-title"><h2>استعداداتي</h2></div>' +
+        plist +
+        '<button class="btn btn-ghost btn-block" id="d-out" style="margin-top:6px">خروج</button>' +
+      '</div>');
+
+      $('#d-edit').addEventListener('click', function () { donorEditSheet(); });
+      $('#d-out').addEventListener('click', logout);
+    });
+  }
+
+  function donorEditSheet() {
+    var me = state.me;
+    openSheet('<h3>تعديل بياناتي</h3>' +
+      '<div class="stack" style="margin-top:12px">' +
+        '<div class="field"><label class="label">الاسم</label><input class="input" id="e-name" value="' + esc(me.name) + '"></div>' +
+        '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker(me.blood_type) + '</div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="label">المحافظة</label>' + govSelect('e-gov', me.governorate) + '</div>' +
+          '<div class="field"><label class="label">المنطقة</label><input class="input" id="e-area" value="' + esc(me.area || '') + '"></div>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="label">سنة الميلاد</label>' + yearsSelect('e-year', me.birth_year) + '</div>' +
+          '<div class="field"><label class="label">الوزن</label><input class="input" id="e-weight" inputmode="numeric" value="' + (me.weight || '') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label class="label">آخر تبرع</label><input class="input" id="e-last" type="date" max="' + todayISO() + '" value="' + (me.last_donation || '') + '">' +
+          '<div class="hint">كل ما تسجل تبرع جديد، المنصة تحسب لك الميعاد المسموح للتبرع اللي بعده.</div></div>' +
+        '<div id="e-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="e-go">حفظ</button>' +
+      '</div>');
+    var picked = me.blood_type;
+    Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (b) {
+      b.addEventListener('click', function () {
+        picked = b.getAttribute('data-t');
+        Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+    $('#e-go').addEventListener('click', function () {
+      var b = this, err = $('#e-err'); err.innerHTML = '';
+      b.disabled = true; b.textContent = 'بيحفظ...';
+      rpc('bd_update_donor', {
+        p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked,
+        p_gov: $('#e-gov').value, p_area: $('#e-area').value.trim(),
+        p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
+        p_weight: $('#e-weight').value ? parseInt($('#e-weight').value, 10) : null,
+        p_last_donation: $('#e-last').value || null, p_notes: ''
+      }).then(function (res) {
+        if (!res || !res.ok) {
+          b.disabled = false; b.textContent = 'حفظ';
+          err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
+          return;
+        }
+        state.me = res.user; closeSheet(); toast('اتحفظ'); renderDonorHome();
+      }, function (e) {
+        b.disabled = false; b.textContent = 'حفظ';
+        err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
+      });
+    });
+  }
+
+  /* ---------------- لوحة المستشفى ---------------- */
+  function renderHospital() {
+    if (!state.me) { go('#/login'); return; }
+    if (!isHospital()) { go('#/me'); return; }
+    loadingBox();
+    rpc('bd_my_requests', { p_token: state.token }).then(function (res) {
+      var reqs = (res && res.requests) || [];
+      var me = state.me;
+      var open = reqs.filter(function (r) { return r.status === 'open'; }).length;
+      var totalPledges = reqs.reduce(function (a, r) { return a + (r.pledges || 0); }, 0);
+
+      var cards = reqs.length ? reqs.map(function (r) {
+        return '<div class="card">' +
+          '<div class="row-between" style="align-items:flex-start">' +
+            '<div class="row">' + typeBadge(r.blood_type) +
+              '<div><div style="font-weight:800">' + esc(r.blood_type) + ' — ' + r.units + ' كيس</div>' +
+              '<div class="tiny muted">' + timeAgo(r.created_at) + (r.area ? ' · ' + esc(r.area) : '') + '</div></div>' +
+            '</div>' + statusPill(r.status) +
+          '</div>' +
+          '<div class="req-tags" style="margin-top:10px">' + urgencyPill(r.urgency) +
+            '<span class="pill">' + (r.pledges || 0) + ' متبرع سجل</span></div>' +
+          '<div class="grid-2" style="margin-top:12px">' +
+            '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + r.pledges + ')' : '') + '</button>' +
+            (r.status === 'open'
+              ? '<button class="btn btn-sm btn-outline" data-close="' + r.id + '">اقفل الطلب</button>'
+              : '<a class="btn btn-sm btn-outline" href="#/q/' + r.id + '">صفحة الطلب</a>') +
+          '</div>' +
+        '</div>';
+      }).join('') : '<div class="card">' + emptyBox('مفيش طلبات لسه', 'اعمل أول طلب دم، وهيظهر للمتبرعين المتوافقين في نفس المحافظة.',
+          me.verified ? '<button class="btn btn-soft btn-sm" id="h-new2">طلب دم جديد</button>' : '') + '</div>';
+
+      mount('<div class="stack">' +
+        '<div class="card">' +
+          '<div class="row">' +
+            '<span class="type lg" style="font-size:12px">' +
+              '<svg viewBox="0 0 24 24" fill="none" style="width:26px;height:26px"><path d="M4 21V8.5L12 4l8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10.5v6M9 13.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>' +
+            '<div class="grow"><div style="font-size:17px;font-weight:800">' + esc(me.org_name || me.name) + '</div>' +
+            '<div class="small muted">' + esc(me.governorate) + (me.area ? ' — ' + esc(me.area) : '') + '</div></div>' +
+            '<button class="icon-btn" id="h-edit" aria-label="تعديل بيانات المستشفى"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10-10-4-4L4 16v4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>' +
+          '</div>' +
+          '<div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px">' +
+            (me.verified ? '<span class="pill pill-open"><span class="pill-dot"></span>حساب موثّق</span>'
+                         : '<span class="pill pill-urgent"><span class="pill-dot"></span>مستني تفعيل</span>') +
+            '<span class="pill">' + open + ' طلب مفتوح</span>' +
+            '<span class="pill">' + totalPledges + ' متبرع</span>' +
+          '</div>' +
+        '</div>' +
+
+        (me.verified ? '' :
+          '<div class="card banner banner-warn"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+          '<div><b>حسابك مستني تفعيل.</b> الإدارة بتراجع بيانات المستشفيات قبل التفعيل، وده اللي بيمنع الطلبات الكاذبة. هتقدر تنشر طلبات أول ما يتفعّل حسابك.</div></div>') +
+
+        '<button class="btn btn-lg btn-block" id="h-new"' + (me.verified ? '' : ' disabled') + '>+ طلب دم جديد</button>' +
+
+        '<div class="section-title"><h2>طلباتي</h2></div>' +
+        cards +
+        '<button class="btn btn-ghost btn-block" id="h-out" style="margin-top:6px">خروج</button>' +
+      '</div>');
+
+      $('#h-edit').addEventListener('click', function () { hospitalEditSheet(); });
+      $('#h-out').addEventListener('click', logout);
+      $('#h-new').addEventListener('click', function () { if (me.verified) newRequestSheet(); });
+      var n2 = $('#h-new2');
+      if (n2) n2.addEventListener('click', function () { newRequestSheet(); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pledges]'), function (b) {
+        b.addEventListener('click', function () { pledgesSheet(b.getAttribute('data-pledges')); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+        b.addEventListener('click', function () { closeRequest(b.getAttribute('data-close')); });
+      });
+    }, function (e) {
+      mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
+    });
+  }
+
+  function closeRequest(id) {
+    openSheet('<h3>تقفيل الطلب</h3>' +
+      '<p class="small muted" style="margin:6px 0 14px">اختار سبب التقفيل. الطلب المقفول مش هيظهر للمتبرعين تاني.</p>' +
+      '<div class="stack">' +
+        '<button class="btn btn-block" data-st="fulfilled">اتغطى — لقينا متبرعين</button>' +
+        '<button class="btn btn-outline btn-block" data-st="closed">إلغاء الطلب</button>' +
+        '<button class="btn btn-ghost btn-block" id="c-cancel">رجوع</button>' +
+      '</div>');
+    $('#c-cancel').addEventListener('click', closeSheet);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) {
+      b.addEventListener('click', function () {
+        rpc('bd_set_request_status', { p_token: state.token, p_id: id, p_status: b.getAttribute('data-st') })
+          .then(function (res) {
+            if (!res || !res.ok) { toast(res && res.error ? res.error : 'مش قادر'); return; }
+            closeSheet(); toast('اتقفل'); renderHospital();
+          }, function (e) { toast(errText(e)); });
+      });
+    });
+  }
+
+  function newRequestSheet() {
+    var me = state.me;
+    openSheet('<h3>طلب دم جديد</h3>' +
+      '<div class="stack" style="margin-top:12px">' +
+        '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="label">عدد الأكياس</label><input class="input" id="n-units" inputmode="numeric" value="1"></div>' +
+          '<div class="field"><label class="label">درجة الاستعجال</label><select class="select" id="n-urg"><option value="normal">عادي</option><option value="urgent">مستعجل</option><option value="critical">حالة حرجة</option></select></div>' +
+        '</div>' +
+        '<div class="field"><label class="label">لصالح مريض (اختياري)</label><input class="input" id="n-patient" placeholder="اسم المريض أو رقم الملف"></div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="label">المحافظة</label>' + govSelect('n-gov', me.governorate) + '</div>' +
+          '<div class="field"><label class="label">المنطقة</label><input class="input" id="n-area" value="' + esc(me.area || '') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label class="label">العنوان</label><input class="input" id="n-address" value="' + esc(me.address || '') + '"></div>' +
+        '<div class="field"><label class="label">رقم التواصل</label><input class="input" id="n-contact" inputmode="tel" value="' + esc(me.contact_phone || '') + '"></div>' +
+        '<div class="field"><label class="label">ملاحظات</label><textarea class="input" id="n-note" placeholder="مثلاً: الحالة في الرعاية، محتاجين التبرع النهاردة"></textarea></div>' +
+        '<div id="n-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
+        '<div class="tiny muted center">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
+      '</div>');
+    var picked = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (b) {
+      b.addEventListener('click', function () {
+        picked = b.getAttribute('data-t');
+        Array.prototype.forEach.call(document.querySelectorAll('#tp button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+    $('#n-go').addEventListener('click', function () {
+      var b = this, err = $('#n-err'); err.innerHTML = '';
+      function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; b.disabled = false; b.textContent = 'نشر الطلب'; }
+      if (!picked) return fail('اختار الفصيلة');
+      var units = parseInt($('#n-units').value, 10);
+      if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
+      if (!$('#n-address').value.trim()) return fail('اكتب العنوان');
+      if (!validPhone($('#n-contact').value)) return fail('رقم التواصل مش مظبوط');
+      b.disabled = true; b.textContent = 'بينشر...';
+      rpc('bd_create_request', {
+        p_token: state.token, p_blood: picked, p_units: units,
+        p_patient: $('#n-patient').value.trim(), p_hospital_name: '',
+        p_gov: $('#n-gov').value, p_area: $('#n-area').value.trim(),
+        p_address: $('#n-address').value.trim(), p_contact: $('#n-contact').value.trim(),
+        p_note: $('#n-note').value.trim(), p_urgency: $('#n-urg').value
+      }).then(function (res) {
+        if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أنشر');
+        closeSheet(); toast('الطلب اتنشر'); renderHospital();
+      }, function (e) { fail(errText(e)); });
+    });
+  }
+
+  function pledgesSheet(id) {
+    openSheet('<h3>المتبرعين اللي سجلوا</h3><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
+    rpc('bd_request_pledges', { p_token: state.token, p_id: id }).then(function (res) {
+      var box = $('#pl-box');
+      if (!res || !res.ok) { box.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أجيب البيانات') + '</div>'; return; }
+      var list = res.pledges || [];
+      if (!list.length) { box.innerHTML = '<div class="small muted center" style="padding:18px">لسه محدش سجل. شارك صفحة الطلب على واتساب عشان توصل أسرع.</div>'; return; }
+      box.innerHTML = list.map(function (p) {
+        return '<div class="rowitem" style="padding-inline:0">' +
+          '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
+          '<div class="t2" dir="ltr" style="text-align:right">' + esc(prettyPhone(p.phone)) + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
+          '<a class="icon-btn" href="tel:' + esc(normPhone(p.phone)) + '" aria-label="اتصال"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>' +
+          '<a class="icon-btn wa" target="_blank" rel="noopener" href="' + waLink(p.phone, 'بخصوص طلب الدم في ' + (state.me.org_name || 'مستشفانا')) + '" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.3-.2-4.4-2.1-1.8-1.6-2.4-3.3-2.5-3.8-.1-.5.5-1.5 1-1.8.2-.1.4-.1.6-.1h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .6-.2 1.1Z"/></svg></a>' +
+        '</div>';
+      }).join('');
+    }, function (e) { $('#pl-box').innerHTML = '<div class="err">' + esc(errText(e)) + '</div>'; });
+  }
+
+  function hospitalEditSheet() {
+    var me = state.me;
+    openSheet('<h3>بيانات المستشفى</h3>' +
+      '<div class="stack" style="margin-top:12px">' +
+        '<div class="field"><label class="label">الاسم</label><input class="input" id="he-org" value="' + esc(me.org_name || '') + '"></div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="label">النوع</label><select class="select" id="he-kind">' +
+            '<option value="hospital"' + (me.kind === 'hospital' ? ' selected' : '') + '>مستشفى</option>' +
+            '<option value="bloodbank"' + (me.kind === 'bloodbank' ? ' selected' : '') + '>بنك دم</option>' +
+            '<option value="center"' + (me.kind === 'center' ? ' selected' : '') + '>مركز تجميع</option></select></div>' +
+          '<div class="field"><label class="label">المحافظة</label>' + govSelect('he-gov', me.governorate) + '</div>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="field"><label class="label">المنطقة</label><input class="input" id="he-area" value="' + esc(me.area || '') + '"></div>' +
+          '<div class="field"><label class="label">رقم التواصل</label><input class="input" id="he-contact" inputmode="tel" value="' + esc(me.contact_phone || '') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label class="label">العنوان</label><input class="input" id="he-address" value="' + esc(me.address || '') + '"></div>' +
+        '<div class="field"><label class="label">رقم الترخيص</label><input class="input" id="he-license" value="' + esc(me.license_no || '') + '"></div>' +
+        '<div id="he-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="he-go">حفظ</button>' +
+      '</div>');
+    $('#he-go').addEventListener('click', function () {
+      var b = this, err = $('#he-err'); err.innerHTML = '';
+      b.disabled = true; b.textContent = 'بيحفظ...';
+      rpc('bd_update_hospital', {
+        p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
+        p_gov: $('#he-gov').value, p_area: $('#he-area').value.trim(),
+        p_address: $('#he-address').value.trim(), p_contact: $('#he-contact').value.trim(),
+        p_license: $('#he-license').value.trim()
+      }).then(function (res) {
+        if (!res || !res.ok) {
+          b.disabled = false; b.textContent = 'حفظ';
+          err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
+          return;
+        }
+        state.me = res.user; closeSheet(); toast('اتحفظ'); renderHospital();
+      }, function (e) {
+        b.disabled = false; b.textContent = 'حفظ';
+        err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
+      });
+    });
+  }
+
+  /* ---------------- الخصوصية ---------------- */
+  function renderPrivacy() {
+    mount('<div class="stack">' +
+      '<div><h1 style="font-size:21px;font-weight:800">سياسة الخصوصية</h1>' +
+      '<div class="small muted">آخر تحديث: ديسمبر ٢٠٢٦</div></div>' +
+
+      '<div class="card stack">' +
+        '<div><b>١. إيه البيانات اللي بنجمعها</b>' +
+        '<div class="small muted" style="margin-top:4px">' +
+        '<b>المتبرع:</b> الاسم، رقم الموبايل، فصيلة الدم، المحافظة والمنطقة، سنة الميلاد، الوزن، تاريخ آخر تبرع.<br>' +
+        '<b>المستشفى أو بنك الدم:</b> اسم المنشأة، النوع، العنوان، رقم التواصل، رقم الترخيص (لو موجود)، وبيانات الدخول.<br>' +
+        'مش بنجمع أي بيانات عن الموقع الجغرافي ولا بنتابع الموبايل.</div></div>' +
+
+        '<div class="divider"></div>' +
+        '<div><b>٢. مين يشوف أرقام المتبرعين</b>' +
+        '<div class="small muted" style="margin-top:4px">أرقام المتبرعين مش بتظهر في أي قايمة أو صفحة عامة، ولا بتتباع ولا بتتشارك مع أي جهة.<br>' +
+        'الرقم بيتبعت لمستشفى واحدة بس: المستشفى اللي صاحب الطلب، ولما المتبرع نفسه يضغط «أنا متبرع» على الطلب ده. ساعتها المستشفى تشوف اسمه ورقمه عشان تكلمه.<br>' +
+        'المتبرع يقدر يسجل استعداده في أي طلب أو ميسجلش، ومفيش حد بياخد رقمه من غير ما يبعته بنفسه.</div></div>' +
+
+        '<div class="divider"></div>' +
+        '<div><b>٣. بيانات صحية</b>' +
+        '<div class="small muted" style="margin-top:4px">فصيلة الدم والوزن وسنة الميلاد وتاريخ آخر تبرع بيانات صحية. بتتحفظ على سيرفر محمي، والوصول ليها بيتم من خلال عمليات محددة في المنصة مش من قايمة مفتوحة، ومفيش أي حد يقدر يقرأ الجداول مباشرة.<br>' +
+        'كلمة السر بتتحفظ مشفّرة (هاش) ومحدش يقدر يقراها، ولا إحنا نفسنا.</div></div>' +
+
+        '<div class="divider"></div>' +
+        '<div><b>٤. المستشفيات بتتراجع قبل النشر</b>' +
+        '<div class="small muted" style="margin-top:4px">كل حساب مستشفى أو بنك دم بيتراجع من إدارة المنصة قبل تفعيله، وبعد كده بس يقدر ينشر طلبات دم. ده بيمنع الطلبات الكاذبة أو غير الطبية.</div></div>' +
+
+        '<div class="divider"></div>' +
+        '<div><b>٥. مدة الحفظ والحذف</b>' +
+        '<div class="small muted" style="margin-top:4px">بياناتك بتتحفظ طول ما حسابك شغال. تقدر تطلب حذف حسابك في أي وقت، وبياناتك بتتشال من قواعد البيانات. الطلبات القديمة بتتقفل بعد ما تتغطى وبتفضل للتوثيق بدون أرقام متبرعين.</div></div>' +
+
+        '<div class="divider"></div>' +
+        '<div><b>٦. مسؤولية طبية</b>' +
+        '<div class="small muted" style="margin-top:4px">المنصة أداة توصيل بين المستشفيات والمتبرعين، ومش بديل عن الفحص الطبي أو بنوك الدم الرسمية. قرار التبرع في كل الأحوال بيد الطبيب والمتبرع، وكل مستشفى مسؤولة عن إجراءاتها.</div></div>' +
+
+        '<div class="divider"></div>' +
+        '<div><b>٧. التواصل</b>' +
+        '<div class="small muted" style="margin-top:4px">لأي سؤال عن بياناتك أو لطلب حذف الحساب، كلم إدارة المنصة من داخل التطبيق.</div></div>' +
+      '</div>' +
+
+      '<div class="card banner banner-info"><b>باختصار:</b> <span class="small">رقمك مش بيظهر لحد. بيتبعت بس للمستشفى اللي تختار تساعدها، وانت اللي بتقرر.</span></div>' +
+    '</div>');
+  }
+
+  /* ---------------- التثبيت ---------------- */
+  var deferredPrompt = null;
+  var installBar = document.getElementById('install-bar');
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
-    installEvent = e;
-    refreshInstallBar();
+    deferredPrompt = e;
+    if (!localStorage.getItem('dam.v2.installx')) installBar.classList.add('show');
+  });
+  document.getElementById('install-x').addEventListener('click', function () {
+    installBar.classList.remove('show');
+    try { localStorage.setItem('dam.v2.installx', '1'); } catch (e) {}
+  });
+  document.getElementById('install-go').addEventListener('click', function () {
+    installBar.classList.remove('show');
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+    else toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»');
   });
 
-  window.addEventListener('appinstalled', function () {
-    hideInstallBar();
-    toast('تم التثبيت — هتلاقي «دم» على شاشة موبايلك');
+  /* ---------------- تحديث تلقائي عند الرجوع للتطبيق ---------------- */
+  var lastVisible = Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() - lastVisible < 4000) return;
+    lastVisible = Date.now();
+    var h = location.hash || '#/';
+    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0) route();
   });
 
-  document.addEventListener('click', function (e) {
-    var x = e.target.closest('#install-x');
-    if (x) {
-      try { sessionStorage.setItem('dam.install.hidden', '1'); } catch (err) {}
-      hideInstallBar();
-      return;
+  /* ---------------- البداية ---------------- */
+  function boot() {
+    state.token = loadToken();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
     }
-    var go = e.target.closest('#install-go');
-    if (!go) return;
-    var mode = go.getAttribute('data-mode');
-    if (mode === 'install' && installEvent) {
-      installEvent.prompt();
-      installEvent.userChoice.then(function () { installEvent = null; hideInstallBar(); });
-    } else if (mode === 'copy') {
-      copyText(baseURL(), 'اللينك اتنسخ — افتحه في كروم');
-    } else {
-      hideInstallBar();
-    }
-  });
-
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    if (!location.hash) location.hash = '#/';
+    refreshMe().then(function () {
+      renderTabs();
+      route();
     });
   }
 
-  setTimeout(refreshInstallBar, 1200);
-
-  /* ================= تشغيل ================= */
-  window.addEventListener('hashchange', route);
-  route();
+  boot();
 })();
