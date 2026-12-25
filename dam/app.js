@@ -35,8 +35,8 @@
   /* الدوال الخالصة في lib.js (مشتركة مع الاختبارات)، وهنا بنستخدمها بأسمائها */
   var L = window.DamLib;
   if (!L) throw new Error('lib.js مش متحمّل');
-  var esc = L.esc, digits = L.digits, cleanPhone = L.cleanPhone, normPhone = L.normPhone;
-  var validMobile = L.validMobile, validLandline = L.validLandline, validAnyPhone = L.validAnyPhone;
+  var esc = L.esc, cleanPhone = L.cleanPhone, normPhone = L.normPhone;
+  var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText;
@@ -376,17 +376,13 @@
       { h: '#/me', t: 'حسابي', i: 'user' }
     ];
     var icons = {
-      home: '<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19v-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
       list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
-      search: '<circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
       user: '<circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.5c.9-3.4 3.6-5 7-5s6.1 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
     };
     tabbar.style.gridTemplateColumns = 'repeat(' + items.length + ',1fr)';
     var cur = location.hash || '#/';
     tabbar.innerHTML = items.map(function (it) {
-      var active = it.h === '#/'
-        ? (cur === '#/' || cur === '')
-        : (cur.indexOf(it.h) === 0 || (it.h === '#/me' && isHospital() && cur.indexOf('#/hospital') === 0));
+      var active = cur.indexOf(it.h) === 0 || (it.h === '#/me' && isHospital() && cur.indexOf('#/hospital') === 0);
       return '<a href="' + it.h + '" class="' + (active ? 'active' : '') + '">' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + icons[it.i] + '</svg><span>' + it.t + '</span></a>';
     }).join('');
@@ -523,7 +519,6 @@
   /* ---------------- قايمة الطلبات ---------------- */
   var filters = { type: '', gov: '' };
   var govDefaulted = false;
-  function setTypeFilter(t) { filters.type = t || ''; }
 
   function renderRequests() {
     var g = paintGen;
