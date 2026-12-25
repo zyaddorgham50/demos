@@ -47,16 +47,29 @@
     toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
   }
   function copyText(text, okMsg) {
-    function done() { toast(okMsg || 'اتنسخ'); }
+    /* نسخ نص: بنجرب clipboard، ولو اتأخر أو رفض بنرجع للطريقة القديمة.
+       في متصفحات كتير writeText بيفضل معلّق من غير ما ينجح ولا يفشل،
+       فمن غير المهلة دي الزرار كان بيبان كأنه مش شغال. */
+    var settled = false;
+    function done() { if (settled) return; settled = true; toast(okMsg || 'اتنسخ'); }
     function fallback() {
+      if (settled) return;
       var ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر أنسخ، اختار اللينك بإيدك'); }
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
+      if (ok) done();
+      else { settled = true; toast('مش قادر أنسخ، اختار اللينك بإيدك'); }
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var t = setTimeout(fallback, 900);
+      navigator.clipboard.writeText(text).then(
+        function () { clearTimeout(t); done(); },
+        function () { clearTimeout(t); fallback(); }
+      );
+    } else fallback();
   }
   function baseURL() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
   function requestURL(id) { return baseURL() + '#/q/' + id; }
