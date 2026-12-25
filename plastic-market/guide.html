@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سوق البلاستيك — دليل الاستخدام</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body{
+    font-family: "Noto Sans Arabic", "Noto Kufi Arabic", sans-serif;
+    color:#12211D; margin:0; font-size:11.5pt; line-height:1.85;
+  }
+  h1,h2,h3{ font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif; margin:0; }
+  .brand{ color:#0E7C5A; }
+
+  /* ---------- cover ---------- */
+  .cover{
+    height: 262mm; display:flex; flex-direction:column; justify-content:center;
+    background: linear-gradient(150deg,#0B2E24 0%, #0E7C5A 100%);
+    color:#fff; border-radius:6mm; padding:18mm 14mm; position:relative; overflow:hidden;
+  }
+  .cover .mark{
+    width:24mm; height:24mm; border-radius:7mm; background:#F5A623; color:#3A2600;
+    display:flex; align-items:center; justify-content:center; margin-bottom:10mm;
+  }
+  .cover .mark svg{ width:13mm; height:13mm; }
+  .cover h1{ font-size:34pt; line-height:1.35; margin-bottom:4mm; }
+  .cover .tag{ font-size:14pt; opacity:.9; font-weight:600; }
+  .cover .rule{ width:30mm; height:1.6mm; background:#F5A623; border-radius:2mm; margin:9mm 0; }
+  .cover .meta{ font-size:11pt; opacity:.85; line-height:2.1; }
+  .cover .meta b{ opacity:1; }
+  .cover .foot{ position:absolute; bottom:14mm; right:14mm; left:14mm; font-size:10pt; opacity:.75; }
+
+  /* ---------- sections ---------- */
+  section{ page-break-before: always; }
+  section.first{ page-break-before: avoid; }
+  .sec-head{ display:flex; align-items:center; gap:4mm; margin-bottom:5mm; }
+  .sec-num{
+    width:11mm; height:11mm; border-radius:3.5mm; background:#E6F4EE; color:#0A5C43;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13pt;
+    font-family:"Noto Kufi Arabic",sans-serif; flex:0 0 auto;
+  }
+  h2{ font-size:18pt; color:#0B2E24; }
+  h2 + p.sub{ margin:1mm 0 0; color:#6E827C; font-size:10.5pt; }
+  h3{ font-size:12.5pt; color:#0E7C5A; margin:7mm 0 2.5mm; }
+
+  .lead{
+    background:#F4F7F5; border-right:1.6mm solid #0E7C5A; border-radius:3mm;
+    padding:5mm 6mm; font-size:12pt; line-height:1.95;
+  }
+
+  .step{ display:flex; gap:4mm; margin-bottom:3.5mm; }
+  .step .n{
+    flex:0 0 8mm; width:8mm; height:8mm; border-radius:2.6mm; background:#0E7C5A; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:10.5pt;
+    font-family:"Noto Kufi Arabic",sans-serif;
+  }
+  .step .t b{ display:block; font-size:11.5pt; margin-bottom:.6mm; }
+  .step .t span{ color:#546B64; font-size:10.5pt; line-height:1.8; }
+
+  .tip{
+    background:#FEF3E0; border:0.3mm solid #F2D9A8; color:#7A4E00; border-radius:3mm;
+    padding:3.5mm 4.5mm; font-size:10.5pt; margin:4mm 0; line-height:1.8;
+  }
+  .tip b{ color:#6B4300; }
+
+  table{ width:100%; border-collapse:collapse; margin:3mm 0 2mm; font-size:10.5pt; page-break-inside:avoid; }
+thead{ display:table-header-group; }
+  th,td{ border:0.3mm solid #DCE7E2; padding:2.6mm 3mm; text-align:right; }
+  th{ background:#E6F4EE; color:#0A5C43; font-weight:800; font-size:10.5pt; }
+
+  .card{
+    border:0.3mm solid #DCE7E2; border-radius:3mm; padding:4.5mm 5mm; margin-bottom:3.5mm;
+    background:#fff;
+  }
+  .card b{ display:block; margin-bottom:1mm; font-size:11.5pt; }
+  .card span{ color:#546B64; font-size:10.5pt; line-height:1.8; }
+
+  .faq{ border-bottom:0.3mm dashed #DCE7E2; padding:3mm 0; }
+  .faq:last-child{ border-bottom:0; }
+  .faq b{ display:block; color:#0B2E24; font-size:11.5pt; margin-bottom:1mm; }
+  .faq span{ color:#546B64; font-size:10.5pt; }
+
+  .pill{
+    display:inline-block; background:#E6F4EE; color:#0A5C43; border-radius:2mm;
+    padding:0.8mm 2.5mm; font-size:9.5pt; font-weight:700;
+  }
+  .pill.warn{ background:#FEF3E0; color:#8A5A00; }
+  .pill.off{ background:#FDECEA; color:#B4372B; }
+  .ltr{ direction:ltr; unicode-bidi:embed; display:inline-block; font-family:"DejaVu Sans Mono",monospace; font-size:10pt; }
+  .small{ font-size:9.5pt; color:#6E827C; }
+  .divider{ height:0.3mm; background:#DCE7E2; margin:5mm 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="mark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 7h4V3M17 7h-4V3M7 17h4v4M17 17h-4v4"/>
+      <rect x="7" y="7" width="10" height="10" rx="2.5"/>
+    </svg>
+  </div>
+  <h1>سوق البلاستيك</h1>
+  <div class="tag">دليل الاستخدام — للتاجر ولصاحب السوق</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <div><b>الموقع:</b> <span class="ltr">zyaddorgham50.github.io/demos/plastic-market</span></div>
+    <div><b>لوحة الإدارة:</b> نفس اللينك + <span class="ltr">#/admin</span></div>
+    <div><b>الاشتراك:</b> ١٠٠٠ جنيه في الشهر — فودافون كاش</div>
+  </div>
+  <div class="foot">كل اللي محتاجه تعرفه عن التطبيق، في ٩ صفحات.</div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section class="first">
+  <div class="sec-head"><div class="sec-num">١</div><div><h2>التطبيق بيعمل إيه</h2><p class="sub">سطرين وخلاص</p></div></div>
+
+  <div class="lead">
+    سوق البلاستيك مكان واحد بيجمع تجار البلاستيك كلهم. اللي عنده خرز أو كسرة يعرضها بالكمية والسعر والمحافظة،
+    واللي بيدور يفلتر ويلاقي اللي محتاجه ويكلم صاحبه على طول من غير وسيط.
+  </div>
+
+  <h3>ليه ده أحسن من فيسبوك؟</h3>
+  <div class="card"><b>الإعلان مش بيضيع</b><span>على فيسبوك البوست بيغرق بين البوستات. هنا كل إعلان متسجل بنوعه وكميته وسعره ومحافظته، وموجود طول ما صاحبه عايز يبيع.</span></div>
+  <div class="card"><b>البحث والفلتر بيوصلوا بسرعة</b><span>اللي بيدور بيختار النوع والمحافظة في ثانية، بدل ما يسأل واحد واحد في الكومنتات.</span></div>
+  <div class="card"><b>مفيش عمولة على البيعة</b><span>البيع بيتم بينك وبين التاجر مباشرة. التطبيق بياخد اشتراك شهري بس، مش نسبة من كل بيعة.</span></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <div class="sec-head"><div class="sec-num">٢</div><div><h2>التاجر: من أول ما يفتح لحد ما إعلانه يظهر</h2><p class="sub">٦ خطوات، أول مرة بس</p></div></div>
+
+  <div class="step"><div class="n">١</div><div class="t"><b>افتح لينك التطبيق</b><span>أي متصفح على الموبايل. مفيش تحميل من جوجل بلاي ولا حاجة.</span></div></div>
+  <div class="step"><div class="n">٢</div><div class="t"><b>اضغط «أضف إعلان»</b><span>هيطلب منك تسجل دخول، لأن الحساب مطلوب للبيع بس. اضغط «سجّل جديد».</span></div></div>
+  <div class="step"><div class="n">٣</div><div class="t"><b>اكتب اسمك ورقمك وكلمة سر</b><span>الاسم ممكن يكون اسمك أو اسم المحل. رقمك هو حسابك، وهو اللي هيظهر للناس تتواصل معاك. كلمة السر ٦ حروف أو أرقام.</span></div></div>
+  <div class="step"><div class="n">٤</div><div class="t"><b>املا الخمس خانات</b><span>نوع البلاستيك (PET، HDPE، PP...) والكمية بالطن والسعر للطن والمحافظة ورقم التواصل. خمس خانات وبس.</span></div></div>
+  <div class="step"><div class="n">٥</div><div class="t"><b>لو حبيت، افتح «تفاصيل إضافية»</b><span>هتلاقي: خرز ولا كسرة، المنطقة، وصف البضاعة، وصور (لحد ٣). مش لازم، بس الصورة والوصف بيجيبوا مكالمات أكتر بكتير.</span></div></div>
+  <div class="step"><div class="n">٦</div><div class="t"><b>اضغط «انشر الإعلان»</b><span>الإعلان بيظهر فورًا في الرئيسية عند كل التجار على مستوى الجمهورية، وتحته بياناتك ورقمك.</span></div></div>
+
+  <div class="tip"><b>مهم:</b> عشان إعلانك يفضل ظاهر، اشتراكك لازم يكون مفعّل (شوف صفحة الاشتراك). وإعلانات اللي اشتراكه مش مفعّل بتختفي من نتايج البحث لو الخيار ده مفتوح في اللوحة.</div>
+
+  <h3>بعد ما تنشر</h3>
+  <div class="card" style="padding:4mm 5mm">
+    <span style="line-height:2.1">
+      <b style="display:inline">عدّل إعلانك:</b> من «إعلاناتي» ← «تعديل»، تغيّر السعر أو الكمية أو الصور.<br>
+      <b style="display:inline">علّم «اتباع» لما تبيع:</b> الإعلان بيختفي من البحث، والناس مش هتكلمك على بضاعة خلصت.<br>
+      <b style="display:inline">شيل الإعلان خالص:</b> من «إعلاناتي» ← «حذف»، ومش بيرجع تاني.
+    </span>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <div class="sec-head"><div class="sec-num">٣</div><div><h2>المشتري: من غير حساب خالص</h2><p class="sub">الباب مفتوح لأي حد</p></div></div>
+
+  <div class="lead">
+    أي حد يفتح التطبيق يشوف كل الإعلانات، يفتح أي إعلان، ويتصل أو يبعت واتساب — من غير ما يسجل دخول ولا يعمل حساب.
+    الحساب بيتطلب بس لو عايز يعرض بضاعة أو يشوف «إعلاناتي».
+  </div>
+
+  <div class="step"><div class="n">١</div><div class="t"><b>افتح الرئيسية</b><span>هتلاقي كل الإعلانات المتاحة، الأحدث الأول. تحت كل إعلان: النوع والكمية والسعر والمحافظة.</span></div></div>
+  <div class="step"><div class="n">٢</div><div class="t"><b>فلتر بالمحافظة أو النوع</b><span>اختار نوع البلاستيك من الشرائط، أو المحافظة من اللستة. وزرار «فلتر» فيه كمان خرز/كسرة وسعر من وسعر لـ.</span></div></div>
+  <div class="step"><div class="n">٣</div><div class="t"><b>دوس على الإعلان</b><span>هتشوف الصور والوصف والكمية والمحافظة وبيانات صاحب البضاعة.</span></div></div>
+  <div class="step"><div class="n">٤</div><div class="t"><b>اتصل أو ابعت واتساب</b><span>زرار «اتصل» بيكلمه على طول. زرار «واتساب» بيفتح شات برسالة جاهزة فيها نوع البضاعة والكمية، فمش محتاج تكتب من الأول.</span></div></div>
+  <div class="step"><div class="n">٥</div><div class="t"><b>اتفق وعاين قبل الدفع</b><span>المعاينة والوزن والدفع بينك وبين صاحب البضاعة. التطبيق بيعرض البضاعة والتواصل بس.</span></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <div class="sec-head"><div class="sec-num">٤</div><div><h2>الاشتراك والدفع</h2><p class="sub">١٠٠٠ جنيه في الشهر</p></div></div>
+
+  <div class="lead">
+    اشتراك شهري ثابت، من غير أي عمولة على البيعة. بتدفع فودافون كاش، وبنفعّل حسابك من لوحة الإدارة.
+  </div>
+
+  <h3>إزاي تدفع</h3>
+  <div class="step"><div class="n">١</div><div class="t"><b>افتح صفحة «الاشتراك»</b><span>من «حسابي» ← «الاشتراك»، أو من اللينك الصغير تحت الرئيسية.</span></div></div>
+  <div class="step"><div class="n">٢</div><div class="t"><b>حوّل ١٠٠٠ جنيه على رقم فودافون كاش</b><span>الرقم مكتوب في الصفحة وجنبه زرار «نسخ». الرقم الحالي: <span class="ltr">01031733142</span></span></div></div>
+  <div class="step"><div class="n">٣</div><div class="t"><b>ابعت صورة التحويل على واتساب</b><span>نفس الرقم، واكتب اسمك. فيه زرار في الصفحة بيفتح الشات برسالة جاهزة.</span></div></div>
+  <div class="step"><div class="n">٤</div><div class="t"><b>استنى التفعيل</b><span>بنفعّل الحساب في نفس اليوم. هتلاقي في «حسابي» علامة <span class="pill">مشترك مفعّل</span> وتاريخ ساري لحد إمتى.</span></div></div>
+
+  <h3>حالة الحساب في «حسابي»</h3>
+  <table>
+    <thead><tr><th style="width:38%">العلامة</th><th>معناها</th></tr></thead>
+    <tr><td><span class="pill">مشترك مفعّل</span></td><td>الاشتراك ساري، وإعلاناتك ظاهرة.</td></tr>
+    <tr><td><span class="pill warn">مهلة سماح</span></td><td>الاشتراك خلص بس لسه عندك مهلة (٥ أيام افتراضيًا) وإعلاناتك لسه ظاهرة. جدد بسرعة.</td></tr>
+    <tr><td><span class="pill off">الاشتراك مش مفعّل</span></td><td>محتاج تحوّل وتفعّل، وإلا إعلاناتك مش هتظهر.</td></tr>
+  </table>
+
+  <div class="tip"><b>ملاحظة:</b> الدفع تحويل يدوي على فودافون كاش والتفعيل بكود من لوحة الإدارة. مفيش خصم أوتوماتيك من المحفظة، ومفيش بوابة دفع أونلاين لحد دلوقتي.</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <div class="sec-head"><div class="sec-num">٥</div><div><h2>لوحة الإدارة</h2><p class="sub">لصاحب السوق بس</p></div></div>
+
+  <h3>الدخول</h3>
+  <div class="step"><div class="n">١</div><div class="t"><b>افتح «حسابي» ← «لوحة الإدارة»</b><span>أو افتح اللينك وجنبه <span class="ltr">#/admin</span> على طول.</span></div></div>
+  <div class="step"><div class="n">٢</div><div class="t"><b>اكتب كود الدخول</b><span>الكود اللي معاك. بعد أول دخول بيفضل محفوظ في نفس المتصفح، فمش هتكتبه كل مرة.</span></div></div>
+
+  <h3>تبويب الاشتراكات</h3>
+  <div class="card"><b>«هتنتهي خلال ٧ أيام»</b><span>كل اللي اشتراكه قرب يخلص، ومعاهم اللي خلص ودخل في مهلة السماح. جنب كل واحد تاريخ الانتهاء ورقمه.</span></div>
+  <div class="card"><b>«اشتراكات منتهية»</b><span>اللي خلصت مهلتهم خلاص. إعلاناتهم بتختفي لو خيار الإخفاء مفتوح.</span></div>
+  <div class="card"><b>زرار «واتساب تذكير»</b><span>بيفتح شات برسالة قصيرة جاهزة: اشتراكك هينتهي (أو انتهى) يوم كذا، والتجديد على فودافون كاش بنفس الرقم. مبعتش لوحده، إنت اللي بتضغط إرسال.</span></div>
+  <div class="card"><b>زرار «جدّد شهر»</b><span>بيمدد الاشتراك شهر من آخر تاريخ، من غير ما تكتب حاجة.</span></div>
+
+  <div style="page-break-inside:avoid">
+  <h3>تبويب المستخدمين</h3>
+  <table>
+    <thead><tr><th style="width:34%">الزرار</th><th>بيعمل إيه</th></tr></thead>
+    <tr><td>فعّل شهر</td><td>بيفعّل الحساب ويحدد تاريخ انتهاء بعد شهر من النهارده (أو من آخر تاريخ لو لسه ساري).</td></tr>
+    <tr><td>٣ شهور</td><td>نفس الحاجة بس ٣ شهور.</td></tr>
+    <tr><td>إلغاء التفعيل</td><td>بيقفل الحساب على طول.</td></tr>
+    <tr><td>واتساب</td><td>بيفتح شات مع صاحب الحساب.</td></tr>
+  </table>
+  </div>
+
+  <h3>تبويب الإعلانات</h3>
+  <div class="card"><b>كل الإعلانات في السوق</b><span>باسم صاحبها وحالتها. فيه زرار «حذف» لأي إعلان مخالف أو تجريبي، وزرار «شوف» لفتحه.</span></div>
+
+  <h3>تبويب الإعدادات</h3>
+  <table>
+    <thead><tr><th style="width:40%">الإعداد</th><th>بيعمل إيه</th></tr></thead>
+    <tr><td>سعر الاشتراك الشهري</td><td>الرقم اللي بيظهر للتجار في صفحة الاشتراك.</td></tr>
+    <tr><td>رقم فودافون كاش</td><td>الرقم اللي بيتحول عليه وبيتبعت عليه صورة التحويل.</td></tr>
+    <tr><td>اسم التطبيق</td><td>الاسم اللي بيظهر جوه التطبيق.</td></tr>
+    <tr><td>مهلة السماح (أيام)</td><td>٣ أو ٥ أو ٧ أو ١٠ أو أي رقم. الحساب بيفضل شغال بعد تاريخ الانتهاء بالمدة دي، وبعدها بيتقفل.</td></tr>
+    <tr><td>إخفاء إعلانات غير المشتركين</td><td>مفتوح: إعلانات اللي اشتراكه مش مفعّل مش بتظهر في البحث. مقفول: بتظهر عادي.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <div class="sec-head"><div class="sec-num">٦</div><div><h2>تنزيل التطبيق على الموبايل</h2><p class="sub">أيقونة على الشاشة الرئيسية، من غير جوجل بلاي</p></div></div>
+
+  <div class="lead">
+    التطبيق بيشتغل من المتصفح، وتقدر تحطه أيقونة على شاشة موبايلك زي أي تطبيق. أسهل وأسرع من أي حاجة تانية،
+    ومش محتاج تحميل من المتجر.
+  </div>
+
+  <div class="step"><div class="n">١</div><div class="t"><b>دوس على «نزّل التطبيق»</b><span>الكارت الأخضر اللي في أول الرئيسية، أو من «حسابي» ← «نزّل التطبيق».</span></div></div>
+  <div class="step"><div class="n">٢</div><div class="t"><b>على أندرويد (كروم)</b><span>هيطلعلك برومبت التثبيت الرسمي، دوس «تثبيت». لو مطلعش: قايمة المتصفح (التلات نقط) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></div></div>
+  <div class="step"><div class="n">٣</div><div class="t"><b>على الآيفون (سفاري)</b><span>زرار المشاركة (المربع اللي فيه سهم) ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».</span></div></div>
+  <div class="step"><div class="n">٤</div><div class="t"><b>خلاص</b><span>الأيقونة بتنزل على شاشتك، وتفتح التطبيق على طول من غير شريط المتصفح. بعد التثبيت الكارت بيختفي.</span></div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <div class="sec-head"><div class="sec-num">٧</div><div><h2>أسئلة متكررة</h2><p class="sub">أقصر إجابات</p></div></div>
+
+  <div class="faq"><b>لازم أعمل حساب عشان أشوف الإعلانات؟</b><span>لأ. التصفح والاتصال والواتساب من غير حساب. الحساب بس لو عايز تعرض بضاعة.</span></div>
+  <div class="faq"><b>الإعلان بيظهر عند الناس على طول؟</b><span>أيوة، فورًا. البيانات على سيرفر، فأي موبايل يفتح التطبيق يلاقي إعلانك.</span></div>
+  <div class="faq"><b>التطبيق بياخد نسبة من البيعة؟</b><span>لأ. اشتراك شهري بس. البيع والفلوس بينك وبين التاجر مباشرة.</span></div>
+  <div class="faq"><b>نسيت كلمة السر؟</b><span>مفيش استرجاع أوتوماتيك لحد دلوقتي. كلم إدارة السوق وبنعملك واحدة جديدة.</span></div>
+  <div class="faq"><b>إعلاني اختفى من الرئيسية، ليه؟</b><span>غالبًا الاشتراك خلص ومهلته خلصت كمان. راجع «حسابي»، أو إنك علّمته «اتباع».</span></div>
+  <div class="faq"><b>أقدر أعدل السعر بعد النشر؟</b><span>أيوة، من «إعلاناتي» ← «تعديل» في أي وقت.</span></div>
+  <div class="faq"><b>الكمية بالطن بس؟</b><span>أيوة، عشان كل التجار بيتكلموا بنفس الوحدة. لو الكمية أقل من طن اكتب ٠٫٥.</span></div>
+  <div class="faq"><b>التطبيق شغال على الكمبيوتر؟</b><span>أيوة، بيفتح في المتصفح عادي. بس مصمم للموبايل الأول.</span></div>
+  <div class="faq"><b>مين بيشوف رقمي؟</b><span>أي حد يفتح إعلانك. لو مش عايز رقمك يظهر، استخدم رقم شغل مخصص للبيع.</span></div>
+  <div class="faq"><b>الدفع بالفيزا؟</b><span>لأ، فودافون كاش أو تحويل يدوي. بوابة الدفع محتاجة حساب باسم التاجر أو الشركة وسجل تجاري، وبتتضاف بعدين.</span></div>
+
+  <div class="divider"></div>
+  <p class="small">سوق البلاستيك — دليل الاستخدام. آخر تحديث: ديسمبر ٢٠٢٦.</p>
+</section>
+
+</body>
+</html>
