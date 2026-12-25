@@ -28,9 +28,34 @@
     });
   }
   function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
-  function validPhone(raw) { var d = digits(raw); if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2); return /^01\d{9}$/.test(d); }
-  function normPhone(raw) { var d = digits(raw); if (d.indexOf('0020') === 0) d = '0' + d.slice(4); else if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2); return d; }
-  function prettyPhone(raw) { var d = normPhone(raw); return d.length === 11 ? d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7) : raw; }
+  function cleanPhone(raw) {
+    var s = String(raw == null ? '' : raw).replace(/[\s\-().\u0660-\u0669]/g, function (c) {
+      var ar = '٠١٢٣٤٥٦٧٨٩';
+      var i = ar.indexOf(c);
+      return i >= 0 ? String(i) : '';
+    });
+    if (/^\+?0020/.test(s)) s = '0' + s.replace(/^\+?0020/, '');
+    else if (/^\+?20/.test(s)) s = '0' + s.replace(/^\+?20/, '');
+    return s.replace(/[^\d]/g, '');
+  }
+  function normPhone(raw) { return cleanPhone(raw); }
+  function validMobile(raw) { return /^01[0125]\d{8}$/.test(cleanPhone(raw)); }
+  function validLandline(raw) { return /^0[2-9]\d{7,8}$/.test(cleanPhone(raw)); }
+  function validAnyPhone(raw) { return validMobile(raw) || validLandline(raw); }
+  function phoneError(raw) {
+    var d = cleanPhone(raw);
+    if (!d) return 'اكتب رقم التليفون';
+    if (/^01/.test(d)) return 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
+    if (/^0/.test(d)) return 'الرقم الأرضي لازم يبقى 0 + كود المحافظة + الرقم (٩ أو ١٠ أرقام)';
+    return 'اكتب الرقم بالشكل ده: 010xxxxxxxx أو 0xx xxxxxxx';
+  }
+  function prettyPhone(raw) {
+    var d = normPhone(raw);
+    if (d.length === 11) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7);
+    if (d.length === 9) return d.slice(0, 2) + ' ' + d.slice(2, 6) + ' ' + d.slice(6);
+    return raw || '';
+  }
   function arDate(iso) {
     if (!iso) return '';
     var d = new Date(iso);
@@ -440,7 +465,7 @@
       errBox.innerHTML = '';
       if (!donor) {
         if (!name) { errBox.innerHTML = '<div class="err" style="margin-top:10px">اكتب اسمك</div>'; return; }
-        if (!validPhone(phone)) { errBox.innerHTML = '<div class="err" style="margin-top:10px">رقم الموبايل مش مظبوط</div>'; return; }
+        if (!validMobile(phone)) { errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(phoneError(phone)) + '</div>'; return; }
       }
       btn.disabled = true; btn.textContent = 'بيبعت...';
       rpc('bd_pledge', { p_token: state.token || '', p_request_id: r.id, p_name: name, p_phone: phone, p_note: note })
@@ -477,7 +502,7 @@
     function submit() {
       var phone = $('#l-phone').value.trim(), pass = $('#l-pass').value;
       var err = $('#l-err'); err.innerHTML = '';
-      if (!validPhone(phone)) { err.innerHTML = '<div class="err">رقم الموبايل مش مظبوط</div>'; return; }
+      if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err">' + esc(phoneError(phone)) + '</div>'; return; }
       if (!pass) { err.innerHTML = '<div class="err">اكتب كلمة السر</div>'; return; }
       var b = $('#l-go'); b.disabled = true; b.textContent = 'بيدخل...';
       rpc('bd_login', { p_phone: phone, p_password: pass }).then(function (res) {
@@ -603,7 +628,7 @@
         if (!p.p_org) return fail('اكتب اسم المستشفى');
         if (!p.p_gov) return fail('اختار المحافظة');
         if (!p.p_address) return fail('اكتب العنوان');
-        if (!validPhone(p.p_contact)) return fail('رقم التواصل مش مظبوط');
+        if (!validAnyPhone(p.p_contact)) return fail(phoneError(p.p_contact));
       } else {
         p = {
           p_phone: $('#r-phone').value.trim(), p_password: $('#r-pass').value,
@@ -618,7 +643,7 @@
         if (!p.p_gov) return fail('اختار المحافظة');
         if (!p.p_birth_year) return fail('اختار سنة الميلاد');
         if (!p.p_weight) return fail('اكتب وزنك');
-        if (!validPhone(p.p_phone)) return fail('رقم الموبايل مش مظبوط');
+        if (!validAnyPhone(p.p_phone)) return fail(phoneError(p.p_phone));
         if (!p.p_password || p.p_password.length < 6) return fail('كلمة السر ٦ حروف على الأقل');
       }
       rpc(isHosp ? 'bd_register_hospital' : 'bd_register_donor', p).then(function (res) {
@@ -893,7 +918,7 @@
       var units = parseInt($('#n-units').value, 10);
       if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
       if (!$('#n-address').value.trim()) return fail('اكتب العنوان');
-      if (!validPhone($('#n-contact').value)) return fail('رقم التواصل مش مظبوط');
+      if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value));
       b.disabled = true; b.textContent = 'بينشر...';
       rpc('bd_create_request', {
         p_token: state.token, p_blood: picked, p_units: units,
