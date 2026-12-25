@@ -624,8 +624,17 @@
       mount('<div class="card">' + emptyBox('الطلب مش موجود', 'اللينك ناقص أو مش مظبوط. اتأكد إنك فتحت اللينك كامل.') + '</div>');
       return;
     }
-    rpc('bd_public_request', { p_id: id }).then(function (res) {
+    /* لو متبرع مسجل: بنجيب استعداداته مع الطلب عشان نعرف نعرض «إلغاء استعدادي» */
+    var mineQ = isDonor()
+      ? rpc('bd_my_pledges', { p_token: state.token }).catch(function () { return { pledges: [] }; })
+      : Promise.resolve({ pledges: [] });
+    Promise.all([rpc('bd_public_request', { p_id: id }), mineQ]).then(function (out) {
+      var res = out[0];
       if (!alive(g)) return;
+      var mine = (out[1] && out[1].pledges) || [];
+      for (var mi = 0; mi < mine.length; mi++) {
+        if (mine[mi] && mine[mi].request && mine[mi].request.id === id) pledgedNow[id] = true;
+      }
       if (!res || !res.ok) {
         mount('<div class="card">' + emptyBox('الطلب مش موجود', 'يمكن اتقفل أو اتشال.') + '</div>');
         return;
@@ -660,7 +669,8 @@
         (closed ? '<div class="card banner banner-ok"><b>الطلب ده اتقفل.</b> شكراً لكل اللي سجلوا.</div>' :
         '<div class="stack">' +
           (pledgedNow[r.id]
-            ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.</div>'
+            ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.' +
+              '<div style="margin-top:10px"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div></div>'
             : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>') +
           '<div class="grid-2">' +
             '<a class="btn btn-outline" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
@@ -686,11 +696,41 @@
       if (cb) cb.addEventListener('click', function () { copyText(requestURL(r.id), 'لينك الطلب اتنسخ'); });
       var pb = $('#pledge-btn');
       if (pb) pb.addEventListener('click', function () { openPledge(r); });
+      var ub = $('#unpledge-btn');
+      if (ub) ub.addEventListener('click', function () { openUnpledge(r); });
     }, function (e) {
       if (!alive(g)) return;
       mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
       $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
+    });
+  }
+
+  /* ---------------- إلغاء الاستعداد ---------------- */
+  function openUnpledge(r) {
+    openSheet('<h3>إلغاء استعدادك؟</h3>' +
+      '<p class="small muted" style="margin-bottom:14px">هنشيل اسمك ورقمك من الطلب ده، والمستشفى مش هتشوفهم تاني.</p>' +
+      '<div id="u-err"></div>' +
+      '<button class="btn btn-lg btn-block btn-danger" id="u-go">أيوة، الغِله</button>' +
+      '<button class="btn btn-block btn-outline" style="margin-top:8px" onclick="sheetClose()">رجوع</button>');
+    $('#u-go').addEventListener('click', function () {
+      var btn = this, errBox = $('#u-err');
+      errBox.innerHTML = '';
+      var back = busy(btn, 'بيتشال...');
+      rpc('bd_unpledge', { p_token: state.token, p_request_id: r.id }).then(function (res) {
+        if (!res || !res.ok) {
+          back();
+          errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc((res && res.error) || 'حصلت مشكلة') + '</div>';
+          return;
+        }
+        pledgedNow[r.id] = false;
+        closeSheet();
+        toast('اتشال استعدادك من الطلب');
+        renderRequestDetail(r.id);
+      }, function () {
+        back();
+        errBox.innerHTML = '<div class="err" style="margin-top:10px">النت فصل. جرب تاني.</div>';
+      });
     });
   }
 
