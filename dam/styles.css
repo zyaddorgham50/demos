@@ -281,6 +281,8 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
   opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:80;max-width:88vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.top{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-18px)}
+.toast.top.show{transform:translate(-50%,0)}
 
 /* ---------- sheet ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:70;display:none}
@@ -294,6 +296,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 }
 @keyframes sheetIn{to{transform:translateY(0)}}
 .sheet-grab{width:44px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+.sheet-actions{position:sticky;bottom:0;margin:6px -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:2}
 .sheet h3{font-size:17px;font-weight:800;margin-bottom:4px}
 
 /* ---------- footer ---------- */

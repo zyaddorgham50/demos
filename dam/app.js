@@ -108,6 +108,7 @@
     sheetWrap.classList.add('open');
     sheetWrap.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    toastEl.classList.add('top');   /* الرسالة تطلع فوق، مش فوق أزرار الشيت */
     sheetOpenedAt = Date.now();
   }
   function closeSheet() {
@@ -115,6 +116,7 @@
     sheetWrap.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     sheetBody.innerHTML = '';
+    toastEl.classList.remove('top');
   }
   window.sheetClose = closeSheet;
   document.getElementById('sheet-bg').addEventListener('click', function () {
@@ -949,8 +951,10 @@
         field('رقم التواصل', inp('n-contact', { mode: 'tel', value: me.contact_phone || '' })) +
         '<div class="field"><label class="label">ملاحظات</label><textarea class="input" id="n-note" placeholder="مثلاً: الحالة في الرعاية، محتاجين التبرع النهاردة"></textarea></div>' +
         '<div id="n-err"></div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
         '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
-        '<div class="tiny muted center">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
+        '<div class="tiny muted center" style="margin-top:6px">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
       '</div>');
     var picked = wireTypePicker('');
     $('#n-go').addEventListener('click', function () {
