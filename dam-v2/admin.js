@@ -111,6 +111,14 @@
     Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; })]);
   }
 
+  function labelTable(table) {
+    if (!table) return;
+    var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+    });
+  }
+
   function renderStats(s) {
     var box = document.getElementById('stats');
     if (!box) return;
@@ -147,6 +155,7 @@
         '</tr>';
       }).join('') + '</tbody></table></div>';
 
+    labelTable(document.querySelector('#body table'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-verify]'), function (b) {
       b.addEventListener('click', function () {
         rpc('bd_admin_verify', { p_code: code, p_id: b.getAttribute('data-verify'), p_verified: b.getAttribute('data-v') === 'true' })
@@ -188,6 +197,7 @@
         '</tr>';
       }).join('') + '</tbody></table></div>';
 
+    labelTable(document.querySelector('#body table'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) {
       b.addEventListener('click', function () {
         rpc('bd_admin_set_status', { p_code: code, p_id: b.getAttribute('data-id'), p_status: b.getAttribute('data-st') })
@@ -222,6 +232,7 @@
         '</tr>';
       }).join('') + '</tbody></table></div>';
 
+    labelTable(document.querySelector('#body table'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
       b.addEventListener('click', function () {
         if (!confirm('إيقاف حساب المتبرع ده؟')) return;

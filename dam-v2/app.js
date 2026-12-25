@@ -147,6 +147,13 @@
     var cls = u === 'critical' ? 'pill-critical' : (u === 'urgent' ? 'pill-urgent' : 'pill-normal');
     return '<span class="pill ' + cls + '"><span class="pill-dot"></span>' + (URG[u] || URG.normal) + '</span>';
   }
+  function pledgeText(n) {
+    n = n || 0;
+    if (n === 0) return 'لسه محدش سجل';
+    if (n === 1) return 'متبرع واحد سجل استعداده';
+    if (n === 2) return 'متبرعين سجلوا استعدادهم';
+    return n + ' متبرعين سجلوا استعدادهم';
+  }
   function statusPill(s) {
     return '<span class="pill ' + (s === 'open' ? 'pill-open' : 'pill-done') + '">' + (STATUS[s] || s) + '</span>';
   }
@@ -249,7 +256,7 @@
             '<p>المستشفى تنشر طلب الدم، والمنصة توصل الطلب للمتبرعين المتوافقين مع الفصيلة في نفس المحافظة.</p>' +
             '<div class="hero-actions">' +
               '<a class="btn btn-white" href="#/register/donor">سجّل كمتبرع</a>' +
-              '<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.10)" href="#/requests">الطلبات المفتوحة</a>' +
+              '<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.10)" href="#/requests">شوف الطلبات</a>' +
             '</div>' +
             '<div class="hero-stats">' +
               '<div class="s"><b>' + (s.donors || 0) + '</b><span>متبرع مسجل</span></div>' +
@@ -356,7 +363,7 @@
             (r.note ? '<dt>ملاحظات</dt><dd>' + esc(r.note) + '</dd>' : '') +
           '</dl>' +
           '<div class="divider"></div>' +
-          '<div class="row small muted"><span class="pill pill-open">' + (r.pledges || 0) + ' متبرع سجلوا استعدادهم</span>' +
+          '<div class="row small muted"><span class="pill pill-open">' + pledgeText(r.pledges) + '</span>' +
           (res.hospital_verified ? '<span class="pill">حساب المستشفى موثّق</span>' : '') + '</div>' +
         '</div>' +
 
@@ -1015,6 +1022,16 @@
     installBar.classList.remove('show');
     if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
     else toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»');
+  });
+
+  /* ---------------- تحديث تلقائي عند الرجوع للتطبيق ---------------- */
+  var lastVisible = Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() - lastVisible < 4000) return;
+    lastVisible = Date.now();
+    var h = location.hash || '#/';
+    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0) route();
   });
 
   /* ---------------- البداية ---------------- */
