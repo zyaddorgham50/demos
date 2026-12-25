@@ -53,10 +53,10 @@ const PRODUCTS = [
     dar:'قطع صغيرة بتتباع لوحدها أو طقم — قطن وألوان بتوسع العين.', den:'Small pieces sold alone or as a set. Cotton, and colours that feel easy.',
     sizes:['1-2س','3-4س','5-6س'], out:['5-6س'], colors:['#f0e6d8','#cfd8d4','#e3c9c1'] },
 
-  { id:'scarf', cat:'acc', price:275, img:'img/p-scarf.jpg',
-    ar:'شال كتان', en:'Linen Scarf',
-    dar:'شال بيلمس الشتوي الناعم، بيتلف على الرقبة أو على الشنطة.', den:'A scarf with a soft hand. Wear it at the neck, or on the bag.',
-    sizes:['مقاس واحد','One size'], out:[], colors:['#d9c9b2','#b6a99a','#5a5148'] }
+  { id:'scarf', cat:'acc', price:450, img:'img/p-scarf-m.jpg',
+    ar:'كوفية صوف', en:'Wool Scarf',
+    dar:'كوفية صوف بشراشيب، دافية من غير ما تبقى تخينة، وبتقفل أي جاكيت.', den:'A fringed wool scarf. Warm without bulk, and it finishes any jacket.',
+    sizes:['مقاس واحد','One size'], out:[], colors:['#3a3d42','#5a5148','#8a6b4a'] }
 ];
 
 const CATS = ['all','men','kids','acc'];
