@@ -26,7 +26,9 @@
     var original = btn.textContent;
     btn.disabled = true;
     btn.textContent = label;
-    return function () { btn.disabled = false; btn.textContent = original; };
+    /* النت البطيء: بعد ٧ ثواني نقول للواحد إننا لسه بنحاول، بدل زرار واقف على «بيبعت...» */
+    var slow = setTimeout(function () { btn.textContent = label + ' — النت بطيء شوية'; }, 7000);
+    return function () { clearTimeout(slow); btn.disabled = false; btn.textContent = original; };
   }
   /* الدوال الخالصة في lib.js (مشتركة مع الاختبارات)، وهنا بنستخدمها بأسمائها */
   var L = window.DamLib;
@@ -35,7 +37,7 @@
   var validMobile = L.validMobile, validLandline = L.validLandline, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
-  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink;
+  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -59,11 +61,17 @@
 
   /* ---------------- API ---------------- */
   function rpc(fn, args) {
-    return fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+    /* سقف للانتظار: من غير كده لو الشبكة علّقت الزرار يفضل مقفول للأبد */
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+    var opts = {
       method: 'POST',
       headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify(args || {})
-    }).then(function (res) {
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(SB_URL + '/rest/v1/rpc/' + fn, opts).then(function (res) {
+      if (timer) clearTimeout(timer);
       return res.text().then(function (txt) {
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
@@ -74,7 +82,11 @@
         }
         return data;
       });
-    }, function () { throw new Error('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.'); });
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      if (e && e.name === 'AbortError') throw new Error('السيرفر مش بيرد. اتأكد من النت وجرب تاني.');
+      throw new Error('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.');
+    });
   }
   function errText(e) { return (e && e.message) ? e.message : 'حصلت مشكلة، جرب تاني'; }
 
@@ -147,16 +159,24 @@
   var softPaint = false;     /* نفس التحديث، بس في وقت الرسم */
   var paintingLoader = false;
   function mount(html) {
+    clearTimeout(slowTimer);
     app.innerHTML = backLink() + html;
     syncInstallBtn();
     if (paintingLoader) { paintingLoader = false; return; }
     if (pendingScrollY != null) { var y = pendingScrollY; pendingScrollY = null; window.scrollTo(0, y); }
     else window.scrollTo(0, 0);
   }
+  var slowTimer = null;
   function loadingBox() {
     if (softPaint) return;
     paintingLoader = true;
-    mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>');
+    mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div>' +
+      '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>');
+    clearTimeout(slowTimer);
+    slowTimer = setTimeout(function () {
+      var h = document.getElementById('slow-hint');
+      if (h) h.hidden = false;
+    }, 8000);
   }
   function emptyBox(title, sub, cta) {
     return '<div class="empty">' +
@@ -208,7 +228,7 @@
   function renderTabs() {
     var items = [
       { h: '#/requests', t: 'الطلبات', i: 'list' },
-      { h: '#/me', t: isHospital() ? 'حسابي' : (isDonor() ? 'حسابي' : 'حسابي'), i: 'user' }
+      { h: '#/me', t: 'حسابي', i: 'user' }
     ];
     var icons = {
       home: '<path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19v-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
@@ -273,7 +293,7 @@
           '<span>·</span><span>' + timeAgo(r.created_at) + '</span>' +
         '</div>' +
         '<div class="req-tags">' + urgencyPill(r.urgency) +
-          '<span class="pill">' + r.units + ' كيس</span>' +
+          '<span class="pill">' + unitsText(r.units) + '</span>' +
           (r.pledges ? '<span class="pill pill-open">' + r.pledges + ' متبرع سجل</span>' : '') +
         '</div>' +
       '</div></a>';
@@ -392,6 +412,7 @@
   }
 
   /* ---------------- صفحة الطلب ---------------- */
+  var pledgedNow = {};   /* طلبات سجلت فيها استعدادي في الجلسة دي */
   function renderRequestDetail(id) {
     loadingBox();
     /* لينك ناقص أو متعدل: منسيبش رسالة Postgres إنجليزي تطلع للمتبرع */
@@ -407,7 +428,7 @@
       var r = res.request;
       var closed = r.status !== 'open';
       var shareText = 'طلب دم ' + r.blood_type + ' — ' + r.hospital_name + '، ' + r.governorate +
-        (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + r.units + ' كيس' +
+        (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + unitsText(r.units) +
         (r.note ? '\n' + r.note : '') + '\n' + requestURL(r.id);
 
       mount('<div class="stack">' +
@@ -418,7 +439,7 @@
           '</div>' +
           '<div class="divider"></div>' +
           '<dl class="kv">' +
-            '<dt>عدد الأكياس</dt><dd>' + r.units + ' كيس</dd>' +
+            '<dt>عدد الأكياس</dt><dd>' + unitsText(r.units) + '</dd>' +
             '<dt>المكان</dt><dd>' + esc(r.governorate) + (r.area ? ' — ' + esc(r.area) : '') + '</dd>' +
             '<dt>العنوان</dt><dd>' + esc(r.address) + '</dd>' +
             '<dt>رقم التواصل</dt><dd dir="ltr" style="text-align:right">' + esc(prettyPhone(r.contact_phone)) + '</dd>' +
@@ -433,7 +454,9 @@
 
         (closed ? '<div class="card banner banner-ok"><b>الطلب ده اتقفل.</b> شكراً لكل اللي سجلوا.</div>' :
         '<div class="stack">' +
-          '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>' +
+          (pledgedNow[r.id]
+            ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.</div>'
+            : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>') +
           '<div class="grid-2">' +
             '<a class="btn btn-outline" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
             '<a class="btn btn-outline" target="_blank" rel="noopener" href="' + waLink(r.contact_phone, 'بخصوص طلب الدم ' + r.blood_type) + '">واتساب</a>' +
@@ -512,6 +535,7 @@
             var msg = res && res.error ? res.error : 'حصلت مشكلة';
             /* لو المستشفى عندها رقمه بالفعل (مثلاً النت قطع وهو فاكر إنه ما بعتش)، ده مش خطأ */
             if (msg.indexOf('مسجل في الطلب') !== -1) {
+              pledgedNow[r.id] = true;
               closeSheet();
               toast('انت مسجل في الطلب ده خلاص — المستشفى عندها رقمك');
               renderRequestDetail(r.id);
@@ -528,6 +552,7 @@
             errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(msg) + '</div>';
             return;
           }
+          pledgedNow[r.id] = true;
           closeSheet();
           toast(res.message || 'تم');
           renderRequestDetail(r.id);
@@ -845,7 +870,7 @@
         return '<div class="card">' +
           '<div class="row-between" style="align-items:flex-start">' +
             '<div class="row">' + typeBadge(r.blood_type) +
-              '<div><div style="font-weight:800">' + esc(r.blood_type) + ' — ' + r.units + ' كيس</div>' +
+              '<div><div style="font-weight:800">محتاجين ' + unitsText(r.units) + '</div>' +
               '<div class="tiny muted">' + timeAgo(r.created_at) + (r.area ? ' · ' + esc(r.area) : '') + '</div></div>' +
             '</div>' + statusPill(r.status) +
           '</div>' +
@@ -890,8 +915,6 @@
       $('#h-out').addEventListener('click', logout);
       var hn = $('#h-new');
       if (hn) hn.addEventListener('click', newRequestSheet);
-      var n2 = $('#h-new2');
-      if (n2) n2.addEventListener('click', function () { newRequestSheet(); });
       Array.prototype.forEach.call(document.querySelectorAll('[data-pledges]'), function (b) {
         b.addEventListener('click', function () { pledgesSheet(b.getAttribute('data-pledges')); });
       });
@@ -1211,6 +1234,10 @@
   var lastVisible = Date.now();
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
+    /* لو فيه شيت مفتوح أو المستخدم بيكتب، التحديث التلقائي هيضيّع اللي كتبه */
+    if (sheetWrap.classList.contains('open')) return;
+    var focused = document.activeElement;
+    if (focused && /^(INPUT|TEXTAREA|SELECT)$/.test(focused.tagName)) return;
     if (Date.now() - lastVisible < 4000) return;
     lastVisible = Date.now();
     var h = location.hash || '#/';
