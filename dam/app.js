@@ -8,7 +8,6 @@
   var TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
   var GOVS = ['أسيوط','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القلوبية','كفر الشيخ','الغربية','المنوفية','البحيرة','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   var K_TOKEN = 'dam.v2.token';
-  var URG = { normal: 'عادي', urgent: 'مستعجل', critical: 'حالة حرجة' };
   var STATUS = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
 
   var app = document.getElementById('app');
@@ -22,61 +21,21 @@
 
   /* ---------------- أدوات ---------------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  /* زرار مشغول: بيقفل الزرار ويغيّر نصه، وبيرجّع دالة ترجّعه لحاله */
+  function busy(btn, label) {
+    var original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = label;
+    return function () { btn.disabled = false; btn.textContent = original; };
   }
-  function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
-  function cleanPhone(raw) {
-    var s = String(raw == null ? '' : raw).replace(/[\s\-().\u0660-\u0669]/g, function (c) {
-      var ar = '٠١٢٣٤٥٦٧٨٩';
-      var i = ar.indexOf(c);
-      return i >= 0 ? String(i) : '';
-    });
-    if (/^\+?0020/.test(s)) s = '0' + s.replace(/^\+?0020/, '');
-    else if (/^\+?20/.test(s)) s = '0' + s.replace(/^\+?20/, '');
-    return s.replace(/[^\d]/g, '');
-  }
-  function normPhone(raw) { return cleanPhone(raw); }
-  function validMobile(raw) { return /^01[0125]\d{8}$/.test(cleanPhone(raw)); }
-  function validLandline(raw) { return /^0[2-9]\d{7,8}$/.test(cleanPhone(raw)); }
-  function validAnyPhone(raw) { return validMobile(raw) || validLandline(raw); }
-  function phoneError(raw) {
-    var d = cleanPhone(raw);
-    if (!d) return 'اكتب رقم التليفون';
-    if (/^01/.test(d)) return 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
-    if (/^0/.test(d)) return 'الرقم الأرضي لازم يبقى 0 + كود المحافظة + الرقم (٩ أو ١٠ أرقام)';
-    return 'اكتب الرقم بالشكل ده: 010xxxxxxxx أو 0xx xxxxxxx';
-  }
-  function prettyPhone(raw) {
-    var d = normPhone(raw);
-    if (d.length === 11) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
-    if (d.length === 10) return d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7);
-    if (d.length === 9) return d.slice(0, 2) + ' ' + d.slice(2, 6) + ' ' + d.slice(6);
-    return raw || '';
-  }
-  function arDate(iso) {
-    if (!iso) return '';
-    var d = new Date(iso);
-    if (isNaN(d)) return '';
-    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
-    catch (e) { return d.toISOString().slice(0, 10); }
-  }
-  function timeAgo(iso) {
-    var t = new Date(iso).getTime();
-    if (!t) return '';
-    var m = Math.floor((Date.now() - t) / 60000);
-    if (m < 1) return 'الآن';
-    if (m < 60) return 'من ' + m + ' دقيقة';
-    var h = Math.floor(m / 60);
-    if (h < 24) return 'من ' + h + ' ساعة';
-    var d = Math.floor(h / 24);
-    if (d === 1) return 'امبارح';
-    if (d < 30) return 'من ' + d + ' يوم';
-    return arDate(iso);
-  }
-  function todayISO() { var d = new Date(); return d.toISOString().slice(0, 10); }
+  /* الدوال الخالصة في lib.js (مشتركة مع الاختبارات)، وهنا بنستخدمها بأسمائها */
+  var L = window.DamLib;
+  if (!L) throw new Error('lib.js مش متحمّل');
+  var esc = L.esc, digits = L.digits, cleanPhone = L.cleanPhone, normPhone = L.normPhone;
+  var validMobile = L.validMobile, validLandline = L.validLandline, validAnyPhone = L.validAnyPhone;
+  var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
+  var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
+  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -185,6 +144,7 @@
   var scrollMemo = {};      /* مكان الوقوف في صفحة قائمة، عشان الرجوع يرجّعك لنفس المكان */
   var pendingScrollY = null; /* لسه هنرجع لليوزر لمكانه بعد ما الصفحة ترسم */
   var softNav = false;       /* تحديث في نفس المكان من غير سبينر ولا رجوع لفوق */
+  var softPaint = false;     /* نفس التحديث، بس في وقت الرسم */
   var paintingLoader = false;
   function mount(html) {
     app.innerHTML = backLink() + html;
@@ -194,7 +154,7 @@
     else window.scrollTo(0, 0);
   }
   function loadingBox() {
-    if (softNav) return;
+    if (softPaint) return;
     paintingLoader = true;
     mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div></div>');
   }
@@ -209,20 +169,8 @@
     var cls = u === 'critical' ? 'pill-critical' : (u === 'urgent' ? 'pill-urgent' : 'pill-normal');
     return '<span class="pill ' + cls + '"><span class="pill-dot"></span>' + (URG[u] || URG.normal) + '</span>';
   }
-  function pledgeText(n) {
-    n = n || 0;
-    if (n === 0) return 'لسه محدش سجل';
-    if (n === 1) return 'متبرع واحد سجل استعداده';
-    if (n === 2) return 'متبرعين سجلوا استعدادهم';
-    return n + ' متبرعين سجلوا استعدادهم';
-  }
   function statusPill(s) {
     return '<span class="pill ' + (s === 'open' ? 'pill-open' : 'pill-done') + '">' + (STATUS[s] || s) + '</span>';
-  }
-  function waLink(phone, text) {
-    var p = normPhone(phone);
-    if (p.indexOf('0') === 0) p = '20' + p.slice(1);
-    return 'https://wa.me/' + p + (text ? '?text=' + encodeURIComponent(text) : '');
   }
 
   /* ---------------- التبويبات ---------------- */
@@ -260,7 +208,10 @@
     state.routeHash = hash;
     if (prev && (prev === '#/' || prev.indexOf('#/requests') === 0)) scrollMemo[prev] = window.scrollY;
     var isList = (hash === '#/' || hash.indexOf('#/requests') === 0);
-    if (softNav) { pendingScrollY = window.scrollY; softNav = false; }
+    var soft = softNav;
+    softNav = false;
+    softPaint = soft;
+    if (soft) pendingScrollY = window.scrollY;
     else if (isList && prev.indexOf('#/q/') === 0 && scrollMemo[hash] != null) pendingScrollY = scrollMemo[hash];
     else pendingScrollY = null;
     var parts = hash.replace(/^#\/?/, '').split('/');
@@ -515,11 +466,11 @@
         if (!name) { errBox.innerHTML = '<div class="err" style="margin-top:10px">اكتب اسمك</div>'; return; }
         if (!validMobile(phone)) { errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(phoneError(phone)) + '</div>'; return; }
       }
-      btn.disabled = true; btn.textContent = 'بيبعت...';
+      var pledgeDone = busy(btn, 'بيبعت...');
       rpc('bd_pledge', { p_token: state.token || '', p_request_id: r.id, p_name: name, p_phone: phone, p_note: note })
         .then(function (res) {
           if (!res || !res.ok) {
-            btn.disabled = false; btn.textContent = 'ابعت للمستشفى';
+            pledgeDone();
             errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(res && res.error ? res.error : 'حصلت مشكلة') + '</div>';
             return;
           }
@@ -527,7 +478,7 @@
           toast(res.message || 'تم');
           renderRequestDetail(r.id);
         }, function (e) {
-          btn.disabled = false; btn.textContent = 'ابعت للمستشفى';
+          pledgeDone();
           errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(errText(e)) + '</div>';
         });
     });
@@ -552,10 +503,10 @@
       var err = $('#l-err'); err.innerHTML = '';
       if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err">' + esc(phoneError(phone)) + '</div>'; return; }
       if (!pass) { err.innerHTML = '<div class="err">اكتب كلمة السر</div>'; return; }
-      var b = $('#l-go'); b.disabled = true; b.textContent = 'بيدخل...';
+      var loginDone = busy($('#l-go'), 'بيدخل...');
       rpc('bd_login', { p_phone: phone, p_password: pass }).then(function (res) {
         if (!res || !res.ok) {
-          b.disabled = false; b.textContent = 'دخول';
+          loginDone();
           err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أدخل') + '</div>';
           return;
         }
@@ -564,7 +515,7 @@
         renderTabs();
         go(res.user.role === 'hospital' ? '#/hospital' : '#/me');
       }, function (e) {
-        b.disabled = false; b.textContent = 'دخول';
+        loginDone();
         err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
       });
     }
@@ -647,13 +598,13 @@
 
     $('#r-go').addEventListener('click', function () {
       var b = this, err = $('#r-err'); err.innerHTML = '';
+      var formDone = busy(b, 'ثانية واحدة...');
       function fail(m) {
         var extra = (m.indexOf('متسجل') !== -1) ? ' <a href="#/login" style="color:inherit;text-decoration:underline;font-weight:800">ادخل بحسابك</a>' : '';
         err.innerHTML = '<div class="err">' + esc(m) + extra + '</div>';
         err.scrollIntoView({ block: 'center' });
-        b.disabled = false; b.textContent = isHosp ? 'إنشاء حساب المستشفى' : 'إنشاء حساب متبرع';
+        formDone();
       }
-      b.disabled = true; b.textContent = 'ثانية واحدة...';
       var p;
       if (isHosp) {
         p = {
@@ -803,7 +754,7 @@
     });
     $('#e-go').addEventListener('click', function () {
       var b = this, err = $('#e-err'); err.innerHTML = '';
-      b.disabled = true; b.textContent = 'ثانية واحدة...';
+      var saveDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_donor', {
         p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked,
         p_gov: $('#e-gov').value, p_area: $('#e-area').value.trim(),
@@ -812,13 +763,13 @@
         p_last_donation: $('#e-last').value || null, p_notes: ''
       }).then(function (res) {
         if (!res || !res.ok) {
-          b.disabled = false; b.textContent = 'حفظ';
+          saveDone();
           err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
         state.me = res.user; closeSheet(); toast('اتحفظ'); renderDonorHome();
       }, function (e) {
-        b.disabled = false; b.textContent = 'حفظ';
+        saveDone();
         err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
       });
     });
@@ -960,13 +911,14 @@
     });
     $('#n-go').addEventListener('click', function () {
       var b = this, err = $('#n-err'); err.innerHTML = '';
-      function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; b.disabled = false; b.textContent = 'نشر الطلب'; }
+      var publishDone = null;
+      function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; if (publishDone) publishDone(); }
       if (!picked) return fail('اختار الفصيلة');
       var units = parseInt($('#n-units').value, 10);
       if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
       if (!$('#n-address').value.trim()) return fail('اكتب العنوان');
       if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value));
-      b.disabled = true; b.textContent = 'بينشر...';
+      publishDone = busy(b, 'بينشر...');
       rpc('bd_create_request', {
         p_token: state.token, p_blood: picked, p_units: units,
         p_patient: $('#n-patient').value.trim(), p_hospital_name: '',
@@ -1021,7 +973,7 @@
       '</div>');
     $('#he-go').addEventListener('click', function () {
       var b = this, err = $('#he-err'); err.innerHTML = '';
-      b.disabled = true; b.textContent = 'ثانية واحدة...';
+      var hospDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_hospital', {
         p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
         p_gov: $('#he-gov').value, p_area: $('#he-area').value.trim(),
@@ -1029,13 +981,13 @@
         p_license: $('#he-license').value.trim()
       }).then(function (res) {
         if (!res || !res.ok) {
-          b.disabled = false; b.textContent = 'حفظ';
+          hospDone();
           err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
         state.me = res.user; closeSheet(); toast('اتحفظ'); renderHospital();
       }, function (e) {
-        b.disabled = false; b.textContent = 'حفظ';
+        hospDone();
         err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
       });
     });
