@@ -634,8 +634,6 @@
         if (!p.p_name) return fail('اكتب اسمك');
         if (!p.p_blood) return fail('اختار فصيلة الدم');
         if (!p.p_gov) return fail('اختار المحافظة');
-        if (!p.p_birth_year) return fail('اختار سنة الميلاد');
-        if (!p.p_weight) return fail('اكتب وزنك');
         if (!validAnyPhone(p.p_phone)) return fail(phoneError(p.p_phone));
         if (!p.p_password || p.p_password.length < 6) return fail('كلمة السر ٦ حروف على الأقل');
       }
