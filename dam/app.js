@@ -108,7 +108,6 @@
     sheetWrap.classList.add('open');
     sheetWrap.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    toastEl.classList.add('top');   /* الرسالة تطلع فوق، مش فوق أزرار الشيت */
     sheetOpenedAt = Date.now();
   }
   function closeSheet() {
@@ -116,7 +115,6 @@
     sheetWrap.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     sheetBody.innerHTML = '';
-    toastEl.classList.remove('top');
   }
   window.sheetClose = closeSheet;
   document.getElementById('sheet-bg').addEventListener('click', function () {
@@ -991,7 +989,12 @@
       var box = $('#pl-box');
       if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
       var list = res.pledges || [];
-      if (!list.length) { box.innerHTML = '<div class="small muted center" style="padding:18px">لسه محدش سجل. شارك صفحة الطلب على واتساب عشان توصل أسرع.</div>'; return; }
+      if (!list.length) {
+        box.innerHTML = '<div class="small muted center" style="padding:6px 0 14px">لسه محدش سجل استعداد. لو شاركت صفحة الطلب على واتساب، المتبرعين هيوصلوا أسرع.</div>' +
+          '<button class="btn btn-soft btn-block" id="pl-open">افتح صفحة الطلب وشاركها</button>';
+        $('#pl-open').addEventListener('click', function () { closeSheet(); go('#/q/' + id); });
+        return;
+      }
       box.innerHTML = list.map(function (p) {
         return '<div class="rowitem" style="padding-inline:0">' +
           '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
