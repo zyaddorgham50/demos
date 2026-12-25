@@ -1,5 +1,5 @@
 /* دم — service worker */
-var CACHE = 'dam-v2-1';
+var CACHE = 'dam-v2-2';
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './assets/fonts/cairo.css', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', function (e) {
