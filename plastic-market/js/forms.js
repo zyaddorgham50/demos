@@ -204,6 +204,7 @@ async function renderForm(view, existing) {
 
 function renderNeedActivation(view) {
   const vf = S.cfg.vodafone_cash || '—';
+  const waPhone = S.cfg.whatsapp || S.cfg.vodafone_cash || '—';
   const fee = S.cfg.monthly_fee || '1000';
   const u = S.user || {};
   const msg = `السلام عليكم، عايز أفعّل حسابي في سوق البلاستيك عشان أقدر أنشر إعلان. الاسم: ${u.name || ''} — الرقم: ${u.phone || ''}`;
@@ -230,17 +231,27 @@ function renderNeedActivation(view) {
           <b id="vfNum2">${esc(vf)}</b>
           <button class="copy-btn" id="copyVf2">نسخ</button>
         </div>
+        <div class="pay-num" style="margin-top:8px">
+          <span style="font-size:12px;font-weight:700;color:var(--brand-dark)">واتساب</span>
+          <b id="waNum2">${esc(waPhone)}</b>
+          <button class="copy-btn" id="copyWa2">نسخ</button>
+        </div>
         <ol style="padding-inline-start:18px;margin:12px 0 0;font-size:13px;line-height:2;color:var(--ink-2)">
-          <li>حوّل ${esc(fee)} جنيه على الرقم اللي فوق.</li>
-          <li>ابعت صورة التحويل على واتساب نفس الرقم، واكتب اسمك.</li>
+          <li>حوّل ${esc(fee)} جنيه على رقم <b>فودافون كاش</b> اللي فوق.</li>
+          <li>ابعت صورة التحويل على رقم <b>الواتساب</b>، واكتب اسمك.</li>
           <li>بنفعّل حسابك في نفس اليوم، وبعدها تقدر تنشر إعلانك على طول.</li>
         </ol>
-        <a class="btn btn-primary" style="margin-top:16px;text-decoration:none" href="${waLink(vf, msg)}" target="_blank" rel="noopener">ابعت التحويل على واتساب</a>
+        <a class="btn btn-primary" style="margin-top:16px;text-decoration:none" href="${waLink(waPhone, msg)}" target="_blank" rel="noopener">ابعت التحويل على واتساب</a>
         <a class="btn btn-ghost" style="margin-top:10px;text-decoration:none" href="#/sub">تفاصيل الاشتراك</a>
       </div>
       <div style="height:26px"></div>
     </div>
   `;
+  const cbw = document.getElementById('copyWa2');
+  if (cbw) cbw.onclick = async () => {
+    try { await navigator.clipboard.writeText(waPhone); toast('اتنسخ الرقم', 'ok'); }
+    catch (e) { toast('اختار الرقم وانسخه'); }
+  };
   const cb = document.getElementById('copyVf2');
   if (cb) cb.onclick = async () => {
     try {

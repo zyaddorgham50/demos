@@ -308,7 +308,7 @@ routes.sub = async ({ view }) => {
   const active = u && u.is_active && (!u.active_until || new Date(u.active_until) > new Date());
   const until = u && u.active_until ? new Date(u.active_until).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const vf = S.cfg.vodafone_cash || '—';
-  const adminPhone = S.cfg.vodafone_cash || '';
+  const waPhone = S.cfg.whatsapp || S.cfg.vodafone_cash || '';
   const msg = `السلام عليكم، عايز أفعّل اشتراكي في سوق البلاستيك. الاسم: ${u ? u.name : ''} — الرقم: ${u ? u.phone : ''}`;
 
   view.innerHTML = `
@@ -351,12 +351,17 @@ routes.sub = async ({ view }) => {
           <b id="vfNum">${esc(vf)}</b>
           <button class="copy-btn" id="copyVf">نسخ</button>
         </div>
+        <div class="pay-num" style="margin-top:8px">
+          <span style="font-size:12px;font-weight:700;color:var(--brand-dark)">واتساب</span>
+          <b id="waNum">${esc(waPhone)}</b>
+          <button class="copy-btn" id="copyWa">نسخ</button>
+        </div>
         <ol style="padding-inline-start:18px;margin:12px 0 0;font-size:13px;line-height:2;color:var(--ink-2)">
-          <li>حوّل المبلغ من محفظتك على الرقم اللي فوق.</li>
-          <li>ابعت صورة التحويل على واتساب نفس الرقم، واكتب اسمك.</li>
+          <li>حوّل المبلغ من محفظتك على رقم <b>فودافون كاش</b> اللي فوق.</li>
+          <li>ابعت صورة التحويل على رقم <b>الواتساب</b>، واكتب اسمك.</li>
           <li>بنفعّل حسابك في نفس اليوم، وبتبان لك «مفعّل» في صفحة حسابك.</li>
         </ol>
-        ${u ? `<a class="btn btn-primary" style="margin-top:16px;text-decoration:none" href="${waLink(adminPhone, msg)}" target="_blank" rel="noopener">ابعت طلب التفعيل على واتساب</a>`
+        ${u ? `<a class="btn btn-primary" style="margin-top:16px;text-decoration:none" href="${waLink(waPhone, msg)}" target="_blank" rel="noopener">ابعت التحويل على واتساب</a>`
           : `<a class="btn btn-primary" style="margin-top:16px;text-decoration:none" href="#/register">اعمل حساب الأول</a>`}
       </div>
 
@@ -367,6 +372,13 @@ routes.sub = async ({ view }) => {
     </div>
   `;
 
+  const copyWa = document.getElementById('copyWa');
+  if (copyWa) {
+    copyWa.onclick = async () => {
+      try { await navigator.clipboard.writeText(waPhone); toast('اتنسخ الرقم', 'ok'); }
+      catch (e) { toast('اختار الرقم وانسخه'); }
+    };
+  }
   const copyBtn = document.getElementById('copyVf');
   if (copyBtn) {
     copyBtn.onclick = async () => {

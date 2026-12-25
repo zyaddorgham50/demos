@@ -17,7 +17,7 @@ const S = {
   token: store.token,
   listings: [],
   filters: { kind: '', material: '', city: '', min: '', max: '', q: '' },
-  cfg: { monthly_fee: '1000', vodafone_cash: '', app_name: 'سوق البلاستيك' },
+  cfg: { monthly_fee: '1000', vodafone_cash: '', whatsapp: '', app_name: 'سوق البلاستيك' },
   loading: false,
   draftImages: []
 };

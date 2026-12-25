@@ -201,7 +201,8 @@ async function paintAdminBody() {
     body.innerHTML = `
       <div class="card-box">
         <div class="field"><label>سعر الاشتراك الشهري (جنيه)</label><input class="input" id="sFee" value="${esc(c.monthly_fee || '')}"></div>
-        <div class="field"><label>رقم فودافون كاش</label><input class="input" id="sVf" value="${esc(c.vodafone_cash || '')}" style="direction:ltr;text-align:right"></div>
+        <div class="field"><label>رقم فودافون كاش (للتحويل)</label><input class="input" id="sVf" value="${esc(c.vodafone_cash || '')}" style="direction:ltr;text-align:right"></div>
+        <div class="field"><label>رقم واتساب (لطلبات التفعيل)</label><input class="input" id="sWa" value="${esc(c.whatsapp || '')}" style="direction:ltr;text-align:right"></div>
         <div class="field"><label>اسم التطبيق</label><input class="input" id="sName" value="${esc(c.app_name || '')}"></div>
         <div class="field">
           <label>مهلة السماح بعد انتهاء الاشتراك (أيام)</label>
@@ -227,6 +228,7 @@ async function paintAdminBody() {
       const pairs = [
         ['monthly_fee', document.getElementById('sFee').value.trim()],
         ['vodafone_cash', document.getElementById('sVf').value.trim()],
+        ['whatsapp', document.getElementById('sWa').value.trim()],
         ['app_name', document.getElementById('sName').value.trim()],
         ['grace_days', document.getElementById('sGraceCustom').value.trim() || '5']
       ];
