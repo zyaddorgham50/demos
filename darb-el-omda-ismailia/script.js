@@ -60,12 +60,12 @@
             + '<div class="qty"><button data-act="minus" type="button" aria-label="تقليل">−</button>'
             + '<span>'+it.q+'</span>'
             + '<button data-act="plus" type="button" aria-label="زيادة">+</button></div>'
-            + '<div class="lp">'+money(it.q*it.p)+' ج.م</div>'
+            + '<div class="lp" dir="rtl">'+money(it.q*it.p)+' ج.م</div>'
             + '</div>';
       });
       listEl.innerHTML=html;
     }
-    if(totalEl) totalEl.textContent=money(t)+' ج.م';
+    if(totalEl){ totalEl.setAttribute('dir','rtl'); totalEl.textContent=money(t)+' ج.م'; }
     if(checkout){
       if(!n){ checkout.setAttribute('href','https://wa.me/'+WA); }
       else{
