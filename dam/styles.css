@@ -130,7 +130,7 @@ button{font-family:inherit}
 .card.flush{padding:0;overflow:hidden}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 0}
 .section-title h2{font-size:17px;font-weight:800}
-.section-title a{font-size:13px;font-weight:700;color:var(--red)}
+.section-title a{font-size:13px;font-weight:700;color:var(--red);padding:8px 4px;margin:-8px -4px}
 
 /* ---------- blood type badge ---------- */
 .type{
