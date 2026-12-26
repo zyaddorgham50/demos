@@ -476,9 +476,23 @@
   window.addEventListener('hashchange', function () { route(); });
 
   /* ---------------- الراوتر ---------------- */
+  var TITLES = {
+    '': 'دم — منصة التبرع بالدم',
+    requests: 'الطلبات المفتوحة — دم',
+    q: 'طلب دم — دم',
+    login: 'دخول — دم',
+    register: 'حساب جديد — دم',
+    welcome: 'أهلاً — دم',
+    help: 'إزاي تستخدمه — دم',
+    me: 'حسابي — دم',
+    hospital: 'حساب المستشفى — دم',
+    privacy: 'سياسة الخصوصية — دم'
+  };
   function route() {
     paintGen++;
     renderTabs();
+    var h0 = (location.hash || '#/').replace(/^#\/?/, '').split('/')[0] || '';
+    document.title = TITLES[h0] || TITLES[''];
     var hash = location.hash || '#/';
     var prev = state.routeHash || '';
     state.routeHash = hash;
@@ -711,6 +725,7 @@
         return;
       }
       var r = res.request;
+      document.title = 'طلب دم ' + r.blood_type + ' في ' + r.governorate + ' — دم';
       var closed = r.status !== 'open';
       var shareText = 'طلب دم ' + r.blood_type + ' — ' + r.hospital_name + '، ' + r.governorate +
         (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + unitsText(r.units) +
