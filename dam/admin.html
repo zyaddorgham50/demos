@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/fonts/cairo.css">
-<link rel="stylesheet" href="styles.css?v=62">
+<link rel="stylesheet" href="styles.css?v=63">
 <style>
   body{padding-bottom:30px;background:#f4f2f1}
   .admin-top{background:#221a1d;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -42,6 +42,13 @@
     .scroll{overflow:visible}
   }
   .admin-note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+  /* تأكيد جوه الصفحة بدل نافذة المتصفح */
+  #cf{position:fixed;inset:0;background:rgba(20,12,15,.45);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px}
+  #cf.open{display:flex}
+  #cf .cf-card{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:420px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+  #cf p{margin:0 0 14px;font-size:14.5px;font-weight:700;line-height:1.6}
+  #cf .cf-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #cf .mini{min-height:42px}
 </style>
 </head>
 <body>
@@ -59,6 +66,15 @@
 <main class="admin-shell" id="admin"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="admin.js?v=62"></script>
+<script src="admin.js?v=63"></script>
+<div id="cf" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cf-msg">
+  <div class="cf-card">
+    <p id="cf-msg"></p>
+    <div class="cf-acts">
+      <button id="cf-ok" class="mini danger">أيوة</button>
+      <button id="cf-no" class="mini">رجوع</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
