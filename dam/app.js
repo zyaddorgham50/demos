@@ -560,7 +560,7 @@
       var chips = '<div class="chips">' +
         '<button class="chip" data-type="" aria-pressed="' + (filters.type === '' ? 'true' : 'false') + '">كل الفصائل</button>' +
         TYPES.map(function (t) {
-          return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '">' + t + '</button>';
+          return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '"><span dir="ltr">' + t + '</span></button>';
         }).join('') + '</div>';
       var govSel = '<select class="select" id="f-gov"><option value="">كل المحافظات</option>' +
         GOVS.map(function (x) { return '<option value="' + esc(x) + '"' + (filters.gov === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>';
@@ -869,7 +869,7 @@
   /* ---------------- تسجيل ---------------- */
   function typePicker(sel) {
     return '<div class="type-picker" id="tp">' + TYPES.map(function (t) {
-      return '<button type="button" data-t="' + t + '" aria-pressed="' + (sel === t ? 'true' : 'false') + '">' + t + '</button>';
+      return '<button type="button" data-t="' + t + '" dir="ltr" aria-pressed="' + (sel === t ? 'true' : 'false') + '">' + t + '</button>';
     }).join('') + '</div>';
   }
   function govSelect(id, sel) {
