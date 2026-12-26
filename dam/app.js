@@ -688,7 +688,7 @@
         (closed ? '' : '<div class="card stack">' +
           '<b>ساعد الطلب يوصل</b>' +
           '<div class="grid-2">' +
-            '<a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">مشاركة على واتساب</a>' +
+            '<a class="btn btn-soft" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">مشاركة واتساب</a>' +
             '<button class="btn btn-outline" id="copy-link">نسخ اللينك</button>' +
           '</div>' +
           '<div class="tiny muted">اللينك بيفتح من غير تسجيل.</div>' +
@@ -1155,11 +1155,12 @@
             '</div>' + statusPill(r.status) +
           '</div>' +
           '<div class="req-tags" style="margin-top:10px">' + urgencyPill(r.urgency) +
-            '<span class="pill">' + arNum(r.pledges || 0) + ' متبرع سجل</span></div>' +
+            '<span class="pill">' + arNum(r.pledges || 0) + ' متبرع سجل</span>' +
+            (r.status === 'open' && (r.pledges || 0) >= r.units ? '<span class="pill pill-open">اتغطى — تقدر تقفله</span>' : '') + '</div>' +
           '<div class="grid-2" style="margin-top:12px">' +
             '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
             (r.status === 'open'
-              ? '<button class="btn btn-sm btn-outline" data-close="' + r.id + '">اقفل الطلب</button>'
+              ? '<button class="btn btn-sm ' + ((r.pledges || 0) >= r.units ? 'btn-soft' : 'btn-outline') + '" data-close="' + r.id + '">اقفل الطلب</button>'
               : '<a class="btn btn-sm btn-outline" href="#/q/' + r.id + '">صفحة الطلب</a>') +
           '</div>' +
         '</div>';
