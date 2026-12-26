@@ -240,17 +240,17 @@ CREATE OR REPLACE FUNCTION public.bd_admin_login(p_code text)
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare v_ip text;
+declare v_ip text; v_bucket text;
 begin
   v_ip := public.bd_client_ip();
-  if public.bd_throttle_over('admin:ip:' || v_ip, 10) then
+  v_bucket := 'admin:ip:' || v_ip;
+  /* العدّاد جوه bd_admin_ok، وهنا بنقراه بس عشان نرجّع رسالة واضحة */
+  if public.bd_throttle_over(v_bucket, 10) then
     return jsonb_build_object('ok', false, 'throttled', true, 'error', 'محاولات كتير، استنى ربع ساعة وجرب تاني');
   end if;
   if not public.bd_admin_ok(p_code) then
-    perform public.bd_throttle_hit('admin:ip:' || v_ip, 900);
     return jsonb_build_object('ok', false, 'error', 'الكود غلط');
   end if;
-  perform public.bd_throttle_clear('admin:ip:' || v_ip);
   return jsonb_build_object('ok', true, 'stats', jsonb_build_object(
     'donors', (select count(*) from public.bd_users where role='donor' and is_active),
     'hospitals', (select count(*) from public.bd_hospitals),
@@ -266,10 +266,17 @@ CREATE OR REPLACE FUNCTION public.bd_admin_ok(p_code text)
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare v_hash text;
+declare v_hash text; v_bucket text;
 begin
+  v_bucket := 'admin:ip:' || public.bd_client_ip();
+  if public.bd_throttle_over(v_bucket, 10) then return false; end if;
   select value into v_hash from public.bd_config where key = 'admin_code_hash';
-  return v_hash is not null and extensions.crypt(coalesce(p_code,''), v_hash) = v_hash;
+  if v_hash is not null and extensions.crypt(coalesce(p_code,''), v_hash) = v_hash then
+    perform public.bd_throttle_clear(v_bucket);
+    return true;
+  end if;
+  perform public.bd_throttle_hit(v_bucket, 900);
+  return false;
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_admin_requests(p_code text, p_q text DEFAULT NULL::text, p_limit integer DEFAULT 200, p_offset integer DEFAULT 0)
@@ -424,14 +431,17 @@ CREATE OR REPLACE FUNCTION public.bd_client_ip()
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare h jsonb;
+declare h jsonb; v_raw text; v_parts text[];
 begin
   begin
     h := nullif(current_setting('request.headers', true), '')::jsonb;
   exception when others then
     h := null;
   end;
-  return coalesce(nullif(trim(split_part(coalesce(h ->> 'x-forwarded-for', ''), ',', 1)), ''), 'na');
+  v_raw := coalesce(h ->> 'x-forwarded-for', '');
+  v_parts := string_to_array(v_raw, ',');
+  /* آخر عنوان = اللي البروكسي ضافه؛ أول عنوان ممكن يكتبه العميل بنفسه */
+  return coalesce(nullif(trim(v_parts[array_length(v_parts, 1)]), ''), 'na');
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_create_request(p_token text, p_blood text, p_units integer, p_patient text, p_hospital_name text, p_gov text, p_area text, p_address text, p_contact text, p_note text, p_urgency text, p_idem uuid DEFAULT NULL::uuid)
