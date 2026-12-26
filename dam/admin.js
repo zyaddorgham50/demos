@@ -223,7 +223,7 @@
         return '<tr>' +
           '<td><b>' + esc(r.hospital_name) + '</b>' + (r.hospital_verified ? '' : ' <span class="pill pill-urgent tiny">غير موثّق</span>') + '</td>' +
           '<td><b dir="ltr">' + esc(r.blood_type) + '</b></td>' +
-          '<td>' + r.units + '</td>' +
+          '<td>' + arNum(r.units || 0) + '</td>' +
           '<td>' + esc(r.governorate) + (r.area ? '<div class="tiny muted">' + esc(r.area) + '</div>' : '') + '</td>' +
           '<td>' + (urg[r.urgency] || r.urgency) + '</td>' +
           '<td>' + arNum(r.pledges || 0) + '</td>' +
