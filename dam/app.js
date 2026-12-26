@@ -1424,7 +1424,9 @@
       box.innerHTML = list.map(function (p) {
         return '<div class="rowitem" style="padding-inline:0">' +
           '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
-          '<div class="t2" dir="ltr" style="text-align:right">' + esc(prettyPhone(p.phone)) + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
+          /* الرقم لوحده LTR، والملاحظة العربية تفضل في سياق RTL —
+             لما الحاوية كلها كانت LTR، جملة عربية فيها أرقام كانت بتتقطع وتترتب غلط */
+          '<div class="t2">' + '<span dir="ltr">' + esc(prettyPhone(p.phone)) + '</span>' + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
           '<a class="icon-btn" href="tel:' + esc(normPhone(p.phone)) + '" aria-label="اتصال"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>' +
           '<a class="icon-btn wa" target="_blank" rel="noopener" href="' + waLink(p.phone, 'بخصوص طلب الدم في ' + (state.me.org_name || 'مستشفانا')) + '" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.3-.2-4.4-2.1-1.8-1.6-2.4-3.3-2.5-3.8-.1-.5.5-1.5 1-1.8.2-.1.4-.1.6-.1h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .6-.2 1.1Z"/></svg></a>' +
         '</div>';
