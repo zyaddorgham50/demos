@@ -680,9 +680,7 @@
             ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.' +
               (isDonor() ? '<div style="margin-top:10px"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>' : '') + '</div>'
             : (isHospital()
-                ? (state.me && r.hospital_id === state.me.id
-                    ? '<div class="card banner banner-info" style="display:block"><b>دي صفحة طلبك.</b><div class="small" style="margin-top:4px">بتشوفها زي ما المتبرع بيشوفها بالظبط. أرقام المتبرعين اللي سجلوا موجودة في لوحة حسابك.</div></div>'
-                    : '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small" style="margin-top:4px">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>')
+                ? '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small" style="margin-top:4px">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>'
                 : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>')) +
           /* لو مفيش واتساب (رقم أرضي) زرار الاتصال بياخد العرض كله بدل ما يفضل نص فاضي */
           '<div class="' + (validMobile(r.contact_phone) ? 'grid-2' : '') + '">' +
