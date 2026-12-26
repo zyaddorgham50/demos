@@ -578,6 +578,7 @@
           : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>');
 
       mount('<div class="stack">' +
+        '<h1 class="sr-only">دم — منصة التبرع بالدم</h1>' +
         intro +
         '<div class="section-title" style="margin-top:6px">' +
           '<h2>طلبات محتاجة دم دلوقتي</h2>' +
@@ -1131,6 +1132,7 @@
         : '<div class="card small muted center" style="padding:18px">لسه ما سجلتش استعدادك في أي طلب.</div>';
 
       mount('<div class="stack">' +
+        '<h1 class="sr-only">حسابي</h1>' +
         '<div class="card">' +
           '<div class="row">' + typeBadge(me.blood_type, 'lg') +
             '<div class="grow"><div style="font-size:17px;font-weight:800">' + esc(me.name) + '</div>' +
@@ -1255,6 +1257,7 @@
                       : 'أول ما يتفعّل حسابك هتقدر تنشر طلبات.') + '</div>';
 
       mount('<div class="stack">' +
+        '<h1 class="sr-only">حساب المستشفى وطلباتي</h1>' +
         '<div class="card">' +
           '<div class="row">' +
             '<span class="type lg" style="font-size:12px">' +
