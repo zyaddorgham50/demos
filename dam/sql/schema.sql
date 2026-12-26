@@ -388,6 +388,10 @@ begin
   if coalesce(p_token,'') = '' then return null; end if;
   select us.* into u from public.bd_sessions s join public.bd_users us on us.id = s.user_id
    where s.token = p_token and s.expires_at > now() and us.is_active;
+  if u.id is null then return null; end if;
+  /* تمديد الجلسة مع الاستخدام — مرة كل يوم على الأكثر، عشان ما نكتبش في الداتابيز مع كل نداء */
+  update public.bd_sessions set expires_at = now() + interval '90 days'
+   where token = p_token and expires_at < now() + interval '89 days';
   return u;
 end $function$;
 
