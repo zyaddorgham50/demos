@@ -767,6 +767,20 @@ begin
   return jsonb_build_object('ok', true, 'read_removed', v_read, 'old_removed', v_old);
 end $function$;
 
+CREATE OR REPLACE FUNCTION public.bd_notifications_cleanup_daily(p_hour integer DEFAULT 3)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if extract(hour from (now() at time zone 'Africa/Cairo'))::int <> coalesce(p_hour, 3) then
+    return jsonb_build_object('ok', true, 'skipped', true,
+      'cairo_hour', extract(hour from (now() at time zone 'Africa/Cairo'))::int);
+  end if;
+  return public.bd_notifications_cleanup();
+end $function$;
+
 CREATE OR REPLACE FUNCTION public.bd_notifications_read(p_token text, p_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -873,6 +887,20 @@ begin
           and coalesce(r.closed_at, r.created_at) < now() - interval '30 days');
   get diagnostics v_n = row_count;
   return jsonb_build_object('ok', true, 'scrubbed', v_n);
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_pledges_scrub_daily(p_hour integer DEFAULT 3)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if extract(hour from (now() at time zone 'Africa/Cairo'))::int <> coalesce(p_hour, 3) then
+    return jsonb_build_object('ok', true, 'skipped', true,
+      'cairo_hour', extract(hour from (now() at time zone 'Africa/Cairo'))::int);
+  end if;
+  return public.bd_pledges_scrub();
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_pledges_scrub_maybe()
