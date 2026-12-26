@@ -172,45 +172,59 @@ begin
   return jsonb_build_object('ok', true);
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.bd_admin_donors(p_code text, p_q text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.bd_admin_donors(p_code text, p_q text DEFAULT NULL::text, p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare out jsonb;
+declare out jsonb; v_total bigint; v_lim int;
 begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
-  select coalesce(jsonb_agg(jsonb_build_object(
-      'id', u.id, 'name', u.name, 'phone', u.phone, 'blood_type', d.blood_type,
-      'governorate', d.governorate, 'area', d.area, 'birth_year', d.birth_year, 'weight', d.weight,
-      'last_donation', d.last_donation, 'created_at', u.created_at, 'is_active', u.is_active,
-      'pledges', (select count(*) from public.bd_pledges pl where pl.donor_id = u.id))
-      order by u.created_at desc), '[]'::jsonb) into out
+  v_lim := greatest(1, least(coalesce(p_limit, 200), 500));
+  select count(*) into v_total
     from public.bd_users u join public.bd_donors d on d.user_id = u.id
    where p_q is null or p_q = '' or u.name ilike '%'||p_q||'%' or u.phone like '%'||p_q||'%' or d.blood_type = p_q;
-  return jsonb_build_object('ok', true, 'donors', out);
+  select coalesce(jsonb_agg(x.j order by x.created_at desc), '[]'::jsonb) into out from (
+    select u.created_at, jsonb_build_object(
+        'id', u.id, 'name', u.name, 'phone', u.phone, 'blood_type', d.blood_type,
+        'governorate', d.governorate, 'area', d.area, 'birth_year', d.birth_year, 'weight', d.weight,
+        'last_donation', d.last_donation, 'created_at', u.created_at, 'is_active', u.is_active,
+        'pledges', (select count(*) from public.bd_pledges pl where pl.donor_id = u.id)) as j
+      from public.bd_users u join public.bd_donors d on d.user_id = u.id
+     where p_q is null or p_q = '' or u.name ilike '%'||p_q||'%' or u.phone like '%'||p_q||'%' or d.blood_type = p_q
+     order by u.created_at desc
+     limit v_lim
+  ) x;
+  return jsonb_build_object('ok', true, 'donors', out, 'total', v_total, 'shown', least(v_total, v_lim));
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.bd_admin_hospitals(p_code text, p_q text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.bd_admin_hospitals(p_code text, p_q text DEFAULT NULL::text, p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare out jsonb;
+declare out jsonb; v_total bigint; v_lim int;
 begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
-  select coalesce(jsonb_agg(jsonb_build_object(
-      'id', u.id, 'org_name', h.org_name, 'kind', h.kind, 'phone', u.phone,
-      'governorate', h.governorate, 'area', h.area, 'address', h.address,
-      'contact_phone', h.contact_phone, 'license_no', h.license_no,
-      'verified', h.verified, 'verified_at', h.verified_at, 'is_active', u.is_active, 'created_at', u.created_at,
-      'requests', (select count(*) from public.bd_requests r where r.hospital_id = u.id))
-      order by h.verified, u.created_at desc), '[]'::jsonb) into out
+  v_lim := greatest(1, least(coalesce(p_limit, 200), 500));
+  select count(*) into v_total
     from public.bd_hospitals h join public.bd_users u on u.id = h.user_id
    where p_q is null or p_q = '' or h.org_name ilike '%'||p_q||'%' or u.phone like '%'||p_q||'%' or h.governorate ilike '%'||p_q||'%';
-  return jsonb_build_object('ok', true, 'hospitals', out);
+  select coalesce(jsonb_agg(x.j order by x.verified, x.created_at desc), '[]'::jsonb) into out from (
+    select h.verified, u.created_at, jsonb_build_object(
+        'id', u.id, 'org_name', h.org_name, 'kind', h.kind, 'phone', u.phone,
+        'governorate', h.governorate, 'area', h.area, 'address', h.address,
+        'contact_phone', h.contact_phone, 'license_no', h.license_no,
+        'verified', h.verified, 'verified_at', h.verified_at, 'is_active', u.is_active, 'created_at', u.created_at,
+        'requests', (select count(*) from public.bd_requests r where r.hospital_id = u.id)) as j
+      from public.bd_hospitals h join public.bd_users u on u.id = h.user_id
+     where p_q is null or p_q = '' or h.org_name ilike '%'||p_q||'%' or u.phone like '%'||p_q||'%' or h.governorate ilike '%'||p_q||'%'
+     order by h.verified, u.created_at desc
+     limit v_lim
+  ) x;
+  return jsonb_build_object('ok', true, 'hospitals', out, 'total', v_total, 'shown', least(v_total, v_lim));
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_admin_login(p_code text)
@@ -251,26 +265,33 @@ begin
   return v_hash is not null and extensions.crypt(coalesce(p_code,''), v_hash) = v_hash;
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.bd_admin_requests(p_code text, p_q text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.bd_admin_requests(p_code text, p_q text DEFAULT NULL::text, p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare out jsonb;
+declare out jsonb; v_total bigint; v_lim int;
 begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
-  select coalesce(jsonb_agg(jsonb_build_object(
-      'id', r.id, 'blood_type', r.blood_type, 'units', r.units, 'hospital_name', r.hospital_name,
-      'governorate', r.governorate, 'area', r.area, 'address', r.address,
-      'contact_phone', r.contact_phone, 'note', r.note, 'urgency', r.urgency, 'status', r.status,
-      'created_at', r.created_at, 'patient_name', r.patient_name,
-      'pledges', (select count(*) from public.bd_pledges pl where pl.request_id = r.id),
-      'hospital_verified', (select h.verified from public.bd_hospitals h where h.user_id = r.hospital_id))
-      order by r.created_at desc), '[]'::jsonb) into out
+  v_lim := greatest(1, least(coalesce(p_limit, 200), 500));
+  select count(*) into v_total
     from public.bd_requests r
    where p_q is null or p_q = '' or r.hospital_name ilike '%'||p_q||'%' or r.governorate ilike '%'||p_q||'%' or r.blood_type = p_q;
-  return jsonb_build_object('ok', true, 'requests', out);
+  select coalesce(jsonb_agg(x.j order by x.created_at desc), '[]'::jsonb) into out from (
+    select r.created_at, jsonb_build_object(
+        'id', r.id, 'blood_type', r.blood_type, 'units', r.units, 'hospital_name', r.hospital_name,
+        'governorate', r.governorate, 'area', r.area, 'address', r.address,
+        'contact_phone', r.contact_phone, 'note', r.note, 'urgency', r.urgency, 'status', r.status,
+        'created_at', r.created_at, 'patient_name', r.patient_name,
+        'pledges', (select count(*) from public.bd_pledges pl where pl.request_id = r.id),
+        'hospital_verified', (select h.verified from public.bd_hospitals h where h.user_id = r.hospital_id)) as j
+      from public.bd_requests r
+     where p_q is null or p_q = '' or r.hospital_name ilike '%'||p_q||'%' or r.governorate ilike '%'||p_q||'%' or r.blood_type = p_q
+     order by r.created_at desc
+     limit v_lim
+  ) x;
+  return jsonb_build_object('ok', true, 'requests', out, 'total', v_total, 'shown', least(v_total, v_lim));
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_admin_set_status(p_code text, p_id uuid, p_status text)
