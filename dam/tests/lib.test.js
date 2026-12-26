@@ -144,6 +144,22 @@ test('unitsText بيكتب عدد الأكياس بالعربي', function () {
   assert.strictEqual(lib.unitsText(null), '٠ كيس');
 });
 
+test('todayISO بياخد تاريخ الجهاز المحلي مش UTC', function () {
+  // ١٢:٣٠ بالليل بالتوقيت المحلي — التاريخ لازم يبقى النهاردة مش امبارح
+  var lateNight = new Date(2026, 11, 27, 0, 30, 0);
+  assert.strictEqual(lib.todayISO(lateNight), '2026-12-27');
+  var earlyMorning = new Date(2026, 0, 5, 6, 0, 0);
+  assert.strictEqual(lib.todayISO(earlyMorning), '2026-01-05');
+});
+
+test('arDate مابيزحلش اليوم في التاريخ بدون وقت', function () {
+  var out = lib.arDate('2026-12-26');
+  assert.ok(out.indexOf('٢٦') !== -1, 'اليوم لازم يفضل ٢٦ — طلع: ' + out);
+  assert.ok(out.indexOf('٢٠٢٦') !== -1, 'السنة لازم تفضل ٢٠٢٦ — طلع: ' + out);
+  assert.strictEqual(lib.arDate(''), '');
+  assert.strictEqual(lib.arDate(null), '');
+});
+
 test('URG فيه التلات حالات', function () {
   assert.strictEqual(lib.URG.normal, 'عادي');
   assert.strictEqual(lib.URG.urgent, 'مستعجل');
