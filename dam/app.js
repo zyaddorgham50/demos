@@ -833,16 +833,16 @@
       openSheet('<h3>تأكيد استعدادك للتبرع</h3>' +
         '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (<span dir="ltr">' + esc(prettyPhone(donor.phone)) + '</span>) للمستشفى، وهما هيكلموك.</p>' +
         '<div class="field" style="margin-bottom:14px"><label class="label">ملاحظة (اختياري)</label>' +
-        '<input class="input" id="p-note" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
+        '<input class="input" id="p-note" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:10px">ابعت للمستشفى</button>');
     } else {
       openSheet('<h3>أنا متبرع</h3>' +
         '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. رقمك مش بيظهر غير للمستشفى اللي بتساعده.</p>' +
         '<div class="stack">' +
-          field('الاسم', inp('p-name', { ac: 'name' })) +
-          field('رقم الموبايل', inp('p-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
-          field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي O+' })) +
+          field('الاسم', inp('p-name', { ac: 'name', maxlen: 60 })) +
+          field('رقم الموبايل', inp('p-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel', maxlen: 11 })) +
+          field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي O+', maxlen: 500 })) +
         '</div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:14px">ابعت للمستشفى</button>' +
