@@ -224,6 +224,43 @@ footer.site a:hover{color:var(--gold)}
   .hero-stats{gap:1.4rem}
   section{padding:3.4rem 0}
 }
+
+/* ---------- cart ---------- */
+.head-cta{display:flex;align-items:center;gap:.5rem}
+.btn-sm{padding:.55rem 1rem;font-size:.85rem}
+.cartbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--clay);color:#fff;border:0;cursor:pointer;box-shadow:0 10px 22px -10px rgba(194,98,47,.9);transition:.2s}
+.cartbtn:hover{transform:translateY(-2px)}
+.cartbtn .icon{width:21px;height:21px}
+.cartbtn .cnt{position:absolute;top:-5px;inset-inline-start:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--ink);color:var(--gold);font-size:11.5px;font-weight:900;display:grid;place-items:center;border:2px solid var(--cream);transform:scale(.8);opacity:.55;transition:.2s}
+.cartbtn .cnt.on{transform:none;opacity:1;background:var(--gold);color:#2a211a}
+.scrim{position:fixed;inset:0;background:rgba(30,20,12,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:150}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(390px,92vw);background:var(--cream);border-inline-end:1px solid var(--line);z-index:160;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 60px rgba(0,0,0,.25)}
+.drawer.on{transform:none!important}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dhead b{font-family:"El Messiri",Cairo,sans-serif;font-size:19px;color:var(--clay)}
+.dclose{background:transparent;border:1px solid var(--line);border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:14px;color:var(--muted)}
+.ditems{flex:1;overflow:auto;padding:12px 18px}
+.dempty{text-align:center;color:var(--muted);font-size:13.5px;margin-top:40px;line-height:1.9}
+.dline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.dline .nm{font-size:13.5px;font-weight:800}
+.dline .nm small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 6px}
+.qty button{width:24px;height:24px;border-radius:50%;border:0;background:var(--cream2);color:var(--ink);font-weight:900;cursor:pointer;font-size:14px;line-height:1}
+.qty span{min-width:16px;text-align:center;font-weight:900;font-size:13px}
+.dline .lp{font-size:12.5px;font-weight:900;color:var(--clay-d);white-space:nowrap}
+.dfoot{border-top:1px solid var(--line);padding:14px 18px 18px;background:#fff}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13.5px;font-weight:800}
+.tot b{font-size:18px;color:var(--clay)}
+.dcheck{width:100%;justify-content:center;background:#25d366;color:#06301a;padding:13px}
+.dclear{width:100%;margin-top:8px;background:transparent;border:0;color:var(--muted);font-family:Cairo,sans-serif;font-size:12.5px;cursor:pointer;text-decoration:underline}
+.add.done{background:#25d366!important;color:#06301a!important}
+@media(max-width:700px){
+ .cartbtn{width:40px;height:40px}.cartbtn .icon{width:19px;height:19px}
+ .btn-sm{padding:.5rem .8rem;font-size:.8rem}
+ .drawer{top:auto;bottom:0;inset-inline:0;width:100%;max-height:86vh;border-radius:20px 20px 0 0;border:0;border-top:1px solid var(--line);transform:translateY(110%)}
+ .drawer.on{transform:none!important}
+}
 </style>
 </head>
 <body data-wa="201067675935" data-brand="طباخة أولاد الشرنوبي">
@@ -244,7 +281,11 @@ footer.site a:hover{color:var(--gold)}
       <a href="#contact">تواصل</a>
     </nav>
     <div class="head-cta">
-      <a class="btn btn-solid" href="https://wa.me/201067675935?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A3%D9%83%D9%84" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <button class="cartbtn" id="cartopen" type="button" aria-label="سلة الطلب">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h-2a1 1 0 1 0 0 2h1.2l2.2 9.1a2 2 0 0 0 2 1.5h7.6a2 2 0 0 0 1.9-1.4L21.8 8H9.6l-.3-1.2A2 2 0 0 0 7.4 5H7V4Zm2.4 5h10.2l-1.4 5.2a.5.5 0 0 1-.5.4H10.4a.5.5 0 0 1-.5-.4L8.9 9Z"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>
+        <span class="cnt" id="cartcount">0</span>
+      </button>
+      <a class="btn btn-solid btn-sm" href="https://wa.me/201067675935" target="_blank" rel="noopener">واتساب</a>
       <button class="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -317,49 +358,39 @@ footer.site a:hover{color:var(--gold)}
       </div>
       <div class="menu-grid">
         <article class="dish reveal">
-          <div class="ph"><img src="media/m05.jpg" alt="ملوخية بالفراخ"></div>
-          <div class="in"><h3>ملوخية بالفراخ البلدي</h3><p>ملوخية مفرومة ناعم على الطريقة البلدية مع فراخ بلدي وسمنة.</p>
-            <div class="row"><span class="price">١٨٠ ج.م</span><button class="add" data-add="ملوخية بالفراخ البلدي" data-price="180">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m02.jpg" alt="طاجن بامية بالصلصة"></div>
+          <div class="in"><h3>طاجن بامية بالصلصة</h3><p>بامية صغيرة بالصلصة البلدية على رز، على نار هادية.</p>
+            <div class="row"><span class="price">170 ج.م</span><button class="add" data-add="طاجن بامية بالصلصة" data-price="170">أضف للطلب</button></div></div>
         </article>
         <article class="dish reveal d1">
-          <div class="ph"><img src="media/m06.jpg" alt="رقاق باللحمة"></div>
-          <div class="in"><h3>رقاق باللحمة</h3><p>رقاق بيتي بين طبقات لحمة مفرومة ومكسرات، محمر في الفرن.</p>
-            <div class="row"><span class="price">٢٢٠ ج.م</span><button class="add" data-add="رقاق باللحمة" data-price="220">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m07.jpg" alt="فراخ بصلصة البيت"></div>
+          <div class="in"><h3>فراخ بصلصة البيت</h3><p>فراخ بلدي متسوية مع صلصة طماطم وبهارات البيت.</p>
+            <div class="row"><span class="price">180 ج.م</span><button class="add" data-add="فراخ بصلصة البيت" data-price="180">أضف للطلب</button></div></div>
         </article>
         <article class="dish reveal d2">
-          <div class="ph"><img src="media/m07.jpg" alt="محشي ورق عنب"></div>
-          <div class="in"><h3>محشي ورق عنب وكرمب</h3><p>ورق عنب ملفوف بإيد، مع كرمب وقطع باذنجان وفلفل محشي.</p>
-            <div class="row"><span class="price">١٦٠ ج.م</span><button class="add" data-add="محشي ورق عنب وكرمب" data-price="160">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m10.jpg" alt="طبق لحمة مشوية بالرز"></div>
+          <div class="in"><h3>طبق لحمة مشوية بالرز</h3><p>لحمة مشوية مع رز وخضار — طبق يكفي فرد.</p>
+            <div class="row"><span class="price">240 ج.م</span><button class="add" data-add="طبق لحمة مشوية بالرز" data-price="240">أضف للطلب</button></div></div>
         </article>
         <article class="dish reveal">
-          <div class="ph"><img src="media/m08.jpg" alt="صينية بطاطس بالفراخ"></div>
-          <div class="in"><h3>صينية بطاطس بالفراخ</h3><p>بطاطس مقطعة مع فراخ متبلة وصلصة طماطم بلدي في الفرن.</p>
-            <div class="row"><span class="price">١٥٠ ج.م</span><button class="add" data-add="صينية بطاطس بالفراخ" data-price="150">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m03.jpg" alt="لحمة مشوية بالخضار"></div>
+          <div class="in"><h3>لحمة مشوية بالخضار</h3><p>قطع لحمة مشوية مع خضار مشوي في الفرن.</p>
+            <div class="row"><span class="price">220 ج.م</span><button class="add" data-add="لحمة مشوية بالخضار" data-price="220">أضف للطلب</button></div></div>
         </article>
         <article class="dish reveal d1">
-          <div class="ph"><img src="media/m09.jpg" alt="كفتة بيتي"></div>
-          <div class="in"><h3>كفتة مفرومة بالصينية</h3><p>لحمة مفرومة متبلة بالسماق والشبت، مغطاة بصوص طماطم.</p>
-            <div class="row"><span class="price">٢٠٠ ج.م</span><button class="add" data-add="كفتة مفرومة بالصينية" data-price="200">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m05.jpg" alt="طاجن خضار بالفرن"></div>
+          <div class="in"><h3>طاجن خضار بالفرن</h3><p>خضار السوق في طاجن بزيت الزيتون.</p>
+            <div class="row"><span class="price">90 ج.م</span><button class="add" data-add="طاجن خضار بالفرن" data-price="90">أضف للطلب</button></div></div>
         </article>
         <article class="dish reveal d2">
-          <div class="ph"><img src="media/m10.jpg" alt="بامية باللحمة"></div>
-          <div class="in"><h3>بامية باللحمة</h3><p>بامية صغيرة طازة مع قطع لحمة طازة ومرقة بيتي.</p>
-            <div class="row"><span class="price">١٧٠ ج.م</span><button class="add" data-add="بامية باللحمة" data-price="170">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m01.jpg" alt="طبق بيتي مشكل"></div>
+          <div class="in"><h3>طبق بيتي مشكل</h3><p>شوية من كل حاجة — رز وخضار ولحمة.</p>
+            <div class="row"><span class="price">160 ج.م</span><button class="add" data-add="طبق بيتي مشكل" data-price="160">أضف للطلب</button></div></div>
         </article>
         <article class="dish reveal">
-          <div class="ph"><img src="media/m11.jpg" alt="شربة ولسان عصفور"></div>
-          <div class="in"><h3>شربة ولسان عصفور</h3><p>شربة فراخ بلدي مع لسان عصفور محمر بالسمنة.</p>
-            <div class="row"><span class="price">٦٠ ج.م</span><button class="add" data-add="شربة ولسان عصفور" data-price="60">أضف للطلب</button></div></div>
-        </article>
-        <article class="dish reveal d1">
-          <div class="ph"><img src="media/m12.jpg" alt="رز معمر"></div>
-          <div class="in"><h3>رز معمر باللبن</h3><p>رز بلدي باللبن والكريمة في الفرن، طبق يكمل أي عزومة.</p>
-            <div class="row"><span class="price">٩٠ ج.م</span><button class="add" data-add="رز معمر باللبن" data-price="90">أضف للطلب</button></div></div>
-        </article>
-        <article class="dish reveal d2">
-          <div class="ph"><img src="media/m03.jpg" alt="طاجن لحم"></div>
-          <div class="in"><h3>طاجن لحمة بالسمنة</h3><p>لحمة بلدي بتتسوى على نار هادية مع بهارات البيت.</p>
-            <div class="row"><span class="price">٢٤٠ ج.م</span><button class="add" data-add="طاجن لحمة بالسمنة" data-price="240">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m12.jpg" alt="عزومة مقبلات بيتي"></div>
+          <div class="in"><h3>عزومة مقبلات بيتي</h3><p>تشكيلة مقبلات وسلطات بيتي للعزومة.</p>
+            <div class="row"><span class="price">120 ج.م</span><button class="add" data-add="عزومة مقبلات بيتي" data-price="120">أضف للطلب</button></div></div>
         </article>
       </div>
       <p class="menu-note">* الأسعار تقديرية وقابلة للتعديل حسب السوق وحجم الطبق — أي تعديل بيتبعتلك قبل التنفيذ.</p>
@@ -391,13 +422,13 @@ footer.site a:hover{color:var(--gold)}
         <p>صور من أطباق بنجهزها كل أسبوع.</p>
       </div>
       <div class="gal reveal">
-        <figure><img src="media/m05.jpg" alt="طبق بيتي"><figcaption>ملوخية على الطريقة البلدية</figcaption></figure>
-        <figure><img src="media/m06.jpg" alt="رقاق"><figcaption>رقاق بالفرن</figcaption></figure>
-        <figure><img src="media/m07.jpg" alt="محشي"><figcaption>محشي ملفوف بإيد</figcaption></figure>
-        <figure><img src="media/m08.jpg" alt="صينية"><figcaption>صواني الفرن</figcaption></figure>
-        <figure><img src="media/m09.jpg" alt="كفتة"><figcaption>كفتة بالصينية</figcaption></figure>
-        <figure><img src="media/m12.jpg" alt="رز معمر"><figcaption>رز معمر باللبن</figcaption></figure>
-        <figure><img src="media/m02.jpg" alt="مطبخ"><figcaption>من قلب المطبخ</figcaption></figure>
+        <figure><img src="media/m01.jpg" alt="طبق بيتي"><figcaption>طبق بيتي مشكل</figcaption></figure>
+        <figure><img src="media/m04.jpg" alt="من قلب المطبخ"><figcaption>على النار في المطبخ</figcaption></figure>
+        <figure><img src="media/m06.jpg" alt="تحضير"><figcaption>تحضير الأكل</figcaption></figure>
+        <figure><img src="media/m07.jpg" alt="فراخ بصلصة"><figcaption>فراخ بصلصة البيت</figcaption></figure>
+        <figure><img src="media/m08.jpg" alt="في المطبخ"><figcaption>الست اللي بتطبخ</figcaption></figure>
+        <figure><img src="media/m10.jpg" alt="لحمة مشوية"><figcaption>لحمة مشوية بالرز</figcaption></figure>
+        <figure><img src="media/m12.jpg" alt="مقبلات"><figcaption>عزومة مقبلات</figcaption></figure>
       </div>
     </div>
   </section>
@@ -475,5 +506,68 @@ footer.site a:hover{color:var(--gold)}
 
 <script src="../_shared/site.js?v=3"></script>
 <script>document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="سلة الطلب">
+  <div class="dhead"><b>سلة الطلب</b><button class="dclose" id="cartclose" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="ditems" id="cartitems"></div>
+  <div class="dfoot">
+    <div class="tot"><span>الإجمالي التقديري</span><b id="carttotal">0 ج.م</b></div>
+    <a class="btn dcheck" id="checkout" href="https://wa.me/201067675935" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+    <button class="dclear" id="clearcart" type="button">مسح السلة</button>
+  </div>
+</aside>
+<script>
+(function(){
+  var WA='201067675935', SHOP='أولاد الشرنوبي';
+  var cart={};
+  var countEl=document.getElementById('cartcount'),listEl=document.getElementById('cartitems'),
+      totalEl=document.getElementById('carttotal'),checkout=document.getElementById('checkout'),
+      drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+  function money(n){return n.toLocaleString('en-US');}
+  function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k].q;},0);}
+  function total(){return Object.keys(cart).reduce(function(a,k){return a+cart[k].q*cart[k].p;},0);}
+  function render(){
+    var n=count(),t=total();
+    if(countEl){countEl.textContent=n;countEl.classList.toggle('on',n>0);}
+    if(!n){listEl.innerHTML='<p class="dempty">السلة فاضية<br>اختار من الأطباق واضغط «أضف للطلب»</p>';}
+    else{var h='';Object.keys(cart).forEach(function(k){var it=cart[k];
+      h+='<div class="dline" data-k="'+encodeURIComponent(k)+'"><div class="nm">'+k+'<small>'+money(it.p)+' ج.م للطبق</small></div><div class="qty"><button data-act="minus" type="button">−</button><span>'+it.q+'</span><button data-act="plus" type="button">+</button></div><div class="lp" dir="rtl">'+money(it.q*it.p)+' ج.م</div></div>';});
+      listEl.innerHTML=h;}
+    totalEl.setAttribute('dir','rtl');totalEl.textContent=money(t)+' ج.م';
+    if(!n){checkout.setAttribute('href','https://wa.me/'+WA);}
+    else{var lines=['السلام عليكم، عايز أطلب من '+SHOP+':'];
+      Object.keys(cart).forEach(function(k){lines.push('• '+k+' × '+cart[k].q+' = '+money(cart[k].q*cart[k].p)+' ج.م');});
+      lines.push('الإجمالي التقديري: '+money(t)+' ج.م');lines.push('العنوان: ');
+      checkout.setAttribute('href','https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')));}
+  }
+  function open(){drawer.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){drawer.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+  document.getElementById('cartopen').addEventListener('click',open);
+  document.getElementById('cartclose').addEventListener('click',close);
+  scrim.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nm=b.getAttribute('data-add'),pr=parseInt(b.getAttribute('data-price'),10);
+      if(!nm||!pr)return;
+      if(!cart[nm])cart[nm]={p:pr,q:0};
+      cart[nm].q++;
+      var old=b.textContent;b.textContent='اتضاف ✓';b.classList.add('done');
+      setTimeout(function(){b.textContent=old;b.classList.remove('done');},1100);
+      render();
+    });
+  });
+  listEl.addEventListener('click',function(e){
+    var t=e.target;if(t.tagName!=='BUTTON')return;
+    var row=t.closest('.dline');if(!row)return;
+    var k=decodeURIComponent(row.getAttribute('data-k'));if(!cart[k])return;
+    if(t.getAttribute('data-act')==='plus')cart[k].q++;else{cart[k].q--;if(cart[k].q<=0)delete cart[k];}
+    render();
+  });
+  document.getElementById('clearcart').addEventListener('click',function(){cart={};render();});
+  render();
+})();
+</script>
 </body>
 </html>
