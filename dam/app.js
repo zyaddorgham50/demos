@@ -519,7 +519,7 @@
                 '<span style="font-size:17px">أنا مستشفى أو بنك دم</span>' +
                 '<span style="font-size:11.5px;font-weight:600;color:var(--muted)">فعّل حسابك وانشر طلبات دم موثّقة</span>' +
               '</a>' +
-              '<a href="#/help" style="display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--red);margin-top:2px">إزاي تستخدمه؟ ٣ خطوات</a>' +
+              '<a href="#/help" style="display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--red);padding:10px 0 4px">إزاي تستخدمه؟ ٣ خطوات</a>' +
             '</div>' +
           '</section>';
 
@@ -574,7 +574,7 @@
         TYPES.map(function (t) {
           return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '"><span dir="ltr">' + t + '</span></button>';
         }).join('') + '</div>';
-      var govSel = '<select class="select" id="f-gov"><option value="">كل المحافظات</option>' +
+      var govSel = '<select class="select" id="f-gov" aria-label="فلتر المحافظة"><option value="">كل المحافظات</option>' +
         GOVS.map(function (x) { return '<option value="' + esc(x) + '"' + (filters.gov === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>';
       return '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
         '<div class="small muted">' + (isDonor()
@@ -892,11 +892,11 @@
     }).join('') + '</div>';
   }
   function govSelect(id, sel) {
-    return '<select class="select" id="' + id + '"><option value="">اختار المحافظة</option>' +
+    return '<select class="select" id="' + id + '" aria-label="المحافظة"><option value="">اختار المحافظة</option>' +
       GOVS.map(function (g) { return '<option value="' + esc(g) + '"' + (sel === g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
   }
   function yearsSelect(id, sel) {
-    var out = '<select class="select" id="' + id + '"><option value="">اختار سنة الميلاد</option>';
+    var out = '<select class="select" id="' + id + '" aria-label="سنة الميلاد"><option value="">اختار سنة الميلاد</option>';
     for (var y = 2008; y >= 1961; y--) out += '<option value="' + y + '"' + (String(sel) === String(y) ? ' selected' : '') + '>' + y + '</option>';
     return out + '</select>';
   }
