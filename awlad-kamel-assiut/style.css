@@ -45,7 +45,7 @@ body{background:var(--paper)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .tag{display:inline-block;background:var(--ink);color:var(--accent);font-weight:900;font-size:12px;padding:7px 14px;border-radius:999px}
 .hero h1{margin-top:14px;font-size:clamp(52px,9vw,104px);font-weight:900;line-height:.92;letter-spacing:-3px}
-.hero h1 em{display:block;font-style:normal;color:#141210;font-size:.62em;letter-spacing:-1px;margin-top:2px;background:var(--accent);display:inline-block;padding:0 12px;border-radius:10px;border:2px solid #141210}
+.hero h1 em{display:block;font-style:normal;color:#141210;font-size:.58em;letter-spacing:0;margin-top:6px;background:var(--accent);display:inline-block;padding:0 12px;border-radius:10px;border:2px solid #141210}
 .lead{margin-top:16px;font-size:15px;line-height:1.95;color:#40382f;max-width:50ch}
 .hero-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .hero-nums{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
