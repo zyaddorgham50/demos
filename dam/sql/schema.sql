@@ -64,6 +64,7 @@ create table if not exists public.bd_notifications (
 alter table public.bd_notifications add constraint bd_notifications_pkey PRIMARY KEY (id);
 alter table public.bd_notifications add constraint bd_notifications_request_id_fkey FOREIGN KEY (request_id) REFERENCES bd_requests(id) ON DELETE CASCADE;
 alter table public.bd_notifications add constraint bd_notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES bd_users(id) ON DELETE CASCADE;
+create index if not exists bd_notifications_unread_idx ON public.bd_notifications USING btree (user_id) WHERE (read_at IS NULL);
 create index if not exists bd_notifications_user_idx ON public.bd_notifications USING btree (user_id, created_at DESC);
 alter table public.bd_notifications enable row level security;
 -- مفيش policies: الوصول المباشر مقفول بالكامل (المنصة بتستخدم RPC بس)
@@ -82,6 +83,7 @@ create table if not exists public.bd_pledges (
 alter table public.bd_pledges add constraint bd_pledges_pkey PRIMARY KEY (id);
 alter table public.bd_pledges add constraint bd_pledges_donor_id_fkey FOREIGN KEY (donor_id) REFERENCES bd_users(id) ON DELETE SET NULL;
 alter table public.bd_pledges add constraint bd_pledges_request_id_fkey FOREIGN KEY (request_id) REFERENCES bd_requests(id) ON DELETE CASCADE;
+create index if not exists bd_pledges_donor_idx ON public.bd_pledges USING btree (donor_id);
 create index if not exists bd_pledges_req_idx ON public.bd_pledges USING btree (request_id);
 create unique index if not exists bd_pledges_uniq ON public.bd_pledges USING btree (request_id, donor_phone);
 alter table public.bd_pledges enable row level security;
@@ -110,6 +112,7 @@ alter table public.bd_requests add constraint bd_requests_hospital_id_fkey FOREI
 alter table public.bd_requests add constraint bd_requests_status_check CHECK ((status = ANY (ARRAY['open'::text, 'fulfilled'::text, 'closed'::text])));
 alter table public.bd_requests add constraint bd_requests_units_check CHECK (((units >= 1) AND (units <= 20)));
 alter table public.bd_requests add constraint bd_requests_urgency_check CHECK ((urgency = ANY (ARRAY['normal'::text, 'urgent'::text, 'critical'::text])));
+create index if not exists bd_requests_hospital_idx ON public.bd_requests USING btree (hospital_id, created_at DESC);
 create index if not exists bd_requests_open_idx ON public.bd_requests USING btree (status, created_at DESC);
 create index if not exists bd_requests_type_idx ON public.bd_requests USING btree (blood_type, status);
 alter table public.bd_requests enable row level security;
