@@ -599,7 +599,11 @@
           ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
           : (filters.gov || filters.type)
             ? '<div class="card">' + emptyBox('مفيش طلبات مطابقة',
-                filters.gov ? 'مفيش طلبات مفتوحة في ' + filters.gov + ' دلوقتي. جرب تشوف كل المحافظات.' : 'جرب تغيّر الفصيلة، أو شوف كل الطلبات.',
+                (filters.type && filters.gov)
+                  ? 'مفيش طلبات ' + filters.type + ' مفتوحة في ' + filters.gov + ' دلوقتي. جرب تشغّل كل الفصائل أو تشوف كل المحافظات.'
+                  : filters.gov
+                    ? 'مفيش طلبات مفتوحة في ' + filters.gov + ' دلوقتي. جرب تشوف كل المحافظات.'
+                    : 'مفيش طلبات ' + filters.type + ' مفتوحة دلوقتي. جرب تشوف كل الفصائل.',
                 '<button class="btn btn-soft btn-sm" id="clear-f">' + (filters.gov ? 'شوف كل المحافظات' : 'مسح الفلاتر') + '</button>') + '</div>'
             : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>';
 
