@@ -39,7 +39,7 @@
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
-  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount;
+  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -162,7 +162,7 @@
     if (!bellEl) return;
     bellEl.hidden = !state.me;
     var n = notifState.unread || 0;
-    if (bellCount) { bellCount.hidden = n === 0; bellCount.textContent = n > 9 ? '9+' : String(n); }
+    if (bellCount) { bellCount.hidden = n === 0; bellCount.textContent = n > 9 ? '٩+' : arNum(n); }
   }
 
   /* إشعار المتصفح: بيشتغل من غير أي سيرفر، بس لما الصفحة تكون مفتوحة في الخلفية */
@@ -203,7 +203,7 @@
     if (!box) return;
     var items = notifState.items || [];
     var head = items.length ? '<div class="row-between" style="margin-bottom:4px">' +
-      '<span class="small muted">' + (notifState.unread ? notifState.unread + ' غير مقروء' : 'كله مقروء') + '</span>' +
+      '<span class="small muted">' + (notifState.unread ? arNum(notifState.unread) + ' غير مقروء' : 'كله مقروء') + '</span>' +
       (notifState.unread ? '<button class="btn btn-sm btn-soft" id="n-read-all">تعليم الكل كمقروء</button>' : '') +
       '</div>' : '';
 
@@ -229,10 +229,13 @@
     Array.prototype.forEach.call(box.querySelectorAll('.notif-item'), function (a) {
       a.addEventListener('click', function () {
         var id = a.getAttribute('data-nid');
+        var rid = a.getAttribute('data-rid');
         rpc('bd_notifications_read', { p_token: state.token, p_id: id }).then(function () {
           notifState.unread = Math.max(0, notifState.unread - 1); renderBell();
         }, function () {});
         closeSheet();
+        /* المستشفى: نفتح الطلب اللي الإشعار بيخصه ونوسّع قايمة متبرعيه على طول */
+        if (isHospital() && rid) { pendingPledge = rid; renderHospital(); }
       });
     });
 
@@ -463,7 +466,7 @@
         '</div>' +
         '<div class="req-tags">' + urgencyPill(r.urgency) +
           '<span class="pill">' + unitsText(r.units) + '</span>' +
-          (r.pledges ? '<span class="pill pill-open">' + r.pledges + ' متبرع سجل</span>' : '') +
+          (r.pledges ? '<span class="pill pill-open">' + arNum(r.pledges) + ' متبرع سجل</span>' : '') +
         '</div>' +
       '</div></a>';
   }
@@ -520,7 +523,7 @@
         intro +
         '<div class="section-title" style="margin-top:6px">' +
           '<h2>طلبات محتاجة دم دلوقتي</h2>' +
-          '<a href="#/requests">الكل' + (s.open_requests ? ' (' + s.open_requests + ')' : '') + '</a>' +
+          '<a href="#/requests">الكل' + (s.open_requests ? ' (' + arNum(s.open_requests) + ')' : '') + '</a>' +
         '</div>' +
         list +
         '<a class="card row" href="#/help" style="gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700">' +
@@ -528,9 +531,9 @@
         installBtnHTML() +
         (failed ? '' :
         '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
-          '<span>' + (s.donors || 0) + ' ' + arCount(s.donors, 'متبرع مسجل', 'متبرعين مسجلين', 'متبرعين مسجلين', 'متبرع مسجل') + '</span><span>·</span>' +
-          '<span>' + (s.hospitals || 0) + ' ' + arCount(s.hospitals, 'مستشفى موثّق', 'مستشفيين موثّقين', 'مستشفيات موثّقة', 'مستشفى موثّق') + '</span><span>·</span>' +
-          '<span>' + (s.open_requests || 0) + ' ' + arCount(s.open_requests, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
+          '<span>' + arNum(s.donors || 0) + ' ' + arCount(s.donors, 'متبرع مسجل', 'متبرعين مسجلين', 'متبرعين مسجلين', 'متبرع مسجل') + '</span><span>·</span>' +
+          '<span>' + arNum(s.hospitals || 0) + ' ' + arCount(s.hospitals, 'مستشفى موثّق', 'مستشفيين موثّقين', 'مستشفيات موثّقة', 'مستشفى موثّق') + '</span><span>·</span>' +
+          '<span>' + arNum(s.open_requests || 0) + ' ' + arCount(s.open_requests, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
         '</div>') +
         '<div class="card banner banner-info">' +
           '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
@@ -616,6 +619,7 @@
 
   /* ---------------- صفحة الطلب ---------------- */
   var pledgedNow = {};   /* طلبات سجلت فيها استعدادي في الجلسة دي */
+  var pendingPledge = null;   /* إشعار استعداد دوسنا عليه: نفتح الطلب ونوسّع متبرعيه */
   function renderRequestDetail(id) {
     var g = paintGen;
     loadingBox();
@@ -751,7 +755,7 @@
     var donor = isDonor() ? state.me : null;
     if (donor && !donor.can_donate) {
       openSheet('<h3>مش مسموح دلوقتي</h3>' +
-        '<p class="small muted" style="margin-bottom:14px">لسه فاضل ' + donor.days_left + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.</p>' +
+        '<p class="small muted" style="margin-bottom:14px">لسه فاضل ' + arNum(donor.days_left) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.</p>' +
         '<button class="btn btn-block btn-outline" onclick="sheetClose()">تمام</button>');
       return;
     }
@@ -1022,7 +1026,7 @@
       var reqs = m.requests || [];
       var elig = me.can_donate
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
-        : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + me.days_left + ' يوم</span>';
+        : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + arNum(me.days_left) + ' يوم</span>';
 
       var offline = '<div class="card"><div class="err">مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
@@ -1053,7 +1057,7 @@
             '<span class="pill">' + esc(prettyPhone(me.phone)) + '</span>' +
             (me.last_donation ? '<span class="pill">آخر تبرع: ' + arDate(me.last_donation) + '</span>' : '<span class="pill">مفيش تبرع مسجل</span>') +
           '</div>' +
-          (me.can_donate ? '' : '<div class="banner banner-warn small" style="margin-top:12px">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + me.days_left + ' يوم.</div>') +
+          (me.can_donate ? '' : '<div class="banner banner-warn small" style="margin-top:12px">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + arNum(me.days_left) + ' يوم.</div>') +
         '</div>' +
         (reqs.length
           ? '<a class="card row" href="#/requests" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
@@ -1151,9 +1155,9 @@
             '</div>' + statusPill(r.status) +
           '</div>' +
           '<div class="req-tags" style="margin-top:10px">' + urgencyPill(r.urgency) +
-            '<span class="pill">' + (r.pledges || 0) + ' متبرع سجل</span></div>' +
+            '<span class="pill">' + arNum(r.pledges || 0) + ' متبرع سجل</span></div>' +
           '<div class="grid-2" style="margin-top:12px">' +
-            '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + r.pledges + ')' : '') + '</button>' +
+            '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
             (r.status === 'open'
               ? '<button class="btn btn-sm btn-outline" data-close="' + r.id + '">اقفل الطلب</button>'
               : '<a class="btn btn-sm btn-outline" href="#/q/' + r.id + '">صفحة الطلب</a>') +
@@ -1175,8 +1179,8 @@
           '<div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px">' +
             (me.verified ? '<span class="pill pill-open"><span class="pill-dot"></span>حساب موثّق</span>'
                          : '<span class="pill pill-urgent"><span class="pill-dot"></span>مستني تفعيل</span>') +
-            '<span class="pill">' + open + ' طلب مفتوح</span>' +
-            '<span class="pill">' + totalPledges + ' متبرع</span>' +
+            '<span class="pill">' + arNum(open) + ' طلب مفتوح</span>' +
+            '<span class="pill">' + arNum(totalPledges) + ' متبرع</span>' +
           '</div>' +
         '</div>' +
 
@@ -1197,6 +1201,14 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
         b.addEventListener('click', function () { closeRequest(b.getAttribute('data-close')); });
       });
+      if (pendingPledge) {
+        var want = pendingPledge; pendingPledge = null;
+        var cardBtn = document.querySelector('[data-pledges="' + want + '"]');
+        if (cardBtn) {
+          cardBtn.scrollIntoView({ block: 'center' });
+          pledgesSheet(want);
+        }
+      }
     }, function (e) {
       if (!alive(g)) return;
       mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
