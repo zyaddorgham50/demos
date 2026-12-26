@@ -151,6 +151,7 @@
     saveToken(null); state.me = null; state.booted = true;
     notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
     renderBell(); renderTabs();
+    closeSheet();
     toast('الجلسة انتهت، ادخل تاني');
     go('#/login');
   }
