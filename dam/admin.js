@@ -35,6 +35,11 @@
       });
     }, function () { throw new Error('مفيش اتصال بالإنترنت'); });
   }
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function arNum(v) {
+    return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); });
+  }
+
   function arDate(iso) {
     if (!iso) return '—';
     var d = new Date(iso); if (isNaN(d)) return '—';
@@ -123,10 +128,10 @@
     var box = document.getElementById('stats');
     if (!box) return;
     var cells = [
-      ['المتبرعين', s.donors || 0],
-      ['مستشفيات', (s.hospitals || 0) + (s.hospitals_pending ? ' (' + s.hospitals_pending + ' مستني)' : '')],
-      ['طلبات مفتوحة', s.open_requests || 0],
-      ['استعدادات', s.pledges || 0]
+      ['المتبرعين', arNum(s.donors || 0)],
+      ['مستشفيات', arNum(s.hospitals || 0) + (s.hospitals_pending ? ' (' + arNum(s.hospitals_pending) + ' مستني)' : '')],
+      ['طلبات مفتوحة', arNum(s.open_requests || 0)],
+      ['استعدادات', arNum(s.pledges || 0)]
     ];
     box.innerHTML = cells.map(function (c) {
       return '<div class="stat-card"><b>' + esc(c[1]) + '</b><span>' + esc(c[0]) + '</span></div>';
@@ -146,7 +151,7 @@
           '<td>' + esc(h.governorate) + (h.area ? '<div class="tiny muted">' + esc(h.area) + '</div>' : '') + '</td>' +
           '<td dir="ltr" style="text-align:right">' + esc(h.phone) + '</td>' +
           '<td class="tiny">' + esc(h.license_no || '—') + '</td>' +
-          '<td>' + (h.requests || 0) + '</td>' +
+          '<td>' + arNum(h.requests || 0) + '</td>' +
           '<td>' + (h.verified ? '<span class="pill pill-open">موثّق</span>' : '<span class="pill pill-urgent">مستني</span>') + '</td>' +
           '<td><div class="acts">' +
             '<button class="mini ' + (h.verified ? '' : 'on') + '" data-verify="' + h.id + '" data-v="' + (h.verified ? 'false' : 'true') + '">' + (h.verified ? 'إلغاء التوثيق' : 'تفعيل') + '</button>' +
@@ -187,7 +192,7 @@
           '<td>' + r.units + '</td>' +
           '<td>' + esc(r.governorate) + (r.area ? '<div class="tiny muted">' + esc(r.area) + '</div>' : '') + '</td>' +
           '<td>' + (urg[r.urgency] || r.urgency) + '</td>' +
-          '<td>' + (r.pledges || 0) + '</td>' +
+          '<td>' + arNum(r.pledges || 0) + '</td>' +
           '<td>' + (r.status === 'open' ? '<span class="pill pill-open">مفتوح</span>' : '<span class="pill pill-done">' + (st[r.status] || r.status) + '</span>') + '</td>' +
           '<td class="tiny">' + arDate(r.created_at) + '</td>' +
           '<td><div class="acts">' +
@@ -227,7 +232,7 @@
           '<td>' + esc(d.governorate) + (d.area ? '<div class="tiny muted">' + esc(d.area) + '</div>' : '') + '</td>' +
           '<td dir="ltr" style="text-align:right">' + esc(d.phone) + '</td>' +
           '<td class="tiny">' + (d.last_donation ? arDate(d.last_donation) : '—') + '</td>' +
-          '<td>' + (d.pledges || 0) + '</td>' +
+          '<td>' + arNum(d.pledges || 0) + '</td>' +
           '<td class="tiny">' + arDate(d.created_at) + '</td>' +
           '<td><div class="acts"><button class="mini ' + (d.is_active ? 'danger' : 'on') + '" data-act="' + d.id + '" data-a="' + (d.is_active ? 'false' : 'true') + '">' + (d.is_active ? 'إيقاف' : 'تفعيل') + '</button></div></td>' +
         '</tr>';
