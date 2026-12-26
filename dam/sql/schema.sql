@@ -426,15 +426,25 @@ begin
           nullif(trim(coalesce(p_area,'')),''), trim(p_address),
           v_contact, nullif(trim(coalesce(p_note,'')),''), p_urgency)
   returning * into r;
-  /* إشعار كل متبرع فصيلته تنفع للطلب ده */
+  /* إشعار: نفس المحافظة أولاً، وبعدين الأقرب للتبرع، بحد أقصى ٥٠ متبرع */
   insert into public.bd_notifications(user_id, kind, title, body, request_id)
-  select dd.user_id, 'new_request',
+  select x.user_id, 'new_request',
          'طلب دم ' || r.blood_type || ' في ' || r.governorate,
          r.hospital_name || ' محتاجة ' || public.bd_units_text(r.units) ||
            coalesce(' — ' || nullif(r.area, ''), ''),
          r.id
-    from public.bd_donors dd join public.bd_users du on du.id = dd.user_id
-   where du.is_active and public.bd_can_give_to(dd.blood_type, r.blood_type);
+    from (
+      select dd.user_id
+        from public.bd_donors dd
+        join public.bd_users du on du.id = dd.user_id
+       where du.is_active
+         and public.bd_can_give_to(dd.blood_type, r.blood_type)
+       order by (dd.governorate = r.governorate) desc,
+                (coalesce(public.bd_days_since_donation(dd.last_donation), 9999) >= 90) desc,
+                dd.last_donation asc nulls first,
+                dd.user_id
+       limit 50
+    ) x;
   return jsonb_build_object('ok', true, 'request', public.bd_request_json(r, 0));
 end $function$;
 
