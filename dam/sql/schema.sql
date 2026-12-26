@@ -341,7 +341,13 @@ AS $function$
 begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
   if p_status not in ('open','fulfilled','closed') then return jsonb_build_object('ok', false, 'error', 'حالة غير معروفة'); end if;
-  update public.bd_requests set status = p_status, closed_at = case when p_status='open' then null else now() end where id = p_id;
+  if p_status = 'open' and exists (
+       select 1 from public.bd_pledges where request_id = p_id and scrubbed_at is not null) then
+    return jsonb_build_object('ok', false, 'error', 'أرقام المتبرعين اتمسحت خلاص — مش ممكن إعادة فتح الطلب');
+  end if;
+  update public.bd_requests set status = p_status,
+    closed_at = case when p_status = 'open' then null else coalesce(closed_at, now()) end
+   where id = p_id;
   if not found then return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
   return jsonb_build_object('ok', true);
 end $function$;
@@ -1140,13 +1146,13 @@ declare u public.bd_users; r public.bd_requests; v_old text;
 begin
   u := public.bd_auth(p_token);
   if u.id is null then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
-  if p_status not in ('open','fulfilled','closed') then return jsonb_build_object('ok', false, 'error', 'حالة غير معروفة'); end if;
+  if p_status not in ('fulfilled','closed') then return jsonb_build_object('ok', false, 'error', 'حالة غير معروفة'); end if;
   select * into r from public.bd_requests where id = p_id;
   if r.id is null then return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
   if u.role <> 'hospital' or r.hospital_id <> u.id then return jsonb_build_object('ok', false, 'error', 'الطلب ده مش بتاعك'); end if;
   v_old := r.status;
   update public.bd_requests set status = p_status,
-    closed_at = case when p_status = 'open' then null else now() end where id = p_id returning * into r;
+    closed_at = coalesce(r.closed_at, now()) where id = p_id returning * into r;
   /* المتبرعين اللي سجلوا استعداد: يعرفوا إن الطلب اتقفل ومش محتاجين يروحوا */
   if v_old = 'open' and p_status in ('fulfilled','closed') then
     insert into public.bd_notifications(user_id, kind, title, body, request_id)
