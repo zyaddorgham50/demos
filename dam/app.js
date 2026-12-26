@@ -131,6 +131,15 @@
   }
   function errText(e) { return (e && e.message) ? e.message : 'حصلت مشكلة، جرب تاني'; }
 
+  /* مفتاح تكرار لكل عملية نشر: نفس المفتاح = طلب واحد بس، حتى لو النت قطع والإرسال اتكرر */
+  function uuidv4() {
+    try { if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
   /* ---------------- الجلسة ---------------- */
   function saveToken(t) { state.token = t || null; try { if (t) localStorage.setItem(K_TOKEN, t); else localStorage.removeItem(K_TOKEN); } catch (e) {} }
   function loadToken() { try { return localStorage.getItem(K_TOKEN); } catch (e) { return null; } }
@@ -1317,6 +1326,7 @@
 
   function newRequestSheet() {
     var me = state.me;
+    var idem = uuidv4();   /* ثابت طول ما الشيت مفتوح */
     openSheet('<h3>طلب دم جديد</h3>' +
       '<div class="stack" style="margin-top:12px">' +
         '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
@@ -1354,7 +1364,8 @@
         p_patient: $('#n-patient').value.trim(), p_hospital_name: '',
         p_gov: $('#n-gov').value, p_area: $('#n-area').value.trim(),
         p_address: $('#n-address').value.trim(), p_contact: $('#n-contact').value.trim(),
-        p_note: $('#n-note').value.trim(), p_urgency: $('#n-urg').value
+        p_note: $('#n-note').value.trim(), p_urgency: $('#n-urg').value,
+        p_idem: idem
       }).then(function (res) {
         if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أنشر');
         closeSheet(); toast('الطلب اتنشر'); renderHospital();
