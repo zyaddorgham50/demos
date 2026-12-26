@@ -14,7 +14,7 @@ body{background:
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0}
 .strip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ecf8e;margin-inline-end:7px;box-shadow:0 0 0 3px rgba(62,207,142,.16)}
 .strip-tel a{color:var(--accent2);font-weight:800;letter-spacing:.3px}
-@media(max-width:640px){.strip .wrap{justify-content:center;text-align:center}.strip-tel{display:none}}
+@media(max-width:640px){.strip .wrap{justify-content:center;text-align:center}.strip-tel{display:none}.strip{font-size:11.5px}.strip-long{display:none}.bt strong{white-space:nowrap}}
 
 /* header */
 .site{position:sticky;top:0;z-index:120;background:rgba(20,16,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
