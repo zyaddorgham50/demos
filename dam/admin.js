@@ -61,13 +61,13 @@
     inp.focus();
     function submit() {
       var v = inp.value.trim();
-      if (!v) { document.getElementById('a-err').innerHTML = '<div class="err">اكتب الكود</div>'; return; }
+      if (!v) { document.getElementById('a-err').innerHTML = '<div class="err" role="alert">اكتب الكود</div>'; return; }
       rpc('bd_admin_login', { p_code: v }).then(function (res) {
-        if (!res || !res.ok) { document.getElementById('a-err').innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'الكود غلط') + '</div>'; return; }
+        if (!res || !res.ok) { document.getElementById('a-err').innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'الكود غلط') + '</div>'; return; }
         code = v;
         try { sessionStorage.setItem(K_CODE, v); } catch (e) {}
         renderShell();
-      }, function (e) { document.getElementById('a-err').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; });
+      }, function (e) { document.getElementById('a-err').innerHTML = '<div class="err" role="alert">' + esc(e.message) + '</div>'; });
     }
     document.getElementById('a-go').addEventListener('click', submit);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
@@ -113,7 +113,7 @@
     if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', { p_code: code, p_q: q }).then(renderHospitals);
     else if (tab === 'requests') bodyP = rpc('bd_admin_requests', { p_code: code, p_q: q }).then(renderRequests);
     else bodyP = rpc('bd_admin_donors', { p_code: code, p_q: q }).then(renderDonors);
-    Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; })]);
+    Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = '<div class="err" role="alert">' + esc(e.message) + '</div>'; })]);
   }
 
   function labelTable(table) {
