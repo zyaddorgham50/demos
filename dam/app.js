@@ -872,6 +872,19 @@
     });
   }
 
+  /* وسم الحقل الغلط + ربطه برسالة الخطأ، عشان قارئ الشاشة يعرف أنهي خانة فيها المشكلة */
+  var errSeq = 0;
+  function markInvalid(sel, box, on) {
+    var el = $(sel);
+    if (!el) return;
+    if (!on) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return; }
+    var e = box && box.querySelector('.err');
+    if (!e) return;
+    if (!e.id) { errSeq += 1; e.id = 'err-' + errSeq; }
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', e.id);
+  }
+
   /* ---------------- دخول ---------------- */
   function renderLogin() {
     if (state.me) { go('#/me'); return; }
@@ -889,13 +902,17 @@
     function submit() {
       var phone = $('#l-phone').value.trim(), pass = $('#l-pass').value;
       var err = $('#l-err'); err.innerHTML = '';
-      if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err" role="alert">' + esc(phoneError(phone)) + '</div>'; return; }
-      if (!pass) { err.innerHTML = '<div class="err" role="alert">اكتب كلمة السر</div>'; return; }
+      markInvalid('#l-phone', null, false); markInvalid('#l-pass', null, false);
+      if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err" role="alert">' + esc(phoneError(phone)) + '</div>'; markInvalid('#l-phone', err, true); return; }
+      if (!pass) { err.innerHTML = '<div class="err" role="alert">اكتب كلمة السر</div>'; markInvalid('#l-pass', err, true); return; }
       var loginDone = busy($('#l-go'), 'بيدخل...');
       rpc('bd_login', { p_phone: phone, p_password: pass }).then(function (res) {
         if (!res || !res.ok) {
           loginDone();
-          err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أدخل') + '</div>';
+          var em = (res && res.error) || '';
+          err.innerHTML = '<div class="err" role="alert">' + esc(em || 'مش قادر أدخل') + '</div>';
+          if (em.indexOf('كلمة السر') !== -1) markInvalid('#l-pass', err, true);
+          else if (em.indexOf('الرقم') !== -1) markInvalid('#l-phone', err, true);
           return;
         }
         saveToken(res.token); state.me = res.user;
@@ -981,10 +998,12 @@
 
     $('#r-go').addEventListener('click', function () {
       var b = this, err = $('#r-err'); err.innerHTML = '';
+      ['#r-name', '#r-phone', '#r-pass', '#r-gov', '#h-org', '#h-gov', '#h-address', '#h-contact', '#h-phone', '#h-pass'].forEach(function (sel) { markInvalid(sel, null, false); });
       var formDone = busy(b, 'ثانية واحدة...');
-      function fail(m) {
+      function fail(m, fid) {
         var extra = (m.indexOf('متسجل') !== -1) ? ' <a href="#/login" style="color:inherit;text-decoration:underline;font-weight:800">ادخل بحسابك</a>' : '';
         err.innerHTML = '<div class="err" role="alert">' + esc(m) + extra + '</div>';
+        if (fid) markInvalid(fid, err, true);
         err.scrollIntoView({ block: 'center' });
         formDone();
       }
@@ -997,10 +1016,10 @@
           p_address: $('#h-address').value.trim(), p_contact: $('#h-contact').value.trim(),
           p_license: $('#h-license').value.trim()
         };
-        if (!p.p_org) return fail('اكتب اسم المستشفى');
-        if (!p.p_gov) return fail('اختار المحافظة');
-        if (!p.p_address) return fail('اكتب العنوان');
-        if (!validAnyPhone(p.p_contact)) return fail(phoneError(p.p_contact));
+        if (!p.p_org) return fail('اكتب اسم المستشفى', '#h-org');
+        if (!p.p_gov) return fail('اختار المحافظة', '#h-gov');
+        if (!p.p_address) return fail('اكتب العنوان', '#h-address');
+        if (!validAnyPhone(p.p_contact)) return fail(phoneError(p.p_contact), '#h-contact');
       } else {
         p = {
           p_phone: $('#r-phone').value.trim(), p_password: $('#r-pass').value,
@@ -1009,14 +1028,14 @@
           p_birth_year: null, p_weight: null,
           p_last_donation: null, p_notes: ''
         };
-        if (!p.p_name) return fail('اكتب اسمك');
+        if (!p.p_name) return fail('اكتب اسمك', '#r-name');
         if (!p.p_blood) return fail('اختار فصيلة الدم');
-        if (!p.p_gov) return fail('اختار المحافظة');
-        if (!validAnyPhone(p.p_phone)) return fail(phoneError(p.p_phone));
-        if (!p.p_password || p.p_password.length < 6) return fail('كلمة السر ٦ حروف على الأقل');
+        if (!p.p_gov) return fail('اختار المحافظة', '#r-gov');
+        if (!validAnyPhone(p.p_phone)) return fail(phoneError(p.p_phone), '#r-phone');
+        if (!p.p_password || p.p_password.length < 6) return fail('كلمة السر ٦ حروف على الأقل', '#r-pass');
       }
       rpc(isHosp ? 'bd_register_hospital' : 'bd_register_donor', p).then(function (res) {
-        if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أسجل');
+        if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أسجل', (res && res.error && res.error.indexOf('متسجل') !== -1) ? (isHosp ? '#h-phone' : '#r-phone') : null);
         saveToken(res.token); state.me = res.user;
         renderTabs();
         fetchNotifs({});
