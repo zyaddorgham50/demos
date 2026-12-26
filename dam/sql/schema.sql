@@ -106,7 +106,8 @@ create table if not exists public.bd_requests (
   urgency text default 'normal'::text not null,
   status text default 'open'::text not null,
   created_at timestamp with time zone default now() not null,
-  closed_at timestamp with time zone
+  closed_at timestamp with time zone,
+  idem_key uuid
 );
 alter table public.bd_requests add constraint bd_requests_pkey PRIMARY KEY (id);
 alter table public.bd_requests add constraint bd_requests_hospital_id_fkey FOREIGN KEY (hospital_id) REFERENCES bd_users(id) ON DELETE CASCADE;
@@ -114,6 +115,7 @@ alter table public.bd_requests add constraint bd_requests_status_check CHECK ((s
 alter table public.bd_requests add constraint bd_requests_units_check CHECK (((units >= 1) AND (units <= 20)));
 alter table public.bd_requests add constraint bd_requests_urgency_check CHECK ((urgency = ANY (ARRAY['normal'::text, 'urgent'::text, 'critical'::text])));
 create index if not exists bd_requests_hospital_idx ON public.bd_requests USING btree (hospital_id, created_at DESC);
+create unique index if not exists bd_requests_idem_uniq ON public.bd_requests USING btree (hospital_id, idem_key) WHERE (idem_key IS NOT NULL);
 create index if not exists bd_requests_open_idx ON public.bd_requests USING btree (status, created_at DESC);
 create index if not exists bd_requests_type_idx ON public.bd_requests USING btree (blood_type, status);
 alter table public.bd_requests enable row level security;
@@ -428,7 +430,7 @@ begin
   return coalesce(nullif(trim(split_part(coalesce(h ->> 'x-forwarded-for', ''), ',', 1)), ''), 'na');
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.bd_create_request(p_token text, p_blood text, p_units integer, p_patient text, p_hospital_name text, p_gov text, p_area text, p_address text, p_contact text, p_note text, p_urgency text)
+CREATE OR REPLACE FUNCTION public.bd_create_request(p_token text, p_blood text, p_units integer, p_patient text, p_hospital_name text, p_gov text, p_area text, p_address text, p_contact text, p_note text, p_urgency text, p_idem uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -438,6 +440,14 @@ declare u public.bd_users; h public.bd_hospitals; r public.bd_requests; v_contac
 begin
   u := public.bd_auth(p_token);
   if u.id is null or u.role <> 'hospital' then return jsonb_build_object('ok', false, 'error', 'لازم تدخل بحساب مستشفى'); end if;
+  /* نفس المفتاح اتبعت قبل كده: نرجّع نفس الطلب بدل ما نعمل واحد جديد */
+  if p_idem is not null then
+    select * into r from public.bd_requests where hospital_id = u.id and idem_key = p_idem;
+    if r.id is not null then
+      return jsonb_build_object('ok', true, 'existing', true,
+        'request', public.bd_request_json(r, (select count(*) from public.bd_pledges pl where pl.request_id = r.id)));
+    end if;
+  end if;
   select * into h from public.bd_hospitals where user_id = u.id;
   if not h.verified then
     return jsonb_build_object('ok', false, 'error', 'حساب المستشفى لسه مستني تفعيل من الإدارة، مش هينفع تنشر طلب قبل كده'); end if;
@@ -447,13 +457,21 @@ begin
   v_contact := public.bd_norm_phone(p_contact);
   if not public.bd_valid_phone(v_contact) then return jsonb_build_object('ok', false, 'error', 'رقم التواصل: ' || public.bd_phone_error(v_contact)); end if;
   if coalesce(p_urgency,'normal') not in ('normal','urgent','critical') then p_urgency := 'normal'; end if;
-  insert into public.bd_requests(hospital_id, blood_type, units, patient_name, hospital_name, governorate, area, address, contact_phone, note, urgency)
-  values (u.id, p_blood, p_units, nullif(trim(coalesce(p_patient,'')),''),
-          coalesce(nullif(trim(coalesce(p_hospital_name,'')),''), h.org_name),
-          coalesce(nullif(trim(coalesce(p_gov,'')),''), h.governorate),
-          nullif(trim(coalesce(p_area,'')),''), trim(p_address),
-          v_contact, nullif(trim(coalesce(p_note,'')),''), p_urgency)
-  returning * into r;
+  begin
+    insert into public.bd_requests(hospital_id, blood_type, units, patient_name, hospital_name, governorate, area, address, contact_phone, note, urgency, idem_key)
+    values (u.id, p_blood, p_units, nullif(trim(coalesce(p_patient,'')),''),
+            coalesce(nullif(trim(coalesce(p_hospital_name,'')),''), h.org_name),
+            coalesce(nullif(trim(coalesce(p_gov,'')),''), h.governorate),
+            nullif(trim(coalesce(p_area,'')),''), trim(p_address),
+            v_contact, nullif(trim(coalesce(p_note,'')),''), p_urgency, p_idem)
+    returning * into r;
+  exception when unique_violation then
+    /* اتنين نداءات بنفس المفتاح في نفس اللحظة: اللي خسر السباق يرجع طلب اللي كسب */
+    select * into r from public.bd_requests where hospital_id = u.id and idem_key = p_idem;
+    if r.id is null then return jsonb_build_object('ok', false, 'error', 'حصلت مشكلة، جرب تاني'); end if;
+    return jsonb_build_object('ok', true, 'existing', true,
+      'request', public.bd_request_json(r, (select count(*) from public.bd_pledges pl where pl.request_id = r.id)));
+  end;
   /* إشعار: نفس المحافظة أولاً، وبعدين الأقرب للتبرع، بحد أقصى ٥٠ متبرع */
   insert into public.bd_notifications(user_id, kind, title, body, request_id)
   select x.user_id, 'new_request',
