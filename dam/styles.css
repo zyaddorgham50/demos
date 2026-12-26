@@ -362,3 +362,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* روابط صغيرة في رؤوس الأقسام: هدف لمس ٤٤px */
 .section-title a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 a[href="#/help"]{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+
+/* ترقيم صفحات لوحة الأدمن */
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pager .btn{min-height:44px}
+.pager .btn[disabled]{opacity:.45;cursor:default}
