@@ -1,6 +1,6 @@
 /* دم — service worker */
-var CACHE = 'dam-v3-42';
-var SHELL = ['./', './index.html', './styles.css', './lib.js', './app.js', './manifest.webmanifest', './assets/fonts/cairo.css', './assets/icon-192.png', './assets/icon-512.png'];
+var CACHE = 'dam-v3-43';
+var SHELL = ['./', './index.html', './styles.css', './lib.js', './app.js', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
