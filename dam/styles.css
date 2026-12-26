@@ -114,7 +114,7 @@ button{font-family:inherit}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
 .btn-lg{min-height:52px;font-size:16px}
-.btn-sm{min-height:38px;padding:0 13px;font-size:13.5px;border-radius:11px;box-shadow:none}
+.btn-sm{min-height:44px;padding:0 13px;font-size:13.5px;border-radius:11px;box-shadow:none}
 .btn-block{width:100%}
 .btn-ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
 .btn-soft{background:var(--red-soft);color:var(--red);border-color:var(--red-line);box-shadow:none}
@@ -194,15 +194,15 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 /* ---------- chips / tabs ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
 .chip{
-  flex:none;display:inline-flex;align-items:center;gap:6px;
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;
   padding:7px 13px;border-radius:999px;border:1px solid var(--line);
   background:#fff;color:var(--ink-2);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
 }
 .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .seg{display:flex;background:#efecec;border-radius:13px;padding:4px;gap:4px}
 .seg button{
-  flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;
-  font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;
+  flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;
+  font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;
 }
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(22,16,19,.08)}
 
@@ -372,3 +372,6 @@ a[href="#/help"]{display:inline-flex;align-items:center;justify-content:center;m
 .req-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .detail-top h1{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .kv dd{overflow-wrap:anywhere}
+
+/* عنوان مخفي لقارئ الشاشة: كل صفحة لازم يكون فيها h1 واحد */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
