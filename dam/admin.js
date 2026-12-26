@@ -124,6 +124,35 @@
     });
   }
 
+  /* ---------- تأكيد جوه الصفحة ---------- */
+  function askConfirm(msg, okLabel) {
+    return new Promise(function (resolve) {
+      var wrap = document.getElementById('cf');
+      var msgEl = document.getElementById('cf-msg');
+      var ok = document.getElementById('cf-ok');
+      var no = document.getElementById('cf-no');
+      if (!wrap || !ok || !no) { resolve(window.confirm(msg)); return; }
+      msgEl.textContent = msg;
+      ok.textContent = okLabel || 'أيوة';
+      wrap.classList.add('open');
+      wrap.setAttribute('aria-hidden', 'false');
+      function done(v) {
+        wrap.classList.remove('open');
+        wrap.setAttribute('aria-hidden', 'true');
+        ok.removeEventListener('click', onOk);
+        no.removeEventListener('click', onNo);
+        wrap.removeEventListener('click', onBg);
+        resolve(v);
+      }
+      function onOk() { done(true); }
+      function onNo() { done(false); }
+      function onBg(e) { if (e.target === wrap) done(false); }
+      ok.addEventListener('click', onOk);
+      no.addEventListener('click', onNo);
+      wrap.addEventListener('click', onBg);
+    });
+  }
+
   function renderStats(s) {
     var box = document.getElementById('stats');
     if (!box) return;
@@ -173,9 +202,11 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-active]'), function (b) {
       b.addEventListener('click', function () {
         var on = b.getAttribute('data-a') === 'true';
-        if (!confirm(on ? 'تفعيل الحساب ده تاني؟' : 'إيقاف الحساب ده؟ مش هيقدر يدخل تاني.')) return;
-        rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-active'), p_active: on })
-          .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
+        askConfirm(on ? 'تفعيل الحساب ده تاني؟' : 'إيقاف الحساب ده؟ مش هيقدر يدخل تاني.', on ? 'فعّله' : 'وقفه').then(function (yes) {
+          if (!yes) return;
+          rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-active'), p_active: on })
+            .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
+        });
       });
     });
   }
@@ -215,9 +246,11 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-del]'), function (b) {
       b.addEventListener('click', function () {
-        if (!confirm('حذف الطلب نهائي؟')) return;
-        rpc('bd_admin_delete_request', { p_code: code, p_id: b.getAttribute('data-del') })
-          .then(function (r) { toast(r && r.ok ? 'اتحذف' : 'فشل'); load(); });
+        askConfirm('حذف الطلب نهائي؟ مفيش رجوع بعد كده.', 'احذفه').then(function (yes) {
+          if (!yes) return;
+          rpc('bd_admin_delete_request', { p_code: code, p_id: b.getAttribute('data-del') })
+            .then(function (r) { toast(r && r.ok ? 'اتحذف' : 'فشل'); load(); });
+        });
       });
     });
   }
@@ -245,9 +278,11 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
       b.addEventListener('click', function () {
         var on = b.getAttribute('data-a') === 'true';
-        if (!confirm(on ? 'تفعيل حساب المتبرع ده تاني؟' : 'إيقاف حساب المتبرع ده؟')) return;
-        rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-act'), p_active: on })
-          .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
+        askConfirm(on ? 'تفعيل حساب المتبرع ده تاني؟' : 'إيقاف حساب المتبرع ده؟', on ? 'فعّله' : 'وقفه').then(function (yes) {
+          if (!yes) return;
+          rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-act'), p_active: on })
+            .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
+        });
       });
     });
   }
