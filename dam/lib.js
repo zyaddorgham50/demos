@@ -17,6 +17,12 @@
 
   function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
 
+  /* أرقام عربية-هندية: كل الأرقام اللي بتتعرض للمستخدم بتبقى ٠١٢٣٤٥٦٧٨٩ */
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function arNum(v) {
+    return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); });
+  }
+
   /* أرقام عربية + مسافات وشرطات، وتوحيد 0020 / +20 لصيغة 0 */
   function cleanPhone(raw) {
     var s = String(raw == null ? '' : raw).replace(/[\s\-().\u0660-\u0669]/g, function (c) {
@@ -62,8 +68,8 @@
   function arCount(n, one, two, few, many) {
     if (n === 1) return one;
     if (n === 2) return two;
-    if (n >= 3 && n <= 10) return few.replace('%n', n);
-    return many.replace('%n', n);
+    if (n >= 3 && n <= 10) return few.replace('%n', arNum(n));
+    return many.replace('%n', arNum(n));
   }
 
   function timeAgo(iso, nowMs) {
@@ -97,8 +103,8 @@
     n = parseInt(n, 10) || 0;
     if (n === 1) return 'كيس واحد';
     if (n === 2) return 'كيسين';
-    if (n >= 3 && n <= 10) return n + ' أكياس';
-    return n + ' كيس';
+    if (n >= 3 && n <= 10) return arNum(n) + ' أكياس';
+    return arNum(n) + ' كيس';
   }
 
   function waLink(phone, text) {
@@ -124,6 +130,7 @@
     pledgeText: pledgeText,
     unitsText: unitsText,
     arCount: arCount,
-    waLink: waLink
+    waLink: waLink,
+    arNum: arNum
   };
 }));
