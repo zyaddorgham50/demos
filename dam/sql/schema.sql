@@ -64,6 +64,7 @@ create table if not exists public.bd_notifications (
 alter table public.bd_notifications add constraint bd_notifications_pkey PRIMARY KEY (id);
 alter table public.bd_notifications add constraint bd_notifications_request_id_fkey FOREIGN KEY (request_id) REFERENCES bd_requests(id) ON DELETE CASCADE;
 alter table public.bd_notifications add constraint bd_notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES bd_users(id) ON DELETE CASCADE;
+create index if not exists bd_notifications_created_idx ON public.bd_notifications USING btree (created_at);
 create index if not exists bd_notifications_unread_idx ON public.bd_notifications USING btree (user_id) WHERE (read_at IS NULL);
 create index if not exists bd_notifications_user_idx ON public.bd_notifications USING btree (user_id, created_at DESC);
 alter table public.bd_notifications enable row level security;
@@ -671,6 +672,15 @@ declare u public.bd_users; out jsonb;
 begin
   u := public.bd_auth(p_token);
   if u.id is null then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
+  begin
+    if coalesce((select value from public.bd_config where key = 'notif_cleanup_at')::timestamptz, 'epoch'::timestamptz)
+         < now() - interval '24 hours' then
+      perform public.bd_notifications_cleanup();
+      insert into public.bd_config(key, value) values ('notif_cleanup_at', now()::text)
+      on conflict (key) do update set value = excluded.value;
+    end if;
+  exception when others then null;   -- التنظيف ما يعطّلش عرض الإشعارات أبدًا
+  end;
   select coalesce(jsonb_agg(x.j order by x.created_at desc), '[]'::jsonb) into out from (
     select jsonb_build_object('id', n.id, 'kind', n.kind, 'title', n.title, 'body', n.body,
              'request_id', n.request_id, 'is_read', (n.read_at is not null), 'created_at', n.created_at) as j,
@@ -682,6 +692,23 @@ begin
   ) x;
   return jsonb_build_object('ok', true, 'items', out,
     'unread', (select count(*) from public.bd_notifications n where n.user_id = u.id and n.read_at is null));
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_notifications_cleanup()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_read int; v_old int;
+begin
+  delete from public.bd_notifications
+   where read_at is not null and read_at < now() - interval '90 days';
+  get diagnostics v_read = row_count;
+  delete from public.bd_notifications
+   where created_at < now() - interval '180 days';
+  get diagnostics v_old = row_count;
+  return jsonb_build_object('ok', true, 'read_removed', v_read, 'old_removed', v_old);
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_notifications_read(p_token text, p_id uuid DEFAULT NULL::uuid)
