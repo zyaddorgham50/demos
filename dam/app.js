@@ -17,6 +17,7 @@
   var bellCount = document.getElementById('bell-count');
   var toastEl = document.getElementById('toast');
   var sheetWrap = document.getElementById('sheet-wrap');
+  var sheetEl = document.querySelector('.sheet');
   var sheetBody = document.getElementById('sheet-body');
 
   var state = { token: null, me: null, booted: false };
@@ -294,18 +295,35 @@
 
   /* ---------------- شيت ---------------- */
   var sheetOpenedAt = 0;
+  var sheetReturnFocus = null;
+  function sheetFocusables() {
+    return Array.prototype.slice.call(sheetBody.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    )).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  }
   function openSheet(html) {
     sheetBody.innerHTML = html;
+    /* اسم للدايلوج: aria-labelledby="sheet-title" لازم يلاقي عنوان فعلي */
+    var h = sheetBody.querySelector('h3');
+    if (h) { h.id = 'sheet-title'; sheetEl.removeAttribute('aria-label'); }
+    else { sheetEl.removeAttribute('aria-labelledby'); sheetEl.setAttribute('aria-label', 'نافذة'); }
+    sheetReturnFocus = document.activeElement;
     sheetWrap.classList.add('open');
     sheetWrap.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     sheetOpenedAt = Date.now();
+    try { sheetEl.focus({ preventScroll: true }); } catch (e) { try { sheetEl.focus(); } catch (e2) {} }
   }
   function closeSheet() {
     sheetWrap.classList.remove('open');
     sheetWrap.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     sheetBody.innerHTML = '';
+    /* رجّع الفوكس لمكانه الأصلي عشان الكيبورد/قارئ الشاشة ما يتوهوش */
+    if (sheetReturnFocus && document.contains(sheetReturnFocus) && typeof sheetReturnFocus.focus === 'function') {
+      try { sheetReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    sheetReturnFocus = null;
   }
   window.sheetClose = closeSheet;
   document.getElementById('sheet-bg').addEventListener('click', function () {
@@ -313,7 +331,15 @@
     if (Date.now() - sheetOpenedAt < 450) return;
     closeSheet();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key !== 'Tab' || !sheetWrap.classList.contains('open')) return;
+    var f = sheetFocusables();
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || !sheetBody.contains(a))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || !sheetBody.contains(a))) { e.preventDefault(); first.focus(); }
+  });
   if (bellEl) bellEl.addEventListener('click', openNotifs);
 
   /* ---------------- تنقل ---------------- */
@@ -526,7 +552,7 @@
 
       /* لو الشبكة فشلت منقولش «مفيش طلبات» — ده كلام غلط، نقول الحقيقة ونعطي «جرب تاني» */
       var list = failed
-        ? '<div class="card"><div class="err">مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.</div>' +
+        ? '<div class="card"><div class="err" role="alert">مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.</div>' +
           '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="home-retry">جرب تاني</button></div></div>'
         : (reqs.length
           ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
@@ -624,7 +650,7 @@
         wire();
       }, function (e) {
         if (!alive(g)) return;
-        mount('<div class="stack">' + chrome() + '<div class="card"><div class="err">' + esc(errText(e)) + '</div>' +
+        mount('<div class="stack">' + chrome() + '<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div>' +
           '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="list-retry">جرب تاني</button></div></div></div>');
         wire();
         var lr = $('#list-retry');
@@ -727,7 +753,7 @@
       if (ub) ub.addEventListener('click', function () { openUnpledge(r); });
     }, function (e) {
       if (!alive(g)) return;
-      mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div>' +
+      mount('<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
       $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
     });
@@ -755,7 +781,7 @@
             return;
           }
           back();
-          errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(msg) + '</div>';
+          errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(msg) + '</div>';
           return;
         }
         pledgedNow[r.id] = false;
@@ -764,7 +790,7 @@
         renderRequestDetail(r.id);
       }, function () {
         back();
-        errBox.innerHTML = '<div class="err" style="margin-top:10px">النت فصل. جرب تاني.</div>';
+        errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">النت فصل. جرب تاني.</div>';
       });
     });
   }
@@ -806,8 +832,8 @@
       var errBox = $('#p-err');
       errBox.innerHTML = '';
       if (!donor) {
-        if (!name) { errBox.innerHTML = '<div class="err" style="margin-top:10px">اكتب اسمك</div>'; return; }
-        if (!validMobile(phone)) { errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(phoneError(phone)) + '</div>'; return; }
+        if (!name) { errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">اكتب اسمك</div>'; return; }
+        if (!validMobile(phone)) { errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(phoneError(phone)) + '</div>'; return; }
       }
       var pledgeDone = busy(btn, 'بيبعت...');
       rpc('bd_pledge', { p_token: state.token || '', p_request_id: r.id, p_name: name, p_phone: phone, p_note: note })
@@ -832,7 +858,7 @@
               return;
             }
             pledgeDone();
-            errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(msg) + '</div>';
+            errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(msg) + '</div>';
             return;
           }
           pledgedNow[r.id] = true;
@@ -841,7 +867,7 @@
           renderRequestDetail(r.id);
         }, function (e) {
           pledgeDone();
-          errBox.innerHTML = '<div class="err" style="margin-top:10px">' + esc(errText(e)) + '</div>';
+          errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(errText(e)) + '</div>';
         });
     });
   }
@@ -863,13 +889,13 @@
     function submit() {
       var phone = $('#l-phone').value.trim(), pass = $('#l-pass').value;
       var err = $('#l-err'); err.innerHTML = '';
-      if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err">' + esc(phoneError(phone)) + '</div>'; return; }
-      if (!pass) { err.innerHTML = '<div class="err">اكتب كلمة السر</div>'; return; }
+      if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err" role="alert">' + esc(phoneError(phone)) + '</div>'; return; }
+      if (!pass) { err.innerHTML = '<div class="err" role="alert">اكتب كلمة السر</div>'; return; }
       var loginDone = busy($('#l-go'), 'بيدخل...');
       rpc('bd_login', { p_phone: phone, p_password: pass }).then(function (res) {
         if (!res || !res.ok) {
           loginDone();
-          err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أدخل') + '</div>';
+          err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أدخل') + '</div>';
           return;
         }
         saveToken(res.token); state.me = res.user;
@@ -879,7 +905,7 @@
         go(res.user.role === 'hospital' ? '#/hospital' : '#/me');
       }, function (e) {
         loginDone();
-        err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
+        err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
       });
     }
     $('#l-go').addEventListener('click', submit);
@@ -958,7 +984,7 @@
       var formDone = busy(b, 'ثانية واحدة...');
       function fail(m) {
         var extra = (m.indexOf('متسجل') !== -1) ? ' <a href="#/login" style="color:inherit;text-decoration:underline;font-weight:800">ادخل بحسابك</a>' : '';
-        err.innerHTML = '<div class="err">' + esc(m) + extra + '</div>';
+        err.innerHTML = '<div class="err" role="alert">' + esc(m) + extra + '</div>';
         err.scrollIntoView({ block: 'center' });
         formDone();
       }
@@ -1048,7 +1074,7 @@
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
         : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + arNum(me.days_left) + ' يوم</span>';
 
-      var offline = '<div class="card"><div class="err">مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.</div>' +
+      var offline = '<div class="card"><div class="err" role="alert">مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
       var list = failed ? offline
         : (reqs.length
@@ -1127,13 +1153,13 @@
       }).then(function (res) {
         if (!res || !res.ok) {
           saveDone();
-          err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
+          err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
         state.me = res.user; closeSheet(); toast('اتحفظ'); renderDonorHome();
       }, function (e) {
         saveDone();
-        err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
+        err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
       });
     });
   }
@@ -1232,7 +1258,7 @@
       }
     }, function (e) {
       if (!alive(g)) return;
-      mount('<div class="card"><div class="err">' + esc(errText(e)) + '</div></div>');
+      mount('<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div></div>');
     });
   }
 
@@ -1252,7 +1278,7 @@
     function unlock(msg) {
       closing = false;
       if (closeDone) { closeDone(); closeDone = null; }
-      if (msg) $('#c-err').innerHTML = '<div class="err">' + esc(msg) + '</div>';
+      if (msg) $('#c-err').innerHTML = '<div class="err" role="alert">' + esc(msg) + '</div>';
     }
     Array.prototype.forEach.call(statusBtns, function (b) {
       b.addEventListener('click', function () {
@@ -1297,7 +1323,7 @@
     $('#n-go').addEventListener('click', function () {
       var b = this, err = $('#n-err'); err.innerHTML = '';
       var publishDone = null;
-      function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; if (publishDone) publishDone(); }
+      function fail(m) { err.innerHTML = '<div class="err" role="alert">' + esc(m) + '</div>'; if (publishDone) publishDone(); }
       if (!picked()) return fail('اختار الفصيلة');
       var units = parseInt(toLatin($('#n-units').value), 10);
       if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
@@ -1321,7 +1347,7 @@
     openSheet('<h3>المتبرعين اللي سجلوا</h3><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
     function plFail(msg) {
       if (!$('#pl-box')) return;
-      $('#pl-box').innerHTML = '<div class="err">' + esc(msg) + '</div>' +
+      $('#pl-box').innerHTML = '<div class="err" role="alert">' + esc(msg) + '</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
       $('#pl-retry').addEventListener('click', function () { pledgesSheet(id); });
     }
@@ -1379,13 +1405,13 @@
       }).then(function (res) {
         if (!res || !res.ok) {
           hospDone();
-          err.innerHTML = '<div class="err">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
+          err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
         state.me = res.user; closeSheet(); toast('اتحفظ'); renderHospital();
       }, function (e) {
         hospDone();
-        err.innerHTML = '<div class="err">' + esc(errText(e)) + '</div>';
+        err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
       });
     });
   }
