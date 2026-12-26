@@ -434,6 +434,7 @@
     if (o.ph) html += ' placeholder="' + esc(o.ph) + '"';
     if (o.value != null) html += ' value="' + esc(o.value) + '"';
     if (o.max) html += ' max="' + o.max + '"';
+    if (o.maxlen) html += ' maxlength="' + o.maxlen + '"';
     return html + '>';
   }
 
@@ -489,7 +490,16 @@
     var page = parts[0] || '';
     closeSheet();
     if (page === '') return renderHome();
-    if (page === 'requests') { if (parts[1]) filters.type = decodeURIComponent(parts[1]); return renderRequests(); }
+    if (page === 'requests') {
+      /* اللينك ممكن يكون متشوّه (مثلاً #/requests/XYZ) — نطبّق الفلتر لو فصيلة معروفة بس
+         عشان ما نعرضش قايمة فاضية من غير سبب */
+      if (parts[1]) {
+        var rt = '';
+        try { rt = decodeURIComponent(parts[1]); } catch (e) { rt = ''; }
+        if (TYPES.indexOf(rt) >= 0) filters.type = rt;
+      }
+      return renderRequests();
+    }
     if (page === 'q') return renderRequestDetail(parts[1]);
     if (page === 'login') return renderLogin();
     if (page === 'register') return renderRegister(parts[1] || 'donor');
@@ -962,10 +972,10 @@
       '<button type="button" data-k="hospital" aria-pressed="' + isHosp + '">مستشفى / بنك دم</button></div>';
 
     var donorForm = '<div class="stack">' +
-      field('اسمك', inp('r-name', { ac: 'name', ph: 'الاسم بالكامل' })) +
+      field('اسمك', inp('r-name', { ac: 'name', ph: 'الاسم بالكامل', maxlen: 60 })) +
       '<div class="field"><label class="label">فصيلتك</label>' + typePicker('') + '</div>' +
       '<div class="field"><label class="label">محافظتك</label>' + govSelect('r-gov', '') + '</div>' +
-      field('رقم الموبايل', inp('r-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
+      field('رقم الموبايل', inp('r-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel', maxlen: 11 })) +
       field('كلمة السر', inp('r-pass', { type: 'password', ac: 'new-password' }),
         '<div class="hint">٦ حروف أو أرقام على الأقل، وانت اللي هتفتح بيها تاني.</div>') +
       '<div class="banner banner-info small">بكده خلصت. تقدر بعدين تضيف منطقتك ووزنك وتاريخ آخر تبرع من «حسابي».<br>رقمك مش بيظهر لأي حد، وبيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
@@ -974,20 +984,20 @@
     '</div>';
 
     var hospForm = '<div class="stack">' +
-      field('اسم المستشفى أو بنك الدم', inp('h-org', { ph: 'مثلاً: مستشفى أسيوط الجامعي' })) +
+      field('اسم المستشفى أو بنك الدم', inp('h-org', { ph: 'مثلاً: مستشفى أسيوط الجامعي', maxlen: 60 })) +
       '<div class="grid-2">' +
         '<div class="field"><label class="label">النوع</label><select class="select" id="h-kind">' +
           '<option value="hospital">مستشفى</option><option value="bloodbank">بنك دم</option><option value="center">مركز تجميع</option></select></div>' +
         '<div class="field"><label class="label">المحافظة</label>' + govSelect('h-gov', '') + '</div>' +
       '</div>' +
       '<div class="grid-2">' +
-        field('المنطقة', inp('h-area')) +
-        field('رقم التواصل للطلبات', inp('h-contact', { mode: 'tel', ph: '01xxxxxxxxx' })) +
+        field('المنطقة', inp('h-area', { maxlen: 60 })) +
+        field('رقم التواصل للطلبات', inp('h-contact', { mode: 'tel', ph: '01xxxxxxxxx', maxlen: 11 })) +
       '</div>' +
-      field('العنوان بالتفصيل', inp('h-address', { ph: 'الشارع، أقرب علامة' })) +
-      field('رقم الترخيص / كود المنشأة (اختياري)', inp('h-license')) +
+      field('العنوان بالتفصيل', inp('h-address', { ph: 'الشارع، أقرب علامة', maxlen: 200 })) +
+      field('رقم الترخيص / كود المنشأة (اختياري)', inp('h-license', { maxlen: 40 })) +
       '<div class="divider"></div>' +
-      field('رقم الموبايل للدخول', inp('h-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel' })) +
+      field('رقم الموبايل للدخول', inp('h-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel', maxlen: 11 })) +
       field('كلمة السر', inp('h-pass', { type: 'password', ac: 'new-password' })) +
       '<div class="banner banner-warn small"><b>الحساب بيتفعّل من إدارة المنصة.</b> بعد المراجعة تقدر تنشر طلبات دم موثّقة، وده اللي بيمنع الطلبات الكاذبة.</div>' +
       '<div id="r-err"></div>' +
@@ -1153,11 +1163,11 @@
     var me = state.me;
     openSheet('<h3>تعديل بياناتي</h3>' +
       '<div class="stack" style="margin-top:12px">' +
-        field('الاسم', inp('e-name', { value: me.name })) +
+        field('الاسم', inp('e-name', { value: me.name, maxlen: 60 })) +
         '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker(me.blood_type) + '</div>' +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">المحافظة</label>' + govSelect('e-gov', me.governorate) + '</div>' +
-          field('المنطقة', inp('e-area', { value: me.area || '' })) +
+          field('المنطقة', inp('e-area', { value: me.area || '', maxlen: 60 })) +
         '</div>' +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">سنة الميلاد</label>' + yearsSelect('e-year', me.birth_year) + '</div>' +
@@ -1336,14 +1346,14 @@
           field('عدد الأكياس', inp('n-units', { mode: 'numeric', value: 1 })) +
           '<div class="field"><label class="label">درجة الاستعجال</label><select class="select" id="n-urg"><option value="normal">عادي</option><option value="urgent">مستعجل</option><option value="critical">حالة حرجة</option></select></div>' +
         '</div>' +
-        field('لصالح مريض (اختياري)', inp('n-patient', { ph: 'اسم المريض أو رقم الملف' })) +
+        field('لصالح مريض (اختياري)', inp('n-patient', { ph: 'اسم المريض أو رقم الملف', maxlen: 60 })) +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">المحافظة</label>' + govSelect('n-gov', me.governorate) + '</div>' +
-          field('المنطقة', inp('n-area', { value: me.area || '' })) +
+          field('المنطقة', inp('n-area', { value: me.area || '', maxlen: 60 })) +
         '</div>' +
-        field('العنوان', inp('n-address', { value: me.address || '' })) +
-        field('رقم التواصل', inp('n-contact', { mode: 'tel', value: me.contact_phone || '' })) +
-        '<div class="field"><label class="label">ملاحظات</label><textarea class="input" id="n-note" placeholder="مثلاً: الحالة في الرعاية، محتاجين التبرع النهاردة"></textarea></div>' +
+        field('العنوان', inp('n-address', { value: me.address || '', maxlen: 200 })) +
+        field('رقم التواصل', inp('n-contact', { mode: 'tel', value: me.contact_phone || '', maxlen: 11 })) +
+        '<div class="field"><label class="label">ملاحظات</label><textarea class="input" id="n-note" maxlength="500" placeholder="مثلاً: الحالة في الرعاية، محتاجين التبرع النهاردة"></textarea></div>' +
         '<div id="n-err"></div>' +
       '</div>' +
       '<div class="sheet-actions">' +
@@ -1409,7 +1419,7 @@
     var me = state.me;
     openSheet('<h3>بيانات المستشفى</h3>' +
       '<div class="stack" style="margin-top:12px">' +
-        field('الاسم', inp('he-org', { value: me.org_name || '' })) +
+        field('الاسم', inp('he-org', { value: me.org_name || '', maxlen: 60 })) +
         '<div class="grid-2">' +
           '<div class="field"><label class="label">النوع</label><select class="select" id="he-kind">' +
             '<option value="hospital"' + (me.kind === 'hospital' ? ' selected' : '') + '>مستشفى</option>' +
@@ -1418,11 +1428,11 @@
           '<div class="field"><label class="label">المحافظة</label>' + govSelect('he-gov', me.governorate) + '</div>' +
         '</div>' +
         '<div class="grid-2">' +
-          field('المنطقة', inp('he-area', { value: me.area || '' })) +
-          field('رقم التواصل', inp('he-contact', { mode: 'tel', value: me.contact_phone || '' })) +
+          field('المنطقة', inp('he-area', { value: me.area || '', maxlen: 60 })) +
+          field('رقم التواصل', inp('he-contact', { mode: 'tel', value: me.contact_phone || '', maxlen: 11 })) +
         '</div>' +
-        field('العنوان', inp('he-address', { value: me.address || '' })) +
-        field('رقم الترخيص', inp('he-license', { value: me.license_no || '' })) +
+        field('العنوان', inp('he-address', { value: me.address || '', maxlen: 200 })) +
+        field('رقم الترخيص', inp('he-license', { value: me.license_no || '', maxlen: 40 })) +
         '<div id="he-err"></div>' +
         '<button class="btn btn-lg btn-block" id="he-go">حفظ</button>' +
       '</div>');
