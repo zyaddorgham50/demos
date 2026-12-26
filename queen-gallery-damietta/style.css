@@ -137,3 +137,16 @@ footer .fine{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 @media(max-width:960px){.hero{grid-template-columns:1fr}.hero .pic{min-height:320px;order:-1}.about{grid-template-columns:1fr;gap:30px}.values .wrap{grid-template-columns:1fr 1fr}.values div:nth-child(2){border-inline-end:0}.visit{grid-template-columns:1fr}nav.main{display:none}.burger{display:block}nav.main.open{display:flex;position:absolute;top:100%;inset-inline:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 4vw 16px}nav.main.open a{padding:12px 0;border-bottom:1px solid var(--line)}.offer{grid-template-columns:1fr;padding:30px}.gal{grid-template-columns:repeat(2,1fr)}.gal a:nth-child(1){grid-column:span 2;grid-row:auto;aspect-ratio:16/9}.gal a:nth-child(6){grid-column:span 1}footer .cols2{grid-template-columns:1fr}section.blk{padding:62px 0}}
+
+/* ---------- mobile header compact ---------- */
+@media(max-width:700px){
+  header.site .wrap{gap:8px;flex-wrap:nowrap;padding:10px 0}
+  .brand{gap:8px;min-width:0}
+  .brand strong{font-size:15.5px;white-space:nowrap;line-height:1.2}
+  .brand small{display:none}
+  .brand .mark{width:38px;height:38px;font-size:16px;flex:none}
+  header.site .btn{white-space:nowrap;padding:10px 12px;font-size:12.5px;border-radius:3px}
+  .burger{padding:8px 10px;flex:none}
+  .hero .badge{bottom:14px;inset-inline-start:14px;padding:10px 12px;font-size:11.5px}
+  .hero .badge b{font-size:14px}
+}
