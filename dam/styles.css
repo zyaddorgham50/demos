@@ -106,7 +106,7 @@ button{font-family:inherit}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:48px;padding:0 18px;border-radius:14px;border:1px solid transparent;
-  font-size:15px;font-weight:700;cursor:pointer;
+  font-size:15px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer;
   background:var(--red);color:#fff;
   transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
   box-shadow:0 10px 22px -14px rgba(138,12,31,.9);
