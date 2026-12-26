@@ -88,7 +88,19 @@
   function requestURL(id) { return baseURL() + '#/q/' + id; }
 
   /* ---------------- API ---------------- */
+  /* نفس النداء اللي بيتكرر في نفس اللحظة (شاشة بتترسم مرتين) بياخد نفس الرد
+     بدل ما نضرب السيرفر مرتين — بنشيله أول ما الرد يرجع فمفيش بيانات قديمة */
+  var inflight = {};
   function rpc(fn, args) {
+    var key = fn + '|' + JSON.stringify(args || {});
+    if (inflight[key]) return inflight[key];
+    var p = rpcRaw(fn, args);
+    inflight[key] = p;
+    var clear = function () { delete inflight[key]; };
+    p.then(clear, clear);
+    return p;
+  }
+  function rpcRaw(fn, args) {
     /* سقف للانتظار: من غير كده لو الشبكة علّقت الزرار يفضل مقفول للأبد */
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
