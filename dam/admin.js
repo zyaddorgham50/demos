@@ -12,6 +12,8 @@
   var code = '';
   var tab = 'hospitals';
   var q = '';
+  var page = 0;
+  var PAGE = 200;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -93,13 +95,14 @@
     Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
       b.addEventListener('click', function () {
         tab = b.getAttribute('data-tab');
+        page = 0;
         Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         load();
       });
     });
     var qi = document.getElementById('q');
     var qt;
-    qi.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { q = qi.value.trim(); load(); }, 320); });
+    qi.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { q = qi.value.trim(); page = 0; load(); }, 320); });
     document.getElementById('refresh').addEventListener('click', function () { load(); });
     load();
   }
@@ -110,9 +113,10 @@
     body.innerHTML = '<div class="card"><div class="spinner"></div></div>';
     var statsP = rpc('bd_admin_stats', { p_code: code }).then(function (r) { renderStats(r.stats || {}); }).catch(function () {});
     var bodyP;
-    if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', { p_code: code, p_q: q, p_limit: 200 }).then(renderHospitals);
-    else if (tab === 'requests') bodyP = rpc('bd_admin_requests', { p_code: code, p_q: q, p_limit: 200 }).then(renderRequests);
-    else bodyP = rpc('bd_admin_donors', { p_code: code, p_q: q, p_limit: 200 }).then(renderDonors);
+    var args = { p_code: code, p_q: q, p_limit: PAGE, p_offset: page * PAGE };
+    if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', args).then(renderHospitals);
+    else if (tab === 'requests') bodyP = rpc('bd_admin_requests', args).then(renderRequests);
+    else bodyP = rpc('bd_admin_donors', args).then(renderDonors);
     Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = '<div class="err" role="alert">' + esc(e.message) + '</div>'; })]);
   }
 
@@ -170,18 +174,30 @@
     }).join('');
   }
 
-  /* ملاحظة فوق الجدول لما القايمة متقطعة (أحدث ٢٠٠ من الكل) */
-  function limitNote(res) {
-    if (!res || !res.total || !res.shown || res.total <= res.shown) return '';
-    return '<div class="banner banner-info small" style="margin-bottom:10px">بتشوف أحدث ' + arNum(res.shown) +
-      ' من ' + arNum(res.total) + '. استخدم البحث فوق للوصول لباقي الحسابات.</div>';
+  /* شريط الصفحات: السابق / صفحة ن من م / التالي */
+  function pagerHTML(res) {
+    var total = (res && res.total) || 0;
+    var pages = Math.max(1, Math.ceil(total / PAGE));
+    if (pages <= 1) return '';
+    return '<div class="pager">' +
+      '<button class="btn btn-sm btn-outline" id="pg-prev"' + (page <= 0 ? ' disabled' : '') + '>السابق</button>' +
+      '<span class="small muted">صفحة ' + arNum(page + 1) + ' من ' + arNum(pages) + ' · ' + arNum(total) + ' إجمالي</span>' +
+      '<button class="btn btn-sm btn-outline" id="pg-next"' + (page >= pages - 1 ? ' disabled' : '') + '>التالي</button>' +
+    '</div>';
+  }
+  function wirePager(res) {
+    var total = (res && res.total) || 0;
+    var pages = Math.max(1, Math.ceil(total / PAGE));
+    var prev = document.getElementById('pg-prev'), next = document.getElementById('pg-next');
+    if (prev) prev.addEventListener('click', function () { if (page > 0) { page -= 1; load(); } });
+    if (next) next.addEventListener('click', function () { if (page < pages - 1) { page += 1; load(); } });
   }
 
   function renderHospitals(res) {
     var list = (res && res.hospitals) || [];
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش مستشفيات مسجلة' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
-    body.innerHTML = limitNote(res) + '<div class="scroll"><table class="tbl"><thead><tr>' +
+    body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>المنشأة</th><th>النوع</th><th>المكان</th><th>الموبايل</th><th>الترخيص</th><th>طلبات</th><th>الحالة</th><th></th>' +
       '</tr></thead><tbody>' + list.map(function (h) {
         return '<tr>' +
@@ -197,9 +213,10 @@
             '<button class="mini ' + (h.is_active === false ? 'on' : 'danger') + '" data-active="' + h.id + '" data-a="' + (h.is_active === false ? 'true' : 'false') + '">' + (h.is_active === false ? 'تفعيل' : 'إيقاف') + '</button>' +
           '</div></td>' +
         '</tr>';
-      }).join('') + '</tbody></table></div>';
+      }).join('') + '</tbody></table></div>' + pagerHTML(res);
 
     labelTable(document.querySelector('#body table'));
+    wirePager(res);
     Array.prototype.forEach.call(document.querySelectorAll('[data-verify]'), function (b) {
       b.addEventListener('click', function () {
         rpc('bd_admin_verify', { p_code: code, p_id: b.getAttribute('data-verify'), p_verified: b.getAttribute('data-v') === 'true' })
@@ -224,7 +241,7 @@
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش طلبات' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
     var urg = { normal: 'عادي', urgent: 'مستعجل', critical: 'حرج' };
     var st = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
-    body.innerHTML = limitNote(res) + '<div class="scroll"><table class="tbl"><thead><tr>' +
+    body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>المستشفى</th><th>الفصيلة</th><th>أكياس</th><th>المكان</th><th>الاستعجال</th><th>استعدادات</th><th>الحالة</th><th>التاريخ</th><th></th>' +
       '</tr></thead><tbody>' + list.map(function (r) {
         return '<tr>' +
@@ -242,9 +259,10 @@
             '<button class="mini danger" data-del="' + r.id + '">حذف</button>' +
           '</div></td>' +
         '</tr>';
-      }).join('') + '</tbody></table></div>';
+      }).join('') + '</tbody></table></div>' + pagerHTML(res);
 
     labelTable(document.querySelector('#body table'));
+    wirePager(res);
     Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) {
       b.addEventListener('click', function () {
         rpc('bd_admin_set_status', { p_code: code, p_id: b.getAttribute('data-id'), p_status: b.getAttribute('data-st') })
@@ -266,7 +284,7 @@
     var list = (res && res.donors) || [];
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش متبرعين' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
-    body.innerHTML = limitNote(res) + '<div class="scroll"><table class="tbl"><thead><tr>' +
+    body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>الاسم</th><th>الفصيلة</th><th>المكان</th><th>الموبايل</th><th>آخر تبرع</th><th>استعدادات</th><th>مسجل من</th><th></th>' +
       '</tr></thead><tbody>' + list.map(function (d) {
         return '<tr>' +
@@ -279,9 +297,10 @@
           '<td class="tiny">' + arDate(d.created_at) + '</td>' +
           '<td><div class="acts"><button class="mini ' + (d.is_active ? 'danger' : 'on') + '" data-act="' + d.id + '" data-a="' + (d.is_active ? 'false' : 'true') + '">' + (d.is_active ? 'إيقاف' : 'تفعيل') + '</button></div></td>' +
         '</tr>';
-      }).join('') + '</tbody></table></div>';
+      }).join('') + '</tbody></table></div>' + pagerHTML(res);
 
     labelTable(document.querySelector('#body table'));
+    wirePager(res);
     Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
       b.addEventListener('click', function () {
         var on = b.getAttribute('data-a') === 'true';
