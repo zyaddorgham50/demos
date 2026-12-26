@@ -186,6 +186,44 @@ footer.site{border-top:1px solid var(--line);padding:3rem 0 1.6rem}
   .prod .in{padding:.8rem}
   .look{grid-template-columns:1fr}
 }
+
+/* ---------- new cart ---------- */
+.cart-float,.cart-drawer{display:none!important}
+.hact{display:flex;align-items:center;gap:.55rem}
+.btn-sm{padding:.5rem 1rem;font-size:.78rem}
+.cartbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#151207;border:0;cursor:pointer;transition:.2s}
+.cartbtn:hover{transform:translateY(-2px)}
+.cartbtn .icon{width:21px;height:21px}
+.cartbtn .cnt{position:absolute;top:-5px;inset-inline-start:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#151207;color:var(--gold);font-size:11.5px;font-weight:900;display:grid;place-items:center;border:2px solid #0b0b0d;transform:scale(.8);opacity:.55;transition:.2s}
+.cartbtn .cnt.on{transform:none;opacity:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:150}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(400px,92vw);background:#111114;border-inline-end:1px solid var(--line);z-index:160;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 60px rgba(0,0,0,.5)}
+.drawer.on{transform:none!important}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dhead b{color:var(--gold);font-size:17px;letter-spacing:.06em}
+.dclose{background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:34px;color:var(--bone);cursor:pointer}
+.ditems{flex:1;overflow:auto;padding:12px 18px}
+.dempty{color:var(--muted);font-size:13.5px;text-align:center;margin-top:40px;line-height:1.9}
+.dline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dline .nm{font-size:13.5px;font-weight:700;color:var(--bone)}
+.dline .nm small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:3px 6px}
+.qty button{width:24px;height:24px;border-radius:50%;border:0;background:#1c1c21;color:var(--bone);font-weight:900;cursor:pointer;font-size:14px;line-height:1}
+.qty span{min-width:16px;text-align:center;font-weight:900;font-size:13px;color:var(--bone)}
+.dline .lp{font-size:12.5px;font-weight:900;color:var(--gold);white-space:nowrap}
+.dfoot{border-top:1px solid var(--line);padding:14px 18px 18px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13.5px;font-weight:700;color:var(--bone)}
+.tot b{font-size:18px;color:var(--gold)}
+.dcheck{width:100%;justify-content:center;background:var(--gold);color:#151207;padding:13px;font-weight:800}
+.dclear{width:100%;margin-top:8px;background:none;border:0;color:var(--muted);font-family:Cairo,sans-serif;font-size:12.5px;cursor:pointer;text-decoration:underline}
+.add.done{background:#25d366!important;color:#06301a!important}
+@media(max-width:700px){
+ .cartbtn{width:40px;height:40px}.cartbtn .icon{width:19px;height:19px}
+ .btn-sm{padding:.45rem .8rem;font-size:.74rem}
+ .drawer{top:auto;bottom:0;inset-inline:0;width:100%;max-height:86vh;border-radius:18px 18px 0 0;border:0;border-top:1px solid var(--line);transform:translateY(110%)}
+ .drawer.on{transform:none!important}
+}
 </style>
 </head>
 <body data-wa="201270190776" data-brand="مزوق للتجارة والملابس">
@@ -200,8 +238,12 @@ footer.site{border-top:1px solid var(--line);padding:3rem 0 1.6rem}
       <a href="#lookbook">لوك بوك</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <div style="display:flex;gap:.8rem;align-items:center">
-      <a class="btn btn-gold" style="padding:.6rem 1.2rem;font-size:.8rem" href="https://wa.me/201270190776" target="_blank" rel="noopener">اطلب على واتساب</a>
+    <div class="hact">
+      <button class="cartbtn" id="cartopen" type="button" aria-label="سلة الطلب">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h-2a1 1 0 1 0 0 2h1.2l2.2 9.1a2 2 0 0 0 2 1.5h7.6a2 2 0 0 0 1.9-1.4L21.8 8H9.6l-.3-1.2A2 2 0 0 0 7.4 5H7V4Zm2.4 5h10.2l-1.4 5.2a.5.5 0 0 1-.5.4H10.4a.5.5 0 0 1-.5-.4L8.9 9Z"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>
+        <span class="cnt" id="cartcount">0</span>
+      </button>
+      <a class="btn btn-gold btn-sm" href="https://wa.me/201270190776" target="_blank" rel="noopener">واتساب</a>
       <button class="burger" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -258,52 +300,46 @@ footer.site{border-top:1px solid var(--line);padding:3rem 0 1.6rem}
       </div>
       <div class="grid">
         <article class="prod reveal">
-          <div class="ph"><span class="tagnew">جديد</span><img src="media/m02.jpg" alt="قميص كلاسيك"></div>
-          <div class="in"><h3>قميص كلاسيك قطن</h3><div class="meta">رجالي · قطن ١٠٠٪</div>
+          <div class="ph"><span class="tagnew">جديد</span><img src="media/m02.jpg" alt="جاكيت كلاسيك"></div>
+          <div class="in"><h3>جاكيت كلاسيك</h3><div class="meta">رجالي · جاكيت بقصة مستقيمة</div>
             <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span></div>
-            <div class="foot"><span class="pr">٤٥٠ ج.م</span><button class="add" data-add="قميص كلاسيك قطن — رجالي" data-price="450">أضف</button></div></div>
+            <div class="foot"><span class="pr">450 ج.م</span><button class="add" data-add="جاكيت كلاسيك" data-price="450">أضف</button></div></div>
         </article>
         <article class="prod reveal d1">
-          <div class="ph"><span class="tagnew">جديد</span><img src="media/m03.jpg" alt="فستان"></div>
+          <div class="ph"><span class="tagnew">جديد</span><img src="media/m03.jpg" alt="فستان سواريه مطرز"></div>
           <div class="in"><h3>فستان سواريه مطرز</h3><div class="meta">حريمي · مناسب للمناسبات</div>
             <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
-            <div class="foot"><span class="pr">٨٥٠ ج.م</span><button class="add" data-add="فستان سواريه مطرز — حريمي" data-price="850">أضف</button></div></div>
+            <div class="foot"><span class="pr">850 ج.م</span><button class="add" data-add="فستان سواريه مطرز" data-price="850">أضف</button></div></div>
         </article>
         <article class="prod reveal d2">
-          <div class="ph"><img src="media/m04.jpg" alt="طقم أطفال"></div>
-          <div class="in"><h3>طقم أطفال قطعتين</h3><div class="meta">أطفال · ٢–١٢ سنة</div>
-            <div class="sizes"><span>2-4</span><span>6-8</span><span>10-12</span></div>
-            <div class="foot"><span class="pr">٣٢٠ ج.م</span><button class="add" data-add="طقم أطفال قطعتين" data-price="320">أضف</button></div></div>
-        </article>
-        <article class="prod reveal d3">
-          <div class="ph"><img src="media/m05.jpg" alt="تيشيرت"></div>
-          <div class="in"><h3>تيشيرت قطن أوفر سايز</h3><div class="meta">كاجوال · قطن ثقيل</div>
-            <div class="sizes"><span>M</span><span>L</span><span>XL</span><span>2XL</span></div>
-            <div class="foot"><span class="pr">٢٨٠ ج.م</span><button class="add" data-add="تيشيرت قطن أوفر سايز" data-price="280">أضف</button></div></div>
+          <div class="ph"><img src="media/m05.jpg" alt="بلوزة كاجوال"></div>
+          <div class="in"><h3>بلوزة كاجوال</h3><div class="meta">حريمي · قماش خفيف</div>
+            <div class="sizes"><span>S</span><span>M</span><span>L</span></div>
+            <div class="foot"><span class="pr">280 ج.م</span><button class="add" data-add="بلوزة كاجوال" data-price="280">أضف</button></div></div>
         </article>
         <article class="prod reveal">
-          <div class="ph"><img src="media/m06.jpg" alt="بنطلون قماش"></div>
-          <div class="in"><h3>بنطلون قماش كلاسيك</h3><div class="meta">رجالي · قصّة مستقيمة</div>
-            <div class="sizes"><span>30</span><span>32</span><span>34</span><span>36</span></div>
-            <div class="foot"><span class="pr">٥٢٠ ج.م</span><button class="add" data-add="بنطلون قماش كلاسيك — رجالي" data-price="520">أضف</button></div></div>
+          <div class="ph"><img src="media/m06.jpg" alt="بالطو شتوي"></div>
+          <div class="in"><h3>بالطو شتوي</h3><div class="meta">حريمي · صوف مخلوط</div>
+            <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">520 ج.م</span><button class="add" data-add="بالطو شتوي" data-price="520">أضف</button></div></div>
         </article>
         <article class="prod reveal d1">
-          <div class="ph"><img src="media/m07.jpg" alt="بلوزة"></div>
-          <div class="in"><h3>بلوزة ساتان</h3><div class="meta">حريمي · ساتان ناعم</div>
-            <div class="sizes"><span>S</span><span>M</span><span>L</span></div>
-            <div class="foot"><span class="pr">٣٨٠ ج.م</span><button class="add" data-add="بلوزة ساتان — حريمي" data-price="380">أضف</button></div></div>
+          <div class="ph"><img src="media/m07.jpg" alt="طقم كاجوال"></div>
+          <div class="in"><h3>طقم كاجوال</h3><div class="meta">رجالي · قميص وبنطلون</div>
+            <div class="sizes"><span>M</span><span>L</span><span>XL</span></div>
+            <div class="foot"><span class="pr">380 ج.م</span><button class="add" data-add="طقم كاجوال" data-price="380">أضف</button></div></div>
         </article>
         <article class="prod reveal d2">
-          <div class="ph"><img src="media/m08.jpg" alt="جاكيت"></div>
-          <div class="in"><h3>جاكيت جينز</h3><div class="meta">كاجوال · جينز ثقيل</div>
-            <div class="sizes"><span>M</span><span>L</span><span>XL</span></div>
-            <div class="foot"><span class="pr">٦٤٠ ج.م</span><button class="add" data-add="جاكيت جينز" data-price="640">أضف</button></div></div>
+          <div class="ph"><img src="media/m08.jpg" alt="بلوفر تريكو"></div>
+          <div class="in"><h3>بلوفر تريكو</h3><div class="meta">حريمي · تريكو ناعم</div>
+            <div class="sizes"><span>S</span><span>M</span><span>L</span></div>
+            <div class="foot"><span class="pr">640 ج.م</span><button class="add" data-add="بلوفر تريكو" data-price="640">أضف</button></div></div>
         </article>
-        <article class="prod reveal d3">
-          <div class="ph"><img src="media/m09.jpg" alt="طقم رياضي"></div>
-          <div class="in"><h3>طقم رياضي قطن</h3><div class="meta">كاجوال · مقاسات كاملة</div>
+        <article class="prod reveal">
+          <div class="ph"><img src="media/m09.jpg" alt="بلوفر رجالي"></div>
+          <div class="in"><h3>بلوفر رجالي</h3><div class="meta">رجالي · تريكو ثقيل</div>
             <div class="sizes"><span>M</span><span>L</span><span>XL</span><span>2XL</span></div>
-            <div class="foot"><span class="pr">٤٢٠ ج.م</span><button class="add" data-add="طقم رياضي قطن" data-price="420">أضف</button></div></div>
+            <div class="foot"><span class="pr">420 ج.م</span><button class="add" data-add="بلوفر رجالي" data-price="420">أضف</button></div></div>
         </article>
       </div>
       <p style="margin-top:1.6rem;font-size:.8rem;color:var(--muted)">* الأسعار تقديرية للمقاسات العادية، وبتتأكد معاك على واتساب قبل التنفيذ.</p>
@@ -418,6 +454,69 @@ if(f){f.addEventListener('submit',function(e){
   var lines=['طلب من مزوق للتجارة والملابس','الاسم: '+d.get('name'),'الموبايل: '+d.get('phone'),'النوع: '+d.get('type'),'الطلب: '+(d.get('msg')||'—')];
   location.href='https://wa.me/201270190776?text='+encodeURIComponent(lines.join('\n'));
 });}
+</script>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="سلة الطلب">
+  <div class="dhead"><b>سلة الطلب</b><button class="dclose" id="cartclose" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="ditems" id="cartitems"></div>
+  <div class="dfoot">
+    <div class="tot"><span>الإجمالي التقديري</span><b id="carttotal">0 ج.م</b></div>
+    <a class="btn dcheck" id="checkout" href="https://wa.me/201270190776" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+    <button class="dclear" id="clearcart" type="button">مسح السلة</button>
+  </div>
+</aside>
+<script>
+(function(){
+  var WA='201270190776', SHOP='مزوق للتجارة والملابس';
+  var cart={};
+  var countEl=document.getElementById('cartcount'),listEl=document.getElementById('cartitems'),
+      totalEl=document.getElementById('carttotal'),checkout=document.getElementById('checkout'),
+      drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+  function money(n){return n.toLocaleString('en-US');}
+  function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k].q;},0);}
+  function total(){return Object.keys(cart).reduce(function(a,k){return a+cart[k].q*cart[k].p;},0);}
+  function render(){
+    var n=count(),t=total();
+    countEl.textContent=n;countEl.classList.toggle('on',n>0);
+    if(!n){listEl.innerHTML='<p class="dempty">السلة فاضية<br>اختار القطعة والمقاس واضغط «أضف»</p>';}
+    else{var h='';Object.keys(cart).forEach(function(k){var it=cart[k];
+      h+='<div class="dline" data-k="'+encodeURIComponent(k)+'"><div class="nm">'+k+'<small>'+money(it.p)+' ج.م للقطعة</small></div><div class="qty"><button data-act="minus" type="button">−</button><span>'+it.q+'</span><button data-act="plus" type="button">+</button></div><div class="lp" dir="rtl">'+money(it.q*it.p)+' ج.م</div></div>';});
+      listEl.innerHTML=h;}
+    totalEl.setAttribute('dir','rtl');totalEl.textContent=money(t)+' ج.م';
+    if(!n){checkout.setAttribute('href','https://wa.me/'+WA);}
+    else{var lines=['السلام عليكم، عايز أطلب من '+SHOP+':'];
+      Object.keys(cart).forEach(function(k){lines.push('• '+k+' × '+cart[k].q+' = '+money(cart[k].q*cart[k].p)+' ج.م');});
+      lines.push('الإجمالي التقديري: '+money(t)+' ج.م');lines.push('المقاس: ');lines.push('العنوان: ');
+      checkout.setAttribute('href','https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')));}
+  }
+  function open(){drawer.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){drawer.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+  document.getElementById('cartopen').addEventListener('click',open);
+  document.getElementById('cartclose').addEventListener('click',close);
+  scrim.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nm=b.getAttribute('data-add'),pr=parseInt(b.getAttribute('data-price'),10);
+      if(!nm||!pr)return;
+      if(!cart[nm])cart[nm]={p:pr,q:0};
+      cart[nm].q++;
+      var old=b.textContent;b.textContent='اتضاف ✓';b.classList.add('done');
+      setTimeout(function(){b.textContent=old;b.classList.remove('done');},1100);
+      render();
+    });
+  });
+  listEl.addEventListener('click',function(e){
+    var t=e.target;if(t.tagName!=='BUTTON')return;
+    var row=t.closest('.dline');if(!row)return;
+    var k=decodeURIComponent(row.getAttribute('data-k'));if(!cart[k])return;
+    if(t.getAttribute('data-act')==='plus')cart[k].q++;else{cart[k].q--;if(cart[k].q<=0)delete cart[k];}
+    render();
+  });
+  document.getElementById('clearcart').addEventListener('click',function(){cart={};render();});
+  render();
+})();
 </script>
 </body>
 </html>
