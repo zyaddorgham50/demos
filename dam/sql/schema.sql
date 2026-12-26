@@ -1165,6 +1165,7 @@ begin
   u := public.bd_auth(p_token);
   if u.id is null or u.role <> 'donor' then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
   if public.bd_bad_type(p_blood) then return jsonb_build_object('ok', false, 'error', 'اختار الفصيلة'); end if;
+  if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
     return jsonb_build_object('ok', false, 'error', 'التبرع مسموح من ١٨ لـ ٦٥ سنة'); end if;
@@ -1190,6 +1191,7 @@ declare u public.bd_users; v_contact text;
 begin
   u := public.bd_auth(p_token);
   if u.id is null or u.role <> 'hospital' then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
+  if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   v_contact := public.bd_norm_phone(p_contact);
   if not public.bd_valid_phone(v_contact) then return jsonb_build_object('ok', false, 'error', 'رقم التواصل: ' || public.bd_phone_error(v_contact)); end if;
   update public.bd_users set name = coalesce(nullif(trim(p_org),''), name) where id = u.id returning * into u;
@@ -1203,7 +1205,7 @@ begin
     contact_phone = v_contact,
     address = coalesce(nullif(trim(p_address),''), r.address),
     area = coalesce(nullif(trim(coalesce(p_area,'')),''), r.area),
-    governorate = coalesce(nullif(trim(coalesce(p_gov,'')),''), r.governorate),
+    governorate = trim(p_gov),
     hospital_name = coalesce(nullif(trim(coalesce(p_org,'')),''), r.hospital_name)
    where r.hospital_id = u.id and r.status = 'open';
   return jsonb_build_object('ok', true, 'user', public.bd_hospital_json(u));
