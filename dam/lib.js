@@ -15,6 +15,11 @@
     });
   }
 
+  /* العكس: أرقام عربي-هندية -> إنجليزي، عشان لو المستخدم كتب «٤» بنفسه */
+  function toLatin(v) {
+    return String(v == null ? '' : v).replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); });
+  }
+
   function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
 
   /* أرقام عربية-هندية: كل الأرقام اللي بتتعرض للمستخدم بتبقى ٠١٢٣٤٥٦٧٨٩ */
@@ -131,6 +136,7 @@
     unitsText: unitsText,
     arCount: arCount,
     waLink: waLink,
-    arNum: arNum
+    arNum: arNum,
+    toLatin: toLatin
   };
 }));
