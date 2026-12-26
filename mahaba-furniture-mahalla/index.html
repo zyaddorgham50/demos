@@ -172,6 +172,44 @@ footer.site{background:#1a1510;color:#a89c8c;padding:2.6rem 0 1.4rem;font-size:.
   .gal figure:nth-child(1),.gal figure:nth-child(2),.gal figure:nth-child(3){grid-column:span 2;grid-row:auto}
   section{padding:3.2rem 0}
 }
+
+/* ---------- new cart ---------- */
+.cart-float,.cart-drawer,.cart-head-btn{display:none!important}
+.hact{display:flex;align-items:center;gap:.55rem}
+.btn-sm{padding:.5rem 1rem;font-size:.8rem}
+.cartbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--wood);color:#fff;border:0;cursor:pointer;box-shadow:0 10px 22px -12px #000;transition:.2s}
+.cartbtn:hover{transform:translateY(-2px)}
+.cartbtn .icon{width:21px;height:21px}
+.cartbtn .cnt{position:absolute;top:-5px;inset-inline-start:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#c9a227;color:#241d17;font-size:11.5px;font-weight:900;display:grid;place-items:center;border:2px solid var(--sand);transform:scale(.8);opacity:.55;transition:.2s}
+.cartbtn .cnt.on{transform:none;opacity:1}
+.scrim{position:fixed;inset:0;background:rgba(36,29,23,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:150}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(400px,92vw);background:var(--sand);border-inline-end:1px solid var(--line);z-index:160;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 60px rgba(0,0,0,.3)}
+.drawer.on{transform:none!important}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dhead b{font-weight:800;font-size:17px}
+.dclose{background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:34px;color:var(--muted);cursor:pointer}
+.ditems{flex:1;overflow:auto;padding:12px 18px}
+.dempty{color:var(--muted);font-size:13.5px;text-align:center;margin-top:40px;line-height:1.9}
+.dline{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.dline .nm{font-size:13.5px;font-weight:800}
+.dline .nm small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:3px 6px;background:#fff}
+.qty button{width:24px;height:24px;border-radius:50%;border:0;background:#f1e8db;color:#241d17;font-weight:900;cursor:pointer;font-size:14px;line-height:1}
+.qty span{min-width:16px;text-align:center;font-weight:900;font-size:13px}
+.dline .lp{font-size:12.5px;font-weight:900;white-space:nowrap}
+.dfoot{border-top:1px solid var(--line);padding:14px 18px 18px;background:#fff}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13.5px;font-weight:800}
+.tot b{font-size:18px}
+.dcheck{width:100%;justify-content:center;background:#25d366;color:#06301a;padding:13px;border-radius:8px;font-weight:800}
+.dclear{width:100%;margin-top:8px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}
+.add.done{background:#25d366!important;color:#06301a!important}
+@media(max-width:700px){
+ .cartbtn{width:40px;height:40px}.cartbtn .icon{width:19px;height:19px}
+ .btn-sm{padding:.45rem .8rem;font-size:.75rem}
+ .drawer{top:auto;bottom:0;inset-inline:0;width:100%;max-height:86vh;border-radius:18px 18px 0 0;border:0;border-top:1px solid var(--line);transform:translateY(110%)}
+ .drawer.on{transform:none!important}
+}
 </style>
 </head>
 <body data-wa="201009459550" data-brand="المحبة للأثاث">
@@ -186,8 +224,12 @@ footer.site{background:#1a1510;color:#a89c8c;padding:2.6rem 0 1.4rem;font-size:.
       <a href="#gallery">المعرض</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <div style="display:flex;gap:.7rem;align-items:center">
-      <a class="btn btn-solid" style="padding:.6rem 1.2rem;font-size:.85rem" href="https://wa.me/201009459550" target="_blank" rel="noopener">كلمنا واتساب</a>
+    <div class="hact">
+      <button class="cartbtn" id="cartopen" type="button" aria-label="سلة الطلب">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h-2a1 1 0 1 0 0 2h1.2l2.2 9.1a2 2 0 0 0 2 1.5h7.6a2 2 0 0 0 1.9-1.4L21.8 8H9.6l-.3-1.2A2 2 0 0 0 7.4 5H7V4Zm2.4 5h10.2l-1.4 5.2a.5.5 0 0 1-.5.4H10.4a.5.5 0 0 1-.5-.4L8.9 9Z"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>
+        <span class="cnt" id="cartcount">0</span>
+      </button>
+      <a class="btn btn-solid btn-sm" href="https://wa.me/201009459550" target="_blank" rel="noopener">واتساب</a>
       <button class="burger" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -243,56 +285,58 @@ footer.site{background:#1a1510;color:#a89c8c;padding:2.6rem 0 1.4rem;font-size:.
       <div class="chips reveal">
         <button class="chip on" data-f="all">الكل</button>
         <button class="chip" data-f="bed">غرف نوم</button>
-        <button class="chip" data-f="living">انتريهات</button>
-        <button class="chip" data-f="dining">سفرة</button>
-        <button class="chip" data-f="kids">أوض أطفال</button>
-        <button class="chip" data-f="office">مكاتب</button>
+        <button class="chip" data-f="store">دواليب وتخزين</button>
       </div>
       <div class="cat-grid">
         <article class="item reveal" data-c="bed">
-          <div class="ph"><img src="media/m02.jpg" alt="غرفة نوم"></div>
-          <div class="in"><h3>غرفة نوم كاملة — موديل لؤلؤة</h3><p class="desc">سرير ١٨٠ + دولاب ٦ ضلفة + تسريحة + كومودينو. خشب موسكي ودهان لاكيه.</p>
-            <div class="row"><span class="pr">من ٢٨٬٠٠٠ ج.م</span><button class="add" data-add="غرفة نوم لؤلؤة كاملة" data-price="28000">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m01.jpg" alt="غرفة نوم كلاسيك كاملة"></div>
+          <div class="in"><h3>غرفة نوم كلاسيك كاملة</h3><p class="desc">سرير ١٨٠ + كومودينو + بنش. خشب زان ودهان لاكيه.</p>
+            <div class="row"><span class="pr">من 28000 ج.م</span><button class="add" data-add="غرفة نوم كلاسيك كاملة" data-price="28000">أضف للطلب</button></div></div>
         </article>
-        <article class="item reveal d1" data-c="living">
-          <div class="ph"><img src="media/m03.jpg" alt="انتريه"></div>
-          <div class="in"><h3>انتريه خشب — موديل دار</h3><p class="desc">طقم انتريه ٧ مقاعد بقماش قابل للاختيار، وهيكل خشب زان.</p>
-            <div class="row"><span class="pr">من ١٩٬٥٠٠ ج.م</span><button class="add" data-add="انتريه خشب موديل دار" data-price="19500">أضف للطلب</button></div></div>
+        <article class="item reveal d1" data-c="bed">
+          <div class="ph"><img src="media/m02.jpg" alt="غرفة نوم مودرن"></div>
+          <div class="in"><h3>غرفة نوم مودرن</h3><p class="desc">سرير ١٦٠ + ٢ كومودينو + تسريحة. ألوان هادية.</p>
+            <div class="row"><span class="pr">من 24000 ج.م</span><button class="add" data-add="غرفة نوم مودرن" data-price="24000">أضف للطلب</button></div></div>
         </article>
-        <article class="item reveal d2" data-c="dining">
-          <div class="ph"><img src="media/m04.jpg" alt="سفرة"></div>
-          <div class="in"><h3>سفرة ٦ كراسي — موديل بلوط</h3><p class="desc">ترابيزة سفرة خشب بلوط بقاعدة ثابتة و٦ كراسي مبطنة.</p>
-            <div class="row"><span class="pr">من ١٤٬٠٠٠ ج.م</span><button class="add" data-add="سفرة ٦ كراسي بلوط" data-price="14000">أضف للطلب</button></div></div>
-        </article>
-        <article class="item reveal" data-c="kids">
-          <div class="ph"><img src="media/m05.jpg" alt="أوضة أطفال"></div>
-          <div class="in"><h3>أوضة أطفال — موديل نجمة</h3><p class="desc">سرير + دولاب + مكتب دراسة، بألوان هادية وآمنة للأطفال.</p>
-            <div class="row"><span class="pr">من ١١٬٥٠٠ ج.م</span><button class="add" data-add="أوضة أطفال نجمة" data-price="11500">أضف للطلب</button></div></div>
-        </article>
-        <article class="item reveal d1" data-c="living">
-          <div class="ph"><img src="media/m06.jpg" alt="ركنة"></div>
-          <div class="in"><h3>ركنة مودرن — موديل هادية</h3><p class="desc">ركنة ٥ قطع بقماش كتان، تتظبط على مقاس الصالة.</p>
-            <div class="row"><span class="pr">من ١٦٬٠٠٠ ج.م</span><button class="add" data-add="ركنة مودرن هادية" data-price="16000">أضف للطلب</button></div></div>
-        </article>
-        <article class="item reveal d2" data-c="office">
-          <div class="ph"><img src="media/m07.jpg" alt="مكتب"></div>
-          <div class="in"><h3>مكتب شغل خشب — موديل قلم</h3><p class="desc">مكتب ١٤٠ سم بأدراج جانبية ورف كتب، مناسب للشغل من البيت.</p>
-            <div class="row"><span class="pr">من ٦٬٥٠٠ ج.م</span><button class="add" data-add="مكتب شغل خشب قلم" data-price="6500">أضف للطلب</button></div></div>
+        <article class="item reveal d2" data-c="store">
+          <div class="ph"><img src="media/m03.jpg" alt="تسريحة بمرآة"></div>
+          <div class="in"><h3>تسريحة بمرآة</h3><p class="desc">تسريحة خشب بمرآة دايرية ودرجين.</p>
+            <div class="row"><span class="pr">من 7800 ج.م</span><button class="add" data-add="تسريحة بمرآة" data-price="7800">أضف للطلب</button></div></div>
         </article>
         <article class="item reveal" data-c="bed">
-          <div class="ph"><img src="media/m08.jpg" alt="دولاب"></div>
-          <div class="in"><h3>دولاب ٦ ضلفة — تفصيل</h3><p class="desc">دولاب بمرايا وأدراج داخلية، بيتفصل على مقاس الحائط.</p>
-            <div class="row"><span class="pr">من ٩٬٨٠٠ ج.م</span><button class="add" data-add="دولاب ٦ ضلفة تفصيل" data-price="9800">أضف للطلب</button></div></div>
+          <div class="ph"><img src="media/m04.jpg" alt="سرير كينج بدفّات"></div>
+          <div class="in"><h3>سرير كينج بدفّات</h3><p class="desc">سرير ١٨٠ منجّد بدفّات عالية + ٢ كومودينو.</p>
+            <div class="row"><span class="pr">من 19500 ج.م</span><button class="add" data-add="سرير كينج بدفّات" data-price="19500">أضف للطلب</button></div></div>
         </article>
-        <article class="item reveal d1" data-c="dining">
-          <div class="ph"><img src="media/m09.jpg" alt="نيش"></div>
-          <div class="in"><h3>نيش وفاترينة مكتبة</h3><p class="desc">وحدة عرض للصالة بأرفف زجاج وإضاءة داخلية.</p>
-            <div class="row"><span class="pr">من ٧٬٢٠٠ ج.م</span><button class="add" data-add="نيش وفاترينة مكتبة" data-price="7200">أضف للطلب</button></div></div>
+        <article class="item reveal d1" data-c="bed">
+          <div class="ph"><img src="media/m05.jpg" alt="غرفة نوم صغيرة"></div>
+          <div class="in"><h3>غرفة نوم صغيرة</h3><p class="desc">سرير ١٤٠ + دولاب ٤ ضلفة — مناسبة للغرف الضيقة.</p>
+            <div class="row"><span class="pr">من 16500 ج.م</span><button class="add" data-add="غرفة نوم صغيرة" data-price="16500">أضف للطلب</button></div></div>
         </article>
-        <article class="item reveal d2" data-c="living">
-          <div class="ph"><img src="media/m10.jpg" alt="طاولة قهوة"></div>
-          <div class="in"><h3>طاولة قهوة — موديل دايرة</h3><p class="desc">طاولة قهوة خشب دايرة بقاعدة حديد، خفيفة وسهلة التنقل.</p>
-            <div class="row"><span class="pr">من ٢٬٤٠٠ ج.م</span><button class="add" data-add="طاولة قهوة دايرة" data-price="2400">أضف للطلب</button></div></div>
+        <article class="item reveal d2" data-c="bed">
+          <div class="ph"><img src="media/m06.jpg" alt="غرفة نوم فاخرة"></div>
+          <div class="in"><h3>غرفة نوم فاخرة</h3><p class="desc">سرير ١٨٠ + تسريحة + ٢ كومودينو + بنش.</p>
+            <div class="row"><span class="pr">من 31000 ج.م</span><button class="add" data-add="غرفة نوم فاخرة" data-price="31000">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal" data-c="bed">
+          <div class="ph"><img src="media/m07.jpg" alt="غرفة نوم رمادي"></div>
+          <div class="in"><h3>غرفة نوم رمادي</h3><p class="desc">سرير ١٨٠ + دولاب + تسريحة، تشطيب مطفي.</p>
+            <div class="row"><span class="pr">من 27500 ج.م</span><button class="add" data-add="غرفة نوم رمادي" data-price="27500">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d1" data-c="bed">
+          <div class="ph"><img src="media/m08.jpg" alt="سرير منخفض خشب"></div>
+          <div class="in"><h3>سرير منخفض خشب</h3><p class="desc">سرير ١٦٠ بتصميم منخفض وقاعدة خشب.</p>
+            <div class="row"><span class="pr">من 14200 ج.م</span><button class="add" data-add="سرير منخفض خشب" data-price="14200">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal d2" data-c="store">
+          <div class="ph"><img src="media/m09.jpg" alt="دولاب جرار + سرير"></div>
+          <div class="in"><h3>دولاب جرار + سرير</h3><p class="desc">دولاب ٦ ضلفة جرار بأبواب مرايا.</p>
+            <div class="row"><span class="pr">من 12300 ج.م</span><button class="add" data-add="دولاب جرار + سرير" data-price="12300">أضف للطلب</button></div></div>
+        </article>
+        <article class="item reveal" data-c="bed">
+          <div class="ph"><img src="media/m10.jpg" alt="غرفة نوم بني"></div>
+          <div class="in"><h3>غرفة نوم بني</h3><p class="desc">سرير ١٨٠ + ٢ كومودينو + رف حائط.</p>
+            <div class="row"><span class="pr">من 23000 ج.م</span><button class="add" data-add="غرفة نوم بني" data-price="23000">أضف للطلب</button></div></div>
         </article>
       </div>
       <p style="margin-top:1.6rem;font-size:.82rem;color:var(--muted)">* الأسعار تقديرية وبتختلف حسب المقاس والخامة والتشطيب، والسعر النهائي بيتبعتلك قبل التصنيع.</p>
@@ -394,6 +438,68 @@ document.querySelectorAll('.chip').forEach(function(c){
     });
   });
 });
+</script>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="سلة الطلب">
+  <div class="dhead"><b>سلة الطلب</b><button class="dclose" id="cartclose" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="ditems" id="cartitems"></div>
+  <div class="dfoot">
+    <div class="tot"><span>الإجمالي التقديري</span><b id="carttotal">0 ج.م</b></div>
+    <a class="btn dcheck" id="checkout" href="https://wa.me/201009459550" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+    <button class="dclear" id="clearcart" type="button">مسح السلة</button>
+  </div>
+</aside>
+<script>
+(function(){
+  var WA='201009459550', SHOP='المحبة للأثاث';
+  var cart={};
+  var countEl=document.getElementById('cartcount'),listEl=document.getElementById('cartitems'),
+      totalEl=document.getElementById('carttotal'),checkout=document.getElementById('checkout'),
+      drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+  function money(n){return n.toLocaleString('en-US');}
+  function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k].q;},0);}
+  function total(){return Object.keys(cart).reduce(function(a,k){return a+cart[k].q*cart[k].p;},0);}
+  function render(){
+    var n=count(),t=total();
+    countEl.textContent=n;countEl.classList.toggle('on',n>0);
+    if(!n){listEl.innerHTML='<p class="dempty">السلة فاضية<br>اختار قطعة واضغط «أضف للطلب»</p>';}
+    else{var h='';Object.keys(cart).forEach(function(k){var it=cart[k];
+      h+='<div class="dline" data-k="'+encodeURIComponent(k)+'"><div class="nm">'+k+'<small>'+money(it.p)+' ج.م للقطعة</small></div><div class="qty"><button data-act="minus" type="button">−</button><span>'+it.q+'</span><button data-act="plus" type="button">+</button></div><div class="lp" dir="rtl">'+money(it.q*it.p)+' ج.م</div></div>';});
+      listEl.innerHTML=h;}
+    totalEl.setAttribute('dir','rtl');totalEl.textContent=money(t)+' ج.م';
+    if(!n){checkout.setAttribute('href','https://wa.me/'+WA);}
+    else{var lines=['السلام عليكم، عايز أطلب من '+SHOP+':'];
+      Object.keys(cart).forEach(function(k){lines.push('• '+k+' × '+cart[k].q+' = '+money(cart[k].q*cart[k].p)+' ج.م');});
+      lines.push('الإجمالي التقديري: '+money(t)+' ج.م');lines.push('المقاس/اللون: ');lines.push('العنوان: ');
+      checkout.setAttribute('href','https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')));}
+  }
+  function open(){drawer.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){drawer.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+  document.getElementById('cartopen').addEventListener('click',open);
+  document.getElementById('cartclose').addEventListener('click',close);
+  scrim.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var nm=b.getAttribute('data-add'),pr=parseInt(b.getAttribute('data-price'),10);
+      if(!nm||!pr)return;
+      if(!cart[nm])cart[nm]={p:pr,q:0};
+      cart[nm].q++;
+      var old=b.textContent;b.textContent='اتضاف ✓';b.classList.add('done');
+      setTimeout(function(){b.textContent=old;b.classList.remove('done');},1100);
+      render();
+    });
+  });
+  listEl.addEventListener('click',function(e){
+    var t=e.target;if(t.tagName!=='BUTTON')return;
+    var row=t.closest('.dline');if(!row)return;
+    var k=decodeURIComponent(row.getAttribute('data-k'));if(!cart[k])return;
+    if(t.getAttribute('data-act')==='plus')cart[k].q++;else{cart[k].q--;if(cart[k].q<=0)delete cart[k];}
+    render();
+  });
+  document.getElementById('clearcart').addEventListener('click',function(){cart={};render();});
+  render();
+})();
 </script>
 </body>
 </html>
