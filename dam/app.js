@@ -39,7 +39,7 @@
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
-  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum;
+  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
