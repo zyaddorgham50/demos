@@ -149,7 +149,11 @@
   function refreshMe() {
     if (!state.token) { state.me = null; state.booted = true; return Promise.resolve(null); }
     return rpc('bd_me_json', { p_token: state.token }).then(function (r) {
-      if (!r || !r.ok) { saveToken(null); state.me = null; state.booted = true; return null; }
+      if (!r || !r.ok) {
+        /* جلسة منتهية: نقول للمستخدم ونوديه صفحة الدخول بدل ما نلاقيه فاتح التطبيق كأنه خرج لوحده */
+        if (sessionGone(r)) { handleSessionGone(); return null; }
+        saveToken(null); state.me = null; state.booted = true; return null;
+      }
       state.me = r.user; state.booted = true; return state.me;
     }, function () { state.booted = true; return state.me; });
   }
@@ -1115,12 +1119,7 @@
 
       var offline = '<div class="card"><div class="err" role="alert">مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.</div>' +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
-      var list = failed ? offline
-        : (reqs.length
-          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
-          : '<div class="card">' + emptyBox('مفيش طلبات متوافقة دلوقتي', 'أول ما مستشفى تنشر طلب لفصيلتك، هيظهر هنا.') + '</div>');
-
-      var plist = failed ? ''
+      var plist = failed ? offline
         : pledges.length
         ? '<div class="card flush">' + pledges.map(function (p) {
             var r = p.request || {};
