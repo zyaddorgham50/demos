@@ -110,9 +110,9 @@
     body.innerHTML = '<div class="card"><div class="spinner"></div></div>';
     var statsP = rpc('bd_admin_stats', { p_code: code }).then(function (r) { renderStats(r.stats || {}); }).catch(function () {});
     var bodyP;
-    if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', { p_code: code, p_q: q }).then(renderHospitals);
-    else if (tab === 'requests') bodyP = rpc('bd_admin_requests', { p_code: code, p_q: q }).then(renderRequests);
-    else bodyP = rpc('bd_admin_donors', { p_code: code, p_q: q }).then(renderDonors);
+    if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', { p_code: code, p_q: q, p_limit: 200 }).then(renderHospitals);
+    else if (tab === 'requests') bodyP = rpc('bd_admin_requests', { p_code: code, p_q: q, p_limit: 200 }).then(renderRequests);
+    else bodyP = rpc('bd_admin_donors', { p_code: code, p_q: q, p_limit: 200 }).then(renderDonors);
     Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = '<div class="err" role="alert">' + esc(e.message) + '</div>'; })]);
   }
 
@@ -170,11 +170,18 @@
     }).join('');
   }
 
+  /* ملاحظة فوق الجدول لما القايمة متقطعة (أحدث ٢٠٠ من الكل) */
+  function limitNote(res) {
+    if (!res || !res.total || !res.shown || res.total <= res.shown) return '';
+    return '<div class="banner banner-info small" style="margin-bottom:10px">بتشوف أحدث ' + arNum(res.shown) +
+      ' من ' + arNum(res.total) + '. استخدم البحث فوق للوصول لباقي الحسابات.</div>';
+  }
+
   function renderHospitals(res) {
     var list = (res && res.hospitals) || [];
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش مستشفيات مسجلة' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
-    body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
+    body.innerHTML = limitNote(res) + '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>المنشأة</th><th>النوع</th><th>المكان</th><th>الموبايل</th><th>الترخيص</th><th>طلبات</th><th>الحالة</th><th></th>' +
       '</tr></thead><tbody>' + list.map(function (h) {
         return '<tr>' +
@@ -217,7 +224,7 @@
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش طلبات' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
     var urg = { normal: 'عادي', urgent: 'مستعجل', critical: 'حرج' };
     var st = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
-    body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
+    body.innerHTML = limitNote(res) + '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>المستشفى</th><th>الفصيلة</th><th>أكياس</th><th>المكان</th><th>الاستعجال</th><th>استعدادات</th><th>الحالة</th><th>التاريخ</th><th></th>' +
       '</tr></thead><tbody>' + list.map(function (r) {
         return '<tr>' +
@@ -259,7 +266,7 @@
     var list = (res && res.donors) || [];
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش متبرعين' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
-    body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
+    body.innerHTML = limitNote(res) + '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>الاسم</th><th>الفصيلة</th><th>المكان</th><th>الموبايل</th><th>آخر تبرع</th><th>استعدادات</th><th>مسجل من</th><th></th>' +
       '</tr></thead><tbody>' + list.map(function (d) {
         return '<tr>' +
