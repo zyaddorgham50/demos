@@ -122,14 +122,14 @@ test('timeAgo بيوصف الوقت بالعربي', function () {
   assert.strictEqual(lib.timeAgo('2026-12-25T11:59:40Z', now), 'الآن');
   assert.strictEqual(lib.timeAgo('2026-12-25T11:59:00Z', now), 'من دقيقة');
   assert.strictEqual(lib.timeAgo('2026-12-25T11:58:00Z', now), 'من دقيقتين');
-  assert.strictEqual(lib.timeAgo('2026-12-25T11:30:00Z', now), 'من 30 دقيقة');
+  assert.strictEqual(lib.timeAgo('2026-12-25T11:30:00Z', now), 'من ٣٠ دقيقة');
   assert.strictEqual(lib.timeAgo('2026-12-25T11:00:00Z', now), 'من ساعة');
   assert.strictEqual(lib.timeAgo('2026-12-25T10:00:00Z', now), 'من ساعتين');
-  assert.strictEqual(lib.timeAgo('2026-12-25T07:00:00Z', now), 'من 5 ساعات');
+  assert.strictEqual(lib.timeAgo('2026-12-25T07:00:00Z', now), 'من ٥ ساعات');
   assert.strictEqual(lib.timeAgo('2026-12-24T10:00:00Z', now), 'امبارح');
   assert.strictEqual(lib.timeAgo('2026-12-23T10:00:00Z', now), 'من يومين');
-  assert.strictEqual(lib.timeAgo('2026-12-20T10:00:00Z', now), 'من 5 أيام');
-  assert.strictEqual(lib.timeAgo('2026-12-10T10:00:00Z', now), 'من 15 يوم');
+  assert.strictEqual(lib.timeAgo('2026-12-20T10:00:00Z', now), 'من ٥ أيام');
+  assert.strictEqual(lib.timeAgo('2026-12-10T10:00:00Z', now), 'من ١٥ يوم');
   assert.ok(lib.timeAgo('2026-10-01T10:00:00Z', now).length > 3);
   assert.strictEqual(lib.timeAgo(''), '');
 });
@@ -137,11 +137,11 @@ test('timeAgo بيوصف الوقت بالعربي', function () {
 test('unitsText بيكتب عدد الأكياس بالعربي', function () {
   assert.strictEqual(lib.unitsText(1), 'كيس واحد');
   assert.strictEqual(lib.unitsText(2), 'كيسين');
-  assert.strictEqual(lib.unitsText(3), '3 أكياس');
-  assert.strictEqual(lib.unitsText(10), '10 أكياس');
-  assert.strictEqual(lib.unitsText(11), '11 كيس');
-  assert.strictEqual(lib.unitsText('4'), '4 أكياس');
-  assert.strictEqual(lib.unitsText(null), '0 كيس');
+  assert.strictEqual(lib.unitsText(3), '٣ أكياس');
+  assert.strictEqual(lib.unitsText(10), '١٠ أكياس');
+  assert.strictEqual(lib.unitsText(11), '١١ كيس');
+  assert.strictEqual(lib.unitsText('4'), '٤ أكياس');
+  assert.strictEqual(lib.unitsText(null), '٠ كيس');
 });
 
 test('URG فيه التلات حالات', function () {
