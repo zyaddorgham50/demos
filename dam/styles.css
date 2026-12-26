@@ -138,6 +138,8 @@ button{font-family:inherit}
   width:46px;height:46px;border-radius:14px;flex:none;
   background:var(--red-soft);color:var(--red);border:1px solid var(--red-line);
   font-weight:800;font-size:16px;letter-spacing:-.3px;
+  /* فصيلة الدم بتتكتب LTR دايمًا: O+ مش +O */
+  direction:ltr;unicode-bidi:isolate;
 }
 .type.lg{width:64px;height:64px;border-radius:18px;font-size:22px}
 .type.sm{width:36px;height:36px;border-radius:11px;font-size:13px}
@@ -185,6 +187,7 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 .type-picker button{
   min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;
   font-weight:800;font-size:15px;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  direction:ltr;unicode-bidi:isolate;
 }
 .type-picker button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 18px -12px rgba(138,12,31,.9)}
 
