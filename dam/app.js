@@ -1061,7 +1061,7 @@
         '</div>' +
         (reqs.length
           ? '<a class="card row" href="#/requests" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
-              '<span>' + reqs.length + ' طلب محتاج فصيلتك ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
+              '<span>' + arNum(reqs.length) + ' ' + arCount(reqs.length, 'طلب محتاج فصيلتك', 'طلبين محتاجين فصيلتك', 'طلبات محتاجة فصيلتك', 'طلب محتاج فصيلتك') + ' ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
         plist +
