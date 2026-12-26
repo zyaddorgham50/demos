@@ -1,4 +1,4 @@
--- دم — لقطة من سكيما قاعدة البيانات (generated 2026-12-26)
+-- دم — لقطة من سكيما قاعدة البيانات (generated 2026-12-27)
 -- المصدر: مشروع Supabase zyad-apps. الجداول والدوال اللي بتبدأ بـ bd_ بس.
 -- الغرض: السكيما تبقى موثقة ومراجَعة في الريبو، وأي تغيير يتكتب هنا الأول.
 -- ملاحظات:
@@ -79,7 +79,8 @@ create table if not exists public.bd_pledges (
   donor_phone text not null,
   blood_type text,
   note text,
-  created_at timestamp with time zone default now() not null
+  created_at timestamp with time zone default now() not null,
+  scrubbed_at timestamp with time zone
 );
 alter table public.bd_pledges add constraint bd_pledges_pkey PRIMARY KEY (id);
 alter table public.bd_pledges add constraint bd_pledges_donor_id_fkey FOREIGN KEY (donor_id) REFERENCES bd_users(id) ON DELETE SET NULL;
@@ -173,6 +174,27 @@ begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
   delete from public.bd_requests where id = p_id;
   return jsonb_build_object('ok', true);
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_admin_delete_user(p_code text, p_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+declare v_role text; v_pledges int;
+begin
+  if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
+  select role into v_role from public.bd_users where id = p_id;
+  if v_role is null then return jsonb_build_object('ok', false, 'error', 'الحساب مش موجود'); end if;
+  update public.bd_pledges pl
+     set donor_phone = 'scrubbed:' || pl.id::text, scrubbed_at = coalesce(pl.scrubbed_at, now())
+   where pl.donor_id = p_id and pl.scrubbed_at is null;
+  get diagnostics v_pledges = row_count;
+  /* الطلبات والإشعارات والجلسات بتتشال تلقائيًا مع الحساب (on delete cascade) */
+  delete from public.bd_users where id = p_id;
+  if not found then return jsonb_build_object('ok', false, 'error', 'الحساب مش موجود'); end if;
+  return jsonb_build_object('ok', true, 'role', v_role, 'pledges_scrubbed', v_pledges);
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_admin_donors(p_code text, p_q text DEFAULT NULL::text, p_limit integer DEFAULT 200, p_offset integer DEFAULT 0)
@@ -833,6 +855,42 @@ begin
   return jsonb_build_object('ok', true, 'message', 'وصل للمستشفى. هما هيكلموك على الرقم ' || v_phone);
 end $function$;
 
+CREATE OR REPLACE FUNCTION public.bd_pledges_scrub()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_n int;
+begin
+  update public.bd_pledges pl
+     set donor_phone = 'scrubbed:' || pl.id::text,
+         scrubbed_at = now()
+   where pl.scrubbed_at is null
+     and pl.request_id in (
+       select r.id from public.bd_requests r
+        where r.status <> 'open'
+          and coalesce(r.closed_at, r.created_at) < now() - interval '30 days');
+  get diagnostics v_n = row_count;
+  return jsonb_build_object('ok', true, 'scrubbed', v_n);
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_pledges_scrub_maybe()
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if coalesce((select value from public.bd_config where key = 'pledge_scrub_at')::timestamptz, 'epoch'::timestamptz)
+       < now() - interval '24 hours' then
+    perform public.bd_pledges_scrub();
+    insert into public.bd_config(key, value) values ('pledge_scrub_at', now()::text)
+    on conflict (key) do update set value = excluded.value;
+  end if;
+exception when others then null;   -- التنظيف ما يعطّلش القراءة أبدًا
+end $function$;
+
 CREATE OR REPLACE FUNCTION public.bd_public_request(p_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1030,10 +1088,14 @@ declare u public.bd_users; r public.bd_requests; out jsonb;
 begin
   u := public.bd_auth(p_token);
   if u.id is null then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
+  perform public.bd_pledges_scrub_maybe();
   select * into r from public.bd_requests where id = p_id;
   if r.id is null then return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
   if u.role <> 'hospital' or r.hospital_id <> u.id then return jsonb_build_object('ok', false, 'error', 'الطلب ده مش بتاعك'); end if;
-  select coalesce(jsonb_agg(jsonb_build_object('id', pl.id, 'name', pl.donor_name, 'phone', pl.donor_phone,
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', pl.id, 'name', pl.donor_name,
+           'phone', case when pl.scrubbed_at is null then pl.donor_phone end,
+           'scrubbed', pl.scrubbed_at is not null,
            'blood_type', pl.blood_type, 'note', pl.note, 'created_at', pl.created_at,
            'registered', pl.donor_id is not null) order by pl.created_at), '[]'::jsonb) into out
     from public.bd_pledges pl where pl.request_id = p_id;
