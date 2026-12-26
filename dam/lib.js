@@ -63,7 +63,10 @@
 
   function arDate(iso) {
     if (!iso) return '';
-    var d = new Date(iso);
+    /* تاريخ بدون وقت (YYYY-MM-DD) بنقراه بالتوقيت المحلي، عشان ما يتزحلش يوم
+       لو جهاز المستخدم في توقيت غرب UTC */
+    var m0 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
+    var d = m0 ? new Date(+m0[1], +m0[2] - 1, +m0[3]) : new Date(iso);
     if (isNaN(d)) return '';
     try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
     catch (e) { return d.toISOString().slice(0, 10); }
@@ -92,7 +95,14 @@
     return arDate(iso);
   }
 
-  function todayISO(date) { return (date || new Date()).toISOString().slice(0, 10); }
+  /* تاريخ اليوم بالتوقيت المحلي للجهاز، مش UTC:
+     toISOString بترجع تاريخ UTC، وفي مصر (UTC+2/+3) بين ١٢ بالليل و٢ الصبح
+     كانت بترجع «امبارح» فخانة «آخر تبرع» كانت بتمنع اختيار تاريخ النهاردة. */
+  function todayISO(date) {
+    var d = date || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
 
   function pledgeText(n) {
     n = n || 0;
