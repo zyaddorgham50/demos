@@ -358,3 +358,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* نصوص طويلة (أسماء/ملاحظات) ماتطلعش برة الكارت أو الصف */
 .t1, .t2, .notif-t, .notif-b { overflow-wrap: anywhere; word-break: break-word; }
+
+/* روابط صغيرة في رؤوس الأقسام: هدف لمس ٤٤px */
+.section-title a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
+a[href="#/help"]{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
