@@ -1,153 +1,147 @@
 (function(){
-  "use strict";
-  var doc=document, html=doc.documentElement;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- header + progress ---------- */
-  var header=doc.getElementById("header"), progress=doc.getElementById("progress");
-  var lastY=0, heroH=window.innerHeight*0.75;
-  function onScroll(){
-    var y=window.scrollY||0;
-    header.classList.toggle("solid", y>40);
-    if(y>lastY && y>heroH) header.classList.add("hide"); else header.classList.remove("hide");
-    lastY=y;
-    var h=doc.body.scrollHeight-window.innerHeight;
-    progress.style.width=(h>0? (y/h*100):0)+"%";
-    if(y>window.innerHeight*0.55) doc.querySelector(".mobile-bar").classList.add("show");
-    else doc.querySelector(".mobile-bar").classList.remove("show");
-  }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
-
-  /* ---------- burger ---------- */
-  var burger=doc.getElementById("burger"), nav=doc.getElementById("nav");
-  burger.addEventListener("click", function(){
-    var open=nav.classList.toggle("open");
-    burger.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", open?"true":"false");
-  });
-  nav.addEventListener("click", function(e){
-    if(e.target.tagName==="A"){ nav.classList.remove("open"); burger.classList.remove("open"); }
-  });
+  var B=document.body;
+  var WA=B.getAttribute('data-wa')||'';
+  var SHOP=B.getAttribute('data-shop')||'';
 
   /* ---------- reveal ---------- */
-  var items=[].slice.call(doc.querySelectorAll("[data-reveal]"));
-  if(reduce || !("IntersectionObserver" in window)){
-    items.forEach(function(el){el.classList.add("in");});
-  } else {
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          var el=en.target;
-          var sibs=[].slice.call(el.parentNode.children).filter(function(n){return n.hasAttribute && n.hasAttribute("data-reveal");});
-          var i=Math.max(0,sibs.indexOf(el));
-          el.style.transitionDelay=Math.min(i*70,420)+"ms";
-          el.classList.add("in");
-          io.unobserve(el);
-        }
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- mobile nav ---------- */
+  var burger=document.getElementById('burger'), nav=document.getElementById('nav');
+  if(burger&&nav){ burger.addEventListener('click',function(){ nav.classList.toggle('open'); burger.setAttribute('aria-expanded',nav.classList.contains('open')); }); }
+  nav && nav.addEventListener('click',function(e){ if(e.target.tagName==='A') nav.classList.remove('open'); });
+
+  /* ---------- menu tabs ---------- */
+  var tabs=document.querySelectorAll('.tab'), dishes=document.querySelectorAll('.dish');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      var c=t.getAttribute('data-cat');
+      dishes.forEach(function(d){
+        var show=(c==='all'||d.getAttribute('data-cat')===c);
+        d.style.display=show?'':'none';
+        if(show) d.classList.add('in');
       });
-    },{threshold:.14, rootMargin:"0px 0px -8% 0px"});
-    items.forEach(function(el){io.observe(el);});
-  }
-
-  /* ---------- whatsapp prefilled ---------- */
-  var waMsg="السلام عليكم، عايز أطلب من واحة الطيب 🌴";
-  [].slice.call(doc.querySelectorAll("[data-wa]")).forEach(function(a){
-    var base=a.getAttribute("href").split("?")[0];
-    a.setAttribute("href", base+"?text="+encodeURIComponent(waMsg));
-    a.setAttribute("target","_blank"); a.setAttribute("rel","noopener");
+    });
   });
 
-  /* ---------- language toggle ---------- */
-  var langBtn=doc.getElementById("langBtn"), en=false;
-  var arabicTexts=new Map();
-  function collect(){
-    [].slice.call(doc.querySelectorAll("[data-en]")).forEach(function(el){
-      if(!arabicTexts.has(el)) arabicTexts.set(el, el.innerHTML);
-    });
+  /* ---------- cart ---------- */
+  var cart={};
+  var btnOpen=document.getElementById('cartopen'),
+      countEl=document.getElementById('cartcount'),
+      drawer=document.getElementById('drawer'),
+      scrim=document.getElementById('scrim'),
+      listEl=document.getElementById('cartitems'),
+      totalEl=document.getElementById('carttotal'),
+      checkout=document.getElementById('checkout'),
+      closeBtn=document.getElementById('cartclose'),
+      clearBtn=document.getElementById('clearcart');
+
+  function money(n){ return n.toLocaleString('en-US'); }
+  function count(){ return Object.keys(cart).reduce(function(a,k){ return a+cart[k].q; },0); }
+  function total(){ return Object.keys(cart).reduce(function(a,k){ return a+cart[k].q*cart[k].p; },0); }
+
+  function render(){
+    var n=count(), t=total();
+    if(countEl){ countEl.textContent=n; countEl.classList.toggle('on', n>0); }
+    if(!listEl) return;
+    if(!n){
+      listEl.innerHTML='<p class="dempty">السلة فاضية<br>اختار من المنيو واضغط «أضف»</p>';
+    } else {
+      var html='';
+      Object.keys(cart).forEach(function(k){
+        var it=cart[k];
+        html+='<div class="dline" data-k="'+encodeURIComponent(k)+'">'
+            + '<div class="nm">'+k+'<small>'+money(it.p)+' ج.م للصنف</small></div>'
+            + '<div class="qty"><button data-act="minus" type="button" aria-label="تقليل">−</button>'
+            + '<span>'+it.q+'</span>'
+            + '<button data-act="plus" type="button" aria-label="زيادة">+</button></div>'
+            + '<div class="lp" dir="rtl">'+money(it.q*it.p)+' ج.م</div>'
+            + '</div>';
+      });
+      listEl.innerHTML=html;
+    }
+    if(totalEl){ totalEl.setAttribute('dir','rtl'); totalEl.textContent=money(t)+' ج.م'; }
+    if(checkout){
+      if(!n){ checkout.setAttribute('href','https://wa.me/'+WA); }
+      else{
+        var lines=['السلام عليكم، عايز أطلب من '+SHOP+':'];
+        Object.keys(cart).forEach(function(k){
+          lines.push('• '+k+' × '+cart[k].q+' = '+money(cart[k].q*cart[k].p)+' ج.م');
+        });
+        lines.push('الإجمالي التقديري: '+money(t)+' ج.م');
+        lines.push('العنوان: ');
+        checkout.setAttribute('href','https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')));
+      }
+    }
   }
-  collect();
-  langBtn.addEventListener("click", function(){
-    en=!en;
-    html.classList.toggle("en", en);
-    html.setAttribute("dir", en?"ltr":"rtl");
-    html.setAttribute("lang", en?"en":"ar");
-    langBtn.textContent = en ? "AR" : "EN";
-    arabicTexts.forEach(function(ar, el){
-      el.innerHTML = en ? el.getAttribute("data-en") : ar;
+
+  function openCart(){ if(!drawer) return; drawer.classList.add('on'); scrim&&scrim.classList.add('on'); drawer.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function closeCart(){ if(!drawer) return; drawer.classList.remove('on'); scrim&&scrim.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+
+  btnOpen && btnOpen.addEventListener('click',openCart);
+  closeBtn && closeBtn.addEventListener('click',closeCart);
+  scrim && scrim.addEventListener('click',closeCart);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCart(); });
+
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=b.closest('.dish');
+      var name=d?d.getAttribute('data-name'):b.getAttribute('data-name');
+      var price=parseInt(d?d.getAttribute('data-price'):b.getAttribute('data-price'),10)||0;
+      if(!name) return;
+      if(!cart[name]) cart[name]={p:price,q:0};
+      cart[name].q++;
+      var old=b.textContent;
+      b.textContent='اتضاف ✓'; b.classList.add('done');
+      setTimeout(function(){ b.textContent=old||'أضف'; b.classList.remove('done'); },1100);
+      render();
     });
-    doc.querySelectorAll("title").forEach(function(){});
-    doc.title = en ? "Wahat El Tayeb | Mandi & Haneeth — Assiut" : "واحة الطيب | مندي وحنيذ ومضغوط — أسيوط";
   });
+
+  listEl && listEl.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.tagName!=='BUTTON') return;
+    var row=t.closest('.dline'); if(!row) return;
+    var key=decodeURIComponent(row.getAttribute('data-k'));
+    if(!cart[key]) return;
+    if(t.getAttribute('data-act')==='plus') cart[key].q++;
+    else { cart[key].q--; if(cart[key].q<=0) delete cart[key]; }
+    render();
+  });
+
+  clearBtn && clearBtn.addEventListener('click',function(){ cart={}; render(); });
 
   /* ---------- lightbox ---------- */
-  var figs=[].slice.call(doc.querySelectorAll("#gallery .g"));
-  var lb=doc.getElementById("lightbox"), lbImg=doc.getElementById("lbImg"), idx=0;
-  function show(i){
-    idx=(i+figs.length)%figs.length;
-    var img=figs[idx].querySelector("img");
-    lbImg.src=img.src; lbImg.alt=img.alt;
-    lb.classList.add("open"); lb.setAttribute("aria-hidden","false");
-  }
-  figs.forEach(function(f,i){ f.addEventListener("click", function(){ show(i); }); });
-  doc.getElementById("lbClose").addEventListener("click", function(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); });
-  doc.getElementById("lbPrev").addEventListener("click", function(e){ e.stopPropagation(); show(idx+1); });
-  doc.getElementById("lbNext").addEventListener("click", function(e){ e.stopPropagation(); show(idx-1); });
-  lb.addEventListener("click", function(e){ if(e.target===lb){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); } });
-  doc.addEventListener("keydown", function(e){
-    if(!lb.classList.contains("open")) return;
-    if(e.key==="Escape") lb.classList.remove("open");
-    if(e.key==="ArrowLeft") show(idx+1);
-    if(e.key==="ArrowRight") show(idx-1);
+  var lb=document.getElementById('lightbox'), lbimg=lb&&lb.querySelector('img'), lbclose=document.getElementById('lbclose');
+  document.querySelectorAll('[data-lb]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); if(!lbimg) return; lbimg.src=a.getAttribute('data-lb')||a.getAttribute('href'); lb.classList.add('on'); });
   });
+  function hide(){ if(lb){ lb.classList.remove('on'); lbimg.src=''; } }
+  lbclose && lbclose.addEventListener('click',hide);
+  lb && lb.addEventListener('click',function(e){ if(e.target===lb) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
 
-  /* ---------- video ---------- */
-  var video=doc.getElementById("reel"), play=doc.getElementById("playBtn");
-  play.addEventListener("click", function(){
-    play.classList.add("hidden");
-    video.setAttribute("controls","controls");
-    video.play();
-  });
-  video.addEventListener("pause", function(){ if(video.currentTime===0) play.classList.remove("hidden"); });
-
-  /* ---------- hero dust ---------- */
-  var cv=doc.getElementById("dust");
-  if(cv && !reduce){
-    var ctx=cv.getContext("2d"), W=0,H=0, parts=[];
-    function size(){
-      W=cv.width=cv.offsetWidth*Math.min(devicePixelRatio||1,2);
-      H=cv.height=cv.offsetHeight*Math.min(devicePixelRatio||1,2);
-    }
-    size(); window.addEventListener("resize", size);
-    for(var i=0;i<42;i++){
-      parts.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.7+.5),vy:-(Math.random()*.28+.08),vx:(Math.random()-.5)*.16,a:Math.random()*.5+.18});
-    }
-    (function loop(){
-      ctx.clearRect(0,0,W,H);
-      for(var i=0;i<parts.length;i++){
-        var p=parts[i];
-        p.y+=p.vy; p.x+=p.vx;
-        if(p.y< -10){ p.y=H+10; p.x=Math.random()*W; }
-        var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
-        g.addColorStop(0,"rgba(242,193,78,"+p.a+")");
-        g.addColorStop(1,"rgba(242,193,78,0)");
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5,0,6.2832); ctx.fill();
-      }
-      requestAnimationFrame(loop);
-    })();
-  }
-
-  /* ---------- subtle parallax on story shots ---------- */
-  if(!reduce){
-    var shots=[].slice.call(doc.querySelectorAll(".shot"));
-    window.addEventListener("scroll", function(){
-      var y=window.scrollY;
-      shots.forEach(function(s,i){
-        var r=s.getBoundingClientRect();
-        if(r.bottom<0||r.top>window.innerHeight) return;
-        var off=(r.top+r.height/2-window.innerHeight/2)*0.03*(i?-1:1);
-        s.style.setProperty("--py", off.toFixed(1)+"px");
+  /* ---------- counters ---------- */
+  var nums=document.querySelectorAll('[data-num]');
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target, to=parseInt(el.getAttribute('data-num'),10)||0, st=0, t0=null;
+        function step(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/900,1); el.textContent=Math.round(to*p).toLocaleString('en-US'); if(p<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step); io2.unobserve(el);
       });
-    },{passive:true});
+    },{threshold:.4});
+    nums.forEach(function(n){ io2.observe(n); });
   }
+
+  render();
 })();
