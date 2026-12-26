@@ -1171,10 +1171,12 @@
     var picked = wireTypePicker(me.blood_type);
     $('#e-go').addEventListener('click', function () {
       var b = this, err = $('#e-err'); err.innerHTML = '';
+      var gov = $('#e-gov').value;
+      if (!gov) { err.innerHTML = '<div class="err" role="alert">اختار المحافظة</div>'; return; }
       var saveDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_donor', {
         p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked(),
-        p_gov: $('#e-gov').value, p_area: $('#e-area').value.trim(),
+        p_gov: gov, p_area: $('#e-area').value.trim(),
         p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
         p_weight: $('#e-weight').value ? parseInt(toLatin($('#e-weight').value), 10) : null,
         p_last_donation: $('#e-last').value || null, p_notes: ''
@@ -1426,10 +1428,12 @@
       '</div>');
     $('#he-go').addEventListener('click', function () {
       var b = this, err = $('#he-err'); err.innerHTML = '';
+      var hgov = $('#he-gov').value;
+      if (!hgov) { err.innerHTML = '<div class="err" role="alert">اختار المحافظة</div>'; return; }
       var hospDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_hospital', {
         p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
-        p_gov: $('#he-gov').value, p_area: $('#he-area').value.trim(),
+        p_gov: hgov, p_area: $('#he-area').value.trim(),
         p_address: $('#he-address').value.trim(), p_contact: $('#he-contact').value.trim(),
         p_license: $('#he-license').value.trim()
       }).then(function (res) {
