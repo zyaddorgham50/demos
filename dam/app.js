@@ -1102,7 +1102,7 @@
         p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked(),
         p_gov: $('#e-gov').value, p_area: $('#e-area').value.trim(),
         p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
-        p_weight: $('#e-weight').value ? parseInt($('#e-weight').value, 10) : null,
+        p_weight: $('#e-weight').value ? parseInt(toLatin($('#e-weight').value), 10) : null,
         p_last_donation: $('#e-last').value || null, p_notes: ''
       }).then(function (res) {
         if (!res || !res.ok) {
@@ -1278,7 +1278,7 @@
       var publishDone = null;
       function fail(m) { err.innerHTML = '<div class="err">' + esc(m) + '</div>'; if (publishDone) publishDone(); }
       if (!picked()) return fail('اختار الفصيلة');
-      var units = parseInt($('#n-units').value, 10);
+      var units = parseInt(toLatin($('#n-units').value), 10);
       if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
       if (!$('#n-address').value.trim()) return fail('اكتب العنوان');
       if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value));
