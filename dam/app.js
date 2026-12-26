@@ -721,7 +721,13 @@
         if (mine[mi] && mine[mi].request && mine[mi].request.id === id) pledgedNow[id] = true;
       }
       if (!res || !res.ok) {
-        mount('<div class="card">' + emptyBox('الطلب مش موجود', 'يمكن اتقفل أو اتشال.') + '</div>');
+        /* السيرفر بيفرّق بين «الطلب مش موجود» و«مش متاح دلوقتي» (مستشفى موقوفة أو اتشال توثيقها)
+           — منسيبش الاتنين بنفس الرسالة اللي بتقول للمتبرع إن اللينك غلط */
+        var notAvailable = !!(res && res.error && String(res.error).indexOf('متاح') !== -1);
+        mount('<div class="card">' + emptyBox(
+          notAvailable ? 'الطلب مش متاح دلوقتي' : 'الطلب مش موجود',
+          notAvailable ? 'حساب المستشفى مش مفعّل حاليًا، فطلبها مش ظاهر. جرب تاني بعد شوية.' : 'يمكن اتقفل أو اتشال.'
+        ) + '</div>');
         return;
       }
       var r = res.request;
