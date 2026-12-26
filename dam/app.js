@@ -761,7 +761,7 @@
     }
     if (donor) {
       openSheet('<h3>تأكيد استعدادك للتبرع</h3>' +
-        '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (' + esc(prettyPhone(donor.phone)) + ') للمستشفى، وهما هيكلموك.</p>' +
+        '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (<span dir="ltr">' + esc(prettyPhone(donor.phone)) + '</span>) للمستشفى، وهما هيكلموك.</p>' +
         '<div class="field" style="margin-bottom:14px"><label class="label">ملاحظة (اختياري)</label>' +
         '<input class="input" id="p-note" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
         '<div id="p-err"></div>' +
@@ -1054,7 +1054,7 @@
             '<button class="icon-btn" id="d-edit" aria-label="تعديل البيانات"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10-10-4-4L4 16v4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>' +
           '</div>' +
           '<div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px">' + elig +
-            '<span class="pill">' + esc(prettyPhone(me.phone)) + '</span>' +
+            '<span class="pill" dir="ltr">' + esc(prettyPhone(me.phone)) + '</span>' +
             (me.last_donation ? '<span class="pill">آخر تبرع: ' + arDate(me.last_donation) + '</span>' : '<span class="pill">مفيش تبرع مسجل</span>') +
           '</div>' +
           (me.can_donate ? '' : '<div class="banner banner-warn small" style="margin-top:12px">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + arNum(me.days_left) + ' يوم.</div>') +
@@ -1125,7 +1125,7 @@
       '<div class="small muted" style="margin:6px 0 12px">مفيش حاجة تانية تعملها من هنا دلوقتي. اللي بيحصل بعد كده:</div>' +
       '<div class="stack" style="gap:9px;font-size:13.5px;line-height:1.6">' +
         '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">١</span><span>الإدارة بتراجع اسم المستشفى ورقم الترخيص اللي كتبتهم.</span></div>' +
-        '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٢</span><span>لو محتاجين أي حاجة، هنكلمك على ' + esc(prettyPhone(me.contact_phone || me.phone)) + '.</span></div>' +
+        '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٢</span><span>لو محتاجين أي حاجة، هنكلمك على <span dir="ltr">' + esc(prettyPhone(me.contact_phone || me.phone)) + '</span>.</span></div>' +
         '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٣</span><span>أول ما يتفعّل حسابك، هتقدر تنشر طلبات وتظهر للمتبرعين على طول.</span></div>' +
       '</div>' +
       '<div class="tiny muted" style="margin-top:12px">التفعيل هو اللي بيخلي المتبرعين يثقوا إن الطلب من مستشفى حقيقية.</div>' +
@@ -1385,7 +1385,7 @@
         '<div class="row" style="justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap">' +
           '<span class="pill pill-open">' + esc(me.blood_type) + '</span>' +
           '<span class="pill">' + esc(me.governorate) + '</span>' +
-          '<span class="pill">' + esc(prettyPhone(me.phone)) + '</span>' +
+          '<span class="pill" dir="ltr">' + esc(prettyPhone(me.phone)) + '</span>' +
         '</div>' +
       '</div>' +
       '<a class="btn btn-lg btn-block" href="#/requests/' + encodeURIComponent(me.blood_type) + '">شوف الطلبات اللي محتاجة فصيلتك</a>' +
