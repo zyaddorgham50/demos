@@ -193,6 +193,27 @@
     if (next) next.addEventListener('click', function () { if (page < pages - 1) { page += 1; load(); } });
   }
 
+  /* حذف حساب نهائي: بيشيل رقم صاحب الحساب من سجلات الاستعداد، وبعدين بيحذف الحساب
+     وكل اللي مرتبط بيه (طلبات/إشعارات/جلسات) — قرار زياد: الوعد في سياسة الخصوصية يبقى حقيقي */
+  function wireDeleteUser() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-deluser]'), function (b) {
+      if (b.__wired) return;
+      b.__wired = true;
+      b.addEventListener('click', function () {
+        var nm = b.getAttribute('data-name') || '';
+        askConfirm('حذف حساب «' + nm + '» نهائي؟ هيتشال الحساب وكل طلباته وإشعاراته، ورقمه هيتشال من سجلات الاستعداد. مفيش رجوع بعد كده.', 'احذف نهائي').then(function (yes) {
+          if (!yes) return;
+          rpc('bd_admin_delete_user', { p_code: code, p_id: b.getAttribute('data-deluser') })
+            .then(function (r) {
+              if (r && r.ok) toast('اتحذف' + (r.pledges_scrubbed ? ' — واتشال رقمه من ' + arNum(r.pledges_scrubbed) + ' سجل استعداد' : ''));
+              else toast(r && r.error ? r.error : 'فشل');
+              load();
+            }, function () { toast('فشل'); });
+        });
+      });
+    });
+  }
+
   function renderHospitals(res) {
     var list = (res && res.hospitals) || [];
     var body = document.getElementById('body');
@@ -211,6 +232,7 @@
           '<td><div class="acts">' +
             '<button class="mini ' + (h.verified ? '' : 'on') + '" data-verify="' + h.id + '" data-v="' + (h.verified ? 'false' : 'true') + '">' + (h.verified ? 'إلغاء التوثيق' : 'تفعيل') + '</button>' +
             '<button class="mini ' + (h.is_active === false ? 'on' : 'danger') + '" data-active="' + h.id + '" data-a="' + (h.is_active === false ? 'true' : 'false') + '">' + (h.is_active === false ? 'تفعيل' : 'إيقاف') + '</button>' +
+            '<button class="mini danger" data-deluser="' + h.id + '" data-name="' + esc(h.org_name || '') + '">حذف</button>' +
           '</div></td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>' + pagerHTML(res);
@@ -223,6 +245,7 @@
           .then(function (r) { toast(r && r.ok ? 'اتحدّث' : 'فشل'); load(); });
       });
     });
+    wireDeleteUser();
     Array.prototype.forEach.call(document.querySelectorAll('[data-active]'), function (b) {
       b.addEventListener('click', function () {
         var on = b.getAttribute('data-a') === 'true';
@@ -295,12 +318,16 @@
           '<td class="tiny">' + (d.last_donation ? arDate(d.last_donation) : '—') + '</td>' +
           '<td>' + arNum(d.pledges || 0) + '</td>' +
           '<td class="tiny">' + arDate(d.created_at) + '</td>' +
-          '<td><div class="acts"><button class="mini ' + (d.is_active ? 'danger' : 'on') + '" data-act="' + d.id + '" data-a="' + (d.is_active ? 'false' : 'true') + '">' + (d.is_active ? 'إيقاف' : 'تفعيل') + '</button></div></td>' +
+          '<td><div class="acts">' +
+            '<button class="mini ' + (d.is_active ? 'danger' : 'on') + '" data-act="' + d.id + '" data-a="' + (d.is_active ? 'false' : 'true') + '">' + (d.is_active ? 'إيقاف' : 'تفعيل') + '</button>' +
+            '<button class="mini danger" data-deluser="' + d.id + '" data-name="' + esc(d.name || '') + '">حذف</button>' +
+          '</div></td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>' + pagerHTML(res);
 
     labelTable(document.querySelector('#body table'));
     wirePager(res);
+    wireDeleteUser();
     Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
       b.addEventListener('click', function () {
         var on = b.getAttribute('data-a') === 'true';
