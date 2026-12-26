@@ -191,7 +191,7 @@
       '</tr></thead><tbody>' + list.map(function (r) {
         return '<tr>' +
           '<td><b>' + esc(r.hospital_name) + '</b>' + (r.hospital_verified ? '' : ' <span class="pill pill-urgent tiny">غير موثّق</span>') + '</td>' +
-          '<td><b>' + esc(r.blood_type) + '</b></td>' +
+          '<td><b dir="ltr">' + esc(r.blood_type) + '</b></td>' +
           '<td>' + r.units + '</td>' +
           '<td>' + esc(r.governorate) + (r.area ? '<div class="tiny muted">' + esc(r.area) + '</div>' : '') + '</td>' +
           '<td>' + (urg[r.urgency] || r.urgency) + '</td>' +
@@ -231,7 +231,7 @@
       '</tr></thead><tbody>' + list.map(function (d) {
         return '<tr>' +
           '<td><b>' + esc(d.name) + '</b>' + (d.is_active ? '' : ' <span class="pill pill-done tiny">موقوف</span>') + '</td>' +
-          '<td><b>' + esc(d.blood_type) + '</b></td>' +
+          '<td><b dir="ltr">' + esc(d.blood_type) + '</b></td>' +
           '<td>' + esc(d.governorate) + (d.area ? '<div class="tiny muted">' + esc(d.area) + '</div>' : '') + '</td>' +
           '<td dir="ltr" style="text-align:right">' + esc(d.phone) + '</td>' +
           '<td class="tiny">' + (d.last_donation ? arDate(d.last_donation) : '—') + '</td>' +
