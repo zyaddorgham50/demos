@@ -127,9 +127,12 @@
   function renderStats(s) {
     var box = document.getElementById('stats');
     if (!box) return;
+    /* «١ مستشفيات» غلط — بنجمع الكلمة على قد الرقم */
+    var hN = s.hospitals || 0;
+    var hWord = hN === 1 ? 'مستشفى' : (hN === 2 ? 'مستشفيين' : (hN >= 3 && hN <= 10 ? 'مستشفيات' : 'مستشفى'));
     var cells = [
       ['المتبرعين', arNum(s.donors || 0)],
-      ['مستشفيات', arNum(s.hospitals || 0) + (s.hospitals_pending ? ' (' + arNum(s.hospitals_pending) + ' مستني)' : '')],
+      [hWord, arNum(hN) + (s.hospitals_pending ? ' (' + arNum(s.hospitals_pending) + ' مستني)' : '')],
       ['طلبات مفتوحة', arNum(s.open_requests || 0)],
       ['استعدادات', arNum(s.pledges || 0)]
     ];
