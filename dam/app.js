@@ -1368,7 +1368,7 @@
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
       var myTotal = (res[1] && res[1].total) || pledges.length;
       var moreMine = myTotal > pledges.length
-        ? '<div class="card banner banner-info small">بيظهر أحدث ' + arNum(pledges.length) + ' استعداد من إجمالي ' + arNum(myTotal) + '.</div>'
+        ? '<div class="card banner banner-info small">بيظهر أحدث ' + countLabel(pledges.length, 'استعداد واحد', 'استعدادين', '%n استعدادات', '%n استعداد') + ' من إجمالي ' + arNum(myTotal) + '.</div>'
         : '';
       var me = state.me;
       /* ممكن الجلسة تقع في نص الطلب — بدل ما الصفحة ترمي استثناء وتفضل فاضية */
@@ -1858,7 +1858,8 @@
       var extra = Math.max(0, total - shown.length);
       var ph = compatPhones(shown, reqType);
       box.innerHTML = '<div class="pl-head">' +
-          '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد' +
+          '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' ' +
+            (total === 1 ? 'استعداد' : total === 2 ? 'استعدادين' : total <= 10 ? 'استعدادات' : 'استعداد') +
             (readyCount ? ' · ' + countLabel(readyCount, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') + ' دلوقتي' : '') + '</span>' +
           /* نسخ أرقام المتوافقين مرة واحدة: المستشفى تعمل رسالة واتساب جماعية بدل رقم رقم */
           (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام المتوافقين (' + arNum(ph.length) + ')</button>' : '') +
