@@ -438,6 +438,15 @@ test('compatPhones: مدخلات فاضية مبتكسرش', function () {
   assert.deepStrictEqual(lib.compatPhones([{ phone: '01000000001', blood_type: 'A+' }], ''), ['01000000001']);
 });
 
+test('blockedText: بيقول تاريخ التبرع الجاي لما يكون متاح', function () {
+  var t = lib.blockedText({ blocked_reason: 'wait', days_left: 12, next_donation: '2027-03-27' });
+  assert.ok(t.indexOf('١٢') !== -1, t);
+  assert.ok(t.indexOf('تقدر تتبرع يوم') !== -1, t);
+  assert.ok(t.indexOf('مارس') !== -1, t);
+  var t2 = lib.blockedText({ blocked_reason: 'wait', days_left: 12 });
+  assert.ok(t2.indexOf('تقدر تتبرع يوم') === -1, t2);
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
