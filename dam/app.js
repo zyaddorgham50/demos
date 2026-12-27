@@ -1478,7 +1478,12 @@
         $('#pl-open').addEventListener('click', function () { closeSheet(); go('#/q/' + id); });
         return;
       }
-      box.innerHTML = list.map(function (p) {
+      var extra = Math.max(0, (res.total || list.length) - list.length);
+      var moreNote = extra
+        ? '<div class="banner banner-info small" style="margin-bottom:10px">بيظهر أحدث ' + arNum(list.length) +
+          ' استعداد من إجمالي ' + arNum(res.total) + '. فيه ' + arNum(extra) + ' استعداد أقدم مش ظاهرين هنا.</div>'
+        : '';
+      box.innerHTML = moreNote + list.map(function (p) {
         /* الرقم بيتشال تلقائيًا بعد ٣٠ يوم من تقفيل الطلب (سياسة الخصوصية) */
         var phoneBit = p.scrubbed
           ? '<span class="muted">الرقم اتشال بعد ٣٠ يوم من تقفيل الطلب</span>'
