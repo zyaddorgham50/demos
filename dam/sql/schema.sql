@@ -401,6 +401,10 @@ begin
     'open_requests', (select count(*) from public.bd_requests where status='open'),
     'fulfilled', (select count(*) from public.bd_requests where status='fulfilled'),
     'pledges', (select count(*) from public.bd_pledges),
+    'last_scrub', (select nullif(value,'')::jsonb from public.bd_config where key='job:pledges_scrub:done'),
+    'last_scrub_try', (select nullif(value,'')::jsonb from public.bd_config where key='job:pledges_scrub'),
+    'last_cleanup', (select nullif(value,'')::jsonb from public.bd_config where key='job:notifications_cleanup:done'),
+    'last_cleanup_try', (select nullif(value,'')::jsonb from public.bd_config where key='job:notifications_cleanup'),
     'by_type', (select coalesce(jsonb_object_agg(t.blood_type, t.n), '{}'::jsonb) from (
         select blood_type, count(*) n from public.bd_requests where status='open' group by 1) t),
     'by_gov', (select coalesce(jsonb_object_agg(g.governorate, g.n), '{}'::jsonb) from (
@@ -659,6 +663,25 @@ CREATE OR REPLACE FUNCTION public.bd_is_mobile(p text)
  LANGUAGE sql
  IMMUTABLE
 AS $function$ select coalesce(p,'') ~ '^01[0125][0-9]{8}$'; $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_job_log(p_job text, p_result jsonb)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  /* آخر محاولة (بتحصل كل ساعة، وأغلبها «اتخطّت» لأن الوقت مش وقتها) */
+  insert into public.bd_config(key, value)
+  values ('job:' || p_job, jsonb_build_object('at', now(), 'result', coalesce(p_result, '{}'::jsonb))::text)
+  on conflict (key) do update set value = excluded.value;
+  /* وآخر تشغيل اشتغل فعلاً — ده اللي يهم في وعد الخصوصية */
+  if not coalesce((p_result ->> 'skipped')::boolean, false) then
+    insert into public.bd_config(key, value)
+    values ('job:' || p_job || ':done', jsonb_build_object('at', now(), 'result', coalesce(p_result, '{}'::jsonb))::text)
+    on conflict (key) do update set value = excluded.value;
+  end if;
+end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_login(p_phone text, p_password text)
  RETURNS jsonb
