@@ -853,7 +853,7 @@
     if (donor) {
       openSheet('<h3>تأكيد استعدادك للتبرع</h3>' +
         '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (<span dir="ltr">' + esc(prettyPhone(donor.phone)) + '</span>) للمستشفى، وهما هيكلموك.</p>' +
-        '<div class="field" style="margin-bottom:14px"><label class="label">ملاحظة (اختياري)</label>' +
+        '<div class="field" style="margin-bottom:14px"><label class="label" for="p-note">ملاحظة (اختياري)</label>' +
         '<input class="input" id="p-note" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:10px">ابعت للمستشفى</button>');
@@ -1012,7 +1012,7 @@
     var hospForm = '<div class="stack">' +
       field('اسم المستشفى أو بنك الدم', inp('h-org', { ph: 'مثلاً: مستشفى أسيوط الجامعي', maxlen: 60 })) +
       '<div class="grid-2">' +
-        '<div class="field"><label class="label">النوع</label><select class="select" id="h-kind">' +
+        '<div class="field"><label class="label" for="h-kind">النوع</label><select class="select" id="h-kind">' +
           '<option value="hospital">مستشفى</option><option value="bloodbank">بنك دم</option><option value="center">مركز تجميع</option></select></div>' +
         '<div class="field"><label class="label">المحافظة</label>' + govSelect('h-gov', '') + '</div>' +
       '</div>' +
@@ -1104,7 +1104,7 @@
           '<div class="center" style="padding:8px 0 14px">' +
             '<div class="brand-mark" style="margin:0 auto 12px;width:52px;height:52px;border-radius:16px">' +
             '<svg viewBox="0 0 24 24" fill="none" style="width:28px;height:28px"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" fill="currentColor"/><path d="M12 10.6v6M9 13.6h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>' +
-            '<b style="font-size:17px">سجّل حسابك</b>' +
+            '<h1 style="font-size:17px;margin:0">سجّل حسابك</h1>' +
             '<div class="small muted" style="margin-top:4px">حساب المتبرع بيوريك الطلبات المتوافقة مع فصيلتك في محافظتك، وحساب المستشفى بيسمح بنشر طلبات موثّقة.</div>' +
           '</div>' +
           '<div class="stack">' +
@@ -1367,7 +1367,7 @@
         '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
         '<div class="grid-2">' +
           field('عدد الأكياس', inp('n-units', { mode: 'numeric', value: 1 })) +
-          '<div class="field"><label class="label">درجة الاستعجال</label><select class="select" id="n-urg"><option value="normal">عادي</option><option value="urgent">مستعجل</option><option value="critical">حالة حرجة</option></select></div>' +
+          '<div class="field"><label class="label" for="n-urg">درجة الاستعجال</label><select class="select" id="n-urg"><option value="normal">عادي</option><option value="urgent">مستعجل</option><option value="critical">حالة حرجة</option></select></div>' +
         '</div>' +
         field('لصالح مريض (اختياري)', inp('n-patient', { ph: 'اسم المريض أو رقم الملف', maxlen: 60 })) +
         '<div class="grid-2">' +
@@ -1450,7 +1450,7 @@
       '<div class="stack" style="margin-top:12px">' +
         field('الاسم', inp('he-org', { value: me.org_name || '', maxlen: 60 })) +
         '<div class="grid-2">' +
-          '<div class="field"><label class="label">النوع</label><select class="select" id="he-kind">' +
+          '<div class="field"><label class="label" for="he-kind">النوع</label><select class="select" id="he-kind">' +
             '<option value="hospital"' + (me.kind === 'hospital' ? ' selected' : '') + '>مستشفى</option>' +
             '<option value="bloodbank"' + (me.kind === 'bloodbank' ? ' selected' : '') + '>بنك دم</option>' +
             '<option value="center"' + (me.kind === 'center' ? ' selected' : '') + '>مركز تجميع</option></select></div>' +
