@@ -41,7 +41,7 @@
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
-  var passProblem = L.passProblem;
+  var passProblem = L.passProblem, mergeById = L.mergeById;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -282,7 +282,7 @@
         .then(function (res) {
           done();
           var more = (res && res.items) || [];
-          notifState.items = (notifState.items || []).concat(more);
+          notifState.items = mergeById(notifState.items || [], more);
           notifState.total = (res && res.total) || notifState.total;
           more.forEach(function (it) { notifState.seen[it.id] = true; });
           paintNotifsSheet();
@@ -789,7 +789,7 @@
           .then(function (res) {
             done();
             var more = (res && res.requests) || [];
-            all = all.concat(more);
+            all = mergeById(all, more);
             total = (res && res.total) || total;
             /* القايمة بتترسم من الأول بعد «شوف طلبات أقدم»، فبنحافظ على مكان المستخدم
                بدل ما نرجّعه لأول الصفحة ويلاقي نفسه فوق وهو كان تحت */
@@ -1484,7 +1484,14 @@
         var offset = document.querySelectorAll('#h-list > .card').length || shown;
         rpc('bd_my_requests', { p_token: state.token, p_limit: 30, p_offset: offset }).then(function (r2) {
           done();
-          var more = (r2 && r2.requests) || [];
+          /* نفس مشكلة القايمة العامة: لو طلب جديد اتنشر فوق بين الصفحتين،
+             الـoffset بيتزحزح والصفحة اللي بعدها بترجع طلب معروض. بنشيل المكرر
+             بالـid من اللي متعرض في الشاشة قبل ما نضيف. */
+          var seenIds = {};
+          Array.prototype.forEach.call(document.querySelectorAll('#h-list [data-pledges]'), function (b) {
+            seenIds[b.getAttribute('data-pledges')] = 1;
+          });
+          var more = ((r2 && r2.requests) || []).filter(function (r) { return !seenIds[r.id]; });
           var holder = document.getElementById('h-list');
           if (holder && more.length) holder.insertAdjacentHTML('beforeend', more.map(cardFn).join(''));
           var newShown = offset + more.length;
