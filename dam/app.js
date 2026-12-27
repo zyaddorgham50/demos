@@ -351,13 +351,13 @@
       return '<div class="tiny muted center">المتصفح ده مش بيدعم إشعارات المتصفح — الإشعارات هتوصلك جوه التطبيق.</div>';
     }
     if (Notification.permission === 'granted') {
-      return '<div class="tiny muted center">إشعارات المتصفح مفعّلة.</div>';
+      return '<div class="tiny muted center">إشعارات المتصفح مفعّلة — بتظهر وانت فاتح «دم» في الخلفية على نفس الجهاز.</div>';
     }
     if (Notification.permission === 'denied') {
       return '<div class="tiny muted center">إشعارات المتصفح مقفولة من إعدادات المتصفح. تقدر تفتحها من إعدادات الموقع.</div>';
     }
     return '<button class="btn btn-soft btn-block" id="n-enable">فعّل إشعارات المتصفح</button>' +
-      '<div class="tiny muted center" style="margin-top:6px">هنطلب إذن المتصفح مرة واحدة، والإشعار هيظهر وانت في تطبيق تاني.</div>';
+      '<div class="tiny muted center" style="margin-top:6px">هنطلب إذن المتصفح مرة واحدة. الإشعار بيظهر وانت فاتح «دم» في تاب تاني على نفس الجهاز — لو التطبيق مقفول مش هيوصلك، بس الإشعارات بتتجمع هنا جوه التطبيق.</div>';
   }
 
   function openNotifs() {
