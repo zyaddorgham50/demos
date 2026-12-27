@@ -874,20 +874,32 @@ begin
   return jsonb_build_object('ok', true, 'pledges', out, 'total', v_total, 'shown', least(v_total, v_lim));
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.bd_my_requests(p_token text)
+CREATE OR REPLACE FUNCTION public.bd_my_requests(p_token text, p_limit integer DEFAULT 30, p_offset integer DEFAULT 0)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare u public.bd_users; out jsonb;
+declare u public.bd_users; out jsonb; v_lim int; v_off int;
 begin
   u := public.bd_auth(p_token);
   if u.id is null or u.role <> 'hospital' then return jsonb_build_object('ok', false, 'error', 'لازم تدخل بحساب مستشفى'); end if;
-  select coalesce(jsonb_agg(public.bd_request_json(r, (select count(*) from public.bd_pledges pl where pl.request_id = r.id))
-           order by case r.status when 'open' then 0 else 1 end, r.created_at desc), '[]'::jsonb) into out
-    from public.bd_requests r where r.hospital_id = u.id;
-  return jsonb_build_object('ok', true, 'requests', out);
+  v_lim := greatest(1, least(coalesce(p_limit, 30), 100));
+  v_off := greatest(0, coalesce(p_offset, 0));
+  select coalesce(jsonb_agg(x.j order by x.rank, x.created_at desc, x.id desc), '[]'::jsonb) into out from (
+    select public.bd_request_json(r, (select count(*) from public.bd_pledges pl where pl.request_id = r.id)) as j,
+           case r.status when 'open' then 0 else 1 end as rank, r.created_at, r.id
+      from public.bd_requests r
+     where r.hospital_id = u.id
+     order by rank, r.created_at desc, r.id desc
+     limit v_lim offset v_off
+  ) x;
+  return jsonb_build_object('ok', true, 'requests', out,
+    'total', (select count(*) from public.bd_requests r where r.hospital_id = u.id),
+    'open', (select count(*) from public.bd_requests r where r.hospital_id = u.id and r.status = 'open'),
+    'pledges', (select count(*) from public.bd_pledges pl join public.bd_requests r on r.id = pl.request_id
+                 where r.hospital_id = u.id),
+    'shown', (select count(*) from jsonb_array_elements(out)), 'offset', v_off);
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_norm_phone(p text)
