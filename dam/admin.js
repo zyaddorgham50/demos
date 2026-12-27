@@ -181,11 +181,10 @@
       var t = new Date(j.at).getTime();
       var mins = Math.round((Date.now() - t) / 60000);
       var rel = mins < 1 ? 'الآن' : mins < 60 ? 'من ' + arNum(mins) + ' دقيقة' : mins < 1440 ? 'من ' + arNum(Math.round(mins / 60)) + ' ساعة' : 'من ' + arNum(Math.round(mins / 1440)) + ' يوم';
-      var skipped = j.result && j.result.skipped ? ' (اتخطّت: مش وقتها)' : '';
-      return rel + skipped;
+      return rel;
     }
-    return '<div class="tiny muted" style="margin-top:8px">مسح أرقام الاستعدادات: ' + when(s.last_scrub) +
-      ' · تنظيف الإشعارات: ' + when(s.last_cleanup) + '</div>';
+    return '<div class="tiny muted" style="margin-top:8px">آخر مسح فعلي لأرقام الاستعدادات: ' + when(s.last_scrub) +
+      ' · آخر تنظيف إشعارات: ' + when(s.last_cleanup) + '</div>';
   }
 
   /* شريط الصفحات: السابق / صفحة ن من م / التالي */
