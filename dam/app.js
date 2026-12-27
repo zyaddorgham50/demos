@@ -1597,8 +1597,11 @@
           '<div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px">' +
             (me.verified ? '<span class="pill pill-open"><span class="pill-dot"></span>حساب موثّق</span>'
                          : '<span class="pill pill-urgent"><span class="pill-dot"></span>مستني تفعيل</span>') +
-            '<span class="pill">' + arNum(open) + ' طلب مفتوح</span>' +
-            '<span class="pill">' + arNum(totalPledges) + ' متبرع</span>' +
+            /* «٣ طلب مفتوح» غلط — بنجمع على قد الرقم زي باقي الشاشات */
+            '<span class="pill">' + arNum(open) + ' ' +
+              arCount(open, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
+            '<span class="pill">' + arNum(totalPledges) + ' ' +
+              arCount(totalPledges, 'متبرع', 'متبرعين', 'متبرعين', 'متبرع') + '</span>' +
           '</div>' +
         '</div>' +
 
