@@ -463,6 +463,37 @@ test('requestShareText: من غير منطقة أو ملاحظات مبيسيب�
   assert.strictEqual(lib.requestShareText(null, 'u'), '');
 });
 
+test('govOptions: بيبني كل المحافظات وبيعلّم المختار', function () {
+  var h = lib.govOptions('أسيوط');
+  assert.strictEqual(lib.GOVS.length, 27);
+  assert.ok(h.indexOf('<option value="أسيوط" selected>أسيوط</option>') !== -1, h.slice(0, 120));
+  assert.ok(h.indexOf('اختار المحافظة') !== -1);
+  assert.strictEqual((h.match(/<option/g) || []).length, 28);   /* ٢٧ محافظة + خيار فاضي */
+});
+
+test('govOptions: عنوان الخيار الفاضي بيتغير للفلتر', function () {
+  var h = lib.govOptions('', 'كل المحافظات');
+  assert.ok(h.indexOf('كل المحافظات') !== -1 && h.indexOf('اختار المحافظة') === -1);
+  assert.ok(h.indexOf(' selected>') === -1, 'مفيش حاجة متعلمة لما مفيش اختيار');
+});
+
+test('govOptions: بيهرب أي محافظة فيها رموز HTML', function () {
+  lib.GOVS.push('A&B');
+  var h = lib.govOptions('A&B');
+  assert.ok(h.indexOf('A&amp;B') !== -1 && h.indexOf('value="A&B"') === -1, h.slice(-120));
+  lib.GOVS.pop();
+});
+
+test('excludeIds: بيشيل المعروض قبل كده وبيسيب اللي مالوش id', function () {
+  var out = lib.excludeIds([{ id: 'a' }, { id: 'b' }, { name: 'بدون id' }], { a: 1 });
+  assert.deepStrictEqual(out.map(function (x) { return x.id || x.name; }), ['b', 'بدون id']);
+});
+
+test('excludeIds: بيستحمل قايمة فاضية أو null', function () {
+  assert.deepStrictEqual(lib.excludeIds(null, { a: 1 }), []);
+  assert.deepStrictEqual(lib.excludeIds([{ id: 'x' }], null).length, 1);
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
