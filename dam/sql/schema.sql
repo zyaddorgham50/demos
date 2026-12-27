@@ -1049,7 +1049,9 @@ begin
   if p_request_id is null or p_request_id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
     return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
   v_rid := p_request_id::uuid;
-  select * into r from public.bd_requests where id = v_rid;
+    /* قفل صف الطلب: لو المستشفى بتقفل الطلب في نفس اللحظة، الاستعداد يستنى التقفيل
+     ويقرا الحالة الحقيقية — بدل ما يتحفظ على طلب مقفول ويقول للمتبرع «وصل» */
+  select * into r from public.bd_requests where id = v_rid for update;
   if r.id is null then return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
   if r.status <> 'open' then return jsonb_build_object('ok', false, 'error', 'الطلب ده اتقفل'); end if;
   if length(coalesce(p_note,'')) > 500 then
