@@ -130,6 +130,25 @@ check('كل الجداول موجودة', len(rows) >= 7, str(len(rows)))
 check('كلها RLS مفعّل', all(x[1] for x in rows), str([x for x in rows if not x[1]]))
 
 print('\n٧) الدوال الداخلية مش متاحة للزائر')
+# القايمة المسموحة بتتولّد من الكود نفسه: أي دالة بينداها التطبيق أو اللوحة.
+# أي دالة تانية مفتوحة للزائر = تسريب، وده اللي حصل في جولة ٠٥٩ لما توقيع
+# bd_request_json اتغير ورجعت الصلاحية الافتراضية تفتحها.
+import glob
+ALLOWED = set()
+for f in ('app.js', 'admin.js'):
+    src = open(os.path.join(os.path.dirname(__file__), '..', f), encoding='utf-8').read()
+    ALLOWED |= set(re.findall(r"rpc\('([a-z_]+)'", src))
+# أسماء بتتبني ديناميكيًا في الكود (تسجيل متبرع/مستشفى)
+ALLOWED |= {'bd_register_donor', 'bd_register_hospital'}
+cur.execute("""select p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+               where n.nspname='public' and p.proname like 'bd_%'
+                 and has_function_privilege('anon', p.oid, 'execute')""")
+open_to_anon = {x[0] for x in cur.fetchall()}
+leak = sorted(open_to_anon - ALLOWED)
+check('مفيش دالة داخلية مفتوحة للزائر', not leak, 'مكشوف: ' + ', '.join(leak))
+check('كل دوال API اللي التطبيق بينداها مفتوحة فعلًا', not (ALLOWED - open_to_anon),
+      'مقفول بالغلط: ' + ', '.join(sorted(ALLOWED - open_to_anon)))
+
 cur.execute("""select distinct p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
                join aclexplode(p.proacl) a on true join pg_roles r on r.oid=a.grantee
                where n.nspname='public' and a.privilege_type='EXECUTE' and r.rolname='anon'""")
