@@ -63,7 +63,9 @@
           '<button data-tab="requests" aria-pressed="false">الطلبات</button>' +
           '<button data-tab="donors" aria-pressed="false">المتبرعين</button>' +
         '</div>' +
-        '<input class="input" id="q" placeholder="بحث بالاسم أو الرقم أو الفصيلة" style="max-width:240px;min-height:44px">' +
+        /* aria-label مش زينة: الـplaceholder بيختفي أول ما المستخدم يكتب، وقارئ الشاشة
+           محتاج اسم ثابت للخانة (اتكشف بتست DOM في جولة ١٦٧) */
+        '<input class="input" id="q" aria-label="بحث بالاسم أو الرقم أو الفصيلة" placeholder="بحث بالاسم أو الرقم أو الفصيلة" style="max-width:240px;min-height:44px">' +
         '<button class="btn btn-sm btn-outline" id="refresh">تحديث</button>' +
       '</div>' +
       '<div id="body"><div class="card"><div class="spinner"></div></div></div>' +
