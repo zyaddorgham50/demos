@@ -590,7 +590,8 @@
     var cur = location.hash || '#/';
     tabbar.innerHTML = items.map(function (it) {
       var active = cur.indexOf(it.h) === 0 || (it.h === '#/me' && isHospital() && cur.indexOf('#/hospital') === 0);
-      return '<a href="' + it.h + '" class="' + (active ? 'active' : '') + '">' +
+      return '<a href="' + it.h + '" class="' + (active ? 'active' : '') + '"' +
+        (active ? ' aria-current="page"' : '') + '>' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + icons[it.i] + '</svg><span>' + it.t + '</span></a>';
     }).join('');
     renderBell();
@@ -599,6 +600,41 @@
     topAction.setAttribute('href', state.me ? '#/me' : '#/login');
   }
   window.addEventListener('hashchange', function () { route(); });
+
+  /* ---------------- وصولية التنقّل (جولة ١٧٦) ----------------
+     التطبيق صفحة واحدة: التنقّل بيبدّل اللي جوّه <main> من غير ما الصفحة تتحمّل،
+     فقارئ الشاشة ما كانش بيعرف إن الصفحة اتغيّرت، والكيبورد كان بيرجع لأول
+     المستند من غير ما حد يقولّه فين بقى. هنا بنعمل اللي المتصفح بيعمله في
+     تنقّل عادي: نعلن اسم الصفحة الجديدة في منطقة live، وننقل الفوكس للمحتوى. */
+  var announcer = null;
+  function announcePage(text) {
+    if (!announcer) announcer = document.getElementById('route-announcer');
+    if (!announcer) return;
+    var t = String(text || '').replace(/\s*—\s*دم\s*$/, '').trim();
+    if (!t) return;
+    /* نفس النص مرتين ورا بعض مش بينطق تاني — منمسحه الأول عشان الإعلان يتكرر */
+    if (announcer.textContent === t) announcer.textContent = '';
+    announcer.textContent = t;
+  }
+  function focusMain() {
+    if (!app) return;
+    if (!app.hasAttribute('tabindex')) app.setAttribute('tabindex', '-1');
+    try { app.focus({ preventScroll: true }); } catch (e) { try { app.focus(); } catch (e2) {} }
+  }
+  var lastRoutedHash = null;
+  function route() {
+    var h = location.hash || '#/';
+    var changed = lastRoutedHash !== null && lastRoutedHash !== h;
+    routeInner();
+    lastRoutedHash = h;
+    if (changed) { announcePage(document.title); focusMain(); }
+  }
+  var skipLink = document.getElementById('skip-link');
+  if (skipLink) skipLink.addEventListener('click', function (e) {
+    /* اللينك ده مش تنقّل حقيقي: منخليش المتصفح يغيّر الـhash (ده هيقلب الراوتر) */
+    e.preventDefault();
+    focusMain();
+  });
 
   /* ---------------- الراوتر ---------------- */
   var TITLES = {
@@ -613,7 +649,7 @@
     hospital: 'حساب المستشفى — دم',
     privacy: 'سياسة الخصوصية — دم'
   };
-  function route() {
+  function routeInner() {
     paintGen++;
     renderTabs();
     var h0 = (location.hash || '#/').replace(/^#\/?/, '').split('/')[0] || '';
@@ -911,6 +947,7 @@
       }
       var r = res.request;
       document.title = 'طلب دم ' + r.blood_type + ' في ' + r.governorate + ' — دم';
+      announcePage(document.title);   /* العنوان الحقيقي أوضح من «طلب دم» العام */
       var closed = r.status !== 'open';
       var shareText = requestShareText(r, requestURL(r.id));
 
