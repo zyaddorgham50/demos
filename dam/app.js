@@ -147,15 +147,29 @@
   function isDonor() { return state.me && state.me.role === 'donor'; }
   function isHospital() { return state.me && state.me.role === 'hospital'; }
 
+  /* كاشات مربوطة بالحساب — جهاز واحد ممكن يستخدمه أكتر من حد (تليفون العيلة):
+     أي حساب جديد لازم يبدأ نضيف، وإلا متبرع تاني يشوف حالة المتبرع اللي قبله */
+  var lastUserId = null;
+  function resetUserCaches() {
+    pledgedNow = {};
+    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+  }
+  function setMe(u) {
+    if (!u) { state.me = null; lastUserId = null; resetUserCaches(); renderBell(); return; }
+    if (lastUserId && lastUserId !== u.id) resetUserCaches();
+    lastUserId = u.id;
+    state.me = u;
+  }
+
   function refreshMe() {
-    if (!state.token) { state.me = null; state.booted = true; return Promise.resolve(null); }
+    if (!state.token) { setMe(null); state.booted = true; return Promise.resolve(null); }
     return rpc('bd_me_json', { p_token: state.token }).then(function (r) {
       if (!r || !r.ok) {
         /* جلسة منتهية: نقول للمستخدم ونوديه صفحة الدخول بدل ما نلاقيه فاتح التطبيق كأنه خرج لوحده */
         if (sessionGone(r)) { handleSessionGone(); return null; }
-        saveToken(null); state.me = null; state.booted = true; return null;
+        saveToken(null); setMe(null); state.booted = true; return null;
       }
-      state.me = r.user; state.booted = true; return state.me;
+      setMe(r.user); state.booted = true; return state.me;
     }, function () { state.booted = true; return state.me; });
   }
   /* الجلسة انتهت (توكن قديم/محذوف): نطلّع المستخدم بره بدل ما نعرضله حالة غلط */
@@ -163,8 +177,7 @@
     return !!(res && res.ok === false && String(res.error || '').indexOf('الجلسة') !== -1);
   }
   function handleSessionGone() {
-    saveToken(null); state.me = null; state.booted = true;
-    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+    saveToken(null); setMe(null); state.booted = true;
     renderBell(); renderTabs();
     closeSheet();
     toast('الجلسة انتهت، ادخل تاني');
@@ -174,9 +187,8 @@
   function logout() {
     govDefaulted = false; filters = { type: '', gov: '' };
     var t = state.token;
-    saveToken(null); state.me = null;
+    saveToken(null); setMe(null);
     if (t) rpc('bd_logout', { p_token: t }).catch(function () {});
-    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
     renderBell();
     toast('خرجت من الحساب');
     go('#/');
@@ -718,9 +730,14 @@
       var res = out[0];
       if (!alive(g)) return;
       var mine = (out[1] && out[1].pledges) || [];
+      var mineHere = false;
       for (var mi = 0; mi < mine.length; mi++) {
-        if (mine[mi] && mine[mi].request && mine[mi].request.id === id) pledgedNow[id] = true;
+        if (mine[mi] && mine[mi].request && mine[mi].request.id === id) mineHere = true;
       }
+      /* لمتبرع مسجل: الحقيقة من السيرفر — لو مش مسجل في الطلب ده دلوقتي، أي أثر قديم يتشال
+         (سجّل من جهاز تاني وألغى، أو جهاز مشترك). الزائر مالوش حساب، فبنعتمد على الجلسة. */
+      if (isDonor()) { if (mineHere) pledgedNow[id] = true; else delete pledgedNow[id]; }
+      else if (mineHere) pledgedNow[id] = true;
       if (!res || !res.ok) {
         /* السيرفر بيفرّق بين «الطلب مش موجود» و«مش متاح دلوقتي» (مستشفى موقوفة أو اتشال توثيقها)
            — منسيبش الاتنين بنفس الرسالة اللي بتقول للمتبرع إن اللينك غلط */
@@ -961,7 +978,7 @@
           else if (em.indexOf('الرقم') !== -1) markInvalid('#l-phone', err, true);
           return;
         }
-        saveToken(res.token); state.me = res.user;
+        saveToken(res.token); setMe(res.user);
         toast('أهلاً ' + (res.user.name || ''));
         renderTabs();
         fetchNotifs({});
@@ -1085,7 +1102,7 @@
       }
       rpc(isHosp ? 'bd_register_hospital' : 'bd_register_donor', p).then(function (res) {
         if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أسجل', (res && res.error && res.error.indexOf('متسجل') !== -1) ? (isHosp ? '#h-phone' : '#r-phone') : null);
-        saveToken(res.token); state.me = res.user;
+        saveToken(res.token); setMe(res.user);
         renderTabs();
         fetchNotifs({});
         if (isHosp) {
@@ -1233,7 +1250,7 @@
           err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
-        state.me = res.user; closeSheet(); toast('اتحفظ'); renderDonorHome();
+        setMe(res.user); closeSheet(); toast('اتحفظ'); renderDonorHome();
       }, function (e) {
         saveDone();
         err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
@@ -1541,7 +1558,7 @@
           err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
-        state.me = res.user; closeSheet(); toast('اتحفظ'); renderHospital();
+        setMe(res.user); closeSheet(); toast('اتحفظ'); renderHospital();
       }, function (e) {
         hospDone();
         err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
