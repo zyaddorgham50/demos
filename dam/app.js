@@ -148,16 +148,36 @@
     state.me = u;
   }
 
+  /* فشل الشبكة مش زي «الجلسة انتهت»: النت بيقطع ثانية، فمينفعش نطرد المستشفى
+     على شاشة الدخول وتضيع عليه شغله. بنعلّم إن التحقق فشل، والشاشات المحمية
+     بتعرض «جرب تاني» بدل التحويل. */
+  var meFailed = false;
   function refreshMe() {
     if (!state.token) { setMe(null); state.booted = true; return Promise.resolve(null); }
     return rpc('bd_me_json', { p_token: state.token }).then(function (r) {
+      meFailed = false;
       if (!r || !r.ok) {
         /* جلسة منتهية: نقول للمستخدم ونوديه صفحة الدخول بدل ما نلاقيه فاتح التطبيق كأنه خرج لوحده */
         if (sessionGone(r)) { noteSessionGone(); return null; }
         saveToken(null); setMe(null); state.booted = true; return null;
       }
       setMe(r.user); state.booted = true; return state.me;
-    }, function () { state.booted = true; return state.me; });
+    }, function () { meFailed = true; state.booted = true; return state.me; });
+  }
+
+  /* شاشة «مش قادر أوصل للسيرفر» + زرار محاولة تانية (من غير ما نطرد حد) */
+  function offlineCard(retry) {
+    mount('<div class="stack">' +
+      '<div class="card center" style="padding:22px 16px">' +
+        '<div style="font-weight:800;font-size:16px;margin-bottom:6px">مش قادر أوصل للسيرفر</div>' +
+        '<div class="small muted">النت عندك واقع شوية. بياناتك وحسابك زي ما هي — جرب تاني بعد لحظة.</div>' +
+        '<button class="btn btn-soft btn-block mt-14" id="retry-net">جرب تاني</button>' +
+      '</div></div>');
+    var b = document.getElementById('retry-net');
+    if (b) b.addEventListener('click', function () {
+      var done = busy(b, 'بنجرب...');
+      refreshMe().then(function () { done(); retry(); });
+    });
   }
   /* الجلسة انتهت (توكن قديم/محذوف): نطلّع المستخدم بره بدل ما نعرضله حالة غلط */
   function sessionGone(res) {
@@ -1275,6 +1295,7 @@
   /* ---------------- حسابي ---------------- */
   function renderMe() {
     if (!state.me && state.token && !state.booted) { loadingBox(); return; }
+    if (!state.me && state.token && meFailed) { offlineCard(renderMe); return; }
     if (!state.me) {
       mount('<div class="stack">' +
         '<div class="card">' +
@@ -1535,6 +1556,7 @@
 
   function renderHospital() {
     if (!state.me && state.token && !state.booted) { loadingBox(); return; }
+    if (!state.me && state.token && meFailed) { offlineCard(renderHospital); return; }
     if (!state.me) { go('#/login'); return; }
     if (!isHospital()) { go('#/me'); return; }
     var g = paintGen;
