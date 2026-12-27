@@ -1874,7 +1874,7 @@
   function installBtnHTML() {
     /* مش زرار واحد: جواه زرار تثبيت وزرار «مش دلوقتي» — زرار جوه زرار مش HTML سليم */
     return '<div class="card row install-mini" id="install-btn" hidden>' +
-      '<button type="button" id="install-go" style="all:unset;display:flex;align-items:center;gap:9px;flex:1;cursor:pointer">' +
+      '<button type="button" id="install-go" style="all:unset;display:flex;align-items:center;gap:9px;flex:1;min-height:44px;cursor:pointer">' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:17px;height:17px;color:var(--red);flex:none">' +
           '<path d="M12 4.5v9.5m0 0 3.4-3.4M12 14l-3.4-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
           '<path d="M5 17.6v.9A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
@@ -1882,7 +1882,7 @@
         '<span>ثبّت «دم» على موبايلك</span>' +
         '<span style="color:var(--red)">‹</span>' +
       '</button>' +
-      '<button type="button" id="install-x" aria-label="مش دلوقتي — اخفاء بانر التثبيت" style="all:unset;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:0 6px">×</button>' +
+      '<button type="button" id="install-x" aria-label="مش دلوقتي — اخفاء بانر التثبيت" style="all:unset;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 4px">×</button>' +
     '</div>';
   }
   function syncInstallBtn() {
