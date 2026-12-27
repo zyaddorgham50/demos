@@ -1389,7 +1389,7 @@ CREATE OR REPLACE FUNCTION public.bd_unpledge(p_token text, p_request_id uuid)
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare u public.bd_users; r public.bd_requests; v_n int;
+declare u public.bd_users; r public.bd_requests; v_n int; v_name text;
 begin
   u := public.bd_auth(p_token);
   if u.id is null then return jsonb_build_object('ok', false, 'error', 'مش مسجل دخول'); end if;
@@ -1397,12 +1397,18 @@ begin
   select * into r from public.bd_requests where id = p_request_id;
   if r.id is null then return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
   if r.status <> 'open' then return jsonb_build_object('ok', false, 'error', 'الطلب اتقفل، مفيش إلغاء'); end if;
+  /* الاسم اللي اتبعت للمستشفى وقت الاستعداد (مش الاسم الحالي لو اتغيّر) */
+  select pl.donor_name into v_name
+    from public.bd_pledges pl
+   where pl.request_id = p_request_id and pl.donor_id = u.id
+   limit 1;
   delete from public.bd_pledges where request_id = p_request_id and donor_id = u.id;
   get diagnostics v_n = row_count;
   if v_n = 0 then return jsonb_build_object('ok', false, 'error', 'انت مش مسجل في الطلب ده'); end if;
   delete from public.bd_notifications
    where request_id = p_request_id and user_id = r.hospital_id and kind = 'pledge'
-     and title = u.name || ' سجل استعداد على طلبك';
+     and title in (coalesce(v_name, '') || ' سجل استعداد على طلبك',
+                   u.name || ' سجل استعداد على طلبك');
   return jsonb_build_object('ok', true);
 end $function$;
 
