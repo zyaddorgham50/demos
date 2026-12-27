@@ -637,6 +637,97 @@ function a11y(doc, label) {
     ectx.w.close();
   }
 
+  /* ---------- تغيير كلمة السر ---------- */
+  var pwResp = {
+    bd_me_json: donorMe,
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_pledges: { ok: true, pledges: [], total: 0 },
+    bd_change_password: { ok: true }
+  };
+  var wctx;
+  try { wctx = boot('#/me', pwResp, 'tok-donor'); } catch (e) { wctx = null; }
+  if (wctx) {
+    await tick(150);
+    var passBtn = wctx.w.document.getElementById('d-pass');
+    check('زرار تغيير كلمة السر موجود', !!passBtn, (wctx.w.document.getElementById('app').textContent || '').slice(0, 100));
+    if (passBtn) {
+      passBtn.dispatchEvent(new wctx.w.Event('click', { bubbles: true }));
+      await tick(100);
+      var pgo = wctx.w.document.getElementById('pw-go');
+      check('شيت تغيير كلمة السر فتح', !!pgo && !!wctx.w.document.getElementById('pw-old'));
+      if (pgo) {
+        var setV = function (id, v) {
+          var el = wctx.w.document.getElementById(id);
+          el.value = v;
+          el.dispatchEvent(new wctx.w.Event('input', { bubbles: true }));
+        };
+        wctx.w.__calls = [];
+        setV('pw-old', 'Dam12345'); setV('pw-new', '123'); setV('pw-new2', '123');
+        pgo.dispatchEvent(new wctx.w.Event('click', { bubbles: true }));
+        await tick(100);
+        check('كلمة سر قصيرة بتترفض قبل السيرفر', (wctx.w.document.getElementById('pw-err').textContent || '').length > 0 &&
+          wctx.w.__calls.filter(function (c) { return c.name === 'bd_change_password'; }).length === 0);
+
+        setV('pw-old', 'Dam12345'); setV('pw-new', 'Dam99999'); setV('pw-new2', 'Dam88888');
+        pgo.dispatchEvent(new wctx.w.Event('click', { bubbles: true }));
+        await tick(100);
+        check('تأكيد مختلف بيترفض', (wctx.w.document.getElementById('pw-err').textContent || '').length > 0 &&
+          wctx.w.__calls.filter(function (c) { return c.name === 'bd_change_password'; }).length === 0);
+
+        setV('pw-old', 'Dam12345'); setV('pw-new', 'Dam12345'); setV('pw-new2', 'Dam12345');
+        pgo.dispatchEvent(new wctx.w.Event('click', { bubbles: true }));
+        await tick(100);
+        check('كلمة سر جديدة = القديمة بتترفض', (wctx.w.document.getElementById('pw-err').textContent || '').length > 0 &&
+          wctx.w.__calls.filter(function (c) { return c.name === 'bd_change_password'; }).length === 0);
+
+        setV('pw-new', 'Dam99999'); setV('pw-new2', 'Dam99999');
+        wctx.w.__calls = [];
+        pgo.dispatchEvent(new wctx.w.Event('click', { bubbles: true }));
+        await tick(140);
+        var pcw = wctx.w.__calls.filter(function (c) { return c.name === 'bd_change_password'; })[0];
+        check('كلمة سر صحيحة بتتبعت بالقديم والجديد', !!pcw && pcw.body.p_old === 'Dam12345' && pcw.body.p_new === 'Dam99999',
+          JSON.stringify(pcw && pcw.body));
+      }
+    }
+    wctx.w.close();
+  }
+
+  /* ---------- تسجيل الخروج ---------- */
+  var lctx2;
+  try { lctx2 = boot('#/me', JSON.parse(JSON.stringify(pwResp)), 'tok-donor'); } catch (e) { lctx2 = null; }
+  if (lctx2) {
+    await tick(150);
+    var outBtn = [].filter.call(lctx2.w.document.querySelectorAll('button'), function (b) {
+      return (b.textContent || '').trim() === 'خروج';
+    })[0];
+    check('زرار الخروج موجود', !!outBtn, (lctx2.w.document.getElementById('app').textContent || '').slice(0, 120));
+    if (outBtn) {
+      lctx2.w.__calls = [];
+      outBtn.dispatchEvent(new lctx2.w.Event('click', { bubbles: true }));
+      await tick(150);
+      check('الخروج بيمسح التوكن', !lctx2.w.localStorage.getItem('dam.v2.token'), String(lctx2.w.localStorage.getItem('dam.v2.token')));
+      check('الخروج بيبلّغ السيرفر', lctx2.w.__calls.filter(function (c) { return c.name === 'bd_logout'; }).length === 1,
+        JSON.stringify(lctx2.w.__calls.map(function (c) { return c.name; })));
+      check('الخروج بيرجّع للرئيسية', lctx2.w.location.hash === '#/' || lctx2.w.location.hash === '', 'المسار: ' + lctx2.w.location.hash);
+      check('الجرس اختفى بعد الخروج', lctx2.w.document.getElementById('bell').hidden === true);
+    }
+    lctx2.w.close();
+  }
+
+  /* ---------- مستشفى لسه ما اتدفعش: مفيش نشر ---------- */
+  var pendResp = JSON.parse(JSON.stringify(hResp));
+  pendResp.bd_me_json = { ok: true, user: { id: 'h9', role: 'hospital', name: 'مستشفى جديد', org_name: 'مستشفى جديد',
+    phone: '01000000009', verified: false, is_active: true, kind: 'hospital', governorate: 'أسيوط', area: 'الوليدية' } };
+  var pdctx;
+  try { pdctx = boot('#/hospital', pendResp, 'tok-hospital'); } catch (e) { pdctx = null; }
+  if (pdctx) {
+    await tick(150);
+    var pdtxt = (pdctx.w.document.getElementById('app').textContent || '');
+    check('المستشفى غير الموثّق شايف «مستني تفعيل»', pdtxt.indexOf('مستني تفعيل') !== -1, pdtxt.slice(0, 120));
+    check('المستشفى غير الموثّق مفيش عنده زرار نشر', !pdctx.w.document.getElementById('h-new'));
+    pdctx.w.close();
+  }
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
