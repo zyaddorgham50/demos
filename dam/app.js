@@ -1356,6 +1356,47 @@
     '</div>';
   }
 
+  /* ربط أزرار كروت الطلبات + زر «شوف المزيد». كل زرار بيتربط مرة واحدة بس. */
+  function wireHospitalCards(total, shown, cardFn) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pledges]'), function (b) {
+      if (b.__wired) return; b.__wired = true;
+      b.addEventListener('click', function () { pledgesSheet(b.getAttribute('data-pledges')); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+      if (b.__wired) return; b.__wired = true;
+      b.addEventListener('click', function () { closeRequest(b.getAttribute('data-close')); });
+    });
+    var hm = $('#h-more');
+    if (hm && !hm.__wired) {
+      hm.__wired = true;
+      hm.addEventListener('click', function () {
+        var done = busy(hm, 'بنجيب...');
+        var offset = document.querySelectorAll('#h-list > .card').length || shown;
+        rpc('bd_my_requests', { p_token: state.token, p_limit: 30, p_offset: offset }).then(function (r2) {
+          done();
+          var more = (r2 && r2.requests) || [];
+          var holder = document.getElementById('h-list');
+          if (holder && more.length) holder.insertAdjacentHTML('beforeend', more.map(cardFn).join(''));
+          var newShown = offset + more.length;
+          var total2 = (r2 && typeof r2.total === 'number') ? r2.total : total;
+          if (newShown >= total2 || !more.length) {
+            if (hm.parentNode) hm.parentNode.removeChild(hm);
+          } else {
+            hm.textContent = 'شوف طلبات أقدم (' + arNum(total2 - newShown) + ')';
+            hm.__wired = false;
+          }
+          wireHospitalCards(total2, newShown, cardFn);
+        }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+      });
+    }
+  }
+
+  /* زر «شوف طلبات أقدم» في لوحة المستشفى — القايمة بقت بصفحات (٣٠) */
+  function moreReqsHTML(shown, total) {
+    if (shown >= total) return '';
+    return '<button class="btn btn-soft btn-block" id="h-more" style="margin-top:10px">شوف طلبات أقدم (' + arNum(total - shown) + ')</button>';
+  }
+
   function renderHospital() {
     if (!state.me && state.token && !state.booted) { loadingBox(); return; }
     if (!state.me) { go('#/login'); return; }
@@ -1367,10 +1408,13 @@
       if (sessionGone(res)) { handleSessionGone(); return; }
       var reqs = (res && res.requests) || [];
       var me = state.me;
-      var open = reqs.filter(function (r) { return r.status === 'open'; }).length;
-      var totalPledges = reqs.reduce(function (a, r) { return a + (r.pledges || 0); }, 0);
+      /* الأرقام من السيرفر (على كل الطلبات) — القايمة بقت بصفحات فمينفعش نحسبها منها */
+      var open = (res && typeof res.open === 'number') ? res.open : reqs.filter(function (r) { return r.status === 'open'; }).length;
+      var totalPledges = (res && typeof res.pledges === 'number') ? res.pledges
+        : reqs.reduce(function (a, r) { return a + (r.pledges || 0); }, 0);
+      var reqTotal = (res && typeof res.total === 'number') ? res.total : reqs.length;
 
-      var cards = reqs.length ? reqs.map(function (r) {
+      function hCard(r) {
         return '<div class="card">' +
           '<div class="row-between" style="align-items:flex-start">' +
             '<div class="row">' + typeBadge(r.blood_type) +
@@ -1388,9 +1432,12 @@
               : '<a class="btn btn-sm btn-outline" href="#/q/' + r.id + '">صفحة الطلب</a>') +
           '</div>' +
         '</div>';
-      }).join('') : '<div class="card">' + emptyBox('مفيش طلبات لسه',
-          me.verified ? 'اضغط «+ طلب دم جديد» فوق، والطلب هيظهر للمتبرعين المتوافقين في نفس المحافظة.'
-                      : 'أول ما يتفعّل حسابك هتقدر تنشر طلبات.') + '</div>';
+      }
+      var cards = reqs.length
+        ? '<div id="h-list" class="stack">' + reqs.map(hCard).join('') + '</div>' + moreReqsHTML(reqs.length, reqTotal)
+        : '<div class="card">' + emptyBox('مفيش طلبات لسه',
+            me.verified ? 'اضغط «+ طلب دم جديد» فوق، والطلب هيظهر للمتبرعين المتوافقين في نفس المحافظة.'
+                        : 'أول ما يتفعّل حسابك هتقدر تنشر طلبات.') + '</div>';
 
       mount('<div class="stack">' +
         '<h1 class="sr-only">حساب المستشفى وطلباتي</h1>' +
@@ -1425,12 +1472,7 @@
       $('#h-out').addEventListener('click', logout);
       var hn = $('#h-new');
       if (hn) hn.addEventListener('click', newRequestSheet);
-      Array.prototype.forEach.call(document.querySelectorAll('[data-pledges]'), function (b) {
-        b.addEventListener('click', function () { pledgesSheet(b.getAttribute('data-pledges')); });
-      });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
-        b.addEventListener('click', function () { closeRequest(b.getAttribute('data-close')); });
-      });
+      wireHospitalCards(reqTotal, reqs.length, hCard);
       if (pendingPledge) {
         var want = pendingPledge; pendingPledge = null;
         var cardBtn = document.querySelector('[data-pledges="' + want + '"]');
