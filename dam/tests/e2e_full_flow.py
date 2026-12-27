@@ -165,6 +165,8 @@ p1 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_ph
 check('الاستعداد اتسجل', p1.get('ok') is True, str(p1)[:200])
 mine = rpc('bd_my_pledges', {'p_token': dtok})
 check('ظاهر في استعداداتي', any((x.get('request') or {}).get('id') == rid for x in (mine.get('pledges') or [])))
+_p0 = (mine.get('pledges') or [{}])[0].get('request') or {}
+check('سطر استعداداتي خفيف', not ({'address', 'contact_phone', 'note', 'patient_name'} & set(_p0.keys())), str(sorted(_p0.keys())))
 p2 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
 check('الاستعداد المكرر بيرجع رسالة واضحة', p2.get('ok') is False and 'مسجل في الطلب' in str(p2.get('error')), str(p2)[:200])
 check('الاستعداد المكرر مبيزوّدش العدد', rpc('bd_my_pledges', {'p_token': dtok}).get('total') == 1)
@@ -174,6 +176,8 @@ mr = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0})
 row = [x for x in (mr.get('requests') or []) if x.get('id') == rid]
 check('الطلب في لوحة المستشفى', bool(row))
 check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, str(row)[:200])
+check('سطر لوحة المستشفى خفيف', bool(row) and not ({'address', 'contact_phone', 'note', 'patient_name'} & set(row[0].keys())),
+      str(sorted((row[0] or {}).keys())))
 pl = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
 check('قايمة المتبرعين فيها سطر واحد', len(pl.get('pledges') or []) == 1, str(pl)[:200])
 
