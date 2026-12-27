@@ -167,6 +167,17 @@ check('الصفحة اللي بعد الآخر فاضية (مفيش سطور م�
 check('كل الاستعدادات ظهرت عبر الصفحات', len(set(ids0) | set(ids1) | set(ids2)) == 4)
 cur.execute("delete from bd_pledges where request_id=%s and donor_id is null", (rid,))
 
+print('\n١١ب) تصحيح فصيلة المتبرع لازم يوصل للمستشفى')
+up = rpc('bd_update_donor', {'p_token': dtok, 'p_name': 'متبرع تجربة ١٤٠', 'p_blood': 'A-', 'p_gov': 'أسيوط',
+                             'p_area': '', 'p_birth_year': 1998, 'p_weight': 75, 'p_last_donation': None, 'p_notes': ''})
+check('تعديل الفصيلة نجح', up.get('ok') is True, str(up)[:150])
+pl2 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+types = [x.get('blood_type') for x in (pl2.get('pledges') or [])]
+check('المستشفى شايف الفصيلة الجديدة مش القديمة', types == ['A-'], str(types))
+up2 = rpc('bd_update_donor', {'p_token': dtok, 'p_name': 'متبرع تجربة ١٤٠', 'p_blood': 'O-', 'p_gov': 'أسيوط',
+                              'p_area': '', 'p_birth_year': 1998, 'p_weight': 75, 'p_last_donation': None, 'p_notes': ''})
+check('الرجوع للفصيلة الأصلية', up2.get('ok') is True)
+
 print('\n١٢) إشعار المتبرع بالطلب الجديد')
 n1 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 kinds = [x.get('kind') for x in (n1.get('items') or [])]
