@@ -103,7 +103,9 @@ button{font-family:inherit}
 /* ---------- layout ---------- */
 .shell{max-width:var(--maxw);margin:0 auto;padding:16px 16px 8px}
 .stack{display:flex;flex-direction:column;gap:14px}
-.row{display:flex;align-items:center;gap:10px}
+/* الصفوف كانت بتفضل سطر واحد ولو المحتوى أوسع من الشاشة، فالصفحة كلها كانت بتوسّع
+   (شاشات ٢٨٠px زي الغلاف الخارجي للـFold): على الأقل نلف بدل ما نعدي الحد */
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .muted{color:var(--muted)}
