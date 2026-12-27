@@ -15,6 +15,14 @@
     });
   }
 
+  /* صندوق رسالة خطأ موحّد — كان نفس الماركب مكتوب بالإيد ٢٩ مرة في app.js
+     msg: النص (بيتعمل له escape دايمًا) · extra: HTML جاهز بيتحط بعد النص (زي لينك «ادخل بحسابك»)
+     style: تنسيق إضافي اختياري */
+  function errBox(msg, extra, style) {
+    return '<div class="err" role="alert"' + (style ? ' style="' + style + '"' : '') + '>' +
+      esc(msg) + (extra || '') + '</div>';
+  }
+
   /* العكس: أرقام عربي-هندية -> إنجليزي، عشان لو المستخدم كتب «٤» بنفسه */
   function toLatin(v) {
     return String(v == null ? '' : v).replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); });
@@ -161,6 +169,7 @@
   return {
     URG: URG,
     esc: esc,
+    errBox: errBox,
     digits: digits,
     cleanPhone: cleanPhone,
     normPhone: normPhone,
