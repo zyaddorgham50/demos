@@ -396,6 +396,20 @@ test('blockedTitle/blockedText: مدخلات ناقصة مبتكسرش', functio
   assert.strictEqual(lib.blockedTitle({}), 'لسه فاضل ٠ يوم');
 });
 
+test('compatWarn: الفصيلة المتوافقة مبتحذّرش', function () {
+  assert.strictEqual(lib.compatWarn('O-', 'O-'), '');
+  assert.strictEqual(lib.compatWarn('O-', 'A+'), '');
+  assert.strictEqual(lib.compatWarn('O+', 'A+'), '');
+});
+
+test('compatWarn: الفصيلة الغلط بتحذّر وبتذكر الفصيلتين', function () {
+  var w = lib.compatWarn('A+', 'O-');
+  assert.ok(w.indexOf('A+') !== -1 && w.indexOf('O-') !== -1, w);
+  assert.ok(lib.compatWarn('AB+', 'B-').length > 0);
+  assert.strictEqual(lib.compatWarn('', 'O-'), '');
+  assert.strictEqual(lib.compatWarn('A+', ''), '');
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
