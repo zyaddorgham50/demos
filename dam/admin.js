@@ -89,6 +89,10 @@
   function load() {
     var body = document.getElementById('body');
     if (!body) return;
+    /* لو المستخدم كان واقف جوه الجدول (زرار أو لينك) والجدول بيترسم من الأول
+       بعد عملية، الفوكس كان بيضيع على body — كيبورد وقارئ شاشة بيفقدوا مكانهم.
+       بنفتكرها ونرجّع الفوكس على صندوق الجدول نفسه بعد الرسم. */
+    var hadFocus = !!(document.activeElement && body.contains(document.activeElement));
     body.innerHTML = '<div class="card"><div class="spinner"></div></div>';
     var statsP = rpc('bd_admin_stats', { p_code: code }).then(function (r) { renderStats(r.stats || {}); }).catch(function () {});
     var bodyP;
@@ -96,7 +100,15 @@
     if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', args).then(renderHospitals);
     else if (tab === 'requests') bodyP = rpc('bd_admin_requests', args).then(renderRequests);
     else bodyP = rpc('bd_admin_donors', args).then(renderDonors);
-    Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = L.errBox(e.message); })]);
+    Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = L.errBox(e.message); })]).then(function () {
+      if (!hadFocus) return;
+      var a = document.activeElement;
+      if (a && a !== document.body) return;
+      if (!document.getElementById('body')) return;
+      var box = document.getElementById('body');
+      box.setAttribute('tabindex', '-1');
+      try { box.focus({ preventScroll: true }); } catch (e) { try { box.focus(); } catch (e2) {} }
+    });
   }
 
   function labelTable(table) {
@@ -108,6 +120,14 @@
   }
 
   /* ---------- تأكيد جوه الصفحة ---------- */
+  /* حوار التأكيد بيحرس عمليات خطيرة (إيقاف حساب، حذف نهائي). في جولة ١٧٧ اتصلّح:
+     - الفوكس بيتنقل جوه الحوار على «رجوع» — الإجراء الخطير مايتنفذش بالـEnter
+       من غير ما المستخدم يقصده، وقارئ الشاشة بيسمع السؤال.
+     - Escape بيقفل، وTab مابيخرجش بره الحوار (aria-modal من غير حبس فوكس = وعد كدب).
+     - الفوكس بيرجع لزرار اللي فتح الحوار بعد ما يتقفل.
+     - لو اتطلب حوار تاني وهو مفتوح (Enter متكرر على نفس الزرار) بنرفض التاني
+       بدل ما عمليتين يتنفذوا مع بعض. */
+  var confirmOpen = false;
   function askConfirm(msg, okLabel) {
     return new Promise(function (resolve) {
       var wrap = document.getElementById('cf');
@@ -115,16 +135,40 @@
       var ok = document.getElementById('cf-ok');
       var no = document.getElementById('cf-no');
       if (!wrap || !ok || !no) { resolve(window.confirm(msg)); return; }
+      if (confirmOpen) { resolve(false); return; }
+      confirmOpen = true;
+      var back = document.activeElement;
       msgEl.textContent = msg;
       ok.textContent = okLabel || 'أيوة';
       wrap.classList.add('open');
       wrap.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      try { no.focus({ preventScroll: true }); } catch (e) { try { no.focus(); } catch (e2) {} }
+
+      function onKey(e) {
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); done(false); return; }
+        if (e.key !== 'Tab') return;
+        /* الترتيب في الـDOM: ok ثم no */
+        var first = ok, last = no;
+        var a = document.activeElement;
+        if (e.shiftKey && (a === first || !wrap.contains(a))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (a === last || !wrap.contains(a))) { e.preventDefault(); first.focus(); }
+      }
+      document.addEventListener('keydown', onKey, true);
+
       function done(v) {
+        if (!confirmOpen) return;
+        confirmOpen = false;
         wrap.classList.remove('open');
         wrap.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKey, true);
         ok.removeEventListener('click', onOk);
         no.removeEventListener('click', onNo);
         wrap.removeEventListener('click', onBg);
+        if (back && document.contains(back) && typeof back.focus === 'function') {
+          try { back.focus({ preventScroll: true }); } catch (e) { try { back.focus(); } catch (e2) {} }
+        }
         resolve(v);
       }
       function onOk() { done(true); }
