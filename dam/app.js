@@ -1705,42 +1705,62 @@
 
   function pledgesSheet(id) {
     openSheet('<h2>المتبرعين اللي سجلوا</h2><div id="pl-box" class="mt-12"><div class="spinner"></div></div>');
+    /* القايمة بتتقسم صفحات: الطلب الحرج ممكن ياخد أكتر من ٢٠٠ استعداد، وكان
+       الأقدمين (أول ناس سجلت) بيغيبوا خالص من غير طريقة توصلهم. */
+    var PL_PAGE = 200;
+    var shown = [];
+    var total = 0;
     function plFail(msg) {
       if (!$('#pl-box')) return;
       $('#pl-box').innerHTML = errBox(msg) +
         '<div class="mt-12"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
       $('#pl-retry').addEventListener('click', function () { pledgesSheet(id); });
     }
-    rpc('bd_request_pledges', { p_token: state.token, p_id: id }).then(function (res) {
+    function rowHTML(p) {
+      /* الرقم بيتشال تلقائيًا بعد ٣٠ يوم من تقفيل الطلب (سياسة الخصوصية) */
+      var phoneBit = p.scrubbed
+        ? '<span class="muted">الرقم اتشال بعد ٣٠ يوم من تقفيل الطلب</span>'
+        : '<span dir="ltr">' + esc(prettyPhone(p.phone)) + '</span>';
+      return '<div class="rowitem" style="padding-inline:0">' +
+        '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
+        /* الرقم لوحده LTR، والملاحظة العربية تفضل في سياق RTL —
+           لما الحاوية كلها كانت LTR، جملة عربية فيها أرقام كانت بتتقطع وتترتب غلط */
+        '<div class="t2">' + phoneBit + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
+        (p.scrubbed ? '' : '<a class="icon-btn" href="tel:' + esc(normPhone(p.phone)) + '" aria-label="اتصال"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>') +
+        (p.scrubbed ? '' : '<a class="icon-btn wa" target="_blank" rel="noopener" href="' + waLink(p.phone, 'بخصوص طلب الدم في ' + (state.me.org_name || 'مستشفانا')) + '" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.3-.2-4.4-2.1-1.8-1.6-2.4-3.3-2.5-3.8-.1-.5.5-1.5 1-1.8.2-.1.4-.1.6-.1h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .6-.2 1.1Z"/></svg></a>') +
+      '</div>';
+    }
+    function paint() {
       var box = $('#pl-box');
       if (!box) return;
-      if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
-      var list = res.pledges || [];
-      if (!list.length) {
+      if (!shown.length) {
         box.innerHTML = '<div class="small muted center" style="padding:6px 0 14px">لسه محدش سجل استعداد. لو شاركت صفحة الطلب على واتساب، المتبرعين هيوصلوا أسرع.</div>' +
           '<button class="btn btn-soft btn-block" id="pl-open">افتح صفحة الطلب وشاركها</button>';
         $('#pl-open').addEventListener('click', function () { closeSheet(); go('#/q/' + id); });
         return;
       }
-      var extra = Math.max(0, (res.total || list.length) - list.length);
-      var moreNote = extra
-        ? '<div class="banner banner-info small" style="margin-bottom:10px">بيظهر أحدث ' + arNum(list.length) +
-          ' استعداد من إجمالي ' + arNum(res.total) + '. فيه ' + arNum(extra) + ' استعداد أقدم مش ظاهرين هنا.</div>'
-        : '';
-      box.innerHTML = moreNote + list.map(function (p) {
-        /* الرقم بيتشال تلقائيًا بعد ٣٠ يوم من تقفيل الطلب (سياسة الخصوصية) */
-        var phoneBit = p.scrubbed
-          ? '<span class="muted">الرقم اتشال بعد ٣٠ يوم من تقفيل الطلب</span>'
-          : '<span dir="ltr">' + esc(prettyPhone(p.phone)) + '</span>';
-        return '<div class="rowitem" style="padding-inline:0">' +
-          '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
-          /* الرقم لوحده LTR، والملاحظة العربية تفضل في سياق RTL —
-             لما الحاوية كلها كانت LTR، جملة عربية فيها أرقام كانت بتتقطع وتترتب غلط */
-          '<div class="t2">' + phoneBit + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
-          (p.scrubbed ? '' : '<a class="icon-btn" href="tel:' + esc(normPhone(p.phone)) + '" aria-label="اتصال"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>') +
-          (p.scrubbed ? '' : '<a class="icon-btn wa" target="_blank" rel="noopener" href="' + waLink(p.phone, 'بخصوص طلب الدم في ' + (state.me.org_name || 'مستشفانا')) + '" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.3-.2-4.4-2.1-1.8-1.6-2.4-3.3-2.5-3.8-.1-.5.5-1.5 1-1.8.2-.1.4-.1.6-.1h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .6-.2 1.1Z"/></svg></a>') +
-        '</div>';
-      }).join('');
+      var extra = Math.max(0, total - shown.length);
+      box.innerHTML = '<div class="small muted" style="margin-bottom:8px">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد</div>' +
+        shown.map(rowHTML).join('') +
+        (extra ? '<div class="mt-10"><button class="btn btn-soft btn-block" id="pl-more">شوف استعدادات أقدم (' + arNum(extra) + ')</button></div>' : '');
+      var pm = document.getElementById('pl-more');
+      if (pm) pm.addEventListener('click', function () {
+        var done = busy(pm, 'بنجيب...');
+        rpc('bd_request_pledges', { p_token: state.token, p_id: id, p_limit: PL_PAGE, p_offset: shown.length }).then(function (r2) {
+          done();
+          var more = (r2 && r2.pledges) || [];
+          shown = mergeById(shown, more);
+          total = (r2 && typeof r2.total === 'number') ? r2.total : total;
+          paint();
+        }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+      });
+    }
+    rpc('bd_request_pledges', { p_token: state.token, p_id: id, p_limit: PL_PAGE, p_offset: 0 }).then(function (res) {
+      if (!$('#pl-box')) return;
+      if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
+      shown = res.pledges || [];
+      total = res.total || shown.length;
+      paint();
     }, function (e) { plFail(errText(e)); });
   }
 
