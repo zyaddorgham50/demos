@@ -15,38 +15,15 @@
   var page = 0;
   var PAGE = 200;
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  /* esc / arNum / arDate / errBox / rpc بقت من lib.js — نفس النسخة اللي التطبيق بيستخدمها */
+  var L = window.DamLib;
+  var esc = L.esc, arNum = L.arNum;
   function toast(m) {
     toastEl.textContent = m; toastEl.classList.add('show');
     clearTimeout(toast._t); toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
   }
-  function rpc(fn, args) {
-    return fetch(SB_URL + '/rest/v1/rpc/' + fn, {
-      method: 'POST',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify(args || {})
-    }).then(function (r) {
-      return r.text().then(function (t) {
-        var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
-        if (!r.ok) throw new Error((d && (d.message || d.error)) || 'خطأ في الاتصال');
-        return d;
-      });
-    }, function () { throw new Error('مفيش اتصال بالإنترنت'); });
-  }
-  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-  function arNum(v) {
-    return String(v == null ? '' : v).replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); });
-  }
-
-  function arDate(iso) {
-    if (!iso) return '—';
-    var d = new Date(iso); if (isNaN(d)) return '—';
-    try { return d.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return iso.slice(0, 10); }
-  }
+  var rpc = L.makeRpc(SB_URL, SB_KEY);
+  function arDate(iso) { return iso ? (L.arDate(iso, true) || '—') : '—'; }
 
   /* ---------- دخول ---------- */
   function renderLogin() {
@@ -63,13 +40,13 @@
     inp.focus();
     function submit() {
       var v = inp.value.trim();
-      if (!v) { document.getElementById('a-err').innerHTML = '<div class="err" role="alert">اكتب الكود</div>'; return; }
+      if (!v) { document.getElementById('a-err').innerHTML = L.errBox('اكتب الكود'); return; }
       rpc('bd_admin_login', { p_code: v }).then(function (res) {
-        if (!res || !res.ok) { document.getElementById('a-err').innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'الكود غلط') + '</div>'; return; }
+        if (!res || !res.ok) { document.getElementById('a-err').innerHTML = L.errBox(res && res.error ? res.error : 'الكود غلط'); return; }
         code = v;
         try { sessionStorage.setItem(K_CODE, v); } catch (e) {}
         renderShell();
-      }, function (e) { document.getElementById('a-err').innerHTML = '<div class="err" role="alert">' + esc(e.message) + '</div>'; });
+      }, function (e) { document.getElementById('a-err').innerHTML = L.errBox(e.message); });
     }
     document.getElementById('a-go').addEventListener('click', submit);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
@@ -117,7 +94,7 @@
     if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', args).then(renderHospitals);
     else if (tab === 'requests') bodyP = rpc('bd_admin_requests', args).then(renderRequests);
     else bodyP = rpc('bd_admin_donors', args).then(renderDonors);
-    Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = '<div class="err" role="alert">' + esc(e.message) + '</div>'; })]);
+    Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = L.errBox(e.message); })]);
   }
 
   function labelTable(table) {
