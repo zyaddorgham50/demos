@@ -6,15 +6,19 @@ var lib = require('../lib.js');
 
 var passed = 0;
 var failed = 0;
+/* بنشغّل التستات بالتتابع، وبنقبل تستات async (بترجع Promise) —
+   عشان نقدر نختبر makeRpc من غير شبكة حقيقية بـ fetch مزيّف */
+var queue = Promise.resolve();
 function test(name, fn) {
-  try {
-    fn();
-    passed++;
-    console.log('  ok  ' + name);
-  } catch (e) {
-    failed++;
-    console.log('FAIL  ' + name + ' — ' + e.message);
-  }
+  queue = queue.then(function () {
+    return Promise.resolve().then(fn).then(function () {
+      passed++;
+      console.log('  ok  ' + name);
+    }, function (e) {
+      failed++;
+      console.log('FAIL  ' + name + ' — ' + (e && e.message));
+    });
+  });
 }
 
 console.log('lib.js');
@@ -96,8 +100,9 @@ test('pledgeText بيجمع صح', function () {
   assert.strictEqual(lib.pledgeText(0), 'لسه محدش سجل');
   assert.strictEqual(lib.pledgeText(1), 'متبرع واحد سجل استعداده');
   assert.strictEqual(lib.pledgeText(2), 'متبرعين سجلوا استعدادهم');
-  assert.strictEqual(lib.pledgeText(5), '5 متبرعين سجلوا استعدادهم');
-  assert.strictEqual(lib.pledgeText(12), '12 متبرع سجلوا استعدادهم');
+  /* الأرقام عربية-هندية — التست ده كان بيثبّت الشكل الغلط (5 و12 بالإنجليزي) */
+  assert.strictEqual(lib.pledgeText(5), '٥ متبرعين سجلوا استعدادهم');
+  assert.strictEqual(lib.pledgeText(12), '١٢ متبرع سجلوا استعدادهم');
   assert.strictEqual(lib.pledgeText(null), 'لسه محدش سجل');
 });
 
@@ -166,5 +171,216 @@ test('URG فيه التلات حالات', function () {
   assert.strictEqual(lib.URG.critical, 'حالة حرجة');
 });
 
-console.log('\n' + passed + ' passed, ' + failed + ' failed');
-process.exit(failed ? 1 : 0);
+test('passProblem: الحالات', function () {
+  assert.strictEqual(lib.passProblem('', 'abcdef', 'abcdef'), 'اكتب كلمة السر الحالية');
+  assert.strictEqual(lib.passProblem('old123', 'abc', 'abc'), 'كلمة السر الجديدة لازم ٦ حروف أو أرقام على الأقل');
+  assert.strictEqual(lib.passProblem('old123', 'old123', 'old123'), 'كلمة السر الجديدة لازم تكون مختلفة عن القديمة');
+  assert.strictEqual(lib.passProblem('old123', 'new1234', 'new12345'), 'التأكيد مش مطابق لكلمة السر الجديدة');
+  assert.strictEqual(lib.passProblem('old123', 'new1234', 'new1234'), '');
+  assert.strictEqual(lib.PASS_MIN, 6);
+});
+
+test('canGiveTo: الجدول الطبي كامل', function () {
+  /* O- بيقدر يتبرع لأي فصيلة، AB+ لأي حد بس AB+ */
+  ['O-','O+','A-','A+','B-','B+','AB-','AB+'].forEach(function (t) {
+    assert.strictEqual(lib.canGiveTo('O-', t), true, 'O- → ' + t);
+    assert.strictEqual(lib.canGiveTo('AB+', t), t === 'AB+', 'AB+ → ' + t);
+  });
+  assert.strictEqual(lib.canGiveTo('O+', 'A+'), true);
+  assert.strictEqual(lib.canGiveTo('O+', 'O-'), false);
+  assert.strictEqual(lib.canGiveTo('A+', 'O+'), false);
+  assert.strictEqual(lib.canGiveTo('A+', 'AB+'), true);
+  assert.strictEqual(lib.canGiveTo('B-', 'AB-'), true);
+  assert.strictEqual(lib.canGiveTo('AB-', 'A-'), false);
+  /* حروف صغيرة أو مسافات أو قيم غريبة */
+  assert.strictEqual(lib.canGiveTo('o+', 'ab+'), true);
+  assert.strictEqual(lib.canGiveTo(' O+ ', 'A+'), false);
+  assert.strictEqual(lib.canGiveTo('', 'A+'), false);
+  assert.strictEqual(lib.canGiveTo(null, 'A+'), false);
+  assert.strictEqual(lib.canGiveTo('O+', null), false);
+});
+
+test('pledgeText: أرقام عربية-هندية ولفظ مظبوط', function () {
+  /* ٣ متبرعين كانت بتطلع «3 متبرعين» بأرقام إنجليزية */
+  assert.strictEqual(lib.pledgeText(3), '٣ متبرعين سجلوا استعدادهم');
+  assert.strictEqual(lib.pledgeText(10), '١٠ متبرعين سجلوا استعدادهم');
+  assert.strictEqual(lib.pledgeText(11), '١١ متبرع سجلوا استعدادهم');
+  assert.strictEqual(lib.pledgeText(1), 'متبرع واحد سجل استعداده');
+  assert.strictEqual(lib.pledgeText(0), 'لسه محدش سجل');
+  [3, 7, 12, 100].forEach(function (n) {
+    assert.ok(!/[0-9]/.test(lib.pledgeText(n)), 'فيه رقم إنجليزي في: ' + lib.pledgeText(n));
+  });
+});
+
+test('unitsText: أكياس بالعربي', function () {
+  assert.strictEqual(lib.unitsText(1), 'كيس واحد');
+  assert.strictEqual(lib.unitsText(2), 'كيسين');
+  assert.strictEqual(lib.unitsText(3), '٣ أكياس');
+  assert.strictEqual(lib.unitsText(11), '١١ كيس');
+  assert.ok(!/[0-9]/.test(lib.unitsText(12)));
+});
+
+test('errBox: صندوق خطأ موحّد + escape', function () {
+  /* كان نفس الماركب مكتوب بالإيد ٢٩ مرة في app.js — الدالة دي بقت المصدر الوحيد */
+  assert.strictEqual(lib.errBox('اختار الفصيلة'),
+    '<div class="err" role="alert">اختار الفصيلة</div>');
+  assert.strictEqual(lib.errBox('a<b>&"\''),
+    '<div class="err" role="alert">a&lt;b&gt;&amp;&quot;&#39;</div>');
+  assert.strictEqual(lib.errBox(null), '<div class="err" role="alert"></div>');
+  assert.strictEqual(lib.errBox(undefined), '<div class="err" role="alert"></div>');
+});
+
+test('errBox: لينك إضافي وتنسيق اختياري', function () {
+  var extra = ' <a href="#/login">ادخل بحسابك</a>';
+  assert.strictEqual(lib.errBox('الرقم ده متسجل قبل كده.', extra),
+    '<div class="err" role="alert">الرقم ده متسجل قبل كده.' + extra + '</div>');
+  assert.strictEqual(lib.errBox('النت فصل', '', 'margin-top:10px'),
+    '<div class="err" role="alert" style="margin-top:10px">النت فصل</div>');
+  /* النص بيتعمله escape دايمًا، الـextra HTML جاهز من الكود مش من المستخدم */
+  assert.strictEqual(lib.errBox('<script>x</script>', '<b>ok</b>'),
+    '<div class="err" role="alert">&lt;script&gt;x&lt;/script&gt;<b>ok</b></div>');
+});
+
+test('arDate: الصيغة القصيرة للجداول', function () {
+  var short = lib.arDate('2026-12-27', true);
+  var long = lib.arDate('2026-12-27');
+  assert.ok(/٢٠٢٦/.test(short) && /٢٧/.test(short), short);
+  assert.ok(short.indexOf('/') >= 0, 'المفروض صيغة ٢٧/١٢/٢٠٢٦: ' + short);
+  assert.ok(long.indexOf('ديسمبر') >= 0, 'المفروض الشهر بالاسم: ' + long);
+  assert.strictEqual(lib.arDate(null, true), '');
+  assert.strictEqual(lib.arDate(''), '');
+});
+
+/* ---------- makeRpc: نفس النقل للتطبيق ولوحة الإدارة ---------- */
+function fakeFetch(impl) { global.fetch = impl; }
+
+test('makeRpc: بيرجع JSON عند النجاح', function () {
+  fakeFetch(function (url) {
+    assert.ok(url.indexOf('/rest/v1/rpc/bd_x') > 0, url);
+    return Promise.resolve({ ok: true, text: function () { return Promise.resolve('{"ok":true,"n":2}'); } });
+  });
+  return lib.makeRpc('https://x.test', 'k')('bd_x', { a: 1 }).then(function (d) {
+    assert.strictEqual(d.ok, true);
+    assert.strictEqual(d.n, 2);
+  });
+});
+
+test('makeRpc: بيرجع null لو الرد فاضي', function () {
+  fakeFetch(function () { return Promise.resolve({ ok: true, text: function () { return Promise.resolve(''); } }); });
+  return lib.makeRpc('https://x.test', 'k')('bd_x', {}).then(function (d) {
+    assert.strictEqual(d, null);
+  });
+});
+
+test('makeRpc: خطأ HTTP بيوصّل رسالة السيرفر زي ما هي', function () {
+  fakeFetch(function () {
+    return Promise.resolve({ ok: false, text: function () { return Promise.resolve('{"message":"الجلسة انتهت، ادخل تاني"}'); } });
+  });
+  return lib.makeRpc('https://x.test', 'k')('bd_x', {}).then(function () {
+    throw new Error('كان المفروض يفشل');
+  }, function (e) {
+    assert.strictEqual(e.message, 'الجلسة انتهت، ادخل تاني');
+  });
+});
+
+test('makeRpc: دالة مش موجودة (42883) برسالة عربية مفهومة', function () {
+  fakeFetch(function () {
+    return Promise.resolve({ ok: false, text: function () { return Promise.resolve('{"code":"42883","message":"Could not find the function"}'); } });
+  });
+  return lib.makeRpc('https://x.test', 'k')('bd_x', {}).then(function () {
+    throw new Error('كان المفروض يفشل');
+  }, function (e) {
+    assert.strictEqual(e.message, 'الخدمة مش متاحة دلوقتي، جرب تاني');
+  });
+});
+
+test('makeRpc: الشبكة فاصلة برسالة عربية', function () {
+  fakeFetch(function () { return Promise.reject(new TypeError('Failed to fetch')); });
+  return lib.makeRpc('https://x.test', 'k')('bd_x', {}).then(function () {
+    throw new Error('كان المفروض يفشل');
+  }, function (e) {
+    assert.strictEqual(e.message, 'مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.');
+  });
+});
+
+test('makeRpc: المهلة بتخلص برسالة مفهومة', function () {
+  fakeFetch(function () {
+    var err = new Error('aborted'); err.name = 'AbortError';
+    return Promise.reject(err);
+  });
+  return lib.makeRpc('https://x.test', 'k', 50)('bd_x', {}).then(function () {
+    throw new Error('كان المفروض يفشل');
+  }, function (e) {
+    assert.strictEqual(e.message, 'السيرفر مش بيرد. اتأكد من النت وجرب تاني.');
+  });
+});
+
+test('canGiveTo: المصفوفة الكاملة ٨×٨ (٦٤ حالة)', function () {
+  /* الجدول القياسي لكريات الدم الحمراء. أي غلط هنا معناه توجيه متبرع لمريض
+     مش متوافق — أخطر غلطة ممكنة في المنصة، فبتتأكد حالة بحالة */
+  var OK = {
+    'O-':  ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
+    'O+':  ['O+', 'A+', 'B+', 'AB+'],
+    'A-':  ['A-', 'A+', 'AB-', 'AB+'],
+    'A+':  ['A+', 'AB+'],
+    'B-':  ['B-', 'B+', 'AB-', 'AB+'],
+    'B+':  ['B+', 'AB+'],
+    'AB-': ['AB-', 'AB+'],
+    'AB+': ['AB+']
+  };
+  var all = ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'];
+  var n = 0;
+  all.forEach(function (donor) {
+    all.forEach(function (recipient) {
+      assert.strictEqual(lib.canGiveTo(donor, recipient), OK[donor].indexOf(recipient) >= 0,
+        'متبرع ' + donor + ' → مريض ' + recipient);
+      n++;
+    });
+  });
+  assert.strictEqual(n, 64, 'لازم نكون فحصنا كل الحالات');
+});
+
+test('arCount: صيغ الجمع العربية', function () {
+  assert.strictEqual(lib.arCount(1, 'يوم', 'يومين', '%n أيام', '%n يوم'), 'يوم');
+  assert.strictEqual(lib.arCount(2, 'يوم', 'يومين', '%n أيام', '%n يوم'), 'يومين');
+  assert.strictEqual(lib.arCount(3, 'يوم', 'يومين', '%n أيام', '%n يوم'), '٣ أيام');
+  assert.strictEqual(lib.arCount(10, 'يوم', 'يومين', '%n أيام', '%n يوم'), '١٠ أيام');
+  assert.strictEqual(lib.arCount(11, 'يوم', 'يومين', '%n أيام', '%n يوم'), '١١ يوم');
+  assert.strictEqual(lib.arCount(100, 'يوم', 'يومين', '%n أيام', '%n يوم'), '١٠٠ يوم');
+});
+
+test('mergeById: مفيش تكرار لما صفحة جديدة ترجع سطر معروض', function () {
+  var p1 = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  /* طلب جديد اتنشر فوق، فالصفحة التانية رجّعت 'c' تاني */
+  var p2 = [{ id: 'c' }, { id: 'd' }, { id: 'e' }];
+  var m = lib.mergeById(p1, p2);
+  assert.deepStrictEqual(m.map(function (x) { return x.id; }), ['a', 'b', 'c', 'd', 'e']);
+});
+
+test('mergeById: بيحافظ على الترتيب الأصلي', function () {
+  var m = lib.mergeById([{ id: 2 }, { id: 1 }], [{ id: 3 }, { id: 1 }]);
+  assert.deepStrictEqual(m.map(function (x) { return x.id; }), [2, 1, 3]);
+});
+
+test('mergeById: صفحة فاضية أو null مبتكسرش', function () {
+  assert.strictEqual(lib.mergeById([{ id: 'a' }], []).length, 1);
+  assert.strictEqual(lib.mergeById(null, [{ id: 'a' }]).length, 1);
+  assert.strictEqual(lib.mergeById([], []).length, 0);
+  assert.strictEqual(lib.mergeById(undefined, undefined).length, 0);
+});
+
+test('mergeById: السطر اللي مالوش id مبيتشالش', function () {
+  var m = lib.mergeById([{ id: 'a' }], [{ nope: 1 }, { nope: 1 }]);
+  assert.strictEqual(m.length, 3);
+});
+
+test('mergeById: مبيغيّرش الأوبجكت الأصلي', function () {
+  var p1 = [{ id: 'a' }];
+  lib.mergeById(p1, [{ id: 'b' }]);
+  assert.strictEqual(p1.length, 1);
+});
+
+queue.then(function () {
+  console.log('\n' + passed + ' passed, ' + failed + ' failed');
+  process.exit(failed ? 1 : 0);
+});
