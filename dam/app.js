@@ -1211,7 +1211,7 @@
         '<div class="field"><label class="label" for="e-notes">ملاحظة (اختياري)</label>' +
           '<textarea class="input" id="e-notes" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر">' + esc(me.notes || '') + '</textarea>' +
           '<div class="hint">هي بس بتتكتب مع بياناتك، مش بتظهر لحد.</div></div>' +
-          '<div class="hint">كل ما تسجل تبرع جديد، المنصة تحسب لك الميعاد المسموح للتبرع اللي بعده.</div></div>' +
+          '<div class="hint">كل ما تسجل تبرع جديد، المنصة تحسب لك الميعاد المسموح للتبرع اللي بعده.</div>' +
         '<div id="e-err"></div>' +
         '<button class="btn btn-lg btn-block" id="e-go">حفظ</button>' +
       '</div>');
