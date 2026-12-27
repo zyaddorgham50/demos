@@ -380,6 +380,22 @@ test('mergeById: مبيغيّرش الأوبجكت الأصلي', function () {
   assert.strictEqual(p1.length, 1);
 });
 
+test('blockedTitle/blockedText: سبب المنع من السيرفر بيطلع برسالة صح', function () {
+  assert.strictEqual(lib.blockedTitle({ blocked_reason: 'age', age: 71 }), 'السن خارج نطاق التبرع');
+  assert.strictEqual(lib.blockedTitle({ blocked_reason: 'weight', weight: 48 }), 'الوزن أقل من الحد');
+  assert.strictEqual(lib.blockedTitle({ blocked_reason: 'wait', days_left: 12 }), 'لسه فاضل ١٢ يوم');
+  assert.ok(lib.blockedText({ blocked_reason: 'age', age: 71 }).indexOf('٧١') !== -1);
+  assert.ok(lib.blockedText({ blocked_reason: 'weight' }).indexOf('٥٠ كيلو') !== -1);
+  assert.ok(lib.blockedText({ blocked_reason: 'wait', days_left: 12 }).indexOf('١٢') !== -1);
+  assert.ok(lib.blockedText({ blocked_reason: 'age', age: 17 }).indexOf('١٨') !== -1);
+});
+
+test('blockedTitle/blockedText: مدخلات ناقصة مبتكسرش', function () {
+  assert.strictEqual(lib.blockedTitle(null), '');
+  assert.strictEqual(lib.blockedText(null), '');
+  assert.strictEqual(lib.blockedTitle({}), 'لسه فاضل ٠ يوم');
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
