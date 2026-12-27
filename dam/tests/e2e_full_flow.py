@@ -1,0 +1,168 @@
+"""رحلة كاملة على السيرفر من الأول للآخر (جولة ١٤٠).
+
+بتمشي نفس اللي بيحصل في التطبيق بالترتيب: مستشفى بتسجل -> مستنية تفعيل ->
+الإدارة بتفعّلها -> بتنشر طلب -> متبرع بيسجل -> بيشوف الطلب -> بيسجل استعداد ->
+المستشفى بتشوف الاستعداد -> بتقفل الطلب -> المتبرع بيوصله إشعار -> الطلب بيختفي
+من القايمة العامة. وبتنضّف كل الداتا في الآخر.
+
+التشغيل: python3 tests/e2e_full_flow.py   (كود الخروج 1 لو فيه أي فشل)
+"""
+import json, os, re, sys, urllib.request, urllib.error
+import psycopg2
+
+SRC = open(os.path.join(os.path.dirname(__file__), '..', 'app.js'), encoding='utf-8').read()
+URL = re.search(r"SB_URL = '([^']+)'", SRC).group(1)
+KEY = re.search(r"SB_KEY = '([^']+)'", SRC).group(1)
+PW = open(os.environ.get('DAM_DB_PW_FILE',
+    '/home/sandbox/.vault/supabase-db-password-zyad-apps-f6a015/password')).read().strip()
+
+HP, DP = '01000099501', '01000099502'   # أرقام التست (بتتنضف في الآخر)
+ok = bad = 0
+
+
+def check(name, cond, detail=''):
+    global ok, bad
+    if cond:
+        ok += 1; print('  نجح  ' + name)
+    else:
+        bad += 1; print('  فشل  ' + name + (' — ' + detail if detail else ''))
+
+
+def rpc(name, body):
+    req = urllib.request.Request(URL + '/rest/v1/rpc/' + name, method='POST',
+                                 data=json.dumps(body).encode(),
+                                 headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY,
+                                          'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read().decode())
+
+
+def db():
+    c = psycopg2.connect(host='aws-0-eu-west-1.pooler.supabase.com', port=5432, dbname='postgres',
+                         user='postgres.kibpwrwjhmvtuyecuwur', password=PW, connect_timeout=20)
+    c.autocommit = True
+    return c
+
+
+def cleanup(cur):
+    cur.execute("""delete from bd_notifications where user_id in (select id from bd_users where phone in (%s,%s));
+                   delete from bd_pledges where request_id in (select id from bd_requests where hospital_id in (select id from bd_users where phone in (%s,%s)));
+                   delete from bd_requests where hospital_id in (select id from bd_users where phone in (%s,%s));
+                   delete from bd_sessions where user_id in (select id from bd_users where phone in (%s,%s));
+                   delete from bd_hospitals where user_id in (select id from bd_users where phone in (%s,%s));
+                   delete from bd_donors where user_id in (select id from bd_users where phone in (%s,%s));
+                   delete from bd_users where phone in (%s,%s);
+                   delete from bd_throttle;""", (HP, DP) * 7)
+
+
+C = db(); cur = C.cursor()
+cleanup(cur)   # لو تشغيل سابق وقع في النص
+cur.execute("""select (select count(*) from bd_users),(select count(*) from bd_requests),(select count(*) from bd_pledges),
+                  (select count(*) from bd_hospitals),(select count(*) from bd_notifications)""")
+BASE = cur.fetchone()
+
+print('\n١) تسجيل المستشفى (من غير تفعيل)')
+h = rpc('bd_register_hospital', {'p_phone': HP, 'p_password': 'Dam12345', 'p_org': 'مستشفى تست ١٤٠',
+                                 'p_kind': 'hospital', 'p_gov': 'أسيوط', 'p_area': 'الوليدية',
+                                 'p_address': 'شارع الجمهورية ٥', 'p_contact': HP, 'p_license': 'LIC-140'})
+check('التسجيل رجع توكن', h.get('ok') and bool(h.get('token')), str(h)[:200])
+htok = h.get('token', '')
+
+print('\n٢) النشر قبل التفعيل لازم يتمنع')
+r0 = rpc('bd_create_request', {'p_token': htok, 'p_blood': 'O-', 'p_units': 3, 'p_patient': '',
+                               'p_hospital_name': '', 'p_gov': 'أسيوط', 'p_area': 'الوليدية',
+                               'p_address': 'شارع الجمهورية ٥', 'p_contact': HP, 'p_note': '',
+                               'p_urgency': 'critical'})
+check('طلب من مستشفى غير مفعّلة بيترفض', r0.get('ok') is False and 'تفعيل' in str(r0.get('error')), str(r0)[:200])
+
+print('\n٣) الإدارة بتفعّل الحساب')
+cur.execute("update bd_hospitals set verified=true, verified_at=now() where user_id=(select id from bd_users where phone=%s)", (HP,))
+check('التفعيل اتكتب', cur.rowcount == 1)
+
+print('\n٤) نشر طلب حرج')
+r1 = rpc('bd_create_request', {'p_token': htok, 'p_blood': 'O-', 'p_units': 3, 'p_patient': 'مريض تجربة',
+                               'p_hospital_name': '', 'p_gov': 'أسيوط', 'p_area': 'الوليدية',
+                               'p_address': 'شارع الجمهورية ٥', 'p_contact': HP,
+                               'p_note': 'الحالة في الرعاية', 'p_urgency': 'critical'})
+check('الطلب اتنشر', r1.get('ok') is True, str(r1)[:200])
+rid = (r1.get('request') or {}).get('id', '')
+check('الطلب رجع بالـid', bool(rid))
+check('الاستعجال اتسجل critical', (r1.get('request') or {}).get('urgency') == 'critical')
+check('عدد الأكياس ٣', (r1.get('request') or {}).get('units') == 3)
+
+print('\n٥) الزائر بيشوف الطلب في القايمة العامة')
+pub = rpc('bd_public_requests', {'p_limit': 30, 'p_offset': 0})
+ids = [x.get('id') for x in (pub.get('requests') or [])]
+check('الطلب ظاهر في القايمة', rid in ids)
+check('الطلب الحرج أول القايمة', bool(ids) and ids[0] == rid, str(ids[:3]))
+check('عدد الطلبات المفتوحة زاد', (pub.get('total') or 0) >= 1)
+
+print('\n٦) تفاصيل الطلب للزائر')
+d = rpc('bd_public_request', {'p_id': rid})
+check('التفاصيل بتفتح', d.get('ok') is True, str(d)[:200])
+check('المستشفى موثّقة', d.get('hospital_verified') is True)
+check('الحالة open', (d.get('request') or {}).get('status') == 'open')
+
+print('\n٧) تسجيل متبرع O- في نفس المحافظة')
+dn = rpc('bd_register_donor', {'p_phone': DP, 'p_password': 'Dam12345', 'p_name': 'متبرع تجربة ١٤٠',
+                               'p_blood': 'O-', 'p_gov': 'أسيوط', 'p_area': '', 'p_birth_year': 1998,
+                               'p_weight': 75, 'p_last_donation': None, 'p_notes': ''})
+check('تسجيل المتبرع نجح', dn.get('ok') and bool(dn.get('token')), str(dn)[:200])
+dtok = dn.get('token', '')
+
+print('\n٨) الطلب بيوصله في «طلبات متوافقة معايا»')
+m = rpc('bd_matching_requests', {'p_token': dtok})
+mids = [x.get('id') for x in (m.get('requests') or [])]
+check('الطلب ظاهر للمتبرع المتوافق', rid in mids, str(mids[:5]))
+
+print('\n٩) تسجيل الاستعداد')
+p1 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
+check('الاستعداد اتسجل', p1.get('ok') is True, str(p1)[:200])
+mine = rpc('bd_my_pledges', {'p_token': dtok})
+check('ظاهر في استعداداتي', any((x.get('request') or {}).get('id') == rid for x in (mine.get('pledges') or [])))
+p2 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
+check('الاستعداد المكرر بيرجع رسالة واضحة', p2.get('ok') is False and 'مسجل في الطلب' in str(p2.get('error')), str(p2)[:200])
+check('الاستعداد المكرر مبيزوّدش العدد', rpc('bd_my_pledges', {'p_token': dtok}).get('total') == 1)
+
+print('\n١٠) المستشفى بتشوف الاستعداد')
+mr = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0})
+row = [x for x in (mr.get('requests') or []) if x.get('id') == rid]
+check('الطلب في لوحة المستشفى', bool(row))
+check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, str(row)[:200])
+pl = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+check('قايمة المتبرعين فيها سطر واحد', len(pl.get('pledges') or []) == 1, str(pl)[:200])
+
+print('\n١١) إشعار المتبرع بالطلب الجديد')
+n1 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
+kinds = [x.get('kind') for x in (n1.get('items') or [])]
+check('وصله إشعار new_request', 'new_request' in kinds, str(kinds)[:200])
+
+print('\n١٢) المستشفى بتقفل الطلب')
+cl = rpc('bd_set_request_status', {'p_token': htok, 'p_id': rid, 'p_status': 'fulfilled'})
+check('الطلب اتقفل', cl.get('ok') is True, str(cl)[:200])
+pub2 = rpc('bd_public_requests', {'p_limit': 30, 'p_offset': 0})
+check('اختفى من القايمة العامة', rid not in [x.get('id') for x in (pub2.get('requests') or [])])
+d2 = rpc('bd_public_request', {'p_id': rid})
+check('صفحته بتقول fulfilled', (d2.get('request') or {}).get('status') == 'fulfilled')
+m2 = rpc('bd_matching_requests', {'p_token': dtok})
+check('اختفى من طلبات المتبرع', rid not in [x.get('id') for x in (m2.get('requests') or [])])
+
+print('\n١٣) إشعار المتبرع إن الطلب اتقفل')
+n2 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
+check('وصله إشعار تاني', (n2.get('total') or 0) >= 2, str(n2.get('total')))
+check('فيه إشعار تاني على نفس الطلب بنوع مختلف', any(x.get('request_id') == rid and x.get('kind') != 'new_request' for x in (n2.get('items') or [])), str([(x.get('kind'), x.get('request_id')) for x in (n2.get('items') or [])])[:200])
+
+print('\n١٤) التنظيف والحالة النهائية')
+cleanup(cur)
+cur.execute("""select (select count(*) from bd_users),(select count(*) from bd_requests),(select count(*) from bd_pledges),
+                      (select count(*) from bd_hospitals),(select count(*) from bd_notifications)""")
+AFTER = cur.fetchone()
+check('الأرقام رجعت زي ما كانت قبل التست', AFTER == BASE, 'قبل ' + str(BASE) + ' / بعد ' + str(AFTER))
+cur.execute("select count(*) from bd_users where phone in (%s,%s)", (HP, DP))
+check('حسابات التست اتشالت', cur.fetchone()[0] == 0)
+
+print('\n' + str(ok) + ' نجح، ' + str(bad) + ' فشل')
+sys.exit(1 if bad else 0)
