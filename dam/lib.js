@@ -15,6 +15,39 @@
     });
   }
 
+  /* نداء RPC لسوبابيز — كان مكرر في app.js و admin.js بنسختين مختلفتين
+     (التطبيق كان فيه سقف انتظار ومعالجة أخطاء أحسن، واللوحة لأ).
+     دلوقتي نسخة واحدة: سقف ٤٥ ثانية، ورسائل عربية واضحة. */
+  function makeRpc(url, key, timeoutMs) {
+    return function (fn, args) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 45000) : null;
+      var opts = {
+        method: 'POST',
+        headers: { 'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(args || {})
+      };
+      if (ctrl) opts.signal = ctrl.signal;
+      return fetch(url + '/rest/v1/rpc/' + fn, opts).then(function (res) {
+        if (timer) clearTimeout(timer);
+        return res.text().then(function (txt) {
+          var data = null;
+          try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+          if (!res.ok) {
+            var msg = (data && (data.message || data.hint || data.error)) || 'حصلت مشكلة في الاتصال بالسيرفر';
+            if (data && data.code === '42883') msg = 'الخدمة مش متاحة دلوقتي، جرب تاني';
+            throw new Error(msg);
+          }
+          return data;
+        });
+      }, function (e) {
+        if (timer) clearTimeout(timer);
+        if (e && e.name === 'AbortError') throw new Error('السيرفر مش بيرد. اتأكد من النت وجرب تاني.');
+        throw new Error('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.');
+      });
+    };
+  }
+
   /* صندوق رسالة خطأ موحّد — كان نفس الماركب مكتوب بالإيد ٢٩ مرة في app.js
      msg: النص (بيتعمل له escape دايمًا) · extra: HTML جاهز بيتحط بعد النص (زي لينك «ادخل بحسابك»)
      style: تنسيق إضافي اختياري */
@@ -87,14 +120,18 @@
     return raw || '';
   }
 
-  function arDate(iso) {
+  function arDate(iso, short) {
     if (!iso) return '';
     /* تاريخ بدون وقت (YYYY-MM-DD) بنقراه بالتوقيت المحلي، عشان ما يتزحلش يوم
        لو جهاز المستخدم في توقيت غرب UTC */
     var m0 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
     var d = m0 ? new Date(+m0[1], +m0[2] - 1, +m0[3]) : new Date(iso);
     if (isNaN(d)) return '';
-    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    try {
+      return d.toLocaleDateString('ar-EG', short
+        ? { day: '2-digit', month: '2-digit', year: 'numeric' }   /* جداول الإدارة: ٢٧/١٢/٢٠٢٦ */
+        : { day: 'numeric', month: 'long', year: 'numeric' });
+    }
     catch (e) { return d.toISOString().slice(0, 10); }
   }
 
@@ -170,6 +207,7 @@
     URG: URG,
     esc: esc,
     errBox: errBox,
+    makeRpc: makeRpc,
     digits: digits,
     cleanPhone: cleanPhone,
     normPhone: normPhone,
