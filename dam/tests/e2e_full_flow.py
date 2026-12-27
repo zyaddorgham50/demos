@@ -171,6 +171,20 @@ p2 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_ph
 check('الاستعداد المكرر بيرجع رسالة واضحة', p2.get('ok') is False and 'مسجل في الطلب' in str(p2.get('error')), str(p2)[:200])
 check('الاستعداد المكرر مبيزوّدش العدد', rpc('bd_my_pledges', {'p_token': dtok}).get('total') == 1)
 
+print('\n١٠ج) إلغاء الاستعداد بيوصل للمستشفى كإشعار واضح')
+un = rpc('bd_unpledge', {'p_token': dtok, 'p_request_id': rid})
+check('الإلغاء نجح', un.get('ok') is True, str(un)[:150])
+nh1 = rpc('bd_notifications', {'p_token': htok, 'p_limit': 20, 'p_offset': 0})
+items1 = nh1.get('items') or []
+check('وصله إشعار «لغى استعداده»', any(x.get('kind') == 'unpledge' for x in items1),
+      str([(x.get('kind'), x.get('title')) for x in items1])[:200])
+check('إشعار «سجل استعداد» القديم اتشال', not any(x.get('kind') == 'pledge' for x in items1),
+      str([(x.get('kind'), x.get('title')) for x in items1])[:200])
+check('الطلب مبقالوش متبرعين', rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid}).get('total') == 0)
+cur.execute("delete from bd_throttle")
+re1 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
+check('يقدر يسجل تاني بعد الإلغاء', re1.get('ok') is True, str(re1)[:150])
+
 print('\n١١) المستشفى بتشوف الاستعداد')
 mr = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0})
 row = [x for x in (mr.get('requests') or []) if x.get('id') == rid]
