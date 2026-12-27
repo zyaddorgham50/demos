@@ -197,6 +197,27 @@
     return '';
   }
 
+  /* ليه المتبرع مش قادر يسجل استعداد دلوقتي — السبب بييجي من السيرفر في blocked_reason
+     (age / weight / wait). قبل كده كانت الرسالة مكتوبة ٩٠ يوم بس، فالمتبرع اللي بره
+     السن كان بيدوس زرار وياخد خطأ من غير ما يعرف السبب. */
+  function blockedTitle(me) {
+    if (!me) return '';
+    if (me.blocked_reason === 'age') return 'السن خارج نطاق التبرع';
+    if (me.blocked_reason === 'weight') return 'الوزن أقل من الحد';
+    return 'لسه فاضل ' + arNum(me.days_left || 0) + ' يوم';
+  }
+  function blockedText(me) {
+    if (!me) return '';
+    if (me.blocked_reason === 'age') {
+      return 'القاعدة الطبية: التبرع من ١٨ لـ ٦٥ سنة، وسنك المسجل ' + arNum(me.age) +
+        ' سنة. لو سنة الميلاد فيها غلط، عدّلها من «حسابي».';
+    }
+    if (me.blocked_reason === 'weight') {
+      return 'القاعدة الطبية: لازم وزنك ٥٠ كيلو أو أكتر. حدّث وزنك من «حسابي» لو اتغير.';
+    }
+    return 'لسه فاضل ' + arNum(me.days_left || 0) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.';
+  }
+
   /* دمج صفحة جديدة مع اللي معروض، من غير تكرار.
      ليه: الصفحات بتتجاب بالـoffset، فلو حاجة جديدة اتضافت فوق بين ما الصفحة
      الأولى اتحمّلت والتانية اتطلبت، الصفحة اللي بعدها بترجع سطر معروض قبل كده.
@@ -247,6 +268,8 @@
     unitsText: unitsText,
     arCount: arCount,
     mergeById: mergeById,
+    blockedTitle: blockedTitle,
+    blockedText: blockedText,
     waLink: waLink,
     PASS_MIN: PASS_MIN,
     passProblem: passProblem,
