@@ -1671,7 +1671,10 @@
           err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
           return;
         }
-        setMe(res.user); closeSheet(); toast('اتحفظ'); renderHospital();
+        setMe(res.user); closeSheet();
+        /* غيّرت الاسم أو الترخيص؟ الحساب رجع للمراجعة — نقول له ليه بدل ما يتفاجئ */
+        toast(res.reverify ? 'اتحفظ — حسابك رجع للمراجعة عشان غيّرت الاسم أو رقم الترخيص' : 'اتحفظ');
+        renderHospital();
       }, function (e) {
         hospDone();
         err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
