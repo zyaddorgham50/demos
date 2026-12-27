@@ -338,6 +338,7 @@ CREATE OR REPLACE FUNCTION public.bd_admin_set_status(p_code text, p_id uuid, p_
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
+declare v_old text;
 begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
   if p_status not in ('open','fulfilled','closed') then return jsonb_build_object('ok', false, 'error', 'حالة غير معروفة'); end if;
@@ -345,12 +346,29 @@ begin
        select 1 from public.bd_pledges where request_id = p_id and scrubbed_at is not null) then
     return jsonb_build_object('ok', false, 'error', 'أرقام المتبرعين اتمسحت خلاص — مش ممكن إعادة فتح الطلب');
   end if;
+  select status into v_old from public.bd_requests where id = p_id;
   update public.bd_requests set status = p_status,
     closed_at = case when p_status = 'open' then null else coalesce(closed_at, now()) end
    where id = p_id;
   if not found then return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
+
+  /* نفس اللي بيحصل لما المستشفى تقفل الطلب: المتبرعين اللي سجلوا استعداد لازم يعرفوا */
+  if v_old = 'open' and p_status in ('fulfilled','closed') then
+    insert into public.bd_notifications(user_id, kind, title, body, request_id)
+    select distinct pl.donor_id, 'request_closed',
+           case when p_status = 'fulfilled' then 'الطلب اتغطى — شكراً ليك' else 'الطلب اتقفل' end,
+           r.hospital_name || ' — طلب ' || r.blood_type || ' (' || public.bd_units_text(r.units) || '): ' ||
+             case when p_status = 'fulfilled'
+                  then 'لقينا متبرعين، مش محتاج تروح.'
+                  else 'اتقفل، مش محتاج تروح.' end,
+           r.id
+      from public.bd_pledges pl
+      join public.bd_requests r on r.id = pl.request_id
+     where pl.request_id = p_id and pl.donor_id is not null;
+  end if;
   return jsonb_build_object('ok', true);
-end $function$;
+end 
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_admin_set_user_active(p_code text, p_id uuid, p_active boolean)
  RETURNS jsonb
