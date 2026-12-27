@@ -122,6 +122,17 @@
     return arNum(n) + ' كيس';
   }
 
+  /* فحص كلمة السر الجديدة قبل ما تتبعت للسيرفر.
+     بيرجع رسالة الخطأ بالعربي، أو '' لو كله تمام. */
+  var PASS_MIN = 6;
+  function passProblem(oldPass, newPass, confirmPass) {
+    if (!String(oldPass || '')) return 'اكتب كلمة السر الحالية';
+    if (String(newPass || '').length < PASS_MIN) return 'كلمة السر الجديدة لازم ٦ حروف أو أرقام على الأقل';
+    if (String(newPass) === String(oldPass)) return 'كلمة السر الجديدة لازم تكون مختلفة عن القديمة';
+    if (String(newPass) !== String(confirmPass || '')) return 'التأكيد مش مطابق لكلمة السر الجديدة';
+    return '';
+  }
+
   function waLink(phone, text) {
     var p = normPhone(phone);
     if (p.indexOf('0') === 0) p = '20' + p.slice(1);
@@ -146,6 +157,8 @@
     unitsText: unitsText,
     arCount: arCount,
     waLink: waLink,
+    PASS_MIN: PASS_MIN,
+    passProblem: passProblem,
     arNum: arNum,
     toLatin: toLatin
   };
