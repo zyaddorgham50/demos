@@ -9,6 +9,28 @@
 
   var URG = { normal: 'عادي', urgent: 'مستعجل', critical: 'حالة حرجة' };
 
+  /* محافظات مصر — كانت مكتوبة في app.js والقايمة بتتبني بنفس الكود في مكانين
+     (اختيار المحافظة في التسجيل/الفلتر)، فأي تعديل كان لازم يتكرر. */
+  var GOVS = ['أسيوط','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','كفر الشيخ',
+    'الغربية','المنوفية','البحيرة','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء',
+    'الفيوم','بني سويف','المنيا','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+
+  /* خيارات <select> للمحافظات. emptyLabel بتفرق بين «اختار المحافظة» (فورم)
+     و«كل المحافظات» (فلتر). */
+  function govOptions(selected, emptyLabel) {
+    return '<option value="">' + esc(emptyLabel || 'اختار المحافظة') + '</option>' +
+      GOVS.map(function (g) {
+        return '<option value="' + esc(g) + '"' + (selected === g ? ' selected' : '') + '>' + esc(g) + '</option>';
+      }).join('');
+  }
+
+  /* بيرجّع السطور اللي id-ها مش موجود في مجموعة معروضة قبل كده.
+     نفس مشكلة mergeById بس على مصدر id جاهز (مفاتيح اتلمّت من الشاشة). */
+  function excludeIds(list, seen) {
+    var s = seen || {};
+    return (list || []).filter(function (it) { return !(it && it.id != null && s[it.id]); });
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -303,6 +325,9 @@
     unitsText: unitsText,
     arCount: arCount,
     mergeById: mergeById,
+    excludeIds: excludeIds,
+    GOVS: GOVS,
+    govOptions: govOptions,
     blockedTitle: blockedTitle,
     compatWarn: compatWarn,
     compatPhones: compatPhones,
