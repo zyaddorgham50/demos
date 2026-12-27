@@ -157,6 +157,9 @@ me3 = rpc('bd_me_json', {'p_token': dtok}).get('user') or {}
 mt3 = rpc('bd_matching_requests', {'p_token': dtok})
 check('متطابقين (متبرع قبل ١٠ أيام)', me3.get('can_donate') is False and mt3.get('can_donate') is False,
       str((me3.get('can_donate'), mt3.get('can_donate'))))
+cur.execute("select (public.bd_today() - 10 + 90)::text")
+check('بيانات المتبرع فيها تاريخ التبرع الجاي', (me3.get('next_donation') or '')[:10] == cur.fetchone()[0],
+      str(me3.get('next_donation')))
 cur.execute("update bd_donors set last_donation=null where user_id=(select id from bd_users where phone=%s)", (DP,))
 cur.execute("delete from bd_throttle")
 
