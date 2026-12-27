@@ -1414,8 +1414,8 @@
       markInvalid('#e-weight', null, false);
       var wRaw = toLatin($('#e-weight').value.trim());
       var wVal = wRaw ? parseInt(wRaw, 10) : null;
-      if (wRaw && (!wVal || wVal < 50)) {
-        err.innerHTML = '<div class="err" role="alert">التبرع مسموح للوزن ٥٠ كيلو أو أكتر</div>';
+      if (wRaw && (!wVal || wVal < 50 || wVal > 300)) {
+        err.innerHTML = '<div class="err" role="alert">الوزن لازم يكون بين ٥٠ و٣٠٠ كيلو</div>';
         markInvalid('#e-weight', err, true);
         return;
       }
