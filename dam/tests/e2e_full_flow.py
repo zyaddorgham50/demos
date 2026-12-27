@@ -308,6 +308,42 @@ n2 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 check('وصله إشعار تاني', (n2.get('total') or 0) >= 2, str(n2.get('total')))
 check('فيه إشعار تاني على نفس الطلب بنوع مختلف', any(x.get('request_id') == rid and x.get('kind') != 'new_request' for x in (n2.get('items') or [])), str([(x.get('kind'), x.get('request_id')) for x in (n2.get('items') or [])])[:200])
 
+
+print('\n١٤ج) سياسة الخصوصية: أرقام المتبرعين بتتشال بعد ٣٠ يوم من تقفيل الطلب')
+cur.execute("select id from bd_users where phone=%s", (HP,))
+hid = cur.fetchone()[0]
+cur.execute("insert into bd_requests(hospital_id, blood_type, units, patient_name, hospital_name, governorate, area, "
+            "address, contact_phone, urgency, status, created_at, closed_at) "
+            "values (%s,'O-',1,'مريض قديم','مستشفى تجربة','أسيوط','الوليدية','ش',%s,'normal','fulfilled', "
+            "now() - interval '40 days', now() - interval '31 days') returning id", (hid, HP))
+old_rid = cur.fetchone()[0]
+cur.execute("insert into bd_requests(hospital_id, blood_type, units, patient_name, hospital_name, governorate, area, "
+            "address, contact_phone, urgency, status, created_at, closed_at) "
+            "values (%s,'O-',1,'مريض قريب','مستشفى تجربة','أسيوط','الوليدية','ش',%s,'normal','fulfilled', "
+            "now() - interval '10 days', now() - interval '29 days') returning id", (hid, HP))
+new_rid = cur.fetchone()[0]
+for rid_i, ph_i in ((old_rid, '011000000071'), (new_rid, '011000000072')):
+    cur.execute("insert into bd_pledges(request_id, donor_name, donor_phone, blood_type) "
+                "values (%s,'متبرع قديم',%s,'O-')", (rid_i, ph_i))
+cur.execute("select public.bd_pledges_scrub()")
+scrub_res = cur.fetchone()[0]
+cur.execute("select scrubbed_at is not null, donor_phone from bd_pledges where request_id=%s", (old_rid,))
+old_row = cur.fetchone()
+cur.execute("select scrubbed_at is null, donor_phone from bd_pledges where request_id=%s", (new_rid,))
+new_row = cur.fetchone()
+check('استعداد على طلب مقفول من ٣١ يوم اتشال رقمه',
+      bool(old_row) and old_row[0] is True and str(old_row[1]).startswith('scrubbed:'), str(old_row))
+check('استعداد على طلب مقفول من ٢٩ يوم رقمه لسه موجود',
+      bool(new_row) and new_row[0] is True and new_row[1] == '011000000072', str(new_row))
+cur.execute("delete from bd_sessions where user_id = (select id from bd_users where phone=%s)", (HP,))
+htok2 = rpc('bd_login', {'p_phone': HP, 'p_password': 'Dam12345'}).get('token')
+sp = rpc('bd_request_pledges', {'p_token': htok2, 'p_id': old_rid})
+srow = (sp.get('pledges') or [{}])[0]
+check('المستشفى مش شايفة الرقم بعد المسح', srow.get('scrubbed') is True and srow.get('phone') is None, str(srow)[:160])
+check('المسح بيرجّع عدد', isinstance(scrub_res, dict) and 'scrubbed' in scrub_res, str(scrub_res))
+cur.execute("delete from bd_pledges where request_id in (%s, %s)", (old_rid, new_rid))
+cur.execute("delete from bd_requests where id in (%s, %s)", (old_rid, new_rid))
+
 print('\n١٤ب) تنضيف الجلسات والـthrottle مجدول وشغال')
 cur.execute("insert into bd_sessions(token, user_id, expires_at) select 'e2e-expired', id, now() - interval '3 days' from bd_users limit 1")
 cur.execute("insert into bd_sessions(token, user_id, expires_at) select 'e2e-live', id, now() + interval '30 days' from bd_users limit 1")
