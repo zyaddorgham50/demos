@@ -246,7 +246,12 @@
     opts = opts || {};
     if (!state.token) { notifState.items = []; notifState.unread = 0; renderBell(); return Promise.resolve(); }
     return rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: 0 }).then(function (res) {
-      if (sessionGone(res)) { handleSessionGone(); return; }
+      if (sessionGone(res)) {
+        /* بول خلفي (كل ٣٠ ثانية) والشيت مفتوح؟ يمكن المستخدم بيكتب دلوقتي —
+           مانطردهوش ونضيّع اللي كتبه؛ أول ما يقفل الشيت أو يعمل أي حركة بنطلّعه */
+        if (opts.bg && sheetWrap.classList.contains('open')) return;
+        handleSessionGone(); return;
+      }
       if (!res || !res.ok) return;
       var items = res.items || [];
       if (notifState.loadedOnce) {
@@ -362,7 +367,7 @@
     notifTimer = setInterval(function () {
       if (document.visibilityState !== 'visible') return;
       if (!state.token) return;
-      fetchNotifs({});
+      fetchNotifs({ bg: true });
     }, 30000);
   }
 
