@@ -266,6 +266,15 @@ rd3 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
 row3 = (rd3.get('pledges') or [{}])[0]
 check('لما يبقى سليم = جاهز', row3.get('ready') is True and row3.get('ready_reason') is None, str(row3)[:160])
 check('مش بنكشف الوزن ولا سنة الميلاد للمستشفى', not ({'weight', 'birth_year'} & set(row3.keys())), str(sorted(row3.keys())))
+check('القايمة بتقول كام واحد جاهز', rd3.get('ready_count') == 1, str(rd3.get('ready_count')))
+mr = rpc('bd_my_requests', {'p_token': htok})
+mine = [x for x in (mr.get('requests') or []) if x.get('id') == rid]
+check('كارت الطلب في اللوحة بيقول كام جاهز', bool(mine) and mine[0].get('pledges_ready') == 1, str(mine)[:200])
+cur.execute("update bd_donors set last_donation = public.bd_today() where user_id = (select id from bd_users where phone=%s)", (DP,))
+mr2 = rpc('bd_my_requests', {'p_token': htok})
+mine2 = [x for x in (mr2.get('requests') or []) if x.get('id') == rid]
+check('لما يبقى مش جاهز الرقم ينزل لصفر', bool(mine2) and mine2[0].get('pledges_ready') == 0, str(mine2)[:200])
+cur.execute("update bd_donors set last_donation = null where user_id = (select id from bd_users where phone=%s)", (DP,))
 # الجاهز لازم يتقدّم على غير الجاهز في نفس الترتيب، وإلا أول اسم في القايمة يبقى «مش جاهز»
 cur.execute("insert into bd_pledges(request_id, donor_id, donor_name, donor_phone, blood_type, created_at) "
             "select %s, null, 'ضيف جاهز ظاهريًا', '011000000099', 'O-', now() from generate_series(1,1)", (rid,))
