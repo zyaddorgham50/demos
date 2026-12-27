@@ -292,7 +292,7 @@
 
   function openNotifs() {
     if (!state.me) { go('#/login'); return; }
-    openSheet('<h3>الإشعارات</h3><div id="n-box" style="margin-top:10px"><div class="spinner"></div></div>');
+    openSheet('<h2>الإشعارات</h2><div id="n-box" style="margin-top:10px"><div class="spinner"></div></div>');
     fetchNotifs({ sheet: true });
   }
 
@@ -317,7 +317,7 @@
   function openSheet(html) {
     sheetBody.innerHTML = html;
     /* اسم للدايلوج: aria-labelledby="sheet-title" لازم يلاقي عنوان فعلي */
-    var h = sheetBody.querySelector('h3');
+    var h = sheetBody.querySelector('h2, h3');
     if (h) { h.id = 'sheet-title'; sheetEl.removeAttribute('aria-label'); }
     else { sheetEl.removeAttribute('aria-labelledby'); sheetEl.setAttribute('aria-label', 'نافذة'); }
     sheetReturnFocus = document.activeElement;
@@ -806,7 +806,7 @@
 
   /* ---------------- إلغاء الاستعداد ---------------- */
   function openUnpledge(r) {
-    openSheet('<h3>إلغاء استعدادك؟</h3>' +
+    openSheet('<h2>إلغاء استعدادك؟</h2>' +
       '<p class="small muted" style="margin-bottom:14px">هنشيل اسمك ورقمك من الطلب ده، والمستشفى مش هتشوفهم تاني.</p>' +
       '<div id="u-err"></div>' +
       '<button class="btn btn-lg btn-block btn-danger" id="u-go">أيوة، الغِله</button>' +
@@ -845,20 +845,20 @@
     if (isHospital()) { toast('انت داخل بحساب مستشفى'); return; }
     var donor = isDonor() ? state.me : null;
     if (donor && !donor.can_donate) {
-      openSheet('<h3>مش مسموح دلوقتي</h3>' +
+      openSheet('<h2>مش مسموح دلوقتي</h2>' +
         '<p class="small muted" style="margin-bottom:14px">لسه فاضل ' + arNum(donor.days_left) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.</p>' +
         '<button class="btn btn-block btn-outline" onclick="sheetClose()">تمام</button>');
       return;
     }
     if (donor) {
-      openSheet('<h3>تأكيد استعدادك للتبرع</h3>' +
+      openSheet('<h2>تأكيد استعدادك للتبرع</h2>' +
         '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (<span dir="ltr">' + esc(prettyPhone(donor.phone)) + '</span>) للمستشفى، وهما هيكلموك.</p>' +
         '<div class="field" style="margin-bottom:14px"><label class="label" for="p-note">ملاحظة (اختياري)</label>' +
         '<input class="input" id="p-note" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:10px">ابعت للمستشفى</button>');
     } else {
-      openSheet('<h3>أنا متبرع</h3>' +
+      openSheet('<h2>أنا متبرع</h2>' +
         '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. رقمك مش بيظهر غير للمستشفى اللي بتساعده.</p>' +
         '<div class="stack">' +
           field('الاسم', inp('p-name', { ac: 'name', maxlen: 60 })) +
@@ -1183,7 +1183,7 @@
 
   function donorEditSheet() {
     var me = state.me;
-    openSheet('<h3>تعديل بياناتي</h3>' +
+    openSheet('<h2>تعديل بياناتي</h2>' +
       '<div class="stack" style="margin-top:12px">' +
         field('الاسم', inp('e-name', { value: me.name, maxlen: 60 })) +
         '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker(me.blood_type) + '</div>' +
@@ -1326,7 +1326,7 @@
   }
 
   function closeRequest(id) {
-    openSheet('<h3>تقفيل الطلب</h3>' +
+    openSheet('<h2>تقفيل الطلب</h2>' +
       '<p class="small muted" style="margin:6px 0 14px">اختار سبب التقفيل. الطلب المقفول مش هيظهر للمتبرعين تاني.</p>' +
       '<div class="stack">' +
         '<button class="btn btn-block" data-st="fulfilled">اتغطى — لقينا متبرعين</button>' +
@@ -1362,7 +1362,7 @@
   function newRequestSheet() {
     var me = state.me;
     var idem = uuidv4();   /* ثابت طول ما الشيت مفتوح */
-    openSheet('<h3>طلب دم جديد</h3>' +
+    openSheet('<h2>طلب دم جديد</h2>' +
       '<div class="stack" style="margin-top:12px">' +
         '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
         '<div class="grid-2">' +
@@ -1409,7 +1409,7 @@
   }
 
   function pledgesSheet(id) {
-    openSheet('<h3>المتبرعين اللي سجلوا</h3><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
+    openSheet('<h2>المتبرعين اللي سجلوا</h2><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
     function plFail(msg) {
       if (!$('#pl-box')) return;
       $('#pl-box').innerHTML = '<div class="err" role="alert">' + esc(msg) + '</div>' +
@@ -1446,7 +1446,7 @@
 
   function hospitalEditSheet() {
     var me = state.me;
-    openSheet('<h3>بيانات المستشفى</h3>' +
+    openSheet('<h2>بيانات المستشفى</h2>' +
       '<div class="stack" style="margin-top:12px">' +
         field('الاسم', inp('he-org', { value: me.org_name || '', maxlen: 60 })) +
         '<div class="grid-2">' +
