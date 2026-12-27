@@ -399,9 +399,11 @@ a[href="#/help"]{display:inline-flex;align-items:center;justify-content:center;m
 .pager .btn{min-height:44px}
 .pager .btn[disabled]{opacity:.45;cursor:default}
 
-/* أسماء طويلة: نقصّها لسطرين في الكروت وتلاتة في رأس صفحة الطلب، ونمنع أي كلمة طويلة تخرج بره الكارت */
+/* أسماء طويلة: نقصّها لسطرين في كروت القوايم بس، ونمنع أي كلمة طويلة تخرج بره الكارت.
+   في صفحة الطلب نفسها اسم المستشفى مايتقصّش — دي المعلومة اللي المتبرع بيقرر عليها،
+   وكان بيتقطع بنقط على شاشات صغيرة (اسم ٦٠ حرف كان بيطلع «مستشفى النور التخصصي للجراحة العامة والقلب…») */
 .req-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.detail-top h1{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.detail-top h1{overflow-wrap:anywhere}
 .kv dd{overflow-wrap:anywhere}
 
 /* عنوان مخفي لقارئ الشاشة: كل صفحة لازم يكون فيها h1 واحد */
