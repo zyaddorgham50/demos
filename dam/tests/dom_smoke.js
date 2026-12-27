@@ -519,6 +519,34 @@ function a11y(doc, label) {
     rctx.w.close();
   }
 
+  /* ---------- النت واقع: مفيش طرد على شاشة الدخول ---------- */
+  function bootOffline(hash, token) {
+    var dom = new JSDOM(html, {
+      url: 'https://zyaddorgham50.github.io/demos/dam/' + hash,
+      runScripts: 'outside-only', pretendToBeVisual: true
+    });
+    var w = dom.window;
+    w.fetch = function () { return Promise.reject(new Error('network down')); };
+    w.scrollTo = function () {}; w.HTMLElement.prototype.scrollIntoView = function () {};
+    if (token) w.localStorage.setItem('dam.v2.token', token);
+    w.eval(libSrc); w.eval(appSrc);
+    return w;
+  }
+  ['#/hospital', '#/me'].forEach(function () {});
+  var offPages = ['#/hospital', '#/me'];
+  for (var oi = 0; oi < offPages.length; oi++) {
+    var ow = null;
+    try { ow = bootOffline(offPages[oi], 'tok-hospital'); } catch (e) { ow = null; }
+    if (!ow) { check('النت واقع على ' + offPages[oi] + ': الصفحة بتحمّل', false, 'استثناء'); continue; }
+    await tick(200);
+    var otext = (ow.document.getElementById('app').textContent || '');
+    check('النت واقع على ' + offPages[oi] + ': مفيش طرد للدخول', ow.location.hash.indexOf('#/login') !== 0,
+      'المسار: ' + ow.location.hash);
+    check('النت واقع على ' + offPages[oi] + ': رسالة واضحة وزرار محاولة',
+      otext.indexOf('مش قادر أوصل للسيرفر') !== -1 && !!ow.document.getElementById('retry-net'), otext.slice(0, 100));
+    ow.close();
+  }
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
