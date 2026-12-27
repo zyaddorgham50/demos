@@ -1325,6 +1325,7 @@ begin
   if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
   if length(coalesce(p_address,'')) > 200 then return jsonb_build_object('ok', false, 'error', 'العنوان أطول من 200 حرف'); end if;
   if length(coalesce(p_license,'')) > 40 then return jsonb_build_object('ok', false, 'error', 'رقم الترخيص أطول من 40 حرف'); end if;
+  if coalesce(nullif(trim(coalesce(p_kind,'')),''),'hospital') not in ('hospital','bloodbank','center') then return jsonb_build_object('ok', false, 'error', 'نوع المنشأة غير معروف'); end if;
   if coalesce(trim(p_address),'') = '' then return jsonb_build_object('ok', false, 'error', 'اكتب العنوان'); end if;
   if not public.bd_valid_phone(v_contact) then return jsonb_build_object('ok', false, 'error', 'رقم التواصل: ' || public.bd_phone_error(v_contact)); end if;
   select * into u from public.bd_users where phone = v_phone;
@@ -1353,7 +1354,7 @@ begin
     return jsonb_build_object('ok', false, 'error', 'الرقم ده متسجل قبل كده.');
   end;
   insert into public.bd_hospitals(user_id, org_name, kind, governorate, area, address, contact_phone, license_no)
-  values (u.id, trim(p_org), nullif(trim(coalesce(p_kind,'')),''), trim(p_gov),
+  values (u.id, trim(p_org), coalesce(nullif(trim(coalesce(p_kind,'')),''),'hospital'), trim(p_gov),
           nullif(trim(coalesce(p_area,'')),''), trim(p_address), v_contact,
           nullif(trim(coalesce(p_license,'')),''));
   delete from public.bd_sessions where expires_at < now() - interval '1 day';
@@ -1632,6 +1633,7 @@ begin
   if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
   if length(coalesce(p_address,'')) > 200 then return jsonb_build_object('ok', false, 'error', 'العنوان أطول من 200 حرف'); end if;
   if length(coalesce(p_license,'')) > 40 then return jsonb_build_object('ok', false, 'error', 'رقم الترخيص أطول من 40 حرف'); end if;
+  if coalesce(nullif(trim(coalesce(p_kind,'')),''),'hospital') not in ('hospital','bloodbank','center') then return jsonb_build_object('ok', false, 'error', 'نوع المنشأة غير معروف'); end if;
   v_contact := public.bd_norm_phone(p_contact);
   if not public.bd_valid_phone(v_contact) then return jsonb_build_object('ok', false, 'error', 'رقم التواصل: ' || public.bd_phone_error(v_contact)); end if;
 
@@ -1646,7 +1648,7 @@ begin
 
   update public.bd_users set name = coalesce(nullif(trim(p_org),''), name) where id = u.id returning * into u;
   update public.bd_hospitals set org_name = v_org,
-    kind = nullif(trim(coalesce(p_kind,'')),''), governorate = trim(p_gov),
+    kind = coalesce(nullif(trim(coalesce(p_kind,'')),''),'hospital'), governorate = trim(p_gov),
     area = nullif(trim(coalesce(p_area,'')),''), address = coalesce(nullif(trim(p_address),''), address),
     contact_phone = v_contact, license_no = v_lic,
     verified = case when v_reverify then false else verified end,
