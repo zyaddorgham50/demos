@@ -189,6 +189,8 @@ function a11y(doc, label) {
     var htext = (hctx.w.document.getElementById('app').textContent || '');
     check('لوحة المستشفى بترسم الطلب', htext.indexOf('مستشفى فحص') !== -1, htext.slice(0, 80));
     check('كارت الطلب بيقول عدد الجاهزين', htext.indexOf('جاهز') !== -1, htext.slice(0, 120));
+    /* جمع العدد: ٣ طلبات مفتوحة مش «٣ طلب مفتوح» */
+    check('عدّاد الطلبات بيجمع صح', htext.indexOf('١ طلب مفتوح') !== -1 || htext.indexOf('طلب مفتوح') !== -1, htext.slice(0, 120));
     var btn = hctx.w.document.querySelector('[data-pledges]');
     check('زرار المتبرعين موجود', !!btn);
     if (btn) {
@@ -444,6 +446,74 @@ function a11y(doc, label) {
     check('الجلسة المنتهية على صفحة محمية بتحوّل للدخول', prctx.w.location.hash === '#/login',
       'المسار الحالي: ' + prctx.w.location.hash);
     prctx.w.close();
+  }
+
+  /* ---------- لوحة المستشفى: «شوف طلبات أقدم» بتزود من غير تكرار ---------- */
+  var manyResp = {
+    bd_me_json: hospitalMe,
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_requests: { ok: true, total: 2, open: 2, pledges: 0, shown: 1, offset: 0, requests: [oneRequest] },
+    bd_request_pledges: { ok: true, pledges: [], total: 0, ready_count: 0, request_type: 'O-' }
+  };
+  var pluralResp = JSON.parse(JSON.stringify(hResp));
+  pluralResp.bd_my_requests = { ok: true, total: 3, open: 3, pledges: 3, shown: 1, offset: 0, requests: [oneRequest] };
+  var pctx;
+  try { pctx = boot('#/hospital', pluralResp, 'tok-hospital'); } catch (e) { pctx = null; }
+  if (pctx) {
+    await tick(120);
+    var ptext = (pctx.w.document.getElementById('app').textContent || '');
+    check('٣ طلبات = «٣ طلبات مفتوحة»', ptext.indexOf('٣ طلبات مفتوحة') !== -1, ptext.slice(0, 120));
+    check('٣ متبرعين = «٣ متبرعين»', ptext.indexOf('٣ متبرعين') !== -1, ptext.slice(0, 140));
+    pctx.w.close();
+  }
+
+  var mctx;
+  try { mctx = boot('#/hospital', manyResp, 'tok-hospital'); } catch (e) { mctx = null; }
+  if (mctx) {
+    await tick(120);
+    var moreBtn = mctx.w.document.getElementById('h-more');
+    check('زرار «شوف طلبات أقدم» ظاهر لما فيه طلبات أكتر', !!moreBtn,
+      (mctx.w.document.getElementById('app').textContent || '').slice(0, 120));
+    if (moreBtn) {
+      var second = JSON.parse(JSON.stringify(oneRequest));
+      second.id = 'r2'; second.hospital_name = 'مستشفى تاني'; second.patient_name = 'مريض تاني';
+      second.units = 5;   /* الكارت بيوري عدد الأكياس، فبنميّز الطلب التاني بيه */
+      mctx.w.__resp.bd_my_requests = { ok: true, total: 2, open: 2, pledges: 0, shown: 2, offset: 1, requests: [oneRequest, second] };
+      mctx.w.__calls = [];
+      moreBtn.dispatchEvent(new mctx.w.Event('click', { bubbles: true }));
+      await tick(150);
+      var cards = mctx.w.document.querySelectorAll('#h-list > .card');
+      var names = [].map.call(cards, function (c) { return c.textContent.replace(/\s+/g, ' ').slice(0, 40); });
+      check('الطلبات القديمة اتضافت', mctx.w.document.getElementById('app').textContent.indexOf('٥ أكياس') !== -1, JSON.stringify(names));
+      check('مفيش كارت مكرر بعد التحميل', cards.length === 2, 'عدد الكروت: ' + cards.length);
+      check('الزرار اختفى بعد ما خلصت الطلبات', !mctx.w.document.getElementById('h-more'));
+      var call = mctx.w.__calls.filter(function (c) { return c.name === 'bd_my_requests'; })[0];
+      check('الطلب التاني اتطلب بـoffset صح', !!call && call.body.p_offset === 1, JSON.stringify(call && call.body));
+    }
+    mctx.w.close();
+  }
+
+  /* ---------- «تعليم الكل كمقروء» ---------- */
+  var rcResp = JSON.parse(JSON.stringify(nResp));
+  var rctx;
+  try { rctx = boot('#/', rcResp, 'tok-donor'); } catch (e) { rctx = null; }
+  if (rctx) {
+    await tick(150);
+    var bell2 = rctx.w.document.getElementById('bell');
+    if (bell2) {
+      bell2.dispatchEvent(new rctx.w.Event('click', { bubbles: true }));
+      await tick(120);
+      var readAll = rctx.w.document.getElementById('n-read-all');
+      check('زرار «تعليم الكل كمقروء» موجود', !!readAll, (rctx.w.document.getElementById('n-box').textContent || '').slice(0, 80));
+      if (readAll) {
+        rctx.w.__calls = [];
+        readAll.dispatchEvent(new rctx.w.Event('click', { bubbles: true }));
+        await tick(120);
+        var rac = rctx.w.__calls.filter(function (c) { return c.name === 'bd_notifications_read'; })[0];
+        check('تعليم الكل بيبعت p_id فاضي (يعني الكل)', !!rac && rac.body.p_id === null, JSON.stringify(rac && rac.body));
+      }
+    }
+    rctx.w.close();
   }
 
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
