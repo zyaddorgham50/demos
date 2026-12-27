@@ -96,8 +96,12 @@
   function rpc(fn, args) {
     var key = fn + '|' + JSON.stringify(args || {});
     if (inflight[key]) return inflight[key];
+    var hadToken = !!state.token;
     var p = rpcRaw(fn, args);
     inflight[key] = p;
+    /* أي نداء بيرجع «الجلسة انتهت» بنطلّع المستخدم على شاشة الدخول من هنا،
+       مرة واحدة للكل — بدل ما كل زرار في التطبيق يفضل يعرض نفس الخطأ */
+    if (hadToken) p.then(function (r) { if (sessionGone(r)) noteSessionGone(); }, function () {});
     var clear = function () { delete inflight[key]; };
     p.then(clear, clear);
     return p;
@@ -176,7 +180,30 @@
   function sessionGone(res) {
     return !!(res && res.ok === false && String(res.error || '').indexOf('الجلسة') !== -1);
   }
+  /* الجلسة بتموت في نص الشغل لأسباب عادية: المستخدم غيّر كلمة السر من جهاز تاني،
+     أو الإدارة وقفت حسابه. قبل كده كان بيشوف رسالة خطأ حمرا في الفورم ويفضل قاعد
+     على شاشة شكلها شغالة وكل زرار فيها بيرجع نفس الخطأ. دلوقتي بنطلّعه على الدخول،
+     وبنفتكر مكانه عشان نرجّعه له بعد ما يدخل. */
+  var sessionGoneAt = 0;
+  function noteSessionGone() {
+    var now = Date.now();
+    if (now - sessionGoneAt < 4000) return;   /* كذا نداء في نفس اللحظة = تنبيه واحد */
+    sessionGoneAt = now;
+    handleSessionGone();
+  }
+  /* فين كان واقف لما الجلسة انتهت — بنرجّعه لنفس الشاشة بعد الدخول */
+  var returnTo = null;
+  var RETURN_OK = { '': 1, requests: 1, q: 1, me: 1, privacy: 1, help: 1, welcome: 1 };
+  function takeReturnTo(role) {
+    var h = returnTo; returnTo = null;
+    if (!h || role !== 'donor') return null;
+    var page = (h.replace(/^#\/?/, '').split('/')[0] || '');
+    return RETURN_OK[page] ? h : null;
+  }
   function handleSessionGone() {
+    sessionGoneAt = Date.now();
+    var here = location.hash || '#/';
+    if (here.indexOf('#/login') !== 0 && here.indexOf('#/register') !== 0) returnTo = here;
     saveToken(null); setMe(null); state.booted = true;
     renderBell(); renderTabs();
     closeSheet();
@@ -185,7 +212,7 @@
   }
 
   function logout() {
-    govDefaulted = false; filters = { type: '', gov: '' };
+    govDefaulted = false; filters = { type: '', gov: '' }; returnTo = null;
     var t = state.token;
     saveToken(null); setMe(null);
     if (t) rpc('bd_logout', { p_token: t }).catch(function () {});
@@ -1052,7 +1079,9 @@
         toast('أهلاً ' + (res.user.name || ''));
         renderTabs();
         fetchNotifs({});
-        go(res.user.role === 'hospital' ? '#/hospital' : '#/me');
+        /* لو كان اتطرد من شاشة معينة، نرجّعه لها بدل ما نرميه على «حسابي» */
+        var back = takeReturnTo(res.user.role);
+        go(back || (res.user.role === 'hospital' ? '#/hospital' : '#/me'));
       }, function (e) {
         loginDone();
         err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
