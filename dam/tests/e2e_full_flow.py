@@ -99,12 +99,18 @@ ids = [x.get('id') for x in (pub.get('requests') or [])]
 check('الطلب ظاهر في القايمة', rid in ids)
 check('الطلب الحرج أول القايمة', bool(ids) and ids[0] == rid, str(ids[:3]))
 check('عدد الطلبات المفتوحة زاد', (pub.get('total') or 0) >= 1)
+# القايمة خفيفة: الكارت مش محتاج عنوان ولا رقم ولا ملاحظات ولا اسم مريض
+row0 = (pub.get('requests') or [{}])[0]
+check('سطر القايمة مفيهوش بيانات مش مستخدمة', not ({'address', 'contact_phone', 'note', 'patient_name'} & set(row0.keys())),
+      str(sorted(row0.keys())))
 
 print('\n٦) تفاصيل الطلب للزائر')
 d = rpc('bd_public_request', {'p_id': rid})
 check('التفاصيل بتفتح', d.get('ok') is True, str(d)[:200])
 check('المستشفى موثّقة', d.get('hospital_verified') is True)
 check('الحالة open', (d.get('request') or {}).get('status') == 'open')
+check('صفحة الطلب فيها كل البيانات', {'address', 'contact_phone', 'note', 'patient_name'} <= set((d.get('request') or {}).keys()),
+      str(sorted((d.get('request') or {}).keys())))
 
 print('\n٧) تسجيل متبرع O- في نفس المحافظة')
 dn = rpc('bd_register_donor', {'p_phone': DP, 'p_password': 'Dam12345', 'p_name': 'متبرع تجربة ١٤٠',
