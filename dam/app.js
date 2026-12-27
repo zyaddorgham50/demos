@@ -42,7 +42,7 @@
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
-  var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
+  var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, countLabel = L.countLabel, arDays = L.arDays, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem, mergeById = L.mergeById;
   var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn, compatPhones = L.compatPhones, requestShareText = L.requestShareText;
   function toast(msg) {
@@ -285,7 +285,7 @@
     var items = notifState.items || [];
     var head = items.length ? '<div class="row-between" style="margin-bottom:4px">' +
       '<span class="small muted">' + (notifState.unread
-        ? arNum(notifState.unread) + ' ' + arCount(notifState.unread, 'غير مقروء', 'غير مقروءين', 'غير مقروءين', 'غير مقروء')
+        ? countLabel(notifState.unread, 'غير مقروء', 'غير مقروءين', 'غير مقروءين', 'غير مقروء')
         : 'كله مقروء') + '</span>' +
       (notifState.unread ? '<button class="btn btn-sm btn-soft" id="n-read-all">تعليم الكل كمقروء</button>' : '') +
       '</div>' : '';
@@ -705,8 +705,7 @@
         '<div class="req-tags">' + urgencyPill(r.urgency) +
           (forMe ? '<span class="pill pill-open">تقدر تساعد</span>' : '') +
           '<span class="pill">' + unitsText(r.units) + '</span>' +
-          (r.pledges ? '<span class="pill pill-open">' + arNum(r.pledges) + ' ' +
-            arCount(r.pledges, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') + '</span>' : '') +
+          (r.pledges ? '<span class="pill pill-open">' + countLabel(r.pledges, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') + '</span>' : '') +
         '</div>' +
       '</div></a>';
   }
@@ -787,9 +786,9 @@
         installBtnHTML() +
         (failed ? '' :
         '<div class="card row" style="gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">' +
-          '<span>' + arNum(s.donors || 0) + ' ' + arCount(s.donors, 'متبرع مسجل', 'متبرعين مسجلين', 'متبرعين مسجلين', 'متبرع مسجل') + '</span><span>·</span>' +
-          '<span>' + arNum(s.hospitals || 0) + ' ' + arCount(s.hospitals, 'مستشفى موثّق', 'مستشفيين موثّقين', 'مستشفيات موثّقة', 'مستشفى موثّق') + '</span><span>·</span>' +
-          '<span>' + arNum(s.open_requests || 0) + ' ' + arCount(s.open_requests, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
+          '<span>' + countLabel(s.donors, 'متبرع مسجل', 'متبرعين مسجلين', 'متبرعين مسجلين', 'متبرع مسجل') + '</span><span>·</span>' +
+          '<span>' + countLabel(s.hospitals, 'مستشفى موثّق', 'مستشفيين موثّقين', 'مستشفيات موثّقة', 'مستشفى موثّق') + '</span><span>·</span>' +
+          '<span>' + countLabel(s.open_requests, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
         '</div>') +
         '<div class="card banner banner-info">' +
           '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6v6c0 4 3 6.8 7 8.5 4-1.7 7-4.5 7-8.5V6l-7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 12 2 2 3.4-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
@@ -1627,14 +1626,11 @@
           '</div>' +
           '<div class="req-tags mt-10">' + urgencyPill(r.urgency) +
             /* بعد ما بقى مسموح يسجل أي فصيلة، لازم المستشفى تعرف كام واحد فيهم ينفع فعلًا */
-            '<span class="pill">' + arNum(r.pledges || 0) + ' ' +
-              arCount(r.pledges || 0, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') +
+            '<span class="pill">' + countLabel(r.pledges || 0, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') +
               ((typeof r.pledges_ok === 'number' && r.pledges_ok < (r.pledges || 0))
-                ? ' · ' + arNum(r.pledges_ok) + ' ' +
-                  arCount(r.pledges_ok, 'متوافق', 'متوافقين', 'متوافقين', 'متوافق') : '') +
+                ? ' · ' + countLabel(r.pledges_ok, 'متوافق', 'متوافقين', 'متوافقين', 'متوافق') : '') +
               /* «متوافق» مش معناه «جاهز» — واحد وزنه أقل من ٥٠ أو لسه متبرع قريب مش هينفع */
-              (r.pledges_ready ? ' · ' + arNum(r.pledges_ready) + ' ' +
-                arCount(r.pledges_ready, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') : '') + '</span>' +
+              (r.pledges_ready ? ' · ' + countLabel(r.pledges_ready, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') : '') + '</span>' +
             (r.status === 'open' && (r.pledges || 0) >= r.units ? '<span class="pill pill-open">اتغطى — تقدر تقفله</span>' : '') + '</div>' +
           '<div class="grid-2 mt-12">' +
             '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
@@ -1665,10 +1661,8 @@
             (me.verified ? '<span class="pill pill-open"><span class="pill-dot"></span>حساب موثّق</span>'
                          : '<span class="pill pill-urgent"><span class="pill-dot"></span>مستني تفعيل</span>') +
             /* «٣ طلب مفتوح» غلط — بنجمع على قد الرقم زي باقي الشاشات */
-            '<span class="pill">' + arNum(open) + ' ' +
-              arCount(open, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
-            '<span class="pill">' + arNum(totalPledges) + ' ' +
-              arCount(totalPledges, 'متبرع', 'متبرعين', 'متبرعين', 'متبرع') + '</span>' +
+            '<span class="pill">' + countLabel(open, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح') + '</span>' +
+            '<span class="pill">' + countLabel(totalPledges, 'متبرع', 'متبرعين', 'متبرعين', 'متبرع') + '</span>' +
           '</div>' +
         '</div>' +
 
@@ -1833,12 +1827,12 @@
          المستشفى بتكلم واحد مش جاهز فترجع من غير حاجة — فبنقولها الحالة على الكارت. */
       /* على ٣٩٠px السطر الأول ما بياخدش غير ٣ بادجات قصيرة، فالنص الظاهر مختصر
          والسبب الكامل في aria-label (قارئ الشاشة بيسمعه، والشكل بيفضل مرتب) */
-      var readyWhy = p.ready_reason === 'age' ? 'السن' : p.ready_reason === 'weight' ? 'الوزن' : 'لسه ' + arNum(p.days_left || 0) + ' يوم';
+      var readyWhy = p.ready_reason === 'age' ? 'السن' : p.ready_reason === 'weight' ? 'الوزن' : 'لسه ' + arDays(p.days_left || 0);
       var readyBit = p.ready === true
         ? ' <span class="pill pill-open tiny">جاهز</span>'
         : p.ready === false
           ? ' <span class="pill tiny" aria-label="مش جاهز للتبرع — ' + esc(readyWhy) + '">' +
-              (p.ready_reason === 'wait' ? 'لسه ' + arNum(p.days_left || 0) + ' يوم' : 'مش جاهز') + '</span>'
+              (p.ready_reason === 'wait' ? 'لسه ' + arDays(p.days_left || 0) : 'مش جاهز') + '</span>'
           : '';
       return '<div class="rowitem" style="padding-inline:0">' +
         typeBadge(p.blood_type, 'sm') +
@@ -1865,8 +1859,7 @@
       var ph = compatPhones(shown, reqType);
       box.innerHTML = '<div class="pl-head">' +
           '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد' +
-            (readyCount ? ' · ' + arNum(readyCount) + ' ' +
-              arCount(readyCount, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') + ' دلوقتي' : '') + '</span>' +
+            (readyCount ? ' · ' + countLabel(readyCount, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') + ' دلوقتي' : '') + '</span>' +
           /* نسخ أرقام المتوافقين مرة واحدة: المستشفى تعمل رسالة واتساب جماعية بدل رقم رقم */
           (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام المتوافقين (' + arNum(ph.length) + ')</button>' : '') +
         '</div>' +
@@ -1877,7 +1870,7 @@
         var nums = compatPhones(shown, reqType);
         if (!nums.length) return;
         copyText(nums.join('\n'), nums.length === 1 ? 'اتنسخ رقم واحد'
-          : 'اتنسخوا ' + arNum(nums.length) + ' ' + arCount(nums.length, 'رقم', 'رقمين', 'أرقام', 'رقم'),
+          : 'اتنسخوا ' + countLabel(nums.length, 'رقم', 'رقمين', 'أرقام', 'رقم'),
           'الأرقام اهي تحت — انسخها بإيدك');
       });
       var pm = document.getElementById('pl-more');
