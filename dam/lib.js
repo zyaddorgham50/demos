@@ -182,11 +182,10 @@
     return arNum(n) + ' يوم';
   }
 
-  function timeAgo(iso, nowMs) {
-    var t = new Date(iso).getTime();
-    if (!t) return '';
-    var now = typeof nowMs === 'number' ? nowMs : Date.now();
-    var m = Math.floor((now - t) / 60000);
+  /* «بقاله قد إيه» بالدقايق: نفس الصيغة اللي التطبيق ولوحة الإدارة بيستخدموها.
+     بترجع '' لو الفرق شهر أو أكتر (ساعتها التاريخ نفسه أوضح). */
+  function agoText(mins) {
+    var m = Math.max(0, Math.round(mins || 0));
     if (m < 1) return 'الآن';
     if (m < 60) return 'من ' + arCount(m, 'دقيقة', 'دقيقتين', '%n دقايق', '%n دقيقة');
     var h = Math.floor(m / 60);
@@ -194,7 +193,15 @@
     var d = Math.floor(h / 24);
     if (d === 1) return 'امبارح';
     if (d < 30) return 'من ' + arCount(d, 'يوم', 'يومين', '%n أيام', '%n يوم');
-    return arDate(iso);
+    return '';
+  }
+
+  function timeAgo(iso, nowMs) {
+    var t = new Date(iso).getTime();
+    if (!t) return '';
+    var now = typeof nowMs === 'number' ? nowMs : Date.now();
+    var rel = agoText(Math.floor((now - t) / 60000));
+    return rel || arDate(iso);
   }
 
   /* تاريخ اليوم بالتوقيت المحلي للجهاز، مش UTC:
@@ -342,6 +349,7 @@
     unitsText: unitsText,
     arCount: arCount,
     countLabel: countLabel,
+    agoText: agoText,
     arDays: arDays,
     mergeById: mergeById,
     excludeIds: excludeIds,
