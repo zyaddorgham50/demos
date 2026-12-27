@@ -270,10 +270,10 @@
     }).join('') : '<div class="center small muted" style="padding:22px 0">مفيش إشعارات لسه.<br>أول ما يحصل جديد على حسابك هيظهر هنا.</div>';
 
     var older = (items.length < (notifState.total || 0))
-      ? '<div style="margin-top:10px"><button class="btn btn-soft btn-block" id="n-more">شوف إشعارات أقدم (' + arNum((notifState.total || 0) - items.length) + ')</button></div>'
+      ? '<div class="mt-10"><button class="btn btn-soft btn-block" id="n-more">شوف إشعارات أقدم (' + arNum((notifState.total || 0) - items.length) + ')</button></div>'
       : '';
 
-    box.innerHTML = head + list + older + '<div style="margin-top:14px">' + browserNotifHTML() + '</div>';
+    box.innerHTML = head + list + older + '<div class="mt-14">' + browserNotifHTML() + '</div>';
 
     var nm = document.getElementById('n-more');
     if (nm) nm.addEventListener('click', function () {
@@ -332,12 +332,12 @@
       return '<div class="tiny muted center">إشعارات المتصفح مقفولة من إعدادات المتصفح. تقدر تفتحها من إعدادات الموقع.</div>';
     }
     return '<button class="btn btn-soft btn-block" id="n-enable">فعّل إشعارات المتصفح</button>' +
-      '<div class="tiny muted center" style="margin-top:6px">هنطلب إذن المتصفح مرة واحدة. الإشعار بيظهر وانت فاتح «دم» في تاب تاني على نفس الجهاز — لو التطبيق مقفول مش هيوصلك، بس الإشعارات بتتجمع هنا جوه التطبيق.</div>';
+      '<div class="tiny muted center mt-6">هنطلب إذن المتصفح مرة واحدة. الإشعار بيظهر وانت فاتح «دم» في تاب تاني على نفس الجهاز — لو التطبيق مقفول مش هيوصلك، بس الإشعارات بتتجمع هنا جوه التطبيق.</div>';
   }
 
   function openNotifs() {
     if (!state.me) { go('#/login'); return; }
-    openSheet('<h2>الإشعارات</h2><div id="n-box" style="margin-top:10px"><div class="spinner"></div></div>');
+    openSheet('<h2>الإشعارات</h2><div id="n-box" class="mt-10"><div class="spinner"></div></div>');
     fetchNotifs({ sheet: true });
   }
 
@@ -492,7 +492,7 @@
     paintingLoader = true;
     var keep = pendingScrollY;   /* السبينر مش القايمة، فنسيب مكان الرجوع للرسمة اللي بعدها */
     mount('<div class="card" style="padding:40px 16px"><div class="spinner"></div>' +
-      '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>');
+      '<div class="small muted center mt-10" id="slow-hint" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>');
     pendingScrollY = keep;
     clearTimeout(slowTimer);
     slowTimer = setTimeout(function () {
@@ -504,7 +504,7 @@
     return '<div class="empty">' +
       '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" stroke="currentColor" stroke-width="1.6"/></svg>' +
       '<b>' + esc(title) + '</b><div class="small">' + esc(sub || '') + '</div>' +
-      (cta ? '<div style="margin-top:14px">' + cta + '</div>' : '') + '</div>';
+      (cta ? '<div class="mt-14">' + cta + '</div>' : '') + '</div>';
   }
   /* اختيار الفصيلة: بتربط أزرار #tp وترجّع دالة بترجّع المختار */
   function wireTypePicker(initial) {
@@ -685,7 +685,7 @@
         : '<section class="card" style="padding:20px 16px">' +
             '<div class="center" style="margin-bottom:16px">' +
               '<div style="font-size:20px;font-weight:800;line-height:1.4">انت مين؟</div>' +
-              '<div class="small muted" style="margin-top:4px">اختار عشان نوديك على طول للمكان الصح.</div>' +
+              '<div class="small muted mt-4">اختار عشان نوديك على طول للمكان الصح.</div>' +
             '</div>' +
             '<div class="stack" style="gap:12px">' +
               '<a class="btn btn-lg btn-block" href="#/register/donor" style="flex-direction:column;gap:2px;padding:14px">' +
@@ -703,7 +703,7 @@
       /* لو الشبكة فشلت منقولش «مفيش طلبات» — ده كلام غلط، نقول الحقيقة ونعطي «جرب تاني» */
       var list = failed
         ? '<div class="card">' + errBox('مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.') +
-          '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="home-retry">جرب تاني</button></div></div>'
+          '<div class="mt-12"><button class="btn btn-soft btn-block" id="home-retry">جرب تاني</button></div></div>'
         : (reqs.length
           ? '<div class="card flush">' + reqs.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>'
           : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>');
@@ -711,7 +711,7 @@
       mount('<div class="stack">' +
         '<h1 class="sr-only">دم — منصة التبرع بالدم</h1>' +
         intro +
-        '<div class="section-title" style="margin-top:6px">' +
+        '<div class="section-title mt-6">' +
           '<h2>طلبات محتاجة دم دلوقتي</h2>' +
           '<a href="#/requests">الكل' + (s.open_requests ? ' (' + arNum(s.open_requests) + ')' : '') + '</a>' +
         '</div>' +
@@ -771,14 +771,14 @@
     }
     function listLoader() {
       return '<div class="card" style="padding:32px 16px"><div class="spinner"></div>' +
-        '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>';
+        '<div class="small muted center mt-10" id="slow-hint" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>';
     }
     /* صفحات قايمة الطلبات: بنجيب ٣٠ ونزود لما المستخدم يطلب، بدل ما الأقدم يختفي */
     var all = [];
     var total = 0;
     function moreReqHTML() {
       if (all.length >= total) return '';
-      return '<div style="margin-top:10px"><button class="btn btn-soft btn-block" id="more-req">شوف طلبات أقدم (' + arNum(total - all.length) + ')</button></div>';
+      return '<div class="mt-10"><button class="btn btn-soft btn-block" id="more-req">شوف طلبات أقدم (' + arNum(total - all.length) + ')</button></div>';
     }
     function wireMore() {
       var mr = $('#more-req');
@@ -833,7 +833,7 @@
       }, function (e) {
         if (!alive(g)) return;
         mount('<div class="stack">' + chrome() + '<div class="card">' + errBox(errText(e)) +
-          '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="list-retry">جرب تاني</button></div></div></div>');
+          '<div class="mt-12"><button class="btn btn-soft btn-block" id="list-retry">جرب تاني</button></div></div></div>');
         wire();
         var lr = $('#list-retry');
         if (lr) lr.addEventListener('click', function () { load(); });
@@ -911,14 +911,14 @@
         '<div class="stack">' +
           (pledgedNow[r.id]
             ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.' +
-              (isDonor() ? '<div style="margin-top:10px"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>' : '') + '</div>'
+              (isDonor() ? '<div class="mt-10"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>' : '') + '</div>'
             : (isHospital()
-                ? '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small" style="margin-top:4px">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>'
+                ? '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small mt-4">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>'
                 /* متبرع مسجل ولسه فاضل على ما يحق له يتبرع: نقول له ده قبل ما يدوس، بدل ما يملا شيت ويرجع
                    بانه مش مسموح — ونسيبه يفضل يقدر يتصل بالمستشفى لو حابب */
                 : (isDonor() && state.me && state.me.can_donate === false)
                   ? '<div class="card banner banner-warn" style="display:block"><b>لسه فاضل ' + arNum(state.me.days_left) + ' يوم.</b>' +
-                    '<div class="small" style="margin-top:4px">القاعدة الطبية: ٣ شهور بين كل تبرعين. تقدر تتصل بالمستشفى وتقول لهم الميعاد اللي يناسبك.</div></div>'
+                    '<div class="small mt-4">القاعدة الطبية: ٣ شهور بين كل تبرعين. تقدر تتصل بالمستشفى وتقول لهم الميعاد اللي يناسبك.</div></div>'
                   : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>')) +
           /* لو مفيش واتساب (رقم أرضي) زرار الاتصال بياخد العرض كله بدل ما يفضل نص فاضي */
           '<div class="' + (validMobile(r.contact_phone) ? 'grid-2' : '') + '">' +
@@ -940,7 +940,7 @@
         '</div>') +
 
         (closed ? '' : '<div class="card banner banner-info" style="display:block">' +
-          '<b>قبل ما تتبرع:</b><div class="small" style="margin-top:4px">لازم يكون سنك من ١٨ لـ ٦٥ سنة، ووزنك ٥٠ كيلو أو أكتر، وعدّى ٣ شهور على آخر تبرع.</div>' +
+          '<b>قبل ما تتبرع:</b><div class="small mt-4">لازم يكون سنك من ١٨ لـ ٦٥ سنة، ووزنك ٥٠ كيلو أو أكتر، وعدّى ٣ شهور على آخر تبرع.</div>' +
         '</div>') +
       '</div>');
 
@@ -953,7 +953,7 @@
     }, function (e) {
       if (!alive(g)) return;
       mount('<div class="card">' + errBox(errText(e)) +
-        '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
+        '<div class="mt-12"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
       $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
     });
   }
@@ -1010,7 +1010,7 @@
         '<div class="field" style="margin-bottom:14px"><label class="label" for="p-note">ملاحظة (اختياري)</label>' +
         '<input class="input" id="p-note" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
         '<div id="p-err"></div>' +
-        '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:10px">ابعت للمستشفى</button>');
+        '<button class="btn btn-lg btn-block mt-10" id="p-go">ابعت للمستشفى</button>');
     } else {
       openSheet('<h2>أنا متبرع</h2>' +
         '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. رقمك مش بيظهر غير للمستشفى اللي بتساعده.</p>' +
@@ -1021,8 +1021,8 @@
           field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي ⁦O+⁩', maxlen: 500 })) +
         '</div>' +
         '<div id="p-err"></div>' +
-        '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:14px">ابعت للمستشفى</button>' +
-        '<div class="tiny muted center" style="margin-top:10px"><a href="#/register/donor" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>');
+        '<button class="btn btn-lg btn-block mt-14" id="p-go">ابعت للمستشفى</button>' +
+        '<div class="tiny muted center mt-10"><a href="#/register/donor" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>');
     }
     $('#p-go').addEventListener('click', function () {
       var btn = this;
@@ -1269,7 +1269,7 @@
             '<div class="brand-mark" style="margin:0 auto 12px;width:52px;height:52px;border-radius:16px">' +
             '<svg viewBox="0 0 24 24" fill="none" style="width:28px;height:28px"><path d="M12 3.2c3.4 4.2 6 7.2 6 10.4A6 6 0 0 1 6 13.6c0-3.2 2.6-6.2 6-10.4Z" fill="currentColor"/><path d="M12 10.6v6M9 13.6h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>' +
             '<h1 style="font-size:17px;margin:0">سجّل حسابك</h1>' +
-            '<div class="small muted" style="margin-top:4px">حساب المتبرع بيوريك الطلبات المتوافقة مع فصيلتك في محافظتك، وحساب المستشفى بيسمح بنشر طلبات موثّقة.</div>' +
+            '<div class="small muted mt-4">حساب المتبرع بيوريك الطلبات المتوافقة مع فصيلتك في محافظتك، وحساب المستشفى بيسمح بنشر طلبات موثّقة.</div>' +
           '</div>' +
           '<div class="stack">' +
             '<a class="btn btn-lg btn-block" href="#/register/donor">تسجيل متبرع</a>' +
@@ -1277,7 +1277,7 @@
             '<a class="btn btn-block btn-ghost" href="#/login">عندي حساب — دخول</a>' +
           '</div>' +
         '</div>' +
-        '<div class="card banner banner-info"><b>ليه حساب؟</b><div class="small" style="margin-top:4px">عشان الطلبات توصلك على طول حسب فصيلتك ومحافظتك، وعشان المستشفى تعرف إنك متبرع حقيقي.</div></div>' +
+        '<div class="card banner banner-info"><b>ليه حساب؟</b><div class="small mt-4">عشان الطلبات توصلك على طول حسب فصيلتك ومحافظتك، وعشان المستشفى تعرف إنك متبرع حقيقي.</div></div>' +
       '</div>');
       return;
     }
@@ -1307,7 +1307,7 @@
         : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + arNum(me.days_left) + ' يوم</span>';
 
       var offline = '<div class="card">' + errBox('مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.') +
-        '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
+        '<div class="mt-12"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
       var plist = failed ? offline
         : pledges.length
         ? '<div class="card flush">' + pledges.map(function (p) {
@@ -1331,7 +1331,7 @@
             '<span class="pill" dir="ltr">' + esc(prettyPhone(me.phone)) + '</span>' +
             (me.last_donation ? '<span class="pill">آخر تبرع: ' + arDate(me.last_donation) + '</span>' : '<span class="pill">مفيش تبرع مسجل</span>') +
           '</div>' +
-          (me.can_donate ? '' : '<div class="banner banner-warn small" style="margin-top:12px">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + arNum(me.days_left) + ' يوم.</div>') +
+          (me.can_donate ? '' : '<div class="banner banner-warn small mt-12">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + arNum(me.days_left) + ' يوم.</div>') +
         '</div>' +
         (reqs.length
           /* الرقم ده لكل المحافظات (طلبات متوافقة مع فصيلتك)، فلازم اللينك يفتح القايمة
@@ -1342,7 +1342,7 @@
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
         moreMine + plist +
-        '<div class="grid-2" style="margin-top:6px">' +
+        '<div class="grid-2 mt-6">' +
           '<button class="btn btn-outline" id="d-pass">تغيير كلمة السر</button>' +
           '<button class="btn btn-ghost" id="d-out">خروج</button>' +
         '</div>' +
@@ -1361,7 +1361,7 @@
   function donorEditSheet() {
     var me = state.me;
     openSheet('<h2>تعديل بياناتي</h2>' +
-      '<div class="stack" style="margin-top:12px">' +
+      '<div class="stack mt-12">' +
         field('الاسم', inp('e-name', { value: me.name, maxlen: 60 })) +
         '<div class="field"><label class="label">فصيلة الدم</label>' + typePicker(me.blood_type) + '</div>' +
         '<div class="grid-2">' +
@@ -1462,7 +1462,7 @@
         '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٢</span><span>لو محتاجين أي حاجة، هنكلمك على <span dir="ltr">' + esc(prettyPhone(me.contact_phone || me.phone)) + '</span>.</span></div>' +
         '<div class="row" style="gap:8px;align-items:flex-start"><span class="pill">٣</span><span>أول ما يتفعّل حسابك، هتقدر تنشر طلبات وتظهر للمتبرعين على طول.</span></div>' +
       '</div>' +
-      '<div class="tiny muted" style="margin-top:12px">التفعيل هو اللي بيخلي المتبرعين يثقوا إن الطلب من مستشفى حقيقية.</div>' +
+      '<div class="tiny muted mt-12">التفعيل هو اللي بيخلي المتبرعين يثقوا إن الطلب من مستشفى حقيقية.</div>' +
     '</div>';
   }
 
@@ -1504,7 +1504,7 @@
   /* زر «شوف طلبات أقدم» في لوحة المستشفى — القايمة بقت بصفحات (٣٠) */
   function moreReqsHTML(shown, total) {
     if (shown >= total) return '';
-    return '<button class="btn btn-soft btn-block" id="h-more" style="margin-top:10px">شوف طلبات أقدم (' + arNum(total - shown) + ')</button>';
+    return '<button class="btn btn-soft btn-block mt-10" id="h-more">شوف طلبات أقدم (' + arNum(total - shown) + ')</button>';
   }
 
   function renderHospital() {
@@ -1532,10 +1532,10 @@
               '<div class="tiny muted">' + timeAgo(r.created_at) + (r.area ? ' · ' + esc(r.area) : '') + '</div></div>' +
             '</div>' + statusPill(r.status) +
           '</div>' +
-          '<div class="req-tags" style="margin-top:10px">' + urgencyPill(r.urgency) +
+          '<div class="req-tags mt-10">' + urgencyPill(r.urgency) +
             '<span class="pill">' + arNum(r.pledges || 0) + ' متبرع سجل</span>' +
             (r.status === 'open' && (r.pledges || 0) >= r.units ? '<span class="pill pill-open">اتغطى — تقدر تقفله</span>' : '') + '</div>' +
-          '<div class="grid-2" style="margin-top:12px">' +
+          '<div class="grid-2 mt-12">' +
             '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
             (r.status === 'open'
               ? '<button class="btn btn-sm ' + ((r.pledges || 0) >= r.units ? 'btn-soft' : 'btn-outline') + '" data-close="' + r.id + '">اقفل الطلب</button>'
@@ -1571,7 +1571,7 @@
 
         '<div class="section-title"><h2>طلباتي</h2></div>' +
         cards +
-        '<div class="grid-2" style="margin-top:6px">' +
+        '<div class="grid-2 mt-6">' +
           '<button class="btn btn-outline" id="h-passbtn">تغيير كلمة السر</button>' +
           '<button class="btn btn-ghost" id="h-out">خروج</button>' +
         '</div>' +
@@ -1635,7 +1635,7 @@
     var me = state.me;
     var idem = uuidv4();   /* ثابت طول ما الشيت مفتوح */
     openSheet('<h2>طلب دم جديد</h2>' +
-      '<div class="stack" style="margin-top:12px">' +
+      '<div class="stack mt-12">' +
         '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
         '<div class="grid-2">' +
           field('عدد الأكياس', inp('n-units', { mode: 'numeric', value: 1 })) +
@@ -1653,7 +1653,7 @@
       '</div>' +
       '<div class="sheet-actions">' +
         '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
-        '<div class="tiny muted center" style="margin-top:6px">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
+        '<div class="tiny muted center mt-6">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
       '</div>');
     var picked = wireTypePicker('');
     $('#n-go').addEventListener('click', function () {
@@ -1686,11 +1686,11 @@
   }
 
   function pledgesSheet(id) {
-    openSheet('<h2>المتبرعين اللي سجلوا</h2><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
+    openSheet('<h2>المتبرعين اللي سجلوا</h2><div id="pl-box" class="mt-12"><div class="spinner"></div></div>');
     function plFail(msg) {
       if (!$('#pl-box')) return;
       $('#pl-box').innerHTML = errBox(msg) +
-        '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
+        '<div class="mt-12"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
       $('#pl-retry').addEventListener('click', function () { pledgesSheet(id); });
     }
     rpc('bd_request_pledges', { p_token: state.token, p_id: id }).then(function (res) {
@@ -1729,7 +1729,7 @@
   function hospitalEditSheet() {
     var me = state.me;
     openSheet('<h2>بيانات المستشفى</h2>' +
-      '<div class="stack" style="margin-top:12px">' +
+      '<div class="stack mt-12">' +
         field('الاسم', inp('he-org', { value: me.org_name || '', maxlen: 60 })) +
         '<div class="grid-2">' +
           '<div class="field"><label class="label" for="he-kind">النوع</label><select class="select" id="he-kind">' +
@@ -1785,7 +1785,7 @@
           '<svg viewBox="0 0 24 24" fill="none" style="width:32px;height:32px;color:var(--ok)"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '</div>' +
         '<div style="font-size:21px;font-weight:800">تم تسجيلك كمتبرع</div>' +
-        '<div class="small muted" style="margin-top:6px">أهلاً ' + esc(me.name) + ' — حسابك جاهز، وأي مستشفى تنشر طلب لفصيلتك هتلاقيه في التطبيق.</div>' +
+        '<div class="small muted mt-6">أهلاً ' + esc(me.name) + ' — حسابك جاهز، وأي مستشفى تنشر طلب لفصيلتك هتلاقيه في التطبيق.</div>' +
         '<div class="row" style="justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap">' +
           '<span class="pill pill-open">' + esc(me.blood_type) + '</span>' +
           '<span class="pill">' + esc(me.governorate) + '</span>' +
@@ -1849,7 +1849,7 @@
 
       '<div class="card stack">' +
         '<div><b>١. إيه البيانات اللي بنجمعها</b>' +
-        '<div class="small muted" style="margin-top:4px">' +
+        '<div class="small muted mt-4">' +
         '<b>المتبرع:</b> الاسم، رقم الموبايل، فصيلة الدم، المحافظة والمنطقة، سنة الميلاد، الوزن، تاريخ آخر تبرع.<br>' +
         '<b>المستشفى أو بنك الدم:</b> اسم المنشأة، النوع، العنوان، رقم التواصل، رقم الترخيص (لو موجود)، وبيانات الدخول.<br>' +
         'مش بنجمع أي بيانات عن الموقع الجغرافي ولا بنتابع الموبايل.<br>' +
@@ -1857,33 +1857,33 @@
 
         '<div class="divider"></div>' +
         '<div><b>٢. مين يشوف أرقام المتبرعين</b>' +
-        '<div class="small muted" style="margin-top:4px">أرقام المتبرعين مش بتظهر في أي قايمة أو صفحة عامة، ولا بتتباع ولا بتتشارك مع أي جهة.<br>' +
+        '<div class="small muted mt-4">أرقام المتبرعين مش بتظهر في أي قايمة أو صفحة عامة، ولا بتتباع ولا بتتشارك مع أي جهة.<br>' +
         'الرقم بيتبعت لمستشفى واحدة بس: المستشفى اللي صاحب الطلب، ولما المتبرع نفسه يضغط «أنا متبرع» على الطلب ده. ساعتها المستشفى تشوف اسمه ورقمه عشان تكلمه.<br>' +
         'المتبرع يقدر يسجل استعداده في أي طلب أو ميسجلش، ومفيش حد بياخد رقمه من غير ما يبعته بنفسه.</div></div>' +
 
         '<div class="divider"></div>' +
         '<div><b>٣. بيانات صحية</b>' +
-        '<div class="small muted" style="margin-top:4px">فصيلة الدم والوزن وسنة الميلاد وتاريخ آخر تبرع بيانات صحية. بتتحفظ على سيرفر محمي، والوصول ليها بيتم من خلال عمليات محددة في المنصة مش من قايمة مفتوحة، ومفيش أي حد يقدر يقرأ الجداول مباشرة.<br>' +
+        '<div class="small muted mt-4">فصيلة الدم والوزن وسنة الميلاد وتاريخ آخر تبرع بيانات صحية. بتتحفظ على سيرفر محمي، والوصول ليها بيتم من خلال عمليات محددة في المنصة مش من قايمة مفتوحة، ومفيش أي حد يقدر يقرأ الجداول مباشرة.<br>' +
         'كلمة السر بتتحفظ مشفّرة (هاش) ومحدش يقدر يقراها، ولا إحنا نفسنا.</div></div>' +
 
         '<div class="divider"></div>' +
         '<div><b>٤. المستشفيات بتتراجع قبل النشر</b>' +
-        '<div class="small muted" style="margin-top:4px">كل حساب مستشفى أو بنك دم بيتراجع من إدارة المنصة قبل تفعيله، وبعد كده بس يقدر ينشر طلبات دم. ده بيمنع الطلبات الكاذبة أو غير الطبية.</div></div>' +
+        '<div class="small muted mt-4">كل حساب مستشفى أو بنك دم بيتراجع من إدارة المنصة قبل تفعيله، وبعد كده بس يقدر ينشر طلبات دم. ده بيمنع الطلبات الكاذبة أو غير الطبية.</div></div>' +
 
         '<div class="divider"></div>' +
         '<div><b>٥. مدة الحفظ والحذف</b>' +
-        '<div class="small muted" style="margin-top:4px">' +
+        '<div class="small muted mt-4">' +
         '<b>حسابك:</b> بياناتك بتتحفظ طول ما حسابك شغال. تقدر تطلب حذف حسابك في أي وقت من إدارة المنصة، والحذف بيشيل حسابك وبياناتك، وكمان بيشيل رقمك من سجلات الاستعداد اللي سجلتها عند المستشفيات.<br>' +
         '<b>رقمك عند المستشفى:</b> لما تسجل استعدادك في طلب، اسمك ورقمك بيوصلوا للمستشفى صاحب الطلب عشان يكلموك. بعد ما الطلب يتقفل بـ٣٠ يوم، رقمك بيتشال تلقائيًا من سجل الطلب، وبيفضل الاسم بس للتوثيق عند المستشفى.<br>' +
         '<b>الطلبات:</b> بتتقفل لما تتغطى أو تتلغي، وبتفضل للتوثيق بدون أرقام متبرعين بعد المدة اللي فوق.</div></div>' +
 
         '<div class="divider"></div>' +
         '<div><b>٦. مسؤولية طبية</b>' +
-        '<div class="small muted" style="margin-top:4px">المنصة أداة توصيل بين المستشفيات والمتبرعين، ومش بديل عن الفحص الطبي أو بنوك الدم الرسمية. قرار التبرع في كل الأحوال بيد الطبيب والمتبرع، وكل مستشفى مسؤولة عن إجراءاتها.</div></div>' +
+        '<div class="small muted mt-4">المنصة أداة توصيل بين المستشفيات والمتبرعين، ومش بديل عن الفحص الطبي أو بنوك الدم الرسمية. قرار التبرع في كل الأحوال بيد الطبيب والمتبرع، وكل مستشفى مسؤولة عن إجراءاتها.</div></div>' +
 
         '<div class="divider"></div>' +
         '<div><b>٧. التواصل</b>' +
-        '<div class="small muted" style="margin-top:4px">لأي سؤال عن بياناتك أو لطلب حذف الحساب، كلم إدارة المنصة من داخل التطبيق.</div></div>' +
+        '<div class="small muted mt-4">لأي سؤال عن بياناتك أو لطلب حذف الحساب، كلم إدارة المنصة من داخل التطبيق.</div></div>' +
       '</div>' +
 
       '<div class="card banner banner-info"><b>باختصار:</b> <span class="small">رقمك مش بيظهر لحد. بيتبعت بس للمستشفى اللي تختار تساعدها، وانت اللي بتقرر.</span></div>' +
