@@ -553,6 +553,10 @@ begin
   if coalesce(p_units,0) < 1 or p_units > 20 then return jsonb_build_object('ok', false, 'error', 'عدد الأكياس من ١ لـ ٢٠'); end if;
   if coalesce(trim(p_address),'') = '' then return jsonb_build_object('ok', false, 'error', 'اكتب عنوان المستشفى'); end if;
   if not public.bd_gov_ok(coalesce(nullif(trim(coalesce(p_gov,'')),''), h.governorate)) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_patient,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'اسم المريض أطول من 60 حرف'); end if;
+  if length(coalesce(p_hospital_name,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'اسم المستشفى أطول من 60 حرف'); end if;
+  if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
+  if length(coalesce(p_address,'')) > 200 then return jsonb_build_object('ok', false, 'error', 'العنوان أطول من 200 حرف'); end if;
   if length(coalesce(p_note,'')) > 500 then
     return jsonb_build_object('ok', false, 'error', 'الملاحظات أطول من ٥٠٠ حرف، اختصرها شوية'); end if;
   v_contact := public.bd_norm_phone(p_contact);
@@ -593,7 +597,8 @@ begin
        limit 50
     ) x;
   return jsonb_build_object('ok', true, 'request', public.bd_request_json(r, 0));
-end $function$;
+end 
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_days_since_donation(p_last date)
  RETURNS integer
@@ -1096,6 +1101,8 @@ begin
   if public.bd_bad_type(p_blood) then return jsonb_build_object('ok', false, 'error', 'اختار الفصيلة'); end if;
   if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   if not public.bd_gov_ok(p_gov) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_name,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'الاسم أطول من 60 حرف'); end if;
+  if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
   if length(coalesce(p_notes,'')) > 500 then return jsonb_build_object('ok', false, 'error', 'الملاحظات أطول من ٥٠٠ حرف، اختصرها شوية'); end if;
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
@@ -1174,6 +1181,10 @@ begin
   if length(coalesce(p_password,'')) < 6 then return jsonb_build_object('ok', false, 'error', 'كلمة السر لازم ٦ حروف أو أرقام على الأقل'); end if;
   if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   if not public.bd_gov_ok(p_gov) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_org,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'اسم المستشفى أطول من 60 حرف'); end if;
+  if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
+  if length(coalesce(p_address,'')) > 200 then return jsonb_build_object('ok', false, 'error', 'العنوان أطول من 200 حرف'); end if;
+  if length(coalesce(p_license,'')) > 40 then return jsonb_build_object('ok', false, 'error', 'رقم الترخيص أطول من 40 حرف'); end if;
   if coalesce(trim(p_address),'') = '' then return jsonb_build_object('ok', false, 'error', 'اكتب العنوان'); end if;
   if not public.bd_valid_phone(v_contact) then return jsonb_build_object('ok', false, 'error', 'رقم التواصل: ' || public.bd_phone_error(v_contact)); end if;
   select * into u from public.bd_users where phone = v_phone;
@@ -1209,7 +1220,8 @@ begin
   v_token := encode(extensions.gen_random_bytes(24), 'hex');
   insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
   return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_hospital_json(u));
-end $function$;
+end 
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_request_json(r bd_requests, p_pledges bigint DEFAULT 0)
  RETURNS jsonb
@@ -1407,6 +1419,8 @@ begin
   if public.bd_bad_type(p_blood) then return jsonb_build_object('ok', false, 'error', 'اختار الفصيلة'); end if;
   if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   if not public.bd_gov_ok(p_gov) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_name,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'الاسم أطول من 60 حرف'); end if;
+  if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
   if length(coalesce(p_notes,'')) > 500 then return jsonb_build_object('ok', false, 'error', 'الملاحظات أطول من ٥٠٠ حرف، اختصرها شوية'); end if;
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
@@ -1436,6 +1450,10 @@ begin
   if u.id is null or u.role <> 'hospital' then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
   if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   if not public.bd_gov_ok(p_gov) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_org,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'اسم المستشفى أطول من 60 حرف'); end if;
+  if length(coalesce(p_area,'')) > 60 then return jsonb_build_object('ok', false, 'error', 'المنطقة أطول من 60 حرف'); end if;
+  if length(coalesce(p_address,'')) > 200 then return jsonb_build_object('ok', false, 'error', 'العنوان أطول من 200 حرف'); end if;
+  if length(coalesce(p_license,'')) > 40 then return jsonb_build_object('ok', false, 'error', 'رقم الترخيص أطول من 40 حرف'); end if;
   v_contact := public.bd_norm_phone(p_contact);
   if not public.bd_valid_phone(v_contact) then return jsonb_build_object('ok', false, 'error', 'رقم التواصل: ' || public.bd_phone_error(v_contact)); end if;
   update public.bd_users set name = coalesce(nullif(trim(p_org),''), name) where id = u.id returning * into u;
@@ -1453,7 +1471,8 @@ begin
     hospital_name = coalesce(nullif(trim(coalesce(p_org,'')),''), r.hospital_name)
    where r.hospital_id = u.id and r.status = 'open';
   return jsonb_build_object('ok', true, 'user', public.bd_hospital_json(u));
-end $function$;
+end 
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_valid_phone(p text)
  RETURNS boolean
