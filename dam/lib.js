@@ -218,6 +218,16 @@
     return 'لسه فاضل ' + arNum(me.days_left || 0) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.';
   }
 
+  /* تحذير اختلاف الفصيلة: المنصة كلها مبنية على المطابقة، وقايمة الطلبات بتقول
+     «تقدر تساعد» للمتوافق بس. صفحة الطلب كانت بتدعي أي متبرع يسجل استعداد حتى لو
+     فصيلته مش متوافقة، فالمستشفى كانت بتاخد أسماء مش هتنفعها. مش بنمنع — بنوضّح. */
+  function compatWarn(donorType, reqType) {
+    if (!donorType || !reqType) return '';
+    if (canGiveTo(donorType, reqType)) return '';
+    return 'فصيلتك ' + donorType + ' مش متوافقة مع الطلب ده (' + reqType + '). المستشفى محتاجة ' + reqType +
+      ' — سجّل استعدادك بس لو انت متأكد، أو ابعت اللينك لحد فصيلته مناسبة.';
+  }
+
   /* دمج صفحة جديدة مع اللي معروض، من غير تكرار.
      ليه: الصفحات بتتجاب بالـoffset، فلو حاجة جديدة اتضافت فوق بين ما الصفحة
      الأولى اتحمّلت والتانية اتطلبت، الصفحة اللي بعدها بترجع سطر معروض قبل كده.
@@ -269,6 +279,7 @@
     arCount: arCount,
     mergeById: mergeById,
     blockedTitle: blockedTitle,
+    compatWarn: compatWarn,
     blockedText: blockedText,
     waLink: waLink,
     PASS_MIN: PASS_MIN,
