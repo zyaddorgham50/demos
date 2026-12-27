@@ -118,7 +118,23 @@ m = rpc('bd_matching_requests', {'p_token': dtok})
 mids = [x.get('id') for x in (m.get('requests') or [])]
 check('الطلب ظاهر للمتبرع المتوافق', rid in mids, str(mids[:5]))
 
-print('\n٩) تسجيل الاستعداد')
+print('\n٩) القاعدة الطبية وقت الاستعداد (١٨–٦٥ سنة، و٥٠ كيلو أو أكتر)')
+# متبرع سجل وهو ٦٠ وكمّل ٧١: التعديل المباشر هنا بيعمل نفس أثر مرور الوقت
+cur.execute("update bd_donors set birth_year=1955 where user_id=(select id from bd_users where phone=%s)", (DP,))
+pa = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
+check('الاستعداد مرفوض لسن أكبر من ٦٥', pa.get('ok') is False and pa.get('blocked') == 'age', str(pa)[:200])
+mea = rpc('bd_me_json', {'p_token': dtok})
+u = (mea.get('user') or {})
+check('بيانات المتبرع بتقول السبب (age) ومش قادر يتبرع', u.get('blocked_reason') == 'age' and u.get('can_donate') is False, str(u)[:200])
+cur.execute("update bd_donors set birth_year=1998, weight=48 where user_id=(select id from bd_users where phone=%s)", (DP,))
+pwt = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
+check('الاستعداد مرفوض لوزن أقل من ٥٠', pwt.get('ok') is False and pwt.get('blocked') == 'weight', str(pwt)[:200])
+cur.execute("update bd_donors set weight=75 where user_id=(select id from bd_users where phone=%s)", (DP,))
+cur.execute("delete from bd_throttle")
+meb = rpc('bd_me_json', {'p_token': dtok})
+check('بعد ما البيانات تصلّحت بقى قادر يتبرع', ((meb.get('user') or {}).get('can_donate')) is True, str(meb.get('user'))[:200])
+
+print('\n١٠) تسجيل الاستعداد')
 p1 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
 check('الاستعداد اتسجل', p1.get('ok') is True, str(p1)[:200])
 mine = rpc('bd_my_pledges', {'p_token': dtok})
@@ -127,7 +143,7 @@ p2 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_ph
 check('الاستعداد المكرر بيرجع رسالة واضحة', p2.get('ok') is False and 'مسجل في الطلب' in str(p2.get('error')), str(p2)[:200])
 check('الاستعداد المكرر مبيزوّدش العدد', rpc('bd_my_pledges', {'p_token': dtok}).get('total') == 1)
 
-print('\n١٠) المستشفى بتشوف الاستعداد')
+print('\n١١) المستشفى بتشوف الاستعداد')
 mr = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0})
 row = [x for x in (mr.get('requests') or []) if x.get('id') == rid]
 check('الطلب في لوحة المستشفى', bool(row))
@@ -135,12 +151,12 @@ check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, 
 pl = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
 check('قايمة المتبرعين فيها سطر واحد', len(pl.get('pledges') or []) == 1, str(pl)[:200])
 
-print('\n١١) إشعار المتبرع بالطلب الجديد')
+print('\n١٢) إشعار المتبرع بالطلب الجديد')
 n1 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 kinds = [x.get('kind') for x in (n1.get('items') or [])]
 check('وصله إشعار new_request', 'new_request' in kinds, str(kinds)[:200])
 
-print('\n١٢) المستشفى بتقفل الطلب')
+print('\n١٣) المستشفى بتقفل الطلب')
 cl = rpc('bd_set_request_status', {'p_token': htok, 'p_id': rid, 'p_status': 'fulfilled'})
 check('الطلب اتقفل', cl.get('ok') is True, str(cl)[:200])
 pub2 = rpc('bd_public_requests', {'p_limit': 30, 'p_offset': 0})
@@ -150,12 +166,12 @@ check('صفحته بتقول fulfilled', (d2.get('request') or {}).get('status')
 m2 = rpc('bd_matching_requests', {'p_token': dtok})
 check('اختفى من طلبات المتبرع', rid not in [x.get('id') for x in (m2.get('requests') or [])])
 
-print('\n١٣) إشعار المتبرع إن الطلب اتقفل')
+print('\n١٤) إشعار المتبرع إن الطلب اتقفل')
 n2 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 check('وصله إشعار تاني', (n2.get('total') or 0) >= 2, str(n2.get('total')))
 check('فيه إشعار تاني على نفس الطلب بنوع مختلف', any(x.get('request_id') == rid and x.get('kind') != 'new_request' for x in (n2.get('items') or [])), str([(x.get('kind'), x.get('request_id')) for x in (n2.get('items') or [])])[:200])
 
-print('\n١٤) التنظيف والحالة النهائية')
+print('\n١٥) التنظيف والحالة النهائية')
 cleanup(cur)
 cur.execute("""select (select count(*) from bd_users),(select count(*) from bd_requests),(select count(*) from bd_pledges),
                       (select count(*) from bd_hospitals),(select count(*) from bd_notifications)""")
