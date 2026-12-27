@@ -53,6 +53,24 @@
     return 'اكتب الرقم بالشكل ده: 010xxxxxxxx أو 0xx xxxxxxx';
   }
 
+  /* مين يقدر يتبرع لمين — نفس الجدول الطبي اللي في الداتابيز (bd_can_give_to).
+     بنستخدمه في الواجهة عشان المتبرع يشوف الطلبات اللي يقدر يساعد فيها فعلاً. */
+  var GIVE = {
+    'O-':  ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
+    'O+':  ['O+', 'A+', 'B+', 'AB+'],
+    'A-':  ['A-', 'A+', 'AB-', 'AB+'],
+    'A+':  ['A+', 'AB+'],
+    'B-':  ['B-', 'B+', 'AB-', 'AB+'],
+    'B+':  ['B+', 'AB+'],
+    'AB-': ['AB-', 'AB+'],
+    'AB+': ['AB+']
+  };
+  function canGiveTo(donorType, recipientType) {
+    var list = GIVE[String(donorType || '').toUpperCase()];
+    if (!list) return false;
+    return list.indexOf(String(recipientType || '').toUpperCase()) !== -1;
+  }
+
   function prettyPhone(raw) {
     var d = normPhone(raw);
     if (d.length === 11) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
@@ -145,6 +163,7 @@
     digits: digits,
     cleanPhone: cleanPhone,
     normPhone: normPhone,
+    canGiveTo: canGiveTo,
     validMobile: validMobile,
     validLandline: validLandline,
     validAnyPhone: validAnyPhone,
