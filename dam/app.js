@@ -1751,10 +1751,20 @@
       /* تسجيل الاستعداد متاح لأي فصيلة (بقرار المنتج) مع تحذير للمتبرع، فالمستشفى
          محتاجة تعرف على طول مين فصيلته مش متوافقة قبل ما تكلم حد. */
       var mism = !!(p.blood_type && reqType && !canGiveTo(p.blood_type, reqType));
+      /* المتوافق في الفصيلة مش بالضرورة يقدر يتبرع دلوقتي (وزن/سن/لسه ٩٠ يوم).
+         المستشفى بتكلم واحد مش جاهز فترجع من غير حاجة — فبنقولها الحالة على الكارت. */
+      var readyBit = p.ready === true
+        ? ' <span class="pill pill-open tiny">جاهز للتبرع</span>'
+        : p.ready === false
+          ? ' <span class="pill tiny">' + (p.ready_reason === 'wait'
+              ? 'لسه ' + arNum(p.days_left || 0) + ' يوم'
+              : p.ready_reason === 'age' ? 'مش جاهز — السن'
+              : p.ready_reason === 'weight' ? 'مش جاهز — الوزن' : 'مش جاهز') + '</span>'
+          : '';
       return '<div class="rowitem" style="padding-inline:0">' +
         typeBadge(p.blood_type, 'sm') +
         '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') +
-          (mism ? ' <span class="pill pill-urgent tiny">فصيلة مختلفة</span>' : '') + '</div>' +
+          (mism ? ' <span class="pill pill-urgent tiny">فصيلة مختلفة</span>' : '') + readyBit + '</div>' +
         /* وقت التسجيل الأول (المستشفى تعرف مين لسه جديد)، بعدين الرقم والملاحظة —
            الرقم لوحده LTR، والملاحظة العربية تفضل في سياق RTL */
         '<div class="t2">' + (p.created_at ? timeAgo(p.created_at) + ' · ' : '') +
