@@ -218,6 +218,19 @@
     return 'لسه فاضل ' + arNum(me.days_left || 0) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.';
   }
 
+  /* أرقام المتبرعين اللي فصيلتهم تنفع فعلًا للطلب — للزرار اللي بينسخهم مرة واحدة
+     عشان المستشفى تعمل رسالة واتساب جماعية بدل ما تنسخ رقم رقم.
+     بنستثني: الملغي (مفيش رقم)، اللي رقمه اتشال بعد ٣٠ يوم، والفصيلة اللي مش متوافقة. */
+  function compatPhones(list, reqType) {
+    var out = [];
+    (list || []).forEach(function (p) {
+      if (!p || p.scrubbed || !p.phone) return;
+      if (p.blood_type && reqType && !canGiveTo(p.blood_type, reqType)) return;
+      out.push(String(p.phone));
+    });
+    return out;
+  }
+
   /* تحذير اختلاف الفصيلة: المنصة كلها مبنية على المطابقة، وقايمة الطلبات بتقول
      «تقدر تساعد» للمتوافق بس. صفحة الطلب كانت بتدعي أي متبرع يسجل استعداد حتى لو
      فصيلته مش متوافقة، فالمستشفى كانت بتاخد أسماء مش هتنفعها. مش بنمنع — بنوضّح. */
@@ -280,6 +293,7 @@
     mergeById: mergeById,
     blockedTitle: blockedTitle,
     compatWarn: compatWarn,
+    compatPhones: compatPhones,
     blockedText: blockedText,
     waLink: waLink,
     PASS_MIN: PASS_MIN,
