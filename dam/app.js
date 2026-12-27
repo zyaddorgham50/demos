@@ -1341,9 +1341,9 @@
              من غير فلتر المحافظة الافتراضي — وإلا المتبرع يشوف رقم وميلاقيش زيه */
           ? '<a class="card row" href="#/requests" id="see-matches" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
               '<span>' + arNum(reqs.length) + ' ' + (me.can_donate
-                ? arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه')
-                : arCount(reqs.length, 'طلب محتاج فصيلتك', 'طلبين محتاجين فصيلتك', 'طلبات محتاجة فصيلتك', 'طلب محتاج فصيلتك')) +
-              ' بفصيلتك ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
+                ? arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه') + ' بفصيلتك ' + esc(me.blood_type)
+                : arCount(reqs.length, 'طلب متوافق', 'طلبين متوافقين', 'طلبات متوافقة', 'طلب متوافق') + ' مع فصيلة ' + esc(me.blood_type)) +
+              '</span><span style="color:var(--red)">‹</span></a>'
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
         moreMine + plist +
