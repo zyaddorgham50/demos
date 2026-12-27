@@ -1766,7 +1766,8 @@
       '</div>' +
       '<div class="sheet-actions">' +
         '<button class="btn btn-lg btn-block" id="n-go">نشر الطلب</button>' +
-        '<div class="tiny muted center mt-6">الطلب هيتنشر باسم المستشفى وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
+        '<div class="tiny muted center mt-6">الطلب هيتنشر باسم ' + esc(me.org_name || 'حساب المستشفى') +
+          ' وهيبان لكل المتبرعين المتوافقين مع الفصيلة.</div>' +
       '</div>');
     var picked = wireTypePicker('');
     $('#n-go').addEventListener('click', function () {
