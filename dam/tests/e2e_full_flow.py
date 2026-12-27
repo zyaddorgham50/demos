@@ -201,6 +201,14 @@ check('فلتر «مقفول» مش بيرجّعه', not any(x['id'] == rid for 
 check('فلتر غير معروف = الكل (مش خطأ)', f_bad.get('ok') is True and (f_bad.get('total') or 0) == (f_all.get('total') or 0),
       str((f_bad.get('total'), f_all.get('total'))))
 check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, str(row)[:200])
+# المتوافق الأول في الترتيب حتى لو سجل قبل غيره
+cur.execute("insert into bd_pledges(request_id, donor_name, donor_phone, blood_type, note, created_at) "
+            "values (%s, 'متبرع مختلف', '01100000099', 'A+', null, now())", (rid,))
+pl_ord = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+types_ord = [x.get('blood_type') for x in (pl_ord.get('pledges') or [])]
+check('المتوافق بيجي الأول في القايمة', types_ord == ['O-', 'A+'], str(types_ord))
+cur.execute("delete from bd_pledges where request_id=%s and donor_id is null", (rid,))
+
 check('سطر لوحة المستشفى خفيف', bool(row) and not ({'address', 'contact_phone', 'note', 'patient_name'} & set(row[0].keys())),
       str(sorted((row[0] or {}).keys())))
 check('الكارت بيقول عدد المتوافقين', bool(row) and row[0].get('pledges_ok') == 1, str((row[0] or {}).get('pledges_ok')))
