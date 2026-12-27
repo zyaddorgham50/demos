@@ -264,7 +264,9 @@
     if (!box) return;
     var items = notifState.items || [];
     var head = items.length ? '<div class="row-between" style="margin-bottom:4px">' +
-      '<span class="small muted">' + (notifState.unread ? arNum(notifState.unread) + ' غير مقروء' : 'كله مقروء') + '</span>' +
+      '<span class="small muted">' + (notifState.unread
+        ? arNum(notifState.unread) + ' ' + arCount(notifState.unread, 'غير مقروء', 'غير مقروءين', 'غير مقروءين', 'غير مقروء')
+        : 'كله مقروء') + '</span>' +
       (notifState.unread ? '<button class="btn btn-sm btn-soft" id="n-read-all">تعليم الكل كمقروء</button>' : '') +
       '</div>' : '';
 
@@ -647,7 +649,8 @@
         '<div class="req-tags">' + urgencyPill(r.urgency) +
           (forMe ? '<span class="pill pill-open">تقدر تساعد</span>' : '') +
           '<span class="pill">' + unitsText(r.units) + '</span>' +
-          (r.pledges ? '<span class="pill pill-open">' + arNum(r.pledges) + ' متبرع سجل</span>' : '') +
+          (r.pledges ? '<span class="pill pill-open">' + arNum(r.pledges) + ' ' +
+            arCount(r.pledges, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') + '</span>' : '') +
         '</div>' +
       '</div></a>';
   }
@@ -1563,11 +1566,14 @@
           '</div>' +
           '<div class="req-tags mt-10">' + urgencyPill(r.urgency) +
             /* بعد ما بقى مسموح يسجل أي فصيلة، لازم المستشفى تعرف كام واحد فيهم ينفع فعلًا */
-            '<span class="pill">' + arNum(r.pledges || 0) + ' متبرع سجل' +
+            '<span class="pill">' + arNum(r.pledges || 0) + ' ' +
+              arCount(r.pledges || 0, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') +
               ((typeof r.pledges_ok === 'number' && r.pledges_ok < (r.pledges || 0))
-                ? ' · ' + arNum(r.pledges_ok) + ' متوافق' : '') +
+                ? ' · ' + arNum(r.pledges_ok) + ' ' +
+                  arCount(r.pledges_ok, 'متوافق', 'متوافقين', 'متوافقين', 'متوافق') : '') +
               /* «متوافق» مش معناه «جاهز» — واحد وزنه أقل من ٥٠ أو لسه متبرع قريب مش هينفع */
-              (r.pledges_ready ? ' · ' + arNum(r.pledges_ready) + ' جاهز' : '') + '</span>' +
+              (r.pledges_ready ? ' · ' + arNum(r.pledges_ready) + ' ' +
+                arCount(r.pledges_ready, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') : '') + '</span>' +
             (r.status === 'open' && (r.pledges || 0) >= r.units ? '<span class="pill pill-open">اتغطى — تقدر تقفله</span>' : '') + '</div>' +
           '<div class="grid-2 mt-12">' +
             '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
@@ -1798,7 +1804,8 @@
       var ph = compatPhones(shown, reqType);
       box.innerHTML = '<div class="pl-head">' +
           '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد' +
-            (readyCount ? ' · ' + arNum(readyCount) + ' جاهز دلوقتي' : '') + '</span>' +
+            (readyCount ? ' · ' + arNum(readyCount) + ' ' +
+              arCount(readyCount, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') + ' دلوقتي' : '') + '</span>' +
           /* نسخ أرقام المتوافقين مرة واحدة: المستشفى تعمل رسالة واتساب جماعية بدل رقم رقم */
           (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام المتوافقين (' + arNum(ph.length) + ')</button>' : '') +
         '</div>' +
@@ -1808,7 +1815,9 @@
       if (pc) pc.addEventListener('click', function () {
         var nums = compatPhones(shown, reqType);
         if (!nums.length) return;
-        copyText(nums.join('\n'), 'اتنسخوا ' + arNum(nums.length) + ' رقم', 'الأرقام اهي تحت — انسخها بإيدك');
+        copyText(nums.join('\n'), nums.length === 1 ? 'اتنسخ رقم واحد'
+          : 'اتنسخوا ' + arNum(nums.length) + ' ' + arCount(nums.length, 'رقم', 'رقمين', 'أرقام', 'رقم'),
+          'الأرقام اهي تحت — انسخها بإيدك');
       });
       var pm = document.getElementById('pl-more');
       if (pm) pm.addEventListener('click', function () {
