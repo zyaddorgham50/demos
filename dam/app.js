@@ -42,6 +42,7 @@
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem, mergeById = L.mergeById;
+  var blockedTitle = L.blockedTitle, blockedText = L.blockedText;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -917,8 +918,8 @@
                 /* متبرع مسجل ولسه فاضل على ما يحق له يتبرع: نقول له ده قبل ما يدوس، بدل ما يملا شيت ويرجع
                    بانه مش مسموح — ونسيبه يفضل يقدر يتصل بالمستشفى لو حابب */
                 : (isDonor() && state.me && state.me.can_donate === false)
-                  ? '<div class="card banner banner-warn" style="display:block"><b>لسه فاضل ' + arNum(state.me.days_left) + ' يوم.</b>' +
-                    '<div class="small mt-4">القاعدة الطبية: ٣ شهور بين كل تبرعين. تقدر تتصل بالمستشفى وتقول لهم الميعاد اللي يناسبك.</div></div>'
+                  ? '<div class="card banner banner-warn" style="display:block"><b>' + blockedTitle(state.me) + '.</b>' +
+                    '<div class="small mt-4">' + blockedText(state.me) + ' تقدر تتصل بالمستشفى وتقول لهم الميعاد اللي يناسبك.</div></div>'
                   : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>')) +
           /* لو مفيش واتساب (رقم أرضي) زرار الاتصال بياخد العرض كله بدل ما يفضل نص فاضي */
           '<div class="' + (validMobile(r.contact_phone) ? 'grid-2' : '') + '">' +
@@ -999,8 +1000,8 @@
     if (isHospital()) { toast('انت داخل بحساب مستشفى'); return; }
     var donor = isDonor() ? state.me : null;
     if (donor && !donor.can_donate) {
-      openSheet('<h2>مش مسموح دلوقتي</h2>' +
-        '<p class="small muted" style="margin-bottom:14px">لسه فاضل ' + arNum(donor.days_left) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.</p>' +
+      openSheet('<h2>' + blockedTitle(donor) + '</h2>' +
+        '<p class="small muted" style="margin-bottom:14px">' + blockedText(donor) + '</p>' +
         '<button class="btn btn-block btn-outline" onclick="sheetClose()">تمام</button>');
       return;
     }
@@ -1304,7 +1305,7 @@
       var reqs = m.requests || [];
       var elig = me.can_donate
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
-        : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + arNum(me.days_left) + ' يوم</span>';
+        : '<span class="pill pill-urgent"><span class="pill-dot"></span>' + blockedTitle(me) + '</span>';
 
       var offline = '<div class="card">' + errBox('مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.') +
         '<div class="mt-12"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
