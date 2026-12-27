@@ -1721,7 +1721,10 @@
       var phoneBit = p.scrubbed
         ? '<span class="muted">الرقم اتشال بعد ٣٠ يوم من تقفيل الطلب</span>'
         : '<span dir="ltr">' + esc(prettyPhone(p.phone)) + '</span>';
+      /* فصيلة المتبرع لازم تبان هنا: بعد ما بقى ممكن يسجل استعداد متبرع بفصيلة
+         مش متوافقة (مع تحذير)، المستشفى محتاجة تعرف مين يقدر يفيدها فعلًا. */
       return '<div class="rowitem" style="padding-inline:0">' +
+        typeBadge(p.blood_type, 'sm') +
         '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
         /* الرقم لوحده LTR، والملاحظة العربية تفضل في سياق RTL —
            لما الحاوية كلها كانت LTR، جملة عربية فيها أرقام كانت بتتقطع وتترتب غلط */
