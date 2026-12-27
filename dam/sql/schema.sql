@@ -747,22 +747,37 @@ begin
   return jsonb_build_object('ok', true, 'user', public.bd_hospital_json(u));
 end $function$;
 
-CREATE OR REPLACE FUNCTION public.bd_my_pledges(p_token text)
+CREATE OR REPLACE FUNCTION public.bd_my_pledges(p_token text, p_limit integer DEFAULT 100)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare u public.bd_users; out jsonb;
+declare u public.bd_users; out jsonb; v_lim int; v_total int;
 begin
   u := public.bd_auth(p_token);
   if u.id is null then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
-  select coalesce(jsonb_agg(jsonb_build_object('id', pl.id, 'created_at', pl.created_at,
-      'request', public.bd_request_json(r, (select count(*) from public.bd_pledges p2 where p2.request_id = r.id)))
-      order by pl.created_at desc), '[]'::jsonb) into out
-    from public.bd_pledges pl join public.bd_requests r on r.id = pl.request_id
-   where pl.donor_id = u.id;
-  return jsonb_build_object('ok', true, 'pledges', out);
+  v_lim := greatest(1, least(coalesce(p_limit, 100), 200));
+  select count(*) into v_total from public.bd_pledges pl where pl.donor_id = u.id;
+  with mine as (
+    select pl.id, pl.created_at, pl.request_id
+      from public.bd_pledges pl
+     where pl.donor_id = u.id
+     order by pl.created_at desc
+     limit v_lim
+  ), cnt as (
+    select p2.request_id, count(*) as n
+      from public.bd_pledges p2
+     where p2.request_id in (select request_id from mine)
+     group by 1
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'created_at', m.created_at,
+             'request', public.bd_request_json(r, coalesce(c.n, 0))) order by m.created_at desc), '[]'::jsonb)
+    into out
+    from mine m
+    join public.bd_requests r on r.id = m.request_id
+    left join cnt c on c.request_id = m.request_id;
+  return jsonb_build_object('ok', true, 'pledges', out, 'total', v_total, 'shown', least(v_total, v_lim));
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_my_requests(p_token text)
