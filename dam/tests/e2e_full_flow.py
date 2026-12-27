@@ -308,6 +308,23 @@ n2 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 check('وصله إشعار تاني', (n2.get('total') or 0) >= 2, str(n2.get('total')))
 check('فيه إشعار تاني على نفس الطلب بنوع مختلف', any(x.get('request_id') == rid and x.get('kind') != 'new_request' for x in (n2.get('items') or [])), str([(x.get('kind'), x.get('request_id')) for x in (n2.get('items') or [])])[:200])
 
+print('\n١٤ب) تنضيف الجلسات والـthrottle مجدول وشغال')
+cur.execute("insert into bd_sessions(token, user_id, expires_at) select 'e2e-expired', id, now() - interval '3 days' from bd_users limit 1")
+cur.execute("insert into bd_sessions(token, user_id, expires_at) select 'e2e-live', id, now() + interval '30 days' from bd_users limit 1")
+cur.execute("select public.bd_sessions_cleanup()")
+cleanup_res = cur.fetchone()[0]
+cur.execute("select count(*) from bd_sessions where token = 'e2e-expired'")
+gone = cur.fetchone()[0]
+cur.execute("select count(*) from bd_sessions where token = 'e2e-live'")
+kept = cur.fetchone()[0]
+check('الجلسة المنتهية بتتمسح', gone == 0 and (cleanup_res or {}).get('removed', 0) >= 1, str(cleanup_res))
+check('الجلسة السارية بتفضل', kept == 1, str(kept))
+cur.execute("delete from bd_sessions where token = 'e2e-live'")
+cur.execute("select count(*) from cron.job where jobname in ('bd-sessions-cleanup','bd-throttle-cleanup')")
+check('تنضيف الجلسات والـthrottle مجدولين', cur.fetchone()[0] == 2, 'المجدول مش موجود')
+cur.execute("select has_function_privilege('anon','public.bd_sessions_cleanup()','execute')")
+check('الزائر مش قادر ينفّذ تنضيف الجلسات', cur.fetchone()[0] is False)
+
 print('\n١٥) التنظيف والحالة النهائية')
 cleanup(cur)
 cur.execute("""select (select count(*) from bd_users),(select count(*) from bd_requests),(select count(*) from bd_pledges),
