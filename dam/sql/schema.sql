@@ -1040,6 +1040,7 @@ begin
   if public.bd_bad_type(p_blood) then return jsonb_build_object('ok', false, 'error', 'اختار الفصيلة'); end if;
   if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   if not public.bd_gov_ok(p_gov) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_notes,'')) > 500 then return jsonb_build_object('ok', false, 'error', 'الملاحظات أطول من ٥٠٠ حرف، اختصرها شوية'); end if;
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
     return jsonb_build_object('ok', false, 'error', 'التبرع مسموح من ١٨ لـ ٦٥ سنة'); end if;
@@ -1093,7 +1094,8 @@ begin
   v_token := encode(extensions.gen_random_bytes(24), 'hex');
   insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
   return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_donor_json(u));
-end $function$;
+end 
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_register_hospital(p_phone text, p_password text, p_org text, p_kind text, p_gov text, p_area text, p_address text, p_contact text, p_license text DEFAULT NULL::text)
  RETURNS jsonb
@@ -1345,6 +1347,7 @@ begin
   if public.bd_bad_type(p_blood) then return jsonb_build_object('ok', false, 'error', 'اختار الفصيلة'); end if;
   if coalesce(trim(p_gov),'') = '' then return jsonb_build_object('ok', false, 'error', 'اختار المحافظة'); end if;
   if not public.bd_gov_ok(p_gov) then return jsonb_build_object('ok', false, 'error', 'اختار محافظة من القايمة'); end if;
+  if length(coalesce(p_notes,'')) > 500 then return jsonb_build_object('ok', false, 'error', 'الملاحظات أطول من ٥٠٠ حرف، اختصرها شوية'); end if;
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
     return jsonb_build_object('ok', false, 'error', 'التبرع مسموح من ١٨ لـ ٦٥ سنة'); end if;
@@ -1355,10 +1358,11 @@ begin
   update public.bd_users set name = coalesce(nullif(left(trim(p_name),60),''), name) where id = u.id returning * into u;
   update public.bd_donors set blood_type = p_blood, governorate = trim(p_gov),
     area = nullif(trim(coalesce(p_area,'')),''), birth_year = p_birth_year, weight = p_weight,
-    last_donation = p_last_donation, notes = nullif(trim(coalesce(p_notes,'')),''), updated_at = now()
+    last_donation = p_last_donation, notes = case when p_notes is null then notes else nullif(trim(p_notes),'') end, updated_at = now()
    where user_id = u.id;
   return jsonb_build_object('ok', true, 'user', public.bd_donor_json(u));
-end $function$;
+end 
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_update_hospital(p_token text, p_org text, p_kind text, p_gov text, p_area text, p_address text, p_contact text, p_license text)
  RETURNS jsonb
