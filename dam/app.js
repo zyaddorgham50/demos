@@ -40,7 +40,7 @@
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
-  var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
+  var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem;
   function toast(msg) {
     toastEl.textContent = msg;
@@ -727,7 +727,7 @@
 
       /* لو الشبكة فشلت منقولش «مفيش طلبات» — ده كلام غلط، نقول الحقيقة ونعطي «جرب تاني» */
       var list = failed
-        ? '<div class="card"><div class="err" role="alert">مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.</div>' +
+        ? '<div class="card">' + errBox('مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.') +
           '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="home-retry">جرب تاني</button></div></div>'
         : (reqs.length
           ? '<div class="card flush">' + reqs.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>'
@@ -857,7 +857,7 @@
         wireMore();
       }, function (e) {
         if (!alive(g)) return;
-        mount('<div class="stack">' + chrome() + '<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div>' +
+        mount('<div class="stack">' + chrome() + '<div class="card">' + errBox(errText(e)) +
           '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="list-retry">جرب تاني</button></div></div></div>');
         wire();
         var lr = $('#list-retry');
@@ -977,7 +977,7 @@
       if (ub) ub.addEventListener('click', function () { openUnpledge(r); });
     }, function (e) {
       if (!alive(g)) return;
-      mount('<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div>' +
+      mount('<div class="card">' + errBox(errText(e)) +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
       $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
     });
@@ -991,8 +991,8 @@
       '<button class="btn btn-lg btn-block btn-danger" id="u-go">أيوة، الغِله</button>' +
       '<button class="btn btn-block btn-outline" style="margin-top:8px" onclick="sheetClose()">رجوع</button>');
     $('#u-go').addEventListener('click', function () {
-      var btn = this, errBox = $('#u-err');
-      errBox.innerHTML = '';
+      var btn = this, errEl = $('#u-err');
+      errEl.innerHTML = '';
       var back = busy(btn, 'بيتشال...');
       rpc('bd_unpledge', { p_token: state.token, p_request_id: r.id }).then(function (res) {
         if (!res || !res.ok) {
@@ -1005,7 +1005,7 @@
             return;
           }
           back();
-          errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(msg) + '</div>';
+          errEl.innerHTML = errBox(msg, '', 'margin-top:10px');
           return;
         }
         pledgedNow[r.id] = false;
@@ -1014,7 +1014,7 @@
         renderRequestDetail(r.id);
       }, function () {
         back();
-        errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">النت فصل. جرب تاني.</div>';
+        errEl.innerHTML = errBox('النت فصل. جرب تاني.', '', 'margin-top:10px');
       });
     });
   }
@@ -1053,11 +1053,11 @@
       var note = ($('#p-note') && $('#p-note').value.trim()) || '';
       var name = donor ? '' : (($('#p-name') && $('#p-name').value.trim()) || '');
       var phone = donor ? '' : (($('#p-phone') && $('#p-phone').value.trim()) || '');
-      var errBox = $('#p-err');
-      errBox.innerHTML = '';
+      var errEl = $('#p-err');
+      errEl.innerHTML = '';
       if (!donor) {
-        if (!name) { errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">اكتب اسمك</div>'; return; }
-        if (!validMobile(phone)) { errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(phoneError(phone)) + '</div>'; return; }
+        if (!name) { errEl.innerHTML = errBox('اكتب اسمك', '', 'margin-top:10px'); return; }
+        if (!validMobile(phone)) { errEl.innerHTML = errBox(phoneError(phone), '', 'margin-top:10px'); return; }
       }
       var pledgeDone = busy(btn, 'بيبعت...');
       rpc('bd_pledge', { p_token: state.token || '', p_request_id: r.id, p_name: name, p_phone: phone, p_note: note })
@@ -1082,7 +1082,7 @@
               return;
             }
             pledgeDone();
-            errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(msg) + '</div>';
+            errEl.innerHTML = errBox(msg, '', 'margin-top:10px');
             return;
           }
           pledgedNow[r.id] = true;
@@ -1091,7 +1091,7 @@
           renderRequestDetail(r.id);
         }, function (e) {
           pledgeDone();
-          errBox.innerHTML = '<div class="err" role="alert" style="margin-top:10px">' + esc(errText(e)) + '</div>';
+          errEl.innerHTML = errBox(errText(e), '', 'margin-top:10px');
         });
     });
   }
@@ -1127,14 +1127,14 @@
       var phone = $('#l-phone').value.trim(), pass = $('#l-pass').value;
       var err = $('#l-err'); err.innerHTML = '';
       markInvalid('#l-phone', null, false); markInvalid('#l-pass', null, false);
-      if (!validAnyPhone(phone)) { err.innerHTML = '<div class="err" role="alert">' + esc(phoneError(phone)) + '</div>'; markInvalid('#l-phone', err, true); return; }
-      if (!pass) { err.innerHTML = '<div class="err" role="alert">اكتب كلمة السر</div>'; markInvalid('#l-pass', err, true); return; }
+      if (!validAnyPhone(phone)) { err.innerHTML = errBox(phoneError(phone)); markInvalid('#l-phone', err, true); return; }
+      if (!pass) { err.innerHTML = errBox('اكتب كلمة السر'); markInvalid('#l-pass', err, true); return; }
       var loginDone = busy($('#l-go'), 'بيدخل...');
       rpc('bd_login', { p_phone: phone, p_password: pass }).then(function (res) {
         if (!res || !res.ok) {
           loginDone();
           var em = (res && res.error) || '';
-          err.innerHTML = '<div class="err" role="alert">' + esc(em || 'مش قادر أدخل') + '</div>';
+          err.innerHTML = errBox(em || 'مش قادر أدخل');
           if (em.indexOf('كلمة السر') !== -1) markInvalid('#l-pass', err, true);
           else if (em.indexOf('الرقم') !== -1) markInvalid('#l-phone', err, true);
           return;
@@ -1148,7 +1148,7 @@
         go(back || (res.user.role === 'hospital' ? '#/hospital' : '#/me'));
       }, function (e) {
         loginDone();
-        err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
+        err.innerHTML = errBox(errText(e));
       });
     }
     $('#l-go').addEventListener('click', submit);
@@ -1231,7 +1231,7 @@
       var formDone = busy(b, 'ثانية واحدة...');
       function fail(m, fid) {
         var extra = (m.indexOf('متسجل') !== -1) ? ' <a href="#/login" style="color:inherit;text-decoration:underline;font-weight:800">ادخل بحسابك</a>' : '';
-        err.innerHTML = '<div class="err" role="alert">' + esc(m) + extra + '</div>';
+        err.innerHTML = errBox(m, extra);
         if (fid) markInvalid(fid, err, true);
         err.scrollIntoView({ block: 'center' });
         formDone();
@@ -1330,7 +1330,7 @@
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
         : '<span class="pill pill-urgent"><span class="pill-dot"></span>فاضل ' + arNum(me.days_left) + ' يوم</span>';
 
-      var offline = '<div class="card"><div class="err" role="alert">مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.</div>' +
+      var offline = '<div class="card">' + errBox('مفيش اتصال بالإنترنت — مش قادرين نجيب بياناتك دلوقتي.') +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="me-retry">جرب تاني</button></div></div>';
       var plist = failed ? offline
         : pledges.length
@@ -1408,14 +1408,14 @@
     $('#e-go').addEventListener('click', function () {
       var b = this, err = $('#e-err'); err.innerHTML = '';
       var gov = $('#e-gov').value;
-      if (!gov) { err.innerHTML = '<div class="err" role="alert">اختار المحافظة</div>'; return; }
+      if (!gov) { err.innerHTML = errBox('اختار المحافظة'); return; }
       /* الوزن: نتأكد منه هنا قبل ما نروح للسيرفر، ونعلّم الخانة نفسها
          (كانت بترجع رسالة عامة في صندوق تحت الفورم من غير ما تعرف الخانة الغلط) */
       markInvalid('#e-weight', null, false);
       var wRaw = toLatin($('#e-weight').value.trim());
       var wVal = wRaw ? parseInt(wRaw, 10) : null;
       if (wRaw && (!wVal || wVal < 50 || wVal > 300)) {
-        err.innerHTML = '<div class="err" role="alert">الوزن لازم يكون بين ٥٠ و٣٠٠ كيلو</div>';
+        err.innerHTML = errBox('الوزن لازم يكون بين ٥٠ و٣٠٠ كيلو');
         markInvalid('#e-weight', err, true);
         return;
       }
@@ -1429,13 +1429,13 @@
       }).then(function (res) {
         if (!res || !res.ok) {
           saveDone();
-          err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
+          err.innerHTML = errBox(res && res.error ? res.error : 'مش قادر أحفظ');
           return;
         }
         setMe(res.user); closeSheet(); toast('اتحفظ'); renderDonorHome();
       }, function (e) {
         saveDone();
-        err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
+        err.innerHTML = errBox(errText(e));
       });
     });
   }
@@ -1456,20 +1456,20 @@
     function submit() {
       var err = $('#pw-err'); err.innerHTML = '';
       var problem = passProblem($('#pw-old').value, $('#pw-new').value, $('#pw-new2').value);
-      if (problem) { err.innerHTML = '<div class="err" role="alert">' + esc(problem) + '</div>'; return; }
+      if (problem) { err.innerHTML = errBox(problem); return; }
       var done = busy(b, 'بيتغير...');
       rpc('bd_change_password', { p_token: state.token, p_old: $('#pw-old').value, p_new: $('#pw-new').value })
         .then(function (res) {
           if (!res || !res.ok) {
             done();
-            err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أغيّر كلمة السر') + '</div>';
+            err.innerHTML = errBox(res && res.error ? res.error : 'مش قادر أغيّر كلمة السر');
             return;
           }
           closeSheet();
           toast('اتغيرت كلمة السر');
         }, function (e) {
           done();
-          err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
+          err.innerHTML = errBox(errText(e));
         });
     }
     b.addEventListener('click', submit);
@@ -1617,7 +1617,7 @@
       }
     }, function (e) {
       if (!alive(g)) return;
-      mount('<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div></div>');
+      mount('<div class="card">' + errBox(errText(e)) + '</div>');
     });
   }
 
@@ -1637,7 +1637,7 @@
     function unlock(msg) {
       closing = false;
       if (closeDone) { closeDone(); closeDone = null; }
-      if (msg) $('#c-err').innerHTML = '<div class="err" role="alert">' + esc(msg) + '</div>';
+      if (msg) $('#c-err').innerHTML = errBox(msg);
     }
     Array.prototype.forEach.call(statusBtns, function (b) {
       b.addEventListener('click', function () {
@@ -1684,7 +1684,7 @@
       var b = this, err = $('#n-err'); err.innerHTML = '';
       var publishDone = null;
       function fail(m, fid) {
-        err.innerHTML = '<div class="err" role="alert">' + esc(m) + '</div>';
+        err.innerHTML = errBox(m);
         if (fid) markInvalid(fid, err, true);
         if (publishDone) publishDone();
       }
@@ -1713,7 +1713,7 @@
     openSheet('<h2>المتبرعين اللي سجلوا</h2><div id="pl-box" style="margin-top:12px"><div class="spinner"></div></div>');
     function plFail(msg) {
       if (!$('#pl-box')) return;
-      $('#pl-box').innerHTML = '<div class="err" role="alert">' + esc(msg) + '</div>' +
+      $('#pl-box').innerHTML = errBox(msg) +
         '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="pl-retry">جرب تاني</button></div>';
       $('#pl-retry').addEventListener('click', function () { pledgesSheet(id); });
     }
@@ -1774,7 +1774,7 @@
     $('#he-go').addEventListener('click', function () {
       var b = this, err = $('#he-err'); err.innerHTML = '';
       var hgov = $('#he-gov').value;
-      if (!hgov) { err.innerHTML = '<div class="err" role="alert">اختار المحافظة</div>'; return; }
+      if (!hgov) { err.innerHTML = errBox('اختار المحافظة'); return; }
       var hospDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_hospital', {
         p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
@@ -1784,7 +1784,7 @@
       }).then(function (res) {
         if (!res || !res.ok) {
           hospDone();
-          err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أحفظ') + '</div>';
+          err.innerHTML = errBox(res && res.error ? res.error : 'مش قادر أحفظ');
           return;
         }
         setMe(res.user); closeSheet();
@@ -1793,7 +1793,7 @@
         renderHospital();
       }, function (e) {
         hospDone();
-        err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
+        err.innerHTML = errBox(errText(e));
       });
     });
   }
