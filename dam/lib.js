@@ -197,6 +197,29 @@
     return '';
   }
 
+  /* دمج صفحة جديدة مع اللي معروض، من غير تكرار.
+     ليه: الصفحات بتتجاب بالـoffset، فلو حاجة جديدة اتضافت فوق بين ما الصفحة
+     الأولى اتحمّلت والتانية اتطلبت، الصفحة اللي بعدها بترجع سطر معروض قبل كده.
+     الاختبار: اتضاف طلب «حرج» جديد والنتيجة كانت كارت مكرر في القايمة.
+     بيشيل المكرر بالـid، والسطر اللي مالوش id بيفضل زي ما هو. */
+  function mergeById(existing, incoming) {
+    var seen = {}, out = [];
+    (existing || []).forEach(function (it) {
+      var id = it && it.id;
+      if (id != null) seen[id] = 1;
+      out.push(it);
+    });
+    (incoming || []).forEach(function (it) {
+      var id = it && it.id;
+      if (id != null) {
+        if (seen[id]) return;
+        seen[id] = 1;
+      }
+      out.push(it);
+    });
+    return out;
+  }
+
   function waLink(phone, text) {
     var p = normPhone(phone);
     if (p.indexOf('0') === 0) p = '20' + p.slice(1);
@@ -223,6 +246,7 @@
     pledgeText: pledgeText,
     unitsText: unitsText,
     arCount: arCount,
+    mergeById: mergeById,
     waLink: waLink,
     PASS_MIN: PASS_MIN,
     passProblem: passProblem,
