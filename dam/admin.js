@@ -232,7 +232,7 @@
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش مستشفيات مسجلة' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
     body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
-      '<th>المنشأة</th><th>النوع</th><th>المكان</th><th>الموبايل</th><th>الترخيص</th><th>طلبات</th><th>الحالة</th><th></th>' +
+      '<th>المنشأة</th><th>النوع</th><th>المكان</th><th>الموبايل</th><th>الترخيص</th><th>طلبات</th><th>الحالة</th><th><span class="sr-only">إجراءات</span></th>' +
       '</tr></thead><tbody>' + list.map(function (h) {
         return '<tr>' +
           '<td><b>' + esc(h.org_name) + '</b><div class="tiny muted">' + arDate(h.created_at) + '</div></td>' +
@@ -285,7 +285,7 @@
     var urg = { normal: 'عادي', urgent: 'مستعجل', critical: 'حرج' };
     var st = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
     body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
-      '<th>المستشفى</th><th>الفصيلة</th><th>أكياس</th><th>المكان</th><th>الاستعجال</th><th>استعدادات</th><th>الحالة</th><th>التاريخ</th><th></th>' +
+      '<th>المستشفى</th><th>الفصيلة</th><th>أكياس</th><th>المكان</th><th>الاستعجال</th><th>استعدادات</th><th>الحالة</th><th>التاريخ</th><th><span class="sr-only">إجراءات</span></th>' +
       '</tr></thead><tbody>' + list.map(function (r) {
         return '<tr>' +
           '<td><b>' + esc(r.hospital_name) + '</b>' + (r.hospital_verified ? '' : ' <span class="pill pill-urgent tiny">غير موثّق</span>') + '</td>' +
@@ -336,7 +336,7 @@
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش متبرعين' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
     body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
-      '<th>الاسم</th><th>الفصيلة</th><th>المكان</th><th>الموبايل</th><th>آخر تبرع</th><th>استعدادات</th><th>مسجل من</th><th></th>' +
+      '<th>الاسم</th><th>الفصيلة</th><th>المكان</th><th>الموبايل</th><th>آخر تبرع</th><th>استعدادات</th><th>مسجل من</th><th><span class="sr-only">إجراءات</span></th>' +
       '</tr></thead><tbody>' + list.map(function (d) {
         return '<tr>' +
           '<td><b>' + esc(d.name) + '</b>' + (d.is_active ? '' : ' <span class="pill pill-done tiny">موقوف</span>') + '</td>' +
