@@ -494,6 +494,16 @@ test('excludeIds: بيستحمل قايمة فاضية أو null', function () {
   assert.deepStrictEqual(lib.excludeIds([{ id: 'x' }], null).length, 1);
 });
 
+test('compatPhones: الأرقام الممسوحة مش بتدخل في النسخ', function () {
+  var list = [
+    { phone: '01000000001', blood_type: 'O-' },
+    { phone: null, blood_type: 'O-', scrubbed: true },
+    { phone: 'scrubbed:abc', blood_type: 'O-', scrubbed: true },
+    { phone: '01000000002', blood_type: 'A+' }
+  ];
+  assert.deepStrictEqual(lib.compatPhones(list, 'O-'), ['01000000001']);
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
