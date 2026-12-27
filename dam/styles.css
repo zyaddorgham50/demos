@@ -311,6 +311,13 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 .sheet-actions{position:sticky;bottom:0;margin:6px -16px 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:2}
 .sheet h2,.sheet h3{font-size:17px;font-weight:800;margin-bottom:4px}
 
+/* مسافات علوية صغيرة متكررة — كانت inline في ٤٤ موضع في app.js */
+.mt-4{margin-top:4px}
+.mt-6{margin-top:6px}
+.mt-10{margin-top:10px}
+.mt-12{margin-top:12px}
+.mt-14{margin-top:14px}
+
 /* ---------- footer ---------- */
 .site-footer{max-width:var(--maxw);margin:8px auto 0;padding:18px 18px 26px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
 .site-footer a{color:var(--red);font-weight:700}
