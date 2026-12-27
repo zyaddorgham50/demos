@@ -55,7 +55,7 @@
       '<div class="card stack">' +
         '<div><b style="font-size:17px">كود الإدارة</b>' +
         '<div class="small muted" style="margin-top:4px">الكود بيتبعت لمالك المنصة بس.</div></div>' +
-        '<div class="field"><label class="label">الكود</label><input class="input" id="a-code" placeholder="DAM-XXXX-XXXX" dir="ltr" style="text-align:left"></div>' +
+        '<div class="field"><label class="label" for="a-code">الكود</label><input class="input" id="a-code" placeholder="DAM-XXXX-XXXX" dir="ltr" style="text-align:left"></div>' +
         '<div id="a-err"></div>' +
         '<button class="btn btn-block" id="a-go">دخول</button>' +
       '</div></div>';
