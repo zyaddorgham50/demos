@@ -422,11 +422,11 @@ declare u public.bd_users;
 begin
   if coalesce(p_token,'') = '' then return null; end if;
   select us.* into u from public.bd_sessions s join public.bd_users us on us.id = s.user_id
-   where s.token = p_token and s.expires_at > now() and us.is_active;
+   where s.token = public.bd_token_hash(p_token) and s.expires_at > now() and us.is_active;
   if u.id is null then return null; end if;
   /* تمديد الجلسة مع الاستخدام — مرة كل يوم على الأكثر، عشان ما نكتبش في الداتابيز مع كل نداء */
   update public.bd_sessions set expires_at = now() + interval '90 days'
-   where token = p_token and expires_at < now() + interval '89 days';
+   where token = public.bd_token_hash(p_token) and expires_at < now() + interval '89 days';
   return u;
 end $function$;
 
@@ -619,7 +619,7 @@ begin
   perform public.bd_throttle_clear(v_bucket);
   delete from public.bd_sessions where expires_at < now() - interval '1 day';
   v_token := encode(extensions.gen_random_bytes(24), 'hex');
-  insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+  insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
   if u.role = 'donor' then return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_donor_json(u)); end if;
   return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_hospital_json(u));
 end $function$;
@@ -631,7 +631,7 @@ CREATE OR REPLACE FUNCTION public.bd_logout(p_token text)
  SET search_path TO 'public', 'extensions'
 AS $function$
 begin
-  delete from public.bd_sessions where token = p_token;
+  delete from public.bd_sessions where token = public.bd_token_hash(p_token);
   return jsonb_build_object('ok', true);
 end $function$;
 
@@ -998,7 +998,7 @@ begin
     -- نفس الرقم ونفس كلمة السر: ندخّله بدل ما نرفض التسجيل (بتحصل لو ضغط مرتين)
     if u.role = 'donor' and u.pass_hash = extensions.crypt(coalesce(p_password,''), u.pass_hash) then
       v_token := encode(extensions.gen_random_bytes(24), 'hex');
-      insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+      insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
       return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_donor_json(u), 'again', true);
     end if;
     return jsonb_build_object('ok', false, 'error', 'الرقم ده متسجل قبل كده.');
@@ -1015,7 +1015,7 @@ begin
     end if;
     if u.role = 'donor' and u.pass_hash = extensions.crypt(coalesce(p_password,''), u.pass_hash) then
       v_token := encode(extensions.gen_random_bytes(24), 'hex');
-      insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+      insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
       return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_donor_json(u), 'again', true);
     end if;
     return jsonb_build_object('ok', false, 'error', 'الرقم ده متسجل قبل كده.');
@@ -1037,7 +1037,7 @@ begin
    limit 5;
   delete from public.bd_sessions where expires_at < now() - interval '1 day';
   v_token := encode(extensions.gen_random_bytes(24), 'hex');
-  insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+  insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
   return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_donor_json(u));
 end $function$;
 
@@ -1067,7 +1067,7 @@ begin
   if u.id is not null then
     if u.role = 'hospital' and u.pass_hash = extensions.crypt(coalesce(p_password,''), u.pass_hash) then
       v_token := encode(extensions.gen_random_bytes(24), 'hex');
-      insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+      insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
       return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_hospital_json(u), 'again', true);
     end if;
     return jsonb_build_object('ok', false, 'error', 'الرقم ده متسجل قبل كده.');
@@ -1083,7 +1083,7 @@ begin
     end if;
     if u.role = 'hospital' and u.pass_hash = extensions.crypt(coalesce(p_password,''), u.pass_hash) then
       v_token := encode(extensions.gen_random_bytes(24), 'hex');
-      insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+      insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
       return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_hospital_json(u), 'again', true);
     end if;
     return jsonb_build_object('ok', false, 'error', 'الرقم ده متسجل قبل كده.');
@@ -1094,7 +1094,7 @@ begin
           nullif(trim(coalesce(p_license,'')),''));
   delete from public.bd_sessions where expires_at < now() - interval '1 day';
   v_token := encode(extensions.gen_random_bytes(24), 'hex');
-  insert into public.bd_sessions(token, user_id) values (v_token, u.id);
+  insert into public.bd_sessions(token, user_id) values (public.bd_token_hash(v_token), u.id);
   return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_hospital_json(u));
 end $function$;
 
@@ -1232,6 +1232,15 @@ CREATE OR REPLACE FUNCTION public.bd_today()
  LANGUAGE sql
  STABLE
 AS $function$ select (now() at time zone 'Africa/Cairo')::date $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_token_hash(p_token text)
+ RETURNS text
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO 'public', 'extensions'
+AS $function$
+  select encode(extensions.digest(convert_to(coalesce(p_token, ''), 'UTF8'), 'sha256'), 'hex');
+$function$;
 
 CREATE OR REPLACE FUNCTION public.bd_units_text(p_n integer)
  RETURNS text
