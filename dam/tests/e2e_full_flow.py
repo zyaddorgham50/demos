@@ -134,6 +134,26 @@ cur.execute("delete from bd_throttle")
 meb = rpc('bd_me_json', {'p_token': dtok})
 check('بعد ما البيانات تصلّحت بقى قادر يتبرع', ((meb.get('user') or {}).get('can_donate')) is True, str(meb.get('user'))[:200])
 
+print('\n٩ب) «تقدر تتبرع؟» لازم تكون نفس الإجابة في كل الـendpoints')
+me1 = rpc('bd_me_json', {'p_token': dtok}).get('user') or {}
+mt1 = rpc('bd_matching_requests', {'p_token': dtok})
+check('متطابقين (متبرع عادي)', me1.get('can_donate') == mt1.get('can_donate') is True,
+      str((me1.get('can_donate'), mt1.get('can_donate'))))
+cur.execute("update bd_donors set birth_year=1955 where user_id=(select id from bd_users where phone=%s)", (DP,))
+me2 = rpc('bd_me_json', {'p_token': dtok}).get('user') or {}
+mt2 = rpc('bd_matching_requests', {'p_token': dtok})
+check('متطابقين (فوق ٦٥)', me2.get('can_donate') is False and mt2.get('can_donate') is False,
+      str((me2.get('can_donate'), mt2.get('can_donate'))))
+check('سبب المنع واحد', (me2.get('blocked_reason') or '') == (mt2.get('blocked_reason') or '') == 'age',
+      str((me2.get('blocked_reason'), mt2.get('blocked_reason'))))
+cur.execute("update bd_donors set birth_year=1998, last_donation=public.bd_today() - 10 where user_id=(select id from bd_users where phone=%s)", (DP,))
+me3 = rpc('bd_me_json', {'p_token': dtok}).get('user') or {}
+mt3 = rpc('bd_matching_requests', {'p_token': dtok})
+check('متطابقين (متبرع قبل ١٠ أيام)', me3.get('can_donate') is False and mt3.get('can_donate') is False,
+      str((me3.get('can_donate'), mt3.get('can_donate'))))
+cur.execute("update bd_donors set last_donation=null where user_id=(select id from bd_users where phone=%s)", (DP,))
+cur.execute("delete from bd_throttle")
+
 print('\n١٠) تسجيل الاستعداد')
 p1 = rpc('bd_pledge', {'p_token': dtok, 'p_request_id': rid, 'p_name': '', 'p_phone': '', 'p_note': ''})
 check('الاستعداد اتسجل', p1.get('ok') is True, str(p1)[:200])
