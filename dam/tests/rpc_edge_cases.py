@@ -170,5 +170,21 @@ check('أول ٥ استعدادات من نفس الرقم بتنجح', len(firs
 check('السادس من نفس الرقم بيتمنع', bool(last.get('throttled')) or not last.get('ok'),
       json.dumps(last, ensure_ascii=False)[:120])
 
+# ---------- التنظيف ----------
+# السكربت ده بيسيب مستشفى ومتبرع وطلبات وراه، وده كان بيلوّث قاعدة البيانات بعد
+# كل تشغيل (اتكشف في جولة ١٥٨: ٣ يوزر و٨ طلبات فضلوا). التنظيف بقى جزء من التست.
+TEST_PHONES = ['010000992%']
+for q in ("delete from bd_notifications where user_id in (select id from bd_users where phone like %s)",
+          "delete from bd_pledges where request_id in (select id from bd_requests where hospital_id in (select id from bd_users where phone like %s))",
+          "delete from bd_requests where hospital_id in (select id from bd_users where phone like %s)",
+          "delete from bd_sessions where user_id in (select id from bd_users where phone like %s)",
+          "delete from bd_hospitals where user_id in (select id from bd_users where phone like %s)",
+          "delete from bd_donors where user_id in (select id from bd_users where phone like %s)",
+          "delete from bd_users where phone like %s"):
+    cur.execute(q, (TEST_PHONES[0],))
+cur.execute("delete from bd_throttle")
+cur.execute("select count(*) from bd_users where phone like %s", (TEST_PHONES[0],))
+check('داتا التست اتشالت', cur.fetchone()[0] == 0)
+
 print('\nنجح %d — فشل %d' % (ok, bad))
 sys.exit(1 if bad else 0)
