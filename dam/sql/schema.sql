@@ -1247,8 +1247,8 @@ begin
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
     return jsonb_build_object('ok', false, 'error', 'التبرع مسموح من ١٨ لـ ٦٥ سنة'); end if;
-  if p_weight is not null and p_weight < 50 then
-    return jsonb_build_object('ok', false, 'error', 'التبرع مسموح للوزن ٥٠ كيلو أو أكتر'); end if;
+  if p_weight is not null and (p_weight < 50 or p_weight > 300) then
+    return jsonb_build_object('ok', false, 'error', 'الوزن لازم يكون بين ٥٠ و٣٠٠ كيلو'); end if;
   if p_last_donation is not null and p_last_donation > public.bd_today() then
     return jsonb_build_object('ok', false, 'error', 'تاريخ آخر تبرع مينفعش يكون في المستقبل'); end if;
   select * into u from public.bd_users where phone = v_phone;
@@ -1603,8 +1603,8 @@ begin
   v_age := case when p_birth_year is null then null else extract(year from public.bd_today())::int - p_birth_year end;
   if v_age is not null and (v_age < 18 or v_age > 65) then
     return jsonb_build_object('ok', false, 'error', 'التبرع مسموح من ١٨ لـ ٦٥ سنة'); end if;
-  if p_weight is not null and p_weight < 50 then
-    return jsonb_build_object('ok', false, 'error', 'التبرع مسموح للوزن ٥٠ كيلو أو أكتر'); end if;
+  if p_weight is not null and (p_weight < 50 or p_weight > 300) then
+    return jsonb_build_object('ok', false, 'error', 'الوزن لازم يكون بين ٥٠ و٣٠٠ كيلو'); end if;
   if p_last_donation is not null and p_last_donation > public.bd_today() then
     return jsonb_build_object('ok', false, 'error', 'تاريخ آخر تبرع مينفعش يكون في المستقبل'); end if;
   update public.bd_users set name = coalesce(nullif(left(trim(p_name),60),''), name) where id = u.id returning * into u;
