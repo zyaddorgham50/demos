@@ -36,7 +36,7 @@
   /* الدوال الخالصة في lib.js (مشتركة مع الاختبارات)، وهنا بنستخدمها بأسمائها */
   var L = window.DamLib;
   if (!L) throw new Error('lib.js مش متحمّل');
-  var esc = L.esc, cleanPhone = L.cleanPhone, normPhone = L.normPhone;
+  var esc = L.esc, cleanPhone = L.cleanPhone, normPhone = L.normPhone, canGiveTo = L.canGiveTo;
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
@@ -564,7 +564,8 @@
 
 
   /* ---------------- الرئيسية ---------------- */
-  function reqCard(r) {
+  /* forMe: الطلب ده متوافق مع فصيلة المتبرع الداخل (جدول التوافق الطبي) */
+  function reqCard(r, forMe) {
     return '<a class="req" href="#/q/' + r.id + '">' +
       typeBadge(r.blood_type) +
       '<div class="req-body">' +
@@ -574,10 +575,26 @@
           '<span>·</span><span>' + timeAgo(r.created_at) + '</span>' +
         '</div>' +
         '<div class="req-tags">' + urgencyPill(r.urgency) +
+          (forMe ? '<span class="pill pill-open">تقدر تساعد</span>' : '') +
           '<span class="pill">' + unitsText(r.units) + '</span>' +
           (r.pledges ? '<span class="pill pill-open">' + arNum(r.pledges) + ' متبرع سجل</span>' : '') +
         '</div>' +
       '</div></a>';
+  }
+
+  /* هل الطلب متوافق مع فصيلة المتبرع المسجل؟ (الزائر/المستشفى: مفيش شارة) */
+  function fitsMe(r) {
+    return !!(isDonor() && state.me && canGiveTo(state.me.blood_type, r.blood_type));
+  }
+
+  /* سطر ملخّص فوق قايمة الطلبات: كام طلب من المعروضين متوافق مع فصيلة المتبرع */
+  function fitSummaryHTML(list) {
+    if (!isDonor() || !state.me) return '';
+    var n = 0;
+    for (var i = 0; i < (list || []).length; i++) if (fitsMe(list[i])) n++;
+    if (!n) return '';
+    return '<div class="small muted" style="margin:2px 2px 8px">' + arNum(n) + ' من ' + arNum(list.length) +
+      ' تقدر تساعد فيها بفصيلة ' + esc(state.me.blood_type) + '</div>';
   }
 
   function renderHome() {
@@ -625,7 +642,7 @@
         ? '<div class="card"><div class="err" role="alert">مفيش اتصال بالإنترنت — مش قادرين نجيب الطلبات دلوقتي.</div>' +
           '<div style="margin-top:12px"><button class="btn btn-soft btn-block" id="home-retry">جرب تاني</button></div></div>'
         : (reqs.length
-          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+          ? '<div class="card flush">' + reqs.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>'
           : '<div class="card">' + emptyBox('مفيش طلبات مفتوحة دلوقتي', 'أول ما مستشفى موثّقة تنشر طلب، هيظهر هنا على طول.') + '</div>');
 
       mount('<div class="stack">' +
@@ -711,7 +728,7 @@
             var more = (res && res.requests) || [];
             all = all.concat(more);
             total = (res && res.total) || total;
-            mount('<div class="stack">' + chrome() + '<div class="card flush">' + all.map(reqCard).join('') + '</div>' + moreReqHTML() + '</div>');
+            mount('<div class="stack">' + chrome() + fitSummaryHTML(all) + '<div class="card flush">' + all.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' + moreReqHTML() + '</div>');
             wire();
             wireMore();
           }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
@@ -733,7 +750,7 @@
         total = (res && res.total) || all.length;
         var reqs = all;
         var body = reqs.length
-          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>' + moreReqHTML()
+          ? fitSummaryHTML(reqs) + '<div class="card flush">' + reqs.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' + moreReqHTML()
           : (filters.gov || filters.type)
             ? '<div class="card">' + emptyBox('مفيش طلبات مطابقة',
                 (filters.type && filters.gov)
@@ -1240,7 +1257,8 @@
         '</div>' +
         (reqs.length
           ? '<a class="card row" href="#/requests" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
-              '<span>' + arNum(reqs.length) + ' ' + arCount(reqs.length, 'طلب محتاج فصيلتك', 'طلبين محتاجين فصيلتك', 'طلبات محتاجة فصيلتك', 'طلب محتاج فصيلتك') + ' ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
+              '<span>' + arNum(reqs.length) + ' ' + arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه') +
+              ' بفصيلتك ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
         moreMine + plist +
