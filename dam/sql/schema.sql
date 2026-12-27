@@ -4,6 +4,8 @@
 -- ملاحظات:
 --   * كل الجداول عليها RLS من غير أي policy = الدخول المباشر ممنوع، والمنصة بتشتغل عبر RPC (SECURITY DEFINER).
 --   * صلاحيات anon/authenticated على الجداول مسحوبة (revoke) — شوف sql/002_security_hardening.sql.
+--   * تطبيق «دوّاء فين» اللي على نفس المشروع (جداول pharmacies/pharmacy_stock/pm_* ودوال pm_*) اتقفل بالكامل:
+--     RLS مفعّل، مفيش policies، وصلاحيات anon/authenticated مسحوبة، ومفيش صف واحد اتغير — شوف sql/039_dawa_fen_lockdown.sql.
 
 -- ===================== bd_config =====================
 create table if not exists public.bd_config (
