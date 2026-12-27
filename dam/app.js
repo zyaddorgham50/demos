@@ -186,10 +186,14 @@
   function handleSessionGone() {
     sessionGoneAt = Date.now();
     var here = location.hash || '#/';
-    if (here.indexOf('#/login') !== 0 && here.indexOf('#/register') !== 0) returnTo = here;
     saveToken(null); setMe(null); state.booted = true;
     renderBell(); renderTabs();
     closeSheet();
+    /* الصفحات العامة (الطلب المشترك، القايمة، المساعدة) مالهاش دعوة بالجلسة:
+       واحد بيدخل من لينك طلب على واتساب وكان في المتصفح توكن قديم كان بيترمي
+       على شاشة الدخول ومشوفش الطلب خالص. بنمسح التوكن بهدوء ونرسم كزائر. */
+    if (isPublicRoute(here)) { route(); return; }
+    if (here.indexOf('#/login') !== 0 && here.indexOf('#/register') !== 0) returnTo = here;
     toast('الجلسة انتهت، ادخل تاني');
     go('#/login');
   }
@@ -2057,6 +2061,12 @@
   /* المسارات اللي شكلها بيتغير حسب مين داخل (زائر / متبرع / مستشفى).
      أي مسار كده لازم يترسم تاني بعد ما الجلسة توصل — وإلا المستخدم بيشوف
      نسخة الزائر رغم إنه داخل. */
+  /* صفحات بتشتغل للزائر عادي — انتهاء الجلسة مش سبب يمنع عرضها */
+  function isPublicRoute(h) {
+    return h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/q/') === 0 ||
+           h.indexOf('#/help') === 0 || h.indexOf('#/privacy') === 0 || h.indexOf('#/welcome') === 0;
+  }
+
   function dependsOnMe(h) {
     return h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 ||
            h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0;
