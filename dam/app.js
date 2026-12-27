@@ -1042,7 +1042,8 @@
         '<div class="stack">' +
           field('الاسم', inp('p-name', { ac: 'name', maxlen: 60 })) +
           field('رقم الموبايل', inp('p-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel', maxlen: 11 })) +
-          field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي O+', maxlen: 500 })) +
+          /* عزل LTR حوالين الفصيلة جوه جملة عربية — من غيره بتتعرض «+O» بدل «O+» */
+          field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي ⁦O+⁩', maxlen: 500 })) +
         '</div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block" id="p-go" style="margin-top:14px">ابعت للمستشفى</button>' +
