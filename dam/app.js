@@ -1136,6 +1136,10 @@
       if (!alive(g)) return;
       if (sessionGone(res[0]) || sessionGone(res[1])) { handleSessionGone(); return; }
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
+      var myTotal = (res[1] && res[1].total) || pledges.length;
+      var moreMine = myTotal > pledges.length
+        ? '<div class="card banner banner-info small">بيظهر أحدث ' + arNum(pledges.length) + ' استعداد من إجمالي ' + arNum(myTotal) + '.</div>'
+        : '';
       var me = state.me;
       var reqs = m.requests || [];
       var elig = me.can_donate
@@ -1174,7 +1178,7 @@
               '<span>' + arNum(reqs.length) + ' ' + arCount(reqs.length, 'طلب محتاج فصيلتك', 'طلبين محتاجين فصيلتك', 'طلبات محتاجة فصيلتك', 'طلب محتاج فصيلتك') + ' ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
-        plist +
+        moreMine + plist +
         '<div class="grid-2" style="margin-top:6px">' +
           '<button class="btn btn-outline" id="d-pass">تغيير كلمة السر</button>' +
           '<button class="btn btn-ghost" id="d-out">خروج</button>' +
