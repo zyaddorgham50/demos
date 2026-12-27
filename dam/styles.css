@@ -109,8 +109,9 @@ button{font-family:inherit}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* على الموبايل الضيق، عمودين بيسيبوا ~155px لكل خانة: نص «اختار المحافظة»
-   كان بيتقطع جوه الـselect. بنخلي العمودين عمود واحد تحت 430px. */
-@media (max-width:430px){.grid-2{grid-template-columns:1fr}}
+   كان بيتقطع جوه الـselect. بنخلي **خانات الفورم** عمود واحد تحت 430px —
+   مقصورة على .stack عشان أزرار الكروت (المتبرعين/اقفل الطلب) تفضل في صف واحد. */
+@media (max-width:430px){.stack > .grid-2{grid-template-columns:1fr}}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .tiny{font-size:12px}
