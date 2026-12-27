@@ -1005,6 +1005,9 @@
       field('رقم الموبايل', inp('r-phone', { mode: 'tel', ph: '01xxxxxxxxx', ac: 'tel', maxlen: 11 })) +
       field('كلمة السر', inp('r-pass', { type: 'password', ac: 'new-password' }),
         '<div class="hint">٦ حروف أو أرقام على الأقل، وانت اللي هتفتح بيها تاني.</div>') +
+      '<div class="field"><label class="label" for="r-notes">ملاحظة (اختياري)</label>' +
+        '<textarea class="input" id="r-notes" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر أو في الويكند"></textarea>' +
+        '<div class="hint">هي بس بتتكتب مع بياناتك، مش بتظهر لحد.</div></div>' +
       '<div class="banner banner-info small">بكده خلصت. تقدر بعدين تضيف منطقتك ووزنك وتاريخ آخر تبرع من «حسابي».<br>رقمك مش بيظهر لأي حد، وبيتبعت بس للمستشفى اللي تختار تساعدها.</div>' +
       '<div id="r-err"></div>' +
       '<button class="btn btn-lg btn-block" id="r-go">إنشاء الحساب</button>' +
@@ -1072,7 +1075,7 @@
           p_name: $('#r-name').value.trim(), p_blood: picked(),
           p_gov: $('#r-gov').value, p_area: '',
           p_birth_year: null, p_weight: null,
-          p_last_donation: null, p_notes: ''
+          p_last_donation: null, p_notes: $('#r-notes').value.trim()
         };
         if (!p.p_name) return fail('اكتب اسمك', '#r-name');
         if (!p.p_blood) return fail('اختار فصيلة الدم');
@@ -1201,6 +1204,9 @@
           field('الوزن', inp('e-weight', { mode: 'numeric', value: me.weight || '' })) +
         '</div>' +
         field('آخر تبرع', inp('e-last', { type: 'date', max: todayISO(), value: me.last_donation || '' })) +
+        '<div class="field"><label class="label" for="e-notes">ملاحظة (اختياري)</label>' +
+          '<textarea class="input" id="e-notes" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر">' + esc(me.notes || '') + '</textarea>' +
+          '<div class="hint">هي بس بتتكتب مع بياناتك، مش بتظهر لحد.</div></div>' +
           '<div class="hint">كل ما تسجل تبرع جديد، المنصة تحسب لك الميعاد المسموح للتبرع اللي بعده.</div></div>' +
         '<div id="e-err"></div>' +
         '<button class="btn btn-lg btn-block" id="e-go">حفظ</button>' +
@@ -1216,9 +1222,7 @@
         p_gov: gov, p_area: $('#e-area').value.trim(),
         p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
         p_weight: $('#e-weight').value ? parseInt(toLatin($('#e-weight').value), 10) : null,
-        p_last_donation: $('#e-last').value || null,
-        /* مفيش خانة ملاحظات في الشاشة دي: null معناها «سيب اللي موجود» بدل ما نمسحه */
-        p_notes: null
+        p_last_donation: $('#e-last').value || null, p_notes: $('#e-notes').value.trim()
       }).then(function (res) {
         if (!res || !res.ok) {
           saveDone();
