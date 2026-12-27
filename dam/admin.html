@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/fonts/cairo.css">
-<link rel="stylesheet" href="styles.css?v=119">
+<link rel="stylesheet" href="styles.css?v=120">
 <style>
   body{padding-bottom:30px;background:#f4f2f1}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -71,7 +71,26 @@
 <main class="admin-shell" id="admin"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="admin.js?v=119"></script>
+<script src="admin.js?v=120"></script>
+<script>
+/* نفس الحكاية: لو admin.js ما وصلش الصفحة بتفضل فاضية، فنقول للمستخدم */
+(function () {
+  window.__damBootCheck = function (force) {
+    var root = document.getElementById('admin');
+    if (!root || root.getAttribute('data-boot-fallback') === '1') return false;
+    if (!force && root.textContent.replace(/\s+/g, '') !== '') return false;
+    root.setAttribute('data-boot-fallback', '1');
+    root.innerHTML = '<div class="card stack">' +
+      '<b style="font-size:17px">الصفحة مش حملت</b>' +
+      '<div class="small muted">النت فصل أو السيرفر رد بخطأ مؤقت. اتأكد من الاتصال وجرب تاني.</div>' +
+      '<button class="btn btn-block" id="boot-retry">جرب تاني</button></div>';
+    var b = document.getElementById('boot-retry');
+    if (b) b.addEventListener('click', function () { location.reload(); });
+    return true;
+  };
+  setTimeout(function () { window.__damBootCheck(); }, 7000);
+})();
+</script>
 <div id="cf" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cf-msg">
   <div class="cf-card">
     <p id="cf-msg"></p>
