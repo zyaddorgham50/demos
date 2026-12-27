@@ -42,7 +42,7 @@
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem, mergeById = L.mergeById;
-  var blockedTitle = L.blockedTitle, blockedText = L.blockedText;
+  var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -920,7 +920,11 @@
                 : (isDonor() && state.me && state.me.can_donate === false)
                   ? '<div class="card banner banner-warn" style="display:block"><b>' + blockedTitle(state.me) + '.</b>' +
                     '<div class="small mt-4">' + blockedText(state.me) + ' تقدر تتصل بالمستشفى وتقول لهم الميعاد اللي يناسبك.</div></div>'
-                  : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>')) +
+                  : ((isDonor() && compatWarn(state.me.blood_type, r.blood_type))
+                      ? '<div class="card banner banner-warn" style="display:block"><b>فصيلتك مش متوافقة مع الطلب ده.</b>' +
+                        '<div class="small mt-4">' + esc(compatWarn(state.me.blood_type, r.blood_type)) + '</div></div>' +
+                        '<button class="btn btn-lg btn-block btn-outline" id="pledge-btn">سجّل استعدادي برضه</button>'
+                      : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>'))) +
           /* لو مفيش واتساب (رقم أرضي) زرار الاتصال بياخد العرض كله بدل ما يفضل نص فاضي */
           '<div class="' + (validMobile(r.contact_phone) ? 'grid-2' : '') + '">' +
             '<a class="btn btn-outline' + (validMobile(r.contact_phone) ? '' : ' btn-block') + '" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
@@ -1006,7 +1010,9 @@
       return;
     }
     if (donor) {
+      var warn = compatWarn(donor.blood_type, r.blood_type);
       openSheet('<h2>تأكيد استعدادك للتبرع</h2>' +
+        (warn ? errBox(warn, '', 'margin-bottom:12px') : '') +
         '<p class="small muted" style="margin-bottom:12px">هنبعت اسمك ورقمك (<span dir="ltr">' + esc(prettyPhone(donor.phone)) + '</span>) للمستشفى، وهما هيكلموك.</p>' +
         '<div class="field" style="margin-bottom:14px"><label class="label" for="p-note">ملاحظة (اختياري)</label>' +
         '<input class="input" id="p-note" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
