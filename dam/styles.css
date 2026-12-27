@@ -309,6 +309,11 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
    الحشوة كانت بتسيب فراغ تحت الشريط بيبان منه محتوى الفورم اللي وراه (خصوصًا في الوضع الأفقي) */
 .sheet:has(.sheet-actions){padding-bottom:0}
 .sheet-actions{position:sticky;bottom:0;margin:6px -16px 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:2}
+/* هيدر قايمة المتبرعين: العدّاد وزرار النسخ. على ٣٩٠px الزرار الطويل كان بيتكسر
+   سطرين والعدّاد كذلك — بقوا يلفوا كوحدة واحدة، والزرار مش بيتمدد. */
+.pl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pl-head .btn{flex:0 0 auto}
+@media (max-width:420px){.pl-head .btn{font-size:12px;padding:6px 10px}}
 .sheet h2,.sheet h3{font-size:17px;font-weight:800;margin-bottom:4px}
 
 /* مسافات علوية صغيرة متكررة — كانت inline في ٤٤ موضع في app.js */
