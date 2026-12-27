@@ -41,6 +41,7 @@
   var phoneError = L.phoneError, prettyPhone = L.prettyPhone;
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
+  var passProblem = L.passProblem;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -1171,10 +1172,14 @@
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
         plist +
-        '<button class="btn btn-ghost btn-block" id="d-out" style="margin-top:6px">خروج</button>' +
+        '<div class="grid-2" style="margin-top:6px">' +
+          '<button class="btn btn-outline" id="d-pass">تغيير كلمة السر</button>' +
+          '<button class="btn btn-ghost" id="d-out">خروج</button>' +
+        '</div>' +
       '</div>');
 
       $('#d-edit').addEventListener('click', function () { donorEditSheet(); });
+      $('#d-pass').addEventListener('click', changePassSheet);
       $('#d-out').addEventListener('click', logout);
       var mr = $('#me-retry');
       if (mr) mr.addEventListener('click', function () { renderDonorHome(); });
@@ -1224,6 +1229,42 @@
         err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
       });
     });
+  }
+
+  /* تغيير كلمة السر — نفس الشاشة للمتبرع والمستشفى */
+  function changePassSheet() {
+    openSheet('<h2>تغيير كلمة السر</h2>' +
+      '<p class="small muted" style="margin:6px 0 14px">بعد ما تتغير، أي جهاز تاني داخل بحسابك هيخرج، والجهاز ده هيفضل داخل.</p>' +
+      '<div class="stack">' +
+        field('كلمة السر الحالية', inp('pw-old', { type: 'password', ac: 'current-password' })) +
+        field('كلمة السر الجديدة', inp('pw-new', { type: 'password', ac: 'new-password' })) +
+        field('تأكيد كلمة السر الجديدة', inp('pw-new2', { type: 'password', ac: 'new-password' })) +
+        '<div class="hint">٦ حروف أو أرقام على الأقل، ومختلفة عن القديمة.</div>' +
+        '<div id="pw-err"></div>' +
+        '<button class="btn btn-lg btn-block" id="pw-go">حفظ كلمة السر الجديدة</button>' +
+      '</div>');
+    var b = $('#pw-go');
+    function submit() {
+      var err = $('#pw-err'); err.innerHTML = '';
+      var problem = passProblem($('#pw-old').value, $('#pw-new').value, $('#pw-new2').value);
+      if (problem) { err.innerHTML = '<div class="err" role="alert">' + esc(problem) + '</div>'; return; }
+      var done = busy(b, 'بيتغير...');
+      rpc('bd_change_password', { p_token: state.token, p_old: $('#pw-old').value, p_new: $('#pw-new').value })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            done();
+            err.innerHTML = '<div class="err" role="alert">' + esc(res && res.error ? res.error : 'مش قادر أغيّر كلمة السر') + '</div>';
+            return;
+          }
+          closeSheet();
+          toast('اتغيرت كلمة السر');
+        }, function (e) {
+          done();
+          err.innerHTML = '<div class="err" role="alert">' + esc(errText(e)) + '</div>';
+        });
+    }
+    b.addEventListener('click', submit);
+    $('#pw-new2').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
   }
 
   /* ---------------- لوحة المستشفى ---------------- */
@@ -1298,10 +1339,14 @@
 
         '<div class="section-title"><h2>طلباتي</h2></div>' +
         cards +
-        '<button class="btn btn-ghost btn-block" id="h-out" style="margin-top:6px">خروج</button>' +
+        '<div class="grid-2" style="margin-top:6px">' +
+          '<button class="btn btn-outline" id="h-passbtn">تغيير كلمة السر</button>' +
+          '<button class="btn btn-ghost" id="h-out">خروج</button>' +
+        '</div>' +
       '</div>');
 
       $('#h-edit').addEventListener('click', function () { hospitalEditSheet(); });
+      $('#h-passbtn').addEventListener('click', changePassSheet);
       $('#h-out').addEventListener('click', logout);
       var hn = $('#h-new');
       if (hn) hn.addEventListener('click', newRequestSheet);
