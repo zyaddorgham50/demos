@@ -1332,13 +1332,17 @@
             '<span class="pill" dir="ltr">' + esc(prettyPhone(me.phone)) + '</span>' +
             (me.last_donation ? '<span class="pill">آخر تبرع: ' + arDate(me.last_donation) + '</span>' : '<span class="pill">مفيش تبرع مسجل</span>') +
           '</div>' +
-          (me.can_donate ? '' : '<div class="banner banner-warn small mt-12">القاعدة الطبية: ٣ شهور بين كل تبرعين. هتقدر تسجل استعدادك تاني بعد ' + arNum(me.days_left) + ' يوم.</div>') +
+          /* السبب من السيرفر: انتظار ٩٠ يوم، أو السن، أو الوزن — قبل كده كانت الرسالة
+             بتقول «بعد ٠ يوم» لمتبرع ممنوع بسبب سنه */
+          (me.can_donate ? '' : '<div class="banner banner-warn small mt-12">' + blockedText(me) + '</div>') +
         '</div>' +
         (reqs.length
           /* الرقم ده لكل المحافظات (طلبات متوافقة مع فصيلتك)، فلازم اللينك يفتح القايمة
              من غير فلتر المحافظة الافتراضي — وإلا المتبرع يشوف رقم وميلاقيش زيه */
           ? '<a class="card row" href="#/requests" id="see-matches" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
-              '<span>' + arNum(reqs.length) + ' ' + arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه') +
+              '<span>' + arNum(reqs.length) + ' ' + (me.can_donate
+                ? arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه')
+                : arCount(reqs.length, 'طلب محتاج فصيلتك', 'طلبين محتاجين فصيلتك', 'طلبات محتاجة فصيلتك', 'طلب محتاج فصيلتك')) +
               ' بفصيلتك ' + esc(me.blood_type) + '</span><span style="color:var(--red)">‹</span></a>'
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
