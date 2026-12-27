@@ -6,7 +6,7 @@
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtpYnB3cndqaG12dHV5ZWN1d3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjA4OTIsImV4cCI6MjExMzYzNjg5Mn0.v3EjW-LMwzhG03Da_a3IvA7Y1Q84_USlO7x2vU3gP78';
 
   var TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
-  var GOVS = ['أسيوط','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','كفر الشيخ','الغربية','المنوفية','البحيرة','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+  var MSG_MORE_FAIL = 'مش قادر أجيب الباقي — جرب تاني';   /* نفس الرسالة في ٤ أماكن */
   var K_TOKEN = 'dam.v2.token';
   var STATUS = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
 
@@ -35,6 +35,8 @@
   }
   /* الدوال الخالصة في lib.js (مشتركة مع الاختبارات)، وهنا بنستخدمها بأسمائها */
   var L = window.DamLib;
+  /* محافظات مصر في lib.js — مصدر واحد للاختيار في التسجيل وفلتر القايمة */
+  var GOVS = L.GOVS;
   if (!L) throw new Error('lib.js مش متحمّل');
   var esc = L.esc, cleanPhone = L.cleanPhone, normPhone = L.normPhone, canGiveTo = L.canGiveTo;
   var validMobile = L.validMobile, validAnyPhone = L.validAnyPhone;
@@ -287,7 +289,7 @@
           notifState.total = (res && res.total) || notifState.total;
           more.forEach(function (it) { notifState.seen[it.id] = true; });
           paintNotifsSheet();
-        }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+        }, function () { done(); toast(MSG_MORE_FAIL); });
     });
 
     var ra = document.getElementById('n-read-all');
@@ -754,8 +756,8 @@
         TYPES.map(function (t) {
           return '<button class="chip" data-type="' + t + '" aria-pressed="' + (filters.type === t ? 'true' : 'false') + '"><span dir="ltr">' + t + '</span></button>';
         }).join('') + '</div>';
-      var govSel = '<select class="select" id="f-gov" aria-label="فلتر المحافظة"><option value="">كل المحافظات</option>' +
-        GOVS.map(function (x) { return '<option value="' + esc(x) + '"' + (filters.gov === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>';
+      var govSel = '<select class="select" id="f-gov" aria-label="فلتر المحافظة">' +
+        L.govOptions(filters.gov, 'كل المحافظات') + '</select>';
       return '<div><h1 style="font-size:20px;font-weight:800">الطلبات المفتوحة</h1>' +
         '<div class="small muted">' + (isDonor()
           ? 'طلبات من مستشفيات موثّقة. قول «أنا متبرع» والمستشفى هيكلمك.'
@@ -798,7 +800,7 @@
             mount('<div class="stack">' + chrome() + fitSummaryHTML(all) + '<div class="card flush">' + all.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' + moreReqHTML() + '</div>');
             wire();
             wireMore();
-          }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+          }, function () { done(); toast(MSG_MORE_FAIL); });
       });
     }
     function load() {
@@ -1143,8 +1145,7 @@
     }).join('') + '</div>';
   }
   function govSelect(id, sel) {
-    return '<select class="select" id="' + id + '" aria-label="المحافظة"><option value="">اختار المحافظة</option>' +
-      GOVS.map(function (g) { return '<option value="' + esc(g) + '"' + (sel === g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
+    return '<select class="select" id="' + id + '" aria-label="المحافظة">' + L.govOptions(sel) + '</select>';
   }
   function yearsSelect(id, sel) {
     var out = '<select class="select" id="' + id + '" aria-label="سنة الميلاد"><option value="">اختار سنة الميلاد</option>';
@@ -1500,7 +1501,7 @@
           Array.prototype.forEach.call(document.querySelectorAll('#h-list [data-pledges]'), function (b) {
             seenIds[b.getAttribute('data-pledges')] = 1;
           });
-          var more = ((r2 && r2.requests) || []).filter(function (r) { return !seenIds[r.id]; });
+          var more = L.excludeIds((r2 && r2.requests) || [], seenIds);
           var holder = document.getElementById('h-list');
           if (holder && more.length) holder.insertAdjacentHTML('beforeend', more.map(cardFn).join(''));
           var newShown = offset + more.length;
@@ -1512,7 +1513,7 @@
             hm.__wired = false;
           }
           wireHospitalCards(total2, newShown, cardFn);
-        }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+        }, function () { done(); toast(MSG_MORE_FAIL); });
       });
     }
   }
@@ -1810,7 +1811,7 @@
           shown = mergeById(shown, more);
           total = (r2 && typeof r2.total === 'number') ? r2.total : total;
           paint();
-        }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+        }, function () { done(); toast(MSG_MORE_FAIL); });
       });
     }
     rpc('bd_request_pledges', { p_token: state.token, p_id: id, p_limit: PL_PAGE, p_offset: 0 }).then(function (res) {
