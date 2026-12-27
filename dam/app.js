@@ -1525,13 +1525,15 @@
     return '<button class="btn btn-soft btn-block mt-10" id="h-more">شوف طلبات أقدم (' + arNum(total - shown) + ')</button>';
   }
 
+  var hFilter = '';   /* فلتر حالة الطلبات في لوحة المستشفى: '' | open | fulfilled | closed */
+
   function renderHospital() {
     if (!state.me && state.token && !state.booted) { loadingBox(); return; }
     if (!state.me) { go('#/login'); return; }
     if (!isHospital()) { go('#/me'); return; }
     var g = paintGen;
     loadingBox();
-    rpc('bd_my_requests', { p_token: state.token }).then(function (res) {
+    rpc('bd_my_requests', { p_token: state.token, p_status: hFilter }).then(function (res) {
       if (!alive(g)) return;
       if (sessionGone(res)) { noteSessionGone(); return; }
       var reqs = (res && res.requests) || [];
@@ -1566,9 +1568,10 @@
       }
       var cards = reqs.length
         ? '<div id="h-list" class="stack">' + reqs.map(hCard).join('') + '</div>' + moreReqsHTML(reqs.length, reqTotal)
-        : '<div class="card">' + emptyBox('مفيش طلبات لسه',
-            me.verified ? 'اضغط «+ طلب دم جديد» فوق، والطلب هيظهر للمتبرعين المتوافقين في نفس المحافظة.'
-                        : 'أول ما يتفعّل حسابك هتقدر تنشر طلبات.') + '</div>';
+        : '<div class="card">' + emptyBox(hFilter ? 'مفيش طلبات في الحالة دي' : 'مفيش طلبات لسه',
+            hFilter ? 'جرّب «الكل» أو حالة تانية.'
+                    : (me.verified ? 'اضغط «+ طلب دم جديد» فوق، والطلب هيظهر للمتبرعين المتوافقين في نفس المحافظة.'
+                                   : 'أول ما يتفعّل حسابك هتقدر تنشر طلبات.')) + '</div>';
 
       mount('<div class="stack">' +
         '<h1 class="sr-only">حساب المستشفى وطلباتي</h1>' +
@@ -1591,6 +1594,12 @@
         (me.verified ? '<button class="btn btn-lg btn-block" id="h-new">+ طلب دم جديد</button>' : pendingCard(me)) +
 
         '<div class="section-title"><h2>طلباتي</h2></div>' +
+        /* فلتر الحالة: مستشفى عندها طلبات كتير محتاجة تشوف المفتوح لوحده */
+        '<div class="chips" role="group" aria-label="فلتر حالة الطلبات">' +
+          [['', 'الكل'], ['open', 'مفتوح'], ['fulfilled', 'اتغطى'], ['closed', 'مقفول']].map(function (f) {
+            return '<button class="chip" data-hf="' + f[0] + '" aria-pressed="' + (hFilter === f[0] ? 'true' : 'false') + '">' + f[1] + '</button>';
+          }).join('') +
+        '</div>' +
         cards +
         '<div class="grid-2 mt-6">' +
           '<button class="btn btn-outline" id="h-passbtn">تغيير كلمة السر</button>' +
@@ -1601,6 +1610,14 @@
       $('#h-edit').addEventListener('click', function () { hospitalEditSheet(); });
       $('#h-passbtn').addEventListener('click', changePassSheet);
       $('#h-out').addEventListener('click', logout);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-hf]'), function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-hf');
+          if (v === hFilter) return;
+          hFilter = v;
+          renderHospital();
+        });
+      });
       var hn = $('#h-new');
       if (hn) hn.addEventListener('click', newRequestSheet);
       wireHospitalCards(reqTotal, reqs.length, hCard);
