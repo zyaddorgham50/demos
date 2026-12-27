@@ -547,6 +547,96 @@ function a11y(doc, label) {
     ow.close();
   }
 
+  /* ---------- نشر طلب دم جديد من لوحة المستشفى ---------- */
+  var nrResp = {
+    bd_me_json: hospitalMe,
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_requests: { ok: true, requests: [], total: 0, open: 0, pledges: 0, shown: 0, offset: 0 },
+    bd_create_request: { ok: true, request: { id: 'r9' } }
+  };
+  var nctx2;
+  try { nctx2 = boot('#/hospital', nrResp, 'tok-hospital'); } catch (e) { nctx2 = null; }
+  if (nctx2) {
+    await tick(140);
+    var newBtn = nctx2.w.document.getElementById('h-new');
+    check('زرار «طلب دم جديد» موجود', !!newBtn);
+    if (newBtn) {
+      newBtn.dispatchEvent(new nctx2.w.Event('click', { bubbles: true }));
+      await tick(100);
+      var goReq = nctx2.w.document.getElementById('n-go');
+      check('شيت الطلب الجديد فتح', !!goReq && !!nctx2.w.document.getElementById('n-units'));
+      if (goReq) {
+        nctx2.w.__calls = [];
+        goReq.dispatchEvent(new nctx2.w.Event('click', { bubbles: true }));
+        await tick(100);
+        var errN = (nctx2.w.document.getElementById('n-err').textContent || '');
+        check('من غير فصيلة بيطلع رسالة', errN.indexOf('الفصيلة') !== -1, errN.slice(0, 80));
+        check('من غير فصيلة ما بيبعتش للسيرفر', nctx2.w.__calls.filter(function (c) { return c.name === 'bd_create_request'; }).length === 0);
+        /* نكمل البيانات وننشر */
+        var typed = nctx2.w.document.querySelectorAll('.type-picker button');
+        check('في اختيار فصيلة في الشيت', typed.length > 0, 'مفيش أزرار فصيلة');
+        if (typed.length) {
+          typed[0].dispatchEvent(new nctx2.w.Event('click', { bubbles: true }));
+          nctx2.w.document.getElementById('n-units').value = '2';
+          nctx2.w.document.getElementById('n-address').value = 'شارع الجمهورية ١٢';
+          nctx2.w.document.getElementById('n-contact').value = '01000000001';
+          nctx2.w.__calls = [];
+          goReq.dispatchEvent(new nctx2.w.Event('click', { bubbles: true }));
+          await tick(140);
+          var cc = nctx2.w.__calls.filter(function (c) { return c.name === 'bd_create_request'; })[0];
+          check('النشر بيبعت الطلب للسيرفر', !!cc, JSON.stringify(nctx2.w.__calls.map(function (c) { return c.name; })));
+          check('الطلب بيتبعت بعدد أكياس رقم', !!cc && cc.body.p_units === 2, JSON.stringify(cc && cc.body));
+          check('الطلب بيتبعت بعنوان ورقم', !!cc && cc.body.p_address === 'شارع الجمهورية ١٢' && cc.body.p_contact === '01000000001',
+            JSON.stringify(cc && cc.body));
+          check('الطلب بيتبعت بفصيلة', !!cc && typeof cc.body.p_blood === 'string' && cc.body.p_blood.length > 1,
+            JSON.stringify(cc && cc.body));
+        }
+      }
+    }
+    nctx2.w.close();
+  }
+
+  /* ---------- المتبرع بيعدّل بياناته ---------- */
+  var edResp = {
+    bd_me_json: donorMe,
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_pledges: { ok: true, pledges: [], total: 0 },
+    bd_update_donor: { ok: true, user: { id: 'd1', role: 'donor', name: 'متبرع فحص', blood_type: 'A+',
+      governorate: 'أسيوط', is_active: true, can_donate: true, phone: '01000000002', weight: 80 } }
+  };
+  var ectx;
+  try { ectx = boot('#/me', edResp, 'tok-donor'); } catch (e) { ectx = null; }
+  if (ectx) {
+    await tick(150);
+    var editBtn = ectx.w.document.getElementById('d-edit');
+    check('زرار تعديل البيانات موجود', !!editBtn, (ectx.w.document.getElementById('app').textContent || '').slice(0, 120));
+    if (editBtn) {
+      editBtn.dispatchEvent(new ectx.w.Event('click', { bubbles: true }));
+      await tick(100);
+      var eGo = ectx.w.document.getElementById('e-go');
+      var eWeight = ectx.w.document.getElementById('e-weight');
+      check('شيت التعديل فتح بخانة الوزن', !!eGo && !!eWeight);
+      if (eGo && eWeight) {
+        eWeight.value = '40';
+        ectx.w.__calls = [];
+        eGo.dispatchEvent(new ectx.w.Event('click', { bubbles: true }));
+        await tick(100);
+        var eErr = (ectx.w.document.getElementById('e-err').textContent || '');
+        check('وزن أقل من ٥٠ بيطلع رسالة', eErr.length > 0, eErr.slice(0, 80));
+        check('وزن غلط ما بيتبعتش للسيرفر', ectx.w.__calls.filter(function (c) { return c.name === 'bd_update_donor'; }).length === 0);
+        eWeight.value = '80';
+        ectx.w.__calls = [];
+        eGo.dispatchEvent(new ectx.w.Event('click', { bubbles: true }));
+        await tick(140);
+        var ec = ectx.w.__calls.filter(function (c) { return c.name === 'bd_update_donor'; })[0];
+        check('حفظ البيانات بيبعت الوزن الجديد', !!ec && ec.body.p_weight === 80, JSON.stringify(ec && ec.body));
+        check('حفظ البيانات بيبعت الاسم والفصيلة', !!ec && ec.body.p_name === 'متبرع فحص' && ec.body.p_blood === 'A+',
+          JSON.stringify(ec && ec.body));
+      }
+    }
+    ectx.w.close();
+  }
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
