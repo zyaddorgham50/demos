@@ -42,7 +42,7 @@
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem, mergeById = L.mergeById;
-  var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn, compatPhones = L.compatPhones;
+  var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn, compatPhones = L.compatPhones, requestShareText = L.requestShareText;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -883,9 +883,7 @@
       var r = res.request;
       document.title = 'طلب دم ' + r.blood_type + ' في ' + r.governorate + ' — دم';
       var closed = r.status !== 'open';
-      var shareText = 'طلب دم ' + r.blood_type + ' — ' + r.hospital_name + '، ' + r.governorate +
-        (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + unitsText(r.units) +
-        (r.note ? '\n' + r.note : '') + '\n' + requestURL(r.id);
+      var shareText = requestShareText(r, requestURL(r.id));
 
       mount('<div class="stack">' +
         '<div class="detail-hero">' +
@@ -1550,7 +1548,13 @@
             '<div class="row">' + typeBadge(r.blood_type) +
               '<div><div style="font-weight:800">محتاجين ' + unitsText(r.units) + '</div>' +
               '<div class="tiny muted">' + timeAgo(r.created_at) + (r.area ? ' · ' + esc(r.area) : '') + '</div></div>' +
-            '</div>' + statusPill(r.status) +
+            '</div>' +
+            '<div class="row" style="gap:6px;align-items:center">' + statusPill(r.status) +
+              /* مشاركة الطلب من اللوحة على طول، بدل ما يفتح صفحة الطلب عشان ياخد اللينك */
+              '<a class="icon-btn wa" target="_blank" rel="noopener" aria-label="مشاركة الطلب على واتساب"' +
+                ' href="https://wa.me/?text=' + encodeURIComponent(requestShareText(r, requestURL(r.id))) + '">' +
+                '<svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.3-.2-4.4-2.1-1.8-1.6-2.4-3.3-2.5-3.8-.1-.5.5-1.5 1-1.8.2-.1.4-.1.6-.1h.4c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8.9.8 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .6-.2 1.1Z"/></svg></a>' +
+            '</div>' +
           '</div>' +
           '<div class="req-tags mt-10">' + urgencyPill(r.urgency) +
             /* بعد ما بقى مسموح يسجل أي فصيلة، لازم المستشفى تعرف كام واحد فيهم ينفع فعلًا */
