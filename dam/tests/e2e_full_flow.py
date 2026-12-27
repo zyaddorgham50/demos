@@ -151,6 +151,22 @@ check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, 
 pl = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
 check('قايمة المتبرعين فيها سطر واحد', len(pl.get('pledges') or []) == 1, str(pl)[:200])
 
+print('\n١٠ب) ترقيم صفحات المتبرعين (طلب حرج ممكن ياخد أكتر من ٢٠٠)')
+cur.execute("insert into bd_pledges(request_id, donor_name, donor_phone, blood_type, note, created_at) "
+            "select %s, 'متبرع رقم ' || g, '0110000000' || g, 'O-', null, now() - (g || ' minutes')::interval "
+            "from generate_series(1,3) g", (rid,))
+p0 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 2, 'p_offset': 0})
+p1 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 2, 'p_offset': 2})
+p2 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 2, 'p_offset': 4})
+ids0 = [x['id'] for x in (p0.get('pledges') or [])]
+ids1 = [x['id'] for x in (p1.get('pledges') or [])]
+ids2 = [x['id'] for x in (p2.get('pledges') or [])]
+check('الصفحة الأولى سطرين من ٤', len(ids0) == 2 and p0.get('total') == 4, str(p0.get('total')))
+check('الصفحة التانية ملهاش تكرار مع الأولى', not (set(ids0) & set(ids1)), str((ids0, ids1)))
+check('الصفحة اللي بعد الآخر فاضية (مفيش سطور مكررة أو زيادة)', len(ids2) == 0, str(len(ids2)))
+check('كل الاستعدادات ظهرت عبر الصفحات', len(set(ids0) | set(ids1) | set(ids2)) == 4)
+cur.execute("delete from bd_pledges where request_id=%s and donor_id is null", (rid,))
+
 print('\n١٢) إشعار المتبرع بالطلب الجديد')
 n1 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 kinds = [x.get('kind') for x in (n1.get('items') or [])]
