@@ -165,6 +165,23 @@
     return many.replace('%n', arNum(n));
   }
 
+  /* العدد + الاسم بصيغة عربية سليمة.
+     المثنى بيقول «اتنين» لوحده، فكتابة الرقم قبله غلط: «٢ طلبين مفتوحين» ✗
+     و«طلبين مفتوحين» ✓. من ٣ لـ ١٠ بنكتب الرقم + جمع، و١١+ بنكتب الرقم + مفرد. */
+  function countLabel(n, one, two, few, many) {
+    n = parseInt(n, 10) || 0;
+    if (n === 2) return two;
+    return arNum(n) + ' ' + arCount(n, one, two, few, many);
+  }
+  /* عدد الأيام: «يوم واحد» / «يومين» / «٣ أيام» / «١٢ يوم» */
+  function arDays(n) {
+    n = parseInt(n, 10) || 0;
+    if (n === 1) return 'يوم واحد';
+    if (n === 2) return 'يومين';
+    if (n >= 3 && n <= 10) return arNum(n) + ' أيام';
+    return arNum(n) + ' يوم';
+  }
+
   function timeAgo(iso, nowMs) {
     var t = new Date(iso).getTime();
     if (!t) return '';
@@ -226,7 +243,7 @@
     if (!me) return '';
     if (me.blocked_reason === 'age') return 'السن خارج نطاق التبرع';
     if (me.blocked_reason === 'weight') return 'الوزن أقل من الحد';
-    return 'لسه فاضل ' + arNum(me.days_left || 0) + ' يوم';
+    return 'لسه فاضل ' + arDays(me.days_left || 0);
   }
   function blockedText(me) {
     if (!me) return '';
@@ -237,7 +254,7 @@
     if (me.blocked_reason === 'weight') {
       return 'القاعدة الطبية: لازم وزنك ٥٠ كيلو أو أكتر. حدّث وزنك من «حسابي» لو اتغير.';
     }
-    var t = 'لسه فاضل ' + arNum(me.days_left || 0) + ' يوم على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.';
+    var t = 'لسه فاضل ' + arDays(me.days_left || 0) + ' على ما يحق لك تتبرع تاني. القاعدة الطبية: ٣ شهور بين كل تبرعين.';
     /* التاريخ نفسه أوضح من رقم مجرد: المتبرع يعرف يخطط لليوم اللي يقدر فيه */
     if (me.next_donation) t += ' تقدر تتبرع يوم ' + arDate(me.next_donation) + '.';
     return t;
@@ -324,6 +341,8 @@
     pledgeText: pledgeText,
     unitsText: unitsText,
     arCount: arCount,
+    countLabel: countLabel,
+    arDays: arDays,
     mergeById: mergeById,
     excludeIds: excludeIds,
     GOVS: GOVS,
