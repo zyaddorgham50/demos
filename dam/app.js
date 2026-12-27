@@ -1710,6 +1710,7 @@
     var PL_PAGE = 200;
     var shown = [];
     var total = 0;
+    var reqType = '';   /* فصيلة الطلب نفسه — بنقارن بيها فصيلة كل متبرع */
     function plFail(msg) {
       if (!$('#pl-box')) return;
       $('#pl-box').innerHTML = errBox(msg) +
@@ -1723,9 +1724,13 @@
         : '<span dir="ltr">' + esc(prettyPhone(p.phone)) + '</span>';
       /* فصيلة المتبرع لازم تبان هنا: بعد ما بقى ممكن يسجل استعداد متبرع بفصيلة
          مش متوافقة (مع تحذير)، المستشفى محتاجة تعرف مين يقدر يفيدها فعلًا. */
+      /* تسجيل الاستعداد متاح لأي فصيلة (بقرار المنتج) مع تحذير للمتبرع، فالمستشفى
+         محتاجة تعرف على طول مين فصيلته مش متوافقة قبل ما تكلم حد. */
+      var mism = !!(p.blood_type && reqType && !canGiveTo(p.blood_type, reqType));
       return '<div class="rowitem" style="padding-inline:0">' +
         typeBadge(p.blood_type, 'sm') +
-        '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') + '</div>' +
+        '<div class="grow"><div class="t1">' + esc(p.name) + (p.registered ? ' <span class="pill pill-open tiny">مسجل</span>' : '') +
+          (mism ? ' <span class="pill pill-urgent tiny">فصيلة مختلفة</span>' : '') + '</div>' +
         /* الرقم لوحده LTR، والملاحظة العربية تفضل في سياق RTL —
            لما الحاوية كلها كانت LTR، جملة عربية فيها أرقام كانت بتتقطع وتترتب غلط */
         '<div class="t2">' + phoneBit + (p.note ? ' · ' + esc(p.note) : '') + '</div></div>' +
@@ -1763,6 +1768,7 @@
       if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
       shown = res.pledges || [];
       total = res.total || shown.length;
+      reqType = res.request_type || '';
       paint();
     }, function (e) { plFail(errText(e)); });
   }
