@@ -42,7 +42,7 @@
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem, mergeById = L.mergeById;
-  var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn;
+  var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn, compatPhones = L.compatPhones;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -50,7 +50,7 @@
     toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
   }
   /* لو النسخ فشل خالص بنعرض اللينك نفسه في خانة محددة عشان المستخدم ينسخه بإيده */
-  function showLink(text) {
+  function showLink(text, msg) {
     var host = document.getElementById('copy-link');
     if (!host || !host.parentNode) { window.prompt('انسخ اللينك', text); return; }
     var inp = document.createElement('input');
@@ -60,9 +60,9 @@
     var box = (host.closest && host.closest('.grid-2')) || host;
     box.parentNode.insertBefore(inp, box.nextSibling);
     inp.focus(); inp.select();
-    toast('اللينك اهو تحت — انسخه بإيدك');
+    toast(msg || 'اللينك اهو تحت — انسخه بإيدك');
   }
-  function copyText(text, okMsg) {
+  function copyText(text, okMsg, manualMsg) {
     /* نسخ نص: بنجرب clipboard، ولو اتأخر أو رفض بنرجع للطريقة القديمة.
        في متصفحات كتير writeText بيفضل معلّق من غير ما ينجح ولا يفشل،
        فمن غير المهلة دي الزرار كان بيبان كأنه مش شغال. */
@@ -77,7 +77,7 @@
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
       if (ok) done();
-      else { settled = true; showLink(text); }
+      else { settled = true; showLink(text, manualMsg); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       var t = setTimeout(fallback, 900);
@@ -1752,9 +1752,20 @@
         return;
       }
       var extra = Math.max(0, total - shown.length);
-      box.innerHTML = '<div class="small muted" style="margin-bottom:8px">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد</div>' +
+      var ph = compatPhones(shown, reqType);
+      box.innerHTML = '<div class="row-between" style="margin-bottom:8px">' +
+          '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد</span>' +
+          /* نسخ أرقام المتوافقين مرة واحدة: المستشفى تعمل رسالة واتساب جماعية بدل رقم رقم */
+          (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام المتوافقين (' + arNum(ph.length) + ')</button>' : '') +
+        '</div>' +
         shown.map(rowHTML).join('') +
         (extra ? '<div class="mt-10"><button class="btn btn-soft btn-block" id="pl-more">شوف استعدادات أقدم (' + arNum(extra) + ')</button></div>' : '');
+      var pc = document.getElementById('pl-copy');
+      if (pc) pc.addEventListener('click', function () {
+        var nums = compatPhones(shown, reqType);
+        if (!nums.length) return;
+        copyText(nums.join('\n'), 'اتنسخوا ' + arNum(nums.length) + ' رقم', 'الأرقام اهي تحت — انسخها بإيدك');
+      });
       var pm = document.getElementById('pl-more');
       if (pm) pm.addEventListener('click', function () {
         var done = busy(pm, 'بنجيب...');
