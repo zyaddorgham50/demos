@@ -408,6 +408,17 @@
     }
     sheetReturnFocus = null;
   }
+  /* كيبورد الموبايل بيغطي خانة الفورم اللي بتتكتب — بنزوّم على الخانة نفسها
+     بعد ما الكيبورد يفتح، بدل ما المستخدم يكتب وهو مش شايف اللي بيكتبه */
+  sheetBody.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    setTimeout(function () {
+      if (!sheetWrap.classList.contains('open')) return;
+      try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (err) { try { t.scrollIntoView(); } catch (e2) {} }
+    }, 320);
+  });
   window.sheetClose = closeSheet;
   document.getElementById('sheet-bg').addEventListener('click', function () {
     // أول نص ثانية بعد الفتح الشيت بيطلع لفوق، فأي ضغطة فيها بتتحسب غلط على الخلفية
