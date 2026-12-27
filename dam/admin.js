@@ -143,7 +143,10 @@
     var cells = [
       ['المتبرعين', arNum(s.donors || 0)],
       [hWord, arNum(hN) + (s.hospitals_pending ? ' (' + arNum(s.hospitals_pending) + ' مستني)' : '')],
-      ['طلبات مفتوحة', arNum(s.open_requests || 0)],
+      /* لو فيه طلبات مفتوحة من مستشفيات غير موثّقة أو موقوفة، بنقول كام منها ظاهر فعلًا */
+      ['طلبات مفتوحة', arNum(s.open_requests || 0) +
+        ((typeof s.open_requests_visible === 'number' && s.open_requests_visible !== s.open_requests)
+          ? ' (' + arNum(s.open_requests_visible) + ' ظاهر)' : '')],
       ['استعدادات', arNum(s.pledges || 0)]
     ];
     box.innerHTML = cells.map(function (c) {
