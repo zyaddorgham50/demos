@@ -412,6 +412,40 @@ function a11y(doc, label) {
     gctx.w.close();
   }
 
+  /* ---------- توكن قديم على لينك طلب مشترك: لازم الطلب يبان ---------- */
+  var staleResp = {
+    bd_me_json: { ok: false, error: 'الجلسة انتهت، ادخل تاني' },
+    bd_public_request: { ok: true, request: { id: '11111111-1111-1111-1111-111111111111', blood_type: 'A+', units: 1,
+      hospital_name: 'مستشفى أ', governorate: 'أسيوط', area: 'الوليدية', address: 'شارع ١', note: '',
+      urgency: 'normal', status: 'open', created_at: new Date().toISOString(), pledges: 0, contact_phone: '01000000009' } },
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 }
+  };
+  var stctx;
+  try { stctx = boot('#/q/11111111-1111-1111-1111-111111111111', staleResp, 'stale-token'); } catch (e) { stctx = null; }
+  if (stctx) {
+    await tick(150);
+    var stext = (stctx.w.document.getElementById('app').textContent || '');
+    check('توكن قديم ما بيمنعش عرض الطلب المشترك', stctx.w.location.hash.indexOf('#/q/') === 0,
+      'المسار الحالي: ' + stctx.w.location.hash);
+    check('الطلب ظاهر رغم الجلسة المنتهية', stext.indexOf('مستشفى أ') !== -1, stext.slice(0, 100));
+    check('التوكن القديم اتمسح', !stctx.w.localStorage.getItem('dam.v2.token'),
+      String(stctx.w.localStorage.getItem('dam.v2.token')));
+    check('مفيش تحويل للدخول', stext.indexOf('برقم الموبايل وكلمة السر') === -1, stext.slice(0, 80));
+    stctx.w.close();
+  }
+
+  /* ---------- نفس التوكن على صفحة محمية: لازم الدخول ---------- */
+  var protResp = { bd_me_json: { ok: false, error: 'الجلسة انتهت، ادخل تاني' },
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 } };
+  var prctx;
+  try { prctx = boot('#/me', protResp, 'stale-token'); } catch (e) { prctx = null; }
+  if (prctx) {
+    await tick(150);
+    check('الجلسة المنتهية على صفحة محمية بتحوّل للدخول', prctx.w.location.hash === '#/login',
+      'المسار الحالي: ' + prctx.w.location.hash);
+    prctx.w.close();
+  }
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
