@@ -248,7 +248,6 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 .banner svg{width:20px;height:20px;flex:none;margin-top:2px}
 
 /* ---------- lists ---------- */
-.rows{display:flex;flex-direction:column}
 .rowitem{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
 .rowitem:last-child{border-bottom:0}
 .rowitem .grow{flex:1;min-width:0}
