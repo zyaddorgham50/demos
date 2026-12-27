@@ -86,7 +86,7 @@
           '<button data-tab="requests" aria-pressed="false">الطلبات</button>' +
           '<button data-tab="donors" aria-pressed="false">المتبرعين</button>' +
         '</div>' +
-        '<input class="input" id="q" placeholder="بحث بالاسم أو الرقم" style="max-width:240px;min-height:44px">' +
+        '<input class="input" id="q" placeholder="بحث بالاسم أو الرقم أو الفصيلة" style="max-width:240px;min-height:44px">' +
         '<button class="btn btn-sm btn-outline" id="refresh">تحديث</button>' +
       '</div>' +
       '<div id="body"><div class="card"><div class="spinner"></div></div></div>' +
@@ -257,7 +257,7 @@
         var want = b.getAttribute('data-v') === 'true';
         function send() {
           rpc('bd_admin_verify', { p_code: code, p_id: b.getAttribute('data-verify'), p_verified: want })
-            .then(function (r) { toast(r && r.ok ? 'اتحدّث' : 'فشل'); load(); });
+            .then(function (r) { toast(r && r.ok ? 'اتحدّث' : (r && r.error ? r.error : 'فشل')); load(); });
         }
         if (want) { send(); return; }
         /* إلغاء التوثيق بيخفّي طلبات المستشفى المفتوحة عن المتبرعين على طول — محتاج تأكيد */
@@ -272,7 +272,7 @@
         askConfirm(on ? 'تفعيل الحساب ده تاني؟' : 'إيقاف الحساب ده؟ مش هيقدر يدخل تاني.', on ? 'فعّله' : 'وقفه').then(function (yes) {
           if (!yes) return;
           rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-active'), p_active: on })
-            .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
+            .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : (r && r.error ? r.error : 'فشل')); load(); });
         });
       });
     });
@@ -308,8 +308,16 @@
     wirePager(res);
     Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (b) {
       b.addEventListener('click', function () {
-        rpc('bd_admin_set_status', { p_code: code, p_id: b.getAttribute('data-id'), p_status: b.getAttribute('data-st') })
-          .then(function (r) { toast(r && r.ok ? 'اتحدّث' : 'فشل'); load(); });
+        var st = b.getAttribute('data-st');
+        /* القفلة من هنا مش ليها رجوع من اللوحة، وبتوصل إشعار للمتبرعين على طول — تأكيد قبل التنفيذ */
+        askConfirm(st === 'fulfilled'
+          ? 'تحويل الطلب لـ«اتغطى»؟ هيختفي من قايمة المتبرعين، واللي سجلوا استعداد هيوصلهم إشعار إن الطلب اتغطى.'
+          : 'قفل الطلب؟ هيختفي من قايمة المتبرعين، واللي سجلوا استعداد هيوصلهم إشعار إن الطلب اتقفل.',
+          st === 'fulfilled' ? 'اتغطى' : 'اقفل').then(function (yes) {
+          if (!yes) return;
+          rpc('bd_admin_set_status', { p_code: code, p_id: b.getAttribute('data-id'), p_status: st })
+            .then(function (r) { toast(r && r.ok ? 'اتحدّث' : (r && r.error ? r.error : 'فشل')); load(); });
+        });
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-del]'), function (b) {
@@ -317,7 +325,7 @@
         askConfirm('حذف الطلب نهائي؟ مفيش رجوع بعد كده.', 'احذفه').then(function (yes) {
           if (!yes) return;
           rpc('bd_admin_delete_request', { p_code: code, p_id: b.getAttribute('data-del') })
-            .then(function (r) { toast(r && r.ok ? 'اتحذف' : 'فشل'); load(); });
+            .then(function (r) { toast(r && r.ok ? 'اتحذف' : (r && r.error ? r.error : 'فشل')); load(); });
         });
       });
     });
@@ -354,7 +362,7 @@
         askConfirm(on ? 'تفعيل حساب المتبرع ده تاني؟' : 'إيقاف حساب المتبرع ده؟', on ? 'فعّله' : 'وقفه').then(function (yes) {
           if (!yes) return;
           rpc('bd_admin_set_user_active', { p_code: code, p_id: b.getAttribute('data-act'), p_active: on })
-            .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : 'فشل'); load(); });
+            .then(function (r) { toast(r && r.ok ? (on ? 'اتفعّل' : 'اتوقف') : (r && r.error ? r.error : 'فشل')); load(); });
         });
       });
     });
