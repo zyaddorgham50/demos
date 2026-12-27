@@ -178,6 +178,7 @@ check('الطلب في لوحة المستشفى', bool(row))
 check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, str(row)[:200])
 check('سطر لوحة المستشفى خفيف', bool(row) and not ({'address', 'contact_phone', 'note', 'patient_name'} & set(row[0].keys())),
       str(sorted((row[0] or {}).keys())))
+check('الكارت بيقول عدد المتوافقين', bool(row) and row[0].get('pledges_ok') == 1, str((row[0] or {}).get('pledges_ok')))
 pl = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
 check('قايمة المتبرعين فيها سطر واحد', len(pl.get('pledges') or []) == 1, str(pl)[:200])
 
