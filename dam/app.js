@@ -93,15 +93,20 @@
   /* نفس النداء اللي بيتكرر في نفس اللحظة (شاشة بتترسم مرتين) بياخد نفس الرد
      بدل ما نضرب السيرفر مرتين — بنشيله أول ما الرد يرجع فمفيش بيانات قديمة */
   var inflight = {};
-  function rpc(fn, args) {
+  function rpc(fn, args, bg) {
     var key = fn + '|' + JSON.stringify(args || {});
     if (inflight[key]) return inflight[key];
     var hadToken = !!state.token;
     var p = rpcRaw(fn, args);
     inflight[key] = p;
-    /* أي نداء بيرجع «الجلسة انتهت» بنطلّع المستخدم على شاشة الدخول من هنا،
-       مرة واحدة للكل — بدل ما كل زرار في التطبيق يفضل يعرض نفس الخطأ */
-    if (hadToken) p.then(function (r) { if (sessionGone(r)) noteSessionGone(); }, function () {});
+    /* أي نداء من المستخدم بيرجع «الجلسة انتهت» بنطلّعه على شاشة الدخول من هنا،
+       مرة واحدة للكل — بدل ما كل زرار في التطبيق يفضل يعرض نفس الخطأ.
+       النداءات الخلفية (bg) ما تطردش وانت بتكتب في شيت؛ بتستنى أول حركة منك. */
+    if (hadToken) p.then(function (r) {
+      if (!sessionGone(r)) return;
+      if (bg && sheetWrap.classList.contains('open')) return;
+      noteSessionGone();
+    }, function () {});
     var clear = function () { delete inflight[key]; };
     p.then(clear, clear);
     return p;
@@ -170,7 +175,7 @@
     return rpc('bd_me_json', { p_token: state.token }).then(function (r) {
       if (!r || !r.ok) {
         /* جلسة منتهية: نقول للمستخدم ونوديه صفحة الدخول بدل ما نلاقيه فاتح التطبيق كأنه خرج لوحده */
-        if (sessionGone(r)) { handleSessionGone(); return null; }
+        if (sessionGone(r)) { noteSessionGone(); return null; }
         saveToken(null); setMe(null); state.booted = true; return null;
       }
       setMe(r.user); state.booted = true; return state.me;
@@ -245,12 +250,12 @@
   function fetchNotifs(opts) {
     opts = opts || {};
     if (!state.token) { notifState.items = []; notifState.unread = 0; renderBell(); return Promise.resolve(); }
-    return rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: 0 }).then(function (res) {
+    return rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: 0 }, opts.bg).then(function (res) {
       if (sessionGone(res)) {
         /* بول خلفي (كل ٣٠ ثانية) والشيت مفتوح؟ يمكن المستخدم بيكتب دلوقتي —
            مانطردهوش ونضيّع اللي كتبه؛ أول ما يقفل الشيت أو يعمل أي حركة بنطلّعه */
         if (opts.bg && sheetWrap.classList.contains('open')) return;
-        handleSessionGone(); return;
+        noteSessionGone(); return;
       }
       if (!res || !res.ok) return;
       var items = res.items || [];
@@ -1259,7 +1264,7 @@
       rpc('bd_my_pledges', { p_token: state.token }).catch(function () { failed = true; return { pledges: [] }; })
     ]).then(function (res) {
       if (!alive(g)) return;
-      if (sessionGone(res[0]) || sessionGone(res[1])) { handleSessionGone(); return; }
+      if (sessionGone(res[0]) || sessionGone(res[1])) { noteSessionGone(); return; }
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
       var myTotal = (res[1] && res[1].total) || pledges.length;
       var moreMine = myTotal > pledges.length
@@ -1470,7 +1475,7 @@
     loadingBox();
     rpc('bd_my_requests', { p_token: state.token }).then(function (res) {
       if (!alive(g)) return;
-      if (sessionGone(res)) { handleSessionGone(); return; }
+      if (sessionGone(res)) { noteSessionGone(); return; }
       var reqs = (res && res.requests) || [];
       var me = state.me;
       /* الأرقام من السيرفر (على كل الطلبات) — القايمة بقت بصفحات فمينفعش نحسبها منها */
