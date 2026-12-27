@@ -816,6 +816,9 @@
             var more = (res && res.requests) || [];
             all = all.concat(more);
             total = (res && res.total) || total;
+            /* القايمة بتترسم من الأول بعد «شوف طلبات أقدم»، فبنحافظ على مكان المستخدم
+               بدل ما نرجّعه لأول الصفحة ويلاقي نفسه فوق وهو كان تحت */
+            pendingScrollY = window.scrollY;
             mount('<div class="stack">' + chrome() + fitSummaryHTML(all) + '<div class="card flush">' + all.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' + moreReqHTML() + '</div>');
             wire();
             wireMore();
