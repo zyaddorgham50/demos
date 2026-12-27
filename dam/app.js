@@ -848,7 +848,12 @@
               (isDonor() ? '<div style="margin-top:10px"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>' : '') + '</div>'
             : (isHospital()
                 ? '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small" style="margin-top:4px">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>'
-                : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>')) +
+                /* متبرع مسجل ولسه فاضل على ما يحق له يتبرع: نقول له ده قبل ما يدوس، بدل ما يملا شيت ويرجع
+                   بانه مش مسموح — ونسيبه يفضل يقدر يتصل بالمستشفى لو حابب */
+                : (isDonor() && state.me && state.me.can_donate === false)
+                  ? '<div class="card banner banner-warn" style="display:block"><b>لسه فاضل ' + arNum(state.me.days_left) + ' يوم.</b>' +
+                    '<div class="small" style="margin-top:4px">القاعدة الطبية: ٣ شهور بين كل تبرعين. تقدر تتصل بالمستشفى وتقول لهم الميعاد اللي يناسبك.</div></div>'
+                  : '<button class="btn btn-lg btn-block" id="pledge-btn">أنا متبرع — ابعت رقمي للمستشفى</button>')) +
           /* لو مفيش واتساب (رقم أرضي) زرار الاتصال بياخد العرض كله بدل ما يفضل نص فاضي */
           '<div class="' + (validMobile(r.contact_phone) ? 'grid-2' : '') + '">' +
             '<a class="btn btn-outline' + (validMobile(r.contact_phone) ? '' : ' btn-block') + '" href="tel:' + esc(normPhone(r.contact_phone)) + '">اتصل بالمستشفى</a>' +
