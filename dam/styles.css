@@ -298,7 +298,8 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
 .sheet-bg{position:absolute;inset:0;background:rgba(20,14,16,.45);backdrop-filter:blur(2px)}
 .sheet{
   position:absolute;inset-inline:0;bottom:0;max-width:var(--maxw);margin:0 auto;
-  background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+  /* مساحة زيادة تحت عشان آخر عنصر في الشيت (رسالة الخطأ) يقدر يطلع فوق شريط الأزرار الثابت */
+  background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(40px + env(safe-area-inset-bottom));
   box-shadow:0 -20px 50px -20px rgba(0,0,0,.4);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
   transform:translateY(12px);animation:sheetIn .22s ease forwards;
 }
