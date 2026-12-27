@@ -184,7 +184,7 @@
       return rel;
     }
     return '<div class="tiny muted" style="margin-top:8px">آخر مسح فعلي لأرقام الاستعدادات: ' + when(s.last_scrub) +
-      ' · آخر تنظيف إشعارات: ' + when(s.last_cleanup) + '</div>';
+      ' · آخر تنظيف (إشعارات وحماية): ' + when(s.last_cleanup) + '</div>';
   }
 
   /* شريط الصفحات: السابق / صفحة ن من م / التالي */
