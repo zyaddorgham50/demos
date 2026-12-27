@@ -14,7 +14,7 @@ KEY = re.search(r"SB_KEY = '([^']+)'", SRC).group(1)
 PW = open(os.environ.get('DAM_DB_PW_FILE',
     '/home/sandbox/.vault/supabase-db-password-zyad-apps-f6a015/password')).read().strip()
 
-HP, DP, DP2 = '01000099901', '01000099902', '01000099903'
+HP, HP2, DP, DP2 = '01000099901', '01000099905', '01000099902', '01000099903'
 ok = bad = 0
 
 
@@ -57,7 +57,7 @@ def db():
 
 
 def cleanup(cur):
-    P = (HP, DP, DP2)
+    P = (HP, HP2, DP, DP2)
     cur.execute("delete from bd_notifications where user_id in (select id from bd_users where phone = any(%s))", (list(P),))
     cur.execute("delete from bd_pledges where request_id in (select id from bd_requests where hospital_id in (select id from bd_users where phone = any(%s)))", (list(P),))
     cur.execute("delete from bd_requests where hospital_id in (select id from bd_users where phone = any(%s))", (list(P),))
@@ -83,6 +83,10 @@ rid = r['request']['id']
 d1 = rpc('bd_register_donor', {'p_phone': DP, 'p_password': 'Dam12345', 'p_name': 'متبرع سري',
                                'p_blood': 'O-', 'p_gov': 'أسيوط', 'p_area': '', 'p_birth_year': 1995,
                                'p_weight': 70, 'p_last_donation': None, 'p_notes': 'ملاحظة خاصة'})
+h2 = rpc('bd_register_hospital', {'p_phone': HP2, 'p_password': 'Dam12345', 'p_org': 'مستشفى تاني',
+                                 'p_kind': 'hospital', 'p_gov': 'أسيوط', 'p_area': '', 'p_address': 'ش',
+                                 'p_contact': HP2})
+cur.execute("update bd_hospitals set verified=true where user_id=(select id from bd_users where phone=%s)", (HP2,))
 d2 = rpc('bd_register_donor', {'p_phone': DP2, 'p_password': 'Dam12345', 'p_name': 'متبرع تاني',
                                'p_blood': 'O-', 'p_gov': 'أسيوط', 'p_area': '', 'p_birth_year': 1994,
                                'p_weight': 72, 'p_last_donation': None, 'p_notes': ''})
@@ -121,6 +125,29 @@ for t in ('bd_users', 'bd_donors', 'bd_requests', 'bd_pledges', 'bd_sessions', '
     check('قراءة ' + t + ' مرفوضة', code != 200, str(code) + ' ' + body[:80])
     code, body = rest(t)
     check('إدخال في ' + t + ' مرفوض', code != 201 and code != 200, str(code))
+
+print('\n٥ب) مستشفى ميقدرش يلمس طلبات مستشفى تاني (IDOR أفقي)')
+y = rpc('bd_request_pledges', {'p_token': h2['token'], 'p_id': rid})
+check('مستشفى تاني مبيشوفش متبرعين الطلب', y.get('ok') is False, str(y)[:160])
+y = rpc('bd_set_request_status', {'p_token': h2['token'], 'p_id': rid, 'p_status': 'closed'})
+check('مستشفى تاني مبيقفلش الطلب', y.get('ok') is False, str(y)[:160])
+still = (rpc('bd_public_request', {'p_id': rid}).get('request') or {}).get('status')
+check('الطلب فضل مفتوح بعد المحاولة', still == 'open', str(still))
+
+print('\n٥ج) إشعارات حد تاني مش بتتعلّم مقروءة')
+hn = rpc('bd_notifications', {'p_token': h['token'], 'p_limit': 10, 'p_offset': 0})
+hnid = ((hn.get('items') or [{}])[0] or {}).get('id')
+before = hn.get('unread')
+rpc('bd_notifications_read', {'p_token': d2['token'], 'p_id': hnid})
+after = rpc('bd_notifications', {'p_token': h['token'], 'p_limit': 10, 'p_offset': 0}).get('unread')
+check('إشعار المستشفى فضل زي ما هو', before == after and before == 1, 'قبل %s / بعد %s' % (before, after))
+
+print('\n٥د) لوحة الإدارة مقفولة من غير الكود الصح')
+for fn, body in (('bd_admin_stats', {}), ('bd_admin_hospitals', {'p_limit': 10, 'p_offset': 0}),
+                 ('bd_admin_donors', {'p_limit': 10, 'p_offset': 0})):
+    body = dict(body); body['p_code'] = 'WRONG-CODE'
+    res = rpc(fn, body)
+    check(fn + ' بالكود الغلط بيترفض', res.get('ok') is False, str(res)[:120])
 
 print('\n٦) RLS مفعّل على كل جداول «دم»')
 cur.execute("""select relname, relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace
