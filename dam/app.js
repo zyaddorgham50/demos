@@ -1155,7 +1155,11 @@
         if (!p.p_org) return fail('اكتب اسم المستشفى', '#h-org');
         if (!p.p_gov) return fail('اختار المحافظة', '#h-gov');
         if (!p.p_address) return fail('اكتب العنوان', '#h-address');
-        if (!validAnyPhone(p.p_contact)) return fail(phoneError(p.p_contact), '#h-contact');
+        if (!validAnyPhone(p.p_contact)) return fail('رقم التواصل: ' + phoneError(p.p_contact), '#h-contact');
+        /* رقم الدخول وكلمة السر كانوا بيتحققوا على السيرفر بس — الخطأ كان بيطلع في صندوق
+           عام من غير ما يعلّم الخانة الغلط، عكس فورم المتبرع */
+        if (!validAnyPhone(p.p_phone)) return fail('رقم الموبايل للدخول: ' + phoneError(p.p_phone), '#h-phone');
+        if (!p.p_password || p.p_password.length < 6) return fail('كلمة السر ٦ حروف على الأقل', '#h-pass');
       } else {
         p = {
           p_phone: $('#r-phone').value.trim(), p_password: $('#r-pass').value,
