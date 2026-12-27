@@ -1560,7 +1560,9 @@
             /* بعد ما بقى مسموح يسجل أي فصيلة، لازم المستشفى تعرف كام واحد فيهم ينفع فعلًا */
             '<span class="pill">' + arNum(r.pledges || 0) + ' متبرع سجل' +
               ((typeof r.pledges_ok === 'number' && r.pledges_ok < (r.pledges || 0))
-                ? ' · ' + arNum(r.pledges_ok) + ' متوافق' : '') + '</span>' +
+                ? ' · ' + arNum(r.pledges_ok) + ' متوافق' : '') +
+              /* «متوافق» مش معناه «جاهز» — واحد وزنه أقل من ٥٠ أو لسه متبرع قريب مش هينفع */
+              (r.pledges_ready ? ' · ' + arNum(r.pledges_ready) + ' جاهز' : '') + '</span>' +
             (r.status === 'open' && (r.pledges || 0) >= r.units ? '<span class="pill pill-open">اتغطى — تقدر تقفله</span>' : '') + '</div>' +
           '<div class="grid-2 mt-12">' +
             '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
@@ -1735,6 +1737,7 @@
     var shown = [];
     var total = 0;
     var reqType = '';   /* فصيلة الطلب نفسه — بنقارن بيها فصيلة كل متبرع */
+    var readyCount = 0; /* كام واحد فيهم يقدر يتبرع فعلًا دلوقتي */
     function plFail(msg) {
       if (!$('#pl-box')) return;
       $('#pl-box').innerHTML = errBox(msg) +
@@ -1785,7 +1788,8 @@
       var extra = Math.max(0, total - shown.length);
       var ph = compatPhones(shown, reqType);
       box.innerHTML = '<div class="row-between" style="margin-bottom:8px">' +
-          '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد</span>' +
+          '<span class="small muted">' + arNum(shown.length) + ' من ' + arNum(total) + ' استعداد' +
+            (readyCount ? ' · ' + arNum(readyCount) + ' جاهز دلوقتي' : '') + '</span>' +
           /* نسخ أرقام المتوافقين مرة واحدة: المستشفى تعمل رسالة واتساب جماعية بدل رقم رقم */
           (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام المتوافقين (' + arNum(ph.length) + ')</button>' : '') +
         '</div>' +
@@ -1814,6 +1818,7 @@
       if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
       shown = res.pledges || [];
       total = res.total || shown.length;
+      readyCount = res.ready_count || 0;
       reqType = res.request_type || '';
       paint();
     }, function (e) { plFail(errText(e)); });
