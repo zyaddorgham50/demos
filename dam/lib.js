@@ -221,6 +221,15 @@
     return t;
   }
 
+  /* نص مشاركة الطلب على واتساب — كان مكتوب جوّه صفحة الطلب، ودلوقتي بيتستخدم
+     كمان في زرار المشاركة على كارت الطلب في لوحة المستشفى. */
+  function requestShareText(r, url) {
+    if (!r) return '';
+    return 'طلب دم ' + (r.blood_type || '') + ' — ' + (r.hospital_name || '') + '، ' + (r.governorate || '') +
+      (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + unitsText(r.units) +
+      (r.note ? '\n' + r.note : '') + '\n' + (url || '');
+  }
+
   /* أرقام المتبرعين اللي فصيلتهم تنفع فعلًا للطلب — للزرار اللي بينسخهم مرة واحدة
      عشان المستشفى تعمل رسالة واتساب جماعية بدل ما تنسخ رقم رقم.
      بنستثني: الملغي (مفيش رقم)، اللي رقمه اتشال بعد ٣٠ يوم، والفصيلة اللي مش متوافقة. */
@@ -297,6 +306,7 @@
     blockedTitle: blockedTitle,
     compatWarn: compatWarn,
     compatPhones: compatPhones,
+    requestShareText: requestShareText,
     blockedText: blockedText,
     waLink: waLink,
     PASS_MIN: PASS_MIN,
