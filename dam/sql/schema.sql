@@ -876,7 +876,7 @@ CREATE OR REPLACE FUNCTION public.bd_notifications_cleanup()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare v_read int; v_old int;
+declare v_read int; v_old int; v_thr jsonb;
 begin
   delete from public.bd_notifications
    where read_at is not null and read_at < now() - interval '90 days';
@@ -884,7 +884,10 @@ begin
   delete from public.bd_notifications
    where created_at < now() - interval '180 days';
   get diagnostics v_old = row_count;
-  return jsonb_build_object('ok', true, 'read_removed', v_read, 'old_removed', v_old);
+  /* عناوين IP بتاعة الحماية: تتمسح بعد ما المدة تخلص (سياسة الخصوصية) */
+  v_thr := public.bd_throttle_cleanup();
+  return jsonb_build_object('ok', true, 'read_removed', v_read, 'old_removed', v_old,
+                            'throttle_removed', (v_thr ->> 'removed')::int);
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_notifications_cleanup_daily(p_hour integer DEFAULT 3)
@@ -1312,6 +1315,19 @@ begin
     'fulfilled', (select count(*) from public.bd_requests where status = 'fulfilled'),
     'governorates', (select count(distinct governorate) from public.bd_requests where status = 'open')
   );
+end $function$;
+
+CREATE OR REPLACE FUNCTION public.bd_throttle_cleanup()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_n int;
+begin
+  delete from public.bd_throttle where reset_at < now() - interval '1 day';
+  get diagnostics v_n = row_count;
+  return jsonb_build_object('removed', v_n);
 end $function$;
 
 CREATE OR REPLACE FUNCTION public.bd_throttle_clear(p_bucket text)
