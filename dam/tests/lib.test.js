@@ -447,6 +447,22 @@ test('blockedText: بيقول تاريخ التبرع الجاي لما يكون
   assert.ok(t2.indexOf('تقدر تتبرع يوم') === -1, t2);
 });
 
+test('requestShareText: نص المشاركة فيه كل المهم', function () {
+  var t = lib.requestShareText({ blood_type: 'O-', hospital_name: 'مستشفى أ', governorate: 'أسيوط',
+    area: 'الوليدية', units: 2, note: 'الحالة حرجة' }, 'https://x/y');
+  assert.ok(t.indexOf('O-') !== -1 && t.indexOf('مستشفى أ') !== -1, t);
+  assert.ok(t.indexOf('أسيوط') !== -1 && t.indexOf('الوليدية') !== -1, t);
+  assert.ok(t.indexOf('كيسين') !== -1, t);
+  assert.ok(t.indexOf('الحالة حرجة') !== -1, t);
+  assert.ok(t.indexOf('https://x/y') !== -1, t);
+});
+
+test('requestShareText: من غير منطقة أو ملاحظات مبيسيبش فراغات', function () {
+  var t = lib.requestShareText({ blood_type: 'A+', hospital_name: 'مستشفى ب', governorate: 'الجيزة', units: 1 }, 'u');
+  assert.ok(t.indexOf('()') === -1, t);
+  assert.strictEqual(lib.requestShareText(null, 'u'), '');
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
