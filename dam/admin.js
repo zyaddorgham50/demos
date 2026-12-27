@@ -238,7 +238,7 @@
           '<td><b>' + esc(h.org_name) + '</b><div class="tiny muted">' + arDate(h.created_at) + '</div></td>' +
           '<td>' + (h.kind === 'bloodbank' ? 'بنك دم' : h.kind === 'center' ? 'مركز' : 'مستشفى') + '</td>' +
           '<td>' + esc(h.governorate) + (h.area ? '<div class="tiny muted">' + esc(h.area) + '</div>' : '') + '</td>' +
-          '<td dir="ltr" style="text-align:right">' + esc(h.phone) + '</td>' +
+          '<td><span dir="ltr">' + esc(h.phone) + '</span></td>' +
           '<td class="tiny">' + esc(h.license_no || '—') + '</td>' +
           '<td>' + arNum(h.requests || 0) + '</td>' +
           '<td>' + (h.verified ? '<span class="pill pill-open">موثّق</span>' : '<span class="pill pill-urgent">مستني</span>') + '</td>' +
@@ -342,7 +342,7 @@
           '<td><b>' + esc(d.name) + '</b>' + (d.is_active ? '' : ' <span class="pill pill-done tiny">موقوف</span>') + '</td>' +
           '<td><b dir="ltr">' + esc(d.blood_type) + '</b></td>' +
           '<td>' + esc(d.governorate) + (d.area ? '<div class="tiny muted">' + esc(d.area) + '</div>' : '') + '</td>' +
-          '<td dir="ltr" style="text-align:right">' + esc(d.phone) + '</td>' +
+          '<td><span dir="ltr">' + esc(d.phone) + '</span></td>' +
           '<td class="tiny">' + (d.last_donation ? arDate(d.last_donation) : '—') + '</td>' +
           '<td>' + arNum(d.pledges || 0) + '</td>' +
           '<td class="tiny">' + arDate(d.created_at) + '</td>' +
