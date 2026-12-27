@@ -384,6 +384,40 @@
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
     )).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
   }
+  /* رسالة الخطأ بتتحط تحت الفورم. الشيت الطويل بيتزحلق، فالمستخدم بيضغط الزرار
+     ومش شايف حاجة ويفتكر إنه مش شغال — أول ما الخطأ يتضاف نزوّم عليه لو مش باين */
+  var sheetErrObs = null;
+  function revealSheetError(el) {
+    setTimeout(function () {
+      if (!sheetWrap.classList.contains('open') || !document.contains(el)) return;
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (r.height > 0 && r.top >= 0 && r.bottom <= vh) return;   /* باينة خلاص */
+      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+      var msg = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (msg) toast(msg);   /* التوست ثابت فوق الشاشة، فبيبان حتى لو الزوم لسه مخلصش */
+    }, 40);
+  }
+  function watchSheetErrors() {
+    if (!window.MutationObserver) return;
+    if (!sheetErrObs) {
+      sheetErrObs = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var nodes = muts[i].addedNodes;
+          for (var j = 0; j < nodes.length; j++) {
+            var n = nodes[j];
+            if (!n || n.nodeType !== 1) continue;
+            var el = (n.classList && n.classList.contains('err')) ? n
+                   : (n.querySelector ? n.querySelector('.err') : null);
+            if (el) { revealSheetError(el); return; }
+          }
+        }
+      });
+    }
+    sheetErrObs.disconnect();
+    sheetErrObs.observe(sheetBody, { childList: true, subtree: true });
+  }
   function openSheet(html) {
     sheetBody.innerHTML = html;
     /* اسم للدايلوج: aria-labelledby="sheet-title" لازم يلاقي عنوان فعلي */
@@ -396,12 +430,14 @@
     document.body.style.overflow = 'hidden';
     sheetOpenedAt = Date.now();
     try { sheetEl.focus({ preventScroll: true }); } catch (e) { try { sheetEl.focus(); } catch (e2) {} }
+    watchSheetErrors();
   }
   function closeSheet() {
     sheetWrap.classList.remove('open');
     sheetWrap.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     sheetBody.innerHTML = '';
+    if (sheetErrObs) sheetErrObs.disconnect();
     /* رجّع الفوكس لمكانه الأصلي عشان الكيبورد/قارئ الشاشة ما يتوهوش */
     if (sheetReturnFocus && document.contains(sheetReturnFocus) && typeof sheetReturnFocus.focus === 'function') {
       try { sheetReturnFocus.focus({ preventScroll: true }); } catch (e) {}
@@ -1640,12 +1676,17 @@
     $('#n-go').addEventListener('click', function () {
       var b = this, err = $('#n-err'); err.innerHTML = '';
       var publishDone = null;
-      function fail(m) { err.innerHTML = '<div class="err" role="alert">' + esc(m) + '</div>'; if (publishDone) publishDone(); }
+      function fail(m, fid) {
+        err.innerHTML = '<div class="err" role="alert">' + esc(m) + '</div>';
+        if (fid) markInvalid(fid, err, true);
+        if (publishDone) publishDone();
+      }
+      ['#n-units', '#n-address', '#n-contact'].forEach(function (sel) { markInvalid(sel, null, false); });
       if (!picked()) return fail('اختار الفصيلة');
       var units = parseInt(toLatin($('#n-units').value), 10);
-      if (!units || units < 1) return fail('عدد الأكياس مش مظبوط');
-      if (!$('#n-address').value.trim()) return fail('اكتب العنوان');
-      if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value));
+      if (!units || units < 1) return fail('عدد الأكياس مش مظبوط', '#n-units');
+      if (!$('#n-address').value.trim()) return fail('اكتب العنوان', '#n-address');
+      if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value), '#n-contact');
       publishDone = busy(b, 'بينشر...');
       rpc('bd_create_request', {
         p_token: state.token, p_blood: picked(), p_units: units,
