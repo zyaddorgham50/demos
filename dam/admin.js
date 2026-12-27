@@ -241,8 +241,15 @@
     wirePager(res);
     Array.prototype.forEach.call(document.querySelectorAll('[data-verify]'), function (b) {
       b.addEventListener('click', function () {
-        rpc('bd_admin_verify', { p_code: code, p_id: b.getAttribute('data-verify'), p_verified: b.getAttribute('data-v') === 'true' })
-          .then(function (r) { toast(r && r.ok ? 'اتحدّث' : 'فشل'); load(); });
+        var want = b.getAttribute('data-v') === 'true';
+        function send() {
+          rpc('bd_admin_verify', { p_code: code, p_id: b.getAttribute('data-verify'), p_verified: want })
+            .then(function (r) { toast(r && r.ok ? 'اتحدّث' : 'فشل'); load(); });
+        }
+        if (want) { send(); return; }
+        /* إلغاء التوثيق بيخفّي طلبات المستشفى المفتوحة عن المتبرعين على طول — محتاج تأكيد */
+        askConfirm('إلغاء توثيق الحساب ده؟ طلباته المفتوحة مش هتظهر للمتبرعين لحد ما توثّقه تاني.', 'الغِ التوثيق')
+          .then(function (yes) { if (yes) send(); });
       });
     });
     wireDeleteUser();
