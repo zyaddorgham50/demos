@@ -1335,6 +1335,8 @@
         ? '<div class="card banner banner-info small">بيظهر أحدث ' + arNum(pledges.length) + ' استعداد من إجمالي ' + arNum(myTotal) + '.</div>'
         : '';
       var me = state.me;
+      /* ممكن الجلسة تقع في نص الطلب — بدل ما الصفحة ترمي استثناء وتفضل فاضية */
+      if (!me) { renderMe(); return; }
       var reqs = m.requests || [];
       var elig = me.can_donate
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
