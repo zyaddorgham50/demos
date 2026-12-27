@@ -410,6 +410,34 @@ test('compatWarn: الفصيلة الغلط بتحذّر وبتذكر الفصي
   assert.strictEqual(lib.compatWarn('A+', ''), '');
 });
 
+test('compatPhones: بيرجّع أرقام المتوافقين بس', function () {
+  var list = [
+    { phone: '01000000001', blood_type: 'O-' },
+    { phone: '01000000002', blood_type: 'A+' },
+    { phone: '01000000003', blood_type: 'O-' }
+  ];
+  assert.deepStrictEqual(lib.compatPhones(list, 'O-'), ['01000000001', '01000000003']);
+});
+
+test('compatPhones: بيستثني اللي رقمه اتشال والملغي', function () {
+  var list = [
+    { phone: '01000000001', blood_type: 'O-', scrubbed: true },
+    { phone: null, blood_type: 'O-' },
+    { phone: '01000000003', blood_type: 'O-' }
+  ];
+  assert.deepStrictEqual(lib.compatPhones(list, 'O-'), ['01000000003']);
+});
+
+test('compatPhones: الفصيلة المجهولة بتتحسب (مش بنستبعدها بالغلط)', function () {
+  assert.deepStrictEqual(lib.compatPhones([{ phone: '01000000009' }], 'O-'), ['01000000009']);
+});
+
+test('compatPhones: مدخلات فاضية مبتكسرش', function () {
+  assert.deepStrictEqual(lib.compatPhones(null, 'O-'), []);
+  assert.deepStrictEqual(lib.compatPhones([], 'O-'), []);
+  assert.deepStrictEqual(lib.compatPhones([{ phone: '01000000001', blood_type: 'A+' }], ''), ['01000000001']);
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
