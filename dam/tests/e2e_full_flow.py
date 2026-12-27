@@ -250,6 +250,35 @@ up2 = rpc('bd_update_donor', {'p_token': dtok, 'p_name': 'متبرع تجربة 
                               'p_area': '', 'p_birth_year': 1998, 'p_weight': 75, 'p_last_donation': None, 'p_notes': ''})
 check('الرجوع للفصيلة الأصلية', up2.get('ok') is True)
 
+print('\n١١ج) المستشفى تعرف مين *يقدر* يتبرع فعلًا مش بس فصيلته')
+cur.execute("update bd_donors set last_donation = public.bd_today() where user_id = (select id from bd_users where phone=%s)", (DP,))
+rd1 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+row1 = (rd1.get('pledges') or [{}])[0]
+check('متبرع تبرع النهاردة مش جاهز', row1.get('ready') is False, str(row1)[:160])
+check('السبب «لسه ٩٠ يوم»', row1.get('ready_reason') == 'wait' and row1.get('days_left') == 90,
+      str((row1.get('ready_reason'), row1.get('days_left'))))
+cur.execute("update bd_donors set last_donation = null, weight = 45 where user_id = (select id from bd_users where phone=%s)", (DP,))
+rd2 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+row2 = (rd2.get('pledges') or [{}])[0]
+check('الوزن أقل من ٥٠ = مش جاهز', row2.get('ready') is False and row2.get('ready_reason') == 'weight', str(row2)[:160])
+cur.execute("update bd_donors set weight = 75 where user_id = (select id from bd_users where phone=%s)", (DP,))
+rd3 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+row3 = (rd3.get('pledges') or [{}])[0]
+check('لما يبقى سليم = جاهز', row3.get('ready') is True and row3.get('ready_reason') is None, str(row3)[:160])
+check('مش بنكشف الوزن ولا سنة الميلاد للمستشفى', not ({'weight', 'birth_year'} & set(row3.keys())), str(sorted(row3.keys())))
+# الجاهز لازم يتقدّم على غير الجاهز في نفس الترتيب، وإلا أول اسم في القايمة يبقى «مش جاهز»
+cur.execute("insert into bd_pledges(request_id, donor_id, donor_name, donor_phone, blood_type, created_at) "
+            "select %s, null, 'ضيف جاهز ظاهريًا', '011000000099', 'O-', now() from generate_series(1,1)", (rid,))
+cur.execute("update bd_donors set last_donation = public.bd_today() where user_id = (select id from bd_users where phone=%s)", (DP,))
+cur.execute("select id from bd_pledges where request_id=%s and donor_name='ضيف جاهز ظاهريًا'", (rid,))
+cur.execute("update bd_pledges set created_at = now() + interval '5 minutes' where request_id=%s and donor_name='ضيف جاهز ظاهريًا'", (rid,))
+rd4 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+order4 = [(x.get('name'), x.get('ready')) for x in (rd4.get('pledges') or [])]
+check('الجاهز بيجي قبل غير الجاهز مهما كان وقت التسجيل',
+      bool(order4) and order4[0][1] is not False, str(order4)[:200])
+cur.execute("delete from bd_pledges where request_id=%s and donor_id is null", (rid,))
+cur.execute("update bd_donors set last_donation = null where user_id = (select id from bd_users where phone=%s)", (DP,))
+
 print('\n١٢) إشعار المتبرع بالطلب الجديد')
 n1 = rpc('bd_notifications', {'p_token': dtok, 'p_limit': 20, 'p_offset': 0})
 kinds = [x.get('kind') for x in (n1.get('items') or [])]
