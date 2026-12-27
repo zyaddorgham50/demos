@@ -175,6 +175,14 @@ print('\n١١) المستشفى بتشوف الاستعداد')
 mr = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0})
 row = [x for x in (mr.get('requests') or []) if x.get('id') == rid]
 check('الطلب في لوحة المستشفى', bool(row))
+f_open = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0, 'p_status': 'open'})
+f_closed = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0, 'p_status': 'closed'})
+f_all = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0})
+f_bad = rpc('bd_my_requests', {'p_token': htok, 'p_limit': 30, 'p_offset': 0, 'p_status': 'xyz'})
+check('فلتر «مفتوح» بيرجّع الطلب', any(x['id'] == rid for x in (f_open.get('requests') or [])), str(f_open.get('total')))
+check('فلتر «مقفول» مش بيرجّعه', not any(x['id'] == rid for x in (f_closed.get('requests') or [])), str(f_closed.get('total')))
+check('فلتر غير معروف = الكل (مش خطأ)', f_bad.get('ok') is True and (f_bad.get('total') or 0) == (f_all.get('total') or 0),
+      str((f_bad.get('total'), f_all.get('total'))))
 check('عدد المتبرعين ١', bool(row) and row[0].get('pledges') == 1, str(row)[:200])
 check('سطر لوحة المستشفى خفيف', bool(row) and not ({'address', 'contact_phone', 'note', 'patient_name'} & set(row[0].keys())),
       str(sorted((row[0] or {}).keys())))
