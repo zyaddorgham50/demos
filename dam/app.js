@@ -111,34 +111,9 @@
     p.then(clear, clear);
     return p;
   }
-  function rpcRaw(fn, args) {
-    /* سقف للانتظار: من غير كده لو الشبكة علّقت الزرار يفضل مقفول للأبد */
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
-    var opts = {
-      method: 'POST',
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify(args || {})
-    };
-    if (ctrl) opts.signal = ctrl.signal;
-    return fetch(SB_URL + '/rest/v1/rpc/' + fn, opts).then(function (res) {
-      if (timer) clearTimeout(timer);
-      return res.text().then(function (txt) {
-        var data = null;
-        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
-        if (!res.ok) {
-          var msg = (data && (data.message || data.hint || data.error)) || 'حصلت مشكلة في الاتصال بالسيرفر';
-          if (data && data.code === '42883') msg = 'الخدمة مش متاحة دلوقتي، جرب تاني';
-          throw new Error(msg);
-        }
-        return data;
-      });
-    }, function (e) {
-      if (timer) clearTimeout(timer);
-      if (e && e.name === 'AbortError') throw new Error('السيرفر مش بيرد. اتأكد من النت وجرب تاني.');
-      throw new Error('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرب تاني.');
-    });
-  }
+  /* النقل نفسه بقى في lib.js — نسخة واحدة للتطبيق ولوحة الإدارة */
+  var rpcRaw = L.makeRpc(SB_URL, SB_KEY);
+
   function errText(e) { return (e && e.message) ? e.message : 'حصلت مشكلة، جرب تاني'; }
 
   /* مفتاح تكرار لكل عملية نشر: نفس المفتاح = طلب واحد بس، حتى لو النت قطع والإرسال اتكرر */
