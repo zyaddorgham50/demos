@@ -392,7 +392,11 @@
       if (!sheetWrap.classList.contains('open') || !document.contains(el)) return;
       var r = el.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-      if (r.height > 0 && r.top >= 0 && r.bottom <= vh) return;   /* باينة خلاص */
+      /* شريط الأزرار الثابت بيغطي آخر ~100 بكسل — بنحسب الظاهر فعليًا مش الشاشة كلها */
+      var bar = sheetBody.querySelector('.sheet-actions');
+      var limit = bar ? Math.min(bar.getBoundingClientRect().top, vh) : vh;
+      var top = sheetEl.getBoundingClientRect().top;
+      if (r.height > 0 && r.top >= top && r.bottom <= limit) return;   /* باينة خلاص */
       try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
       catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
       var msg = (el.textContent || '').replace(/\s+/g, ' ').trim();
