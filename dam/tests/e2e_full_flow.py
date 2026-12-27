@@ -167,6 +167,14 @@ check('الصفحة اللي بعد الآخر فاضية (مفيش سطور م�
 check('كل الاستعدادات ظهرت عبر الصفحات', len(set(ids0) | set(ids1) | set(ids2)) == 4)
 cur.execute("delete from bd_pledges where request_id=%s and donor_id is null", (rid,))
 
+print('\n١١أ) المستشفى تشوف فصيلة الطلب وفصيلة كل متبرع (عشان التحذير مش المنع)')
+pt = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid})
+check('الرد فيه فصيلة الطلب', pt.get('request_type') == 'O-', str(pt.get('request_type')))
+check('الرد فيه فصيلة المتبرع', [x.get('blood_type') for x in (pt.get('pledges') or [])] == ['O-'])
+nh = rpc('bd_notifications', {'p_token': htok, 'p_limit': 20, 'p_offset': 0})
+body = ' '.join([str(x.get('body') or '') for x in (nh.get('items') or [])])
+check('إشعار الاستعداد فيه فصيلة المتبرع', 'فصيلة المتبرع' in body, body[:160])
+
 print('\n١١ب) تصحيح فصيلة المتبرع لازم يوصل للمستشفى')
 up = rpc('bd_update_donor', {'p_token': dtok, 'p_name': 'متبرع تجربة ١٤٠', 'p_blood': 'A-', 'p_gov': 'أسيوط',
                              'p_area': '', 'p_birth_year': 1998, 'p_weight': 75, 'p_last_donation': None, 'p_notes': ''})
