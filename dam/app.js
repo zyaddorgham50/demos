@@ -2051,9 +2051,16 @@
     if (Date.now() - lastVisible < 4000) return;
     lastVisible = Date.now();
     fetchNotifs({});
-    var h = location.hash || '#/';
-    if (h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0) { softNav = true; route(); }
+    if (dependsOnMe(location.hash || '#/')) { softNav = true; route(); }
   });
+
+  /* المسارات اللي شكلها بيتغير حسب مين داخل (زائر / متبرع / مستشفى).
+     أي مسار كده لازم يترسم تاني بعد ما الجلسة توصل — وإلا المستخدم بيشوف
+     نسخة الزائر رغم إنه داخل. */
+  function dependsOnMe(h) {
+    return h === '#/' || h.indexOf('#/requests') === 0 || h.indexOf('#/me') === 0 ||
+           h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0;
+  }
 
   /* ---------------- البداية ---------------- */
   function boot() {
@@ -2072,11 +2079,10 @@
     refreshMe().then(function () {
       renderTabs();
       fetchNotifs({});
-      var h = location.hash || '#/';
-      if (h === '#/' || h.indexOf('#/me') === 0 || h.indexOf('#/hospital') === 0 || h.indexOf('#/q/') === 0) {
-        softNav = true;
-        route();
-      }
+      /* نفس الشرط اللي في visibilitychange — قبل كده كان ناقصه #/requests،
+         فمتبرع بيفتح التطبيق على القايمة على طول كان بيشوف نسخة الزائر
+         (من غير شارة «تقدر تساعد») لحد ما يتنقل لصفحة تانية. */
+      if (dependsOnMe(location.hash || '#/')) { softNav = true; route(); }
     });
   }
 
