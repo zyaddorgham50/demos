@@ -17,7 +17,7 @@
 
   /* esc / arNum / arDate / errBox / rpc بقت من lib.js — نفس النسخة اللي التطبيق بيستخدمها */
   var L = window.DamLib;
-  var esc = L.esc, arNum = L.arNum;
+  var esc = L.esc, arNum = L.arNum, countLabel = L.countLabel, agoText = L.agoText;
   function toast(m) {
     toastEl.textContent = m; toastEl.classList.add('show');
     clearTimeout(toast._t); toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
@@ -188,7 +188,8 @@
     var hWord = hN === 1 ? 'مستشفى' : (hN === 2 ? 'مستشفيين' : (hN >= 3 && hN <= 10 ? 'مستشفيات' : 'مستشفى'));
     var cells = [
       ['المتبرعين', arNum(s.donors || 0)],
-      [hWord, arNum(hN) + (s.hospitals_pending ? ' (' + arNum(s.hospitals_pending) + ' مستني)' : '')],
+      [hWord, arNum(hN) + (s.hospitals_pending
+        ? ' (' + countLabel(s.hospitals_pending, 'مستني', 'مستنيين', 'مستنيين', 'مستني') + ')' : '')],
       /* لو فيه طلبات مفتوحة من مستشفيات غير موثّقة أو موقوفة، بنقول كام منها ظاهر فعلًا */
       ['طلبات مفتوحة', arNum(s.open_requests || 0) +
         ((typeof s.open_requests_visible === 'number' && s.open_requests_visible !== s.open_requests)
@@ -206,8 +207,8 @@
       if (!j || !j.at) return 'لسه ما اشتغلتش';
       var t = new Date(j.at).getTime();
       var mins = Math.round((Date.now() - t) / 60000);
-      var rel = mins < 1 ? 'الآن' : mins < 60 ? 'من ' + arNum(mins) + ' دقيقة' : mins < 1440 ? 'من ' + arNum(Math.round(mins / 60)) + ' ساعة' : 'من ' + arNum(Math.round(mins / 1440)) + ' يوم';
-      return rel;
+      /* المثنى: «من ساعتين» مش «من ٢ ساعة» — نفس helper التطبيق */
+      return agoText(mins) || arDate(j.at);
     }
     return '<div class="tiny muted" style="margin-top:8px">آخر مسح فعلي لأرقام الاستعدادات: ' + when(s.last_scrub) +
       ' · آخر تنظيف (إشعارات وحماية): ' + when(s.last_cleanup) + '</div>';
@@ -244,7 +245,7 @@
           if (!yes) return;
           rpc('bd_admin_delete_user', { p_code: code, p_id: b.getAttribute('data-deluser') })
             .then(function (r) {
-              if (r && r.ok) toast('اتحذف' + (r.pledges_scrubbed ? ' — واتشال رقمه من ' + arNum(r.pledges_scrubbed) + ' سجل استعداد' : ''));
+              if (r && r.ok) toast('اتحذف' + (r.pledges_scrubbed ? ' — واتشال رقمه من ' + countLabel(r.pledges_scrubbed, 'سجل استعداد', 'سجلين استعداد', '%n سجلات استعداد', '%n سجل استعداد') : ''));
               else toast(r && r.error ? r.error : 'فشل');
               load();
             }, function () { toast('فشل'); });
