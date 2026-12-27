@@ -189,6 +189,7 @@ function a11y(doc, label) {
     var htext = (hctx.w.document.getElementById('app').textContent || '');
     check('لوحة المستشفى بترسم الطلب', htext.indexOf('مستشفى فحص') !== -1, htext.slice(0, 80));
     check('كارت الطلب بيقول عدد الجاهزين', htext.indexOf('جاهز') !== -1, htext.slice(0, 120));
+    check('«٣ متبرعين سجلوا» مش «٣ متبرع سجل»', htext.indexOf('٣ متبرعين سجلوا') !== -1, htext.slice(0, 160));
     /* جمع العدد: ٣ طلبات مفتوحة مش «٣ طلب مفتوح» */
     check('عدّاد الطلبات بيجمع صح', htext.indexOf('١ طلب مفتوح') !== -1 || htext.indexOf('طلب مفتوح') !== -1, htext.slice(0, 120));
     var btn = hctx.w.document.querySelector('[data-pledges]');
@@ -229,6 +230,7 @@ function a11y(doc, label) {
     await tick(200);
     var dtext = (dctx.w.document.getElementById('app').textContent || '');
     check('قايمة الطلبات فيها الطلبين', dtext.indexOf('مستشفى أ') !== -1 && dtext.indexOf('مستشفى ب') !== -1, dtext.slice(0, 120));
+    check('«متبرع واحد سجل» بيبان صح في القايمة', dtext.indexOf('١ متبرع سجل') !== -1, dtext.slice(0, 200));
     check('بيقول للمتبرع إنه يقدر يساعد في طلب متوافق', dtext.indexOf('تقدر تساعد') !== -1, dtext.slice(0, 160));
     var fits = [].filter.call(dctx.w.document.querySelectorAll('.req'), function (c) { return c.textContent.indexOf('تقدر تساعد') !== -1; });
     /* A+ يقدر يدّي لـA+ وAB+ بس — مش O-، فالشارة لازم تبقى على طلب A+ لوحده */
@@ -347,6 +349,7 @@ function a11y(doc, label) {
       var nb = nctx.w.document.getElementById('n-box');
       var nt = (nb && nb.textContent) || '';
       check('شيت الإشعارات فتح وفيه الإشعارين', nt.indexOf('طلب جديد') !== -1 && nt.indexOf('اتقفل') !== -1, nt.slice(0, 120));
+      check('«٢ غير مقروءين» مش «٢ غير مقروء»', nt.indexOf('غير مقروءين') !== -1, nt.slice(0, 80));
       var item = nb && nb.querySelector('.notif-item');
       if (item) {
         nctx.w.__calls = [];
