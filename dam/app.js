@@ -1366,12 +1366,22 @@
       var b = this, err = $('#e-err'); err.innerHTML = '';
       var gov = $('#e-gov').value;
       if (!gov) { err.innerHTML = '<div class="err" role="alert">اختار المحافظة</div>'; return; }
+      /* الوزن: نتأكد منه هنا قبل ما نروح للسيرفر، ونعلّم الخانة نفسها
+         (كانت بترجع رسالة عامة في صندوق تحت الفورم من غير ما تعرف الخانة الغلط) */
+      markInvalid('#e-weight', null, false);
+      var wRaw = toLatin($('#e-weight').value.trim());
+      var wVal = wRaw ? parseInt(wRaw, 10) : null;
+      if (wRaw && (!wVal || wVal < 50)) {
+        err.innerHTML = '<div class="err" role="alert">التبرع مسموح للوزن ٥٠ كيلو أو أكتر</div>';
+        markInvalid('#e-weight', err, true);
+        return;
+      }
       var saveDone = busy(b, 'ثانية واحدة...');
       rpc('bd_update_donor', {
         p_token: state.token, p_name: $('#e-name').value.trim(), p_blood: picked(),
         p_gov: gov, p_area: $('#e-area').value.trim(),
         p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
-        p_weight: $('#e-weight').value ? parseInt(toLatin($('#e-weight').value), 10) : null,
+        p_weight: wVal,
         p_last_donation: $('#e-last').value || null, p_notes: $('#e-notes').value.trim()
       }).then(function (res) {
         if (!res || !res.ok) {
