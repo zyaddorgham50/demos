@@ -152,7 +152,7 @@
   var lastUserId = null;
   function resetUserCaches() {
     pledgedNow = {};
-    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+    notifState = { items: [], unread: 0, seen: {}, loadedOnce: false, total: 0 };
   }
   function setMe(u) {
     if (!u) { state.me = null; lastUserId = null; resetUserCaches(); renderBell(); return; }
@@ -196,7 +196,8 @@
   }
 
   /* ---------------- الإشعارات ---------------- */
-  var notifState = { items: [], unread: 0, seen: {}, loadedOnce: false };
+  var PAGE_NOTIF = 30;   /* عدد الإشعارات في الصفحة الواحدة */
+  var notifState = { items: [], unread: 0, seen: {}, loadedOnce: false, total: 0 };
 
   function renderBell() {
     if (!bellEl) return;
@@ -217,7 +218,7 @@
   function fetchNotifs(opts) {
     opts = opts || {};
     if (!state.token) { notifState.items = []; notifState.unread = 0; renderBell(); return Promise.resolve(); }
-    return rpc('bd_notifications', { p_token: state.token, p_limit: 30 }).then(function (res) {
+    return rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: 0 }).then(function (res) {
       if (sessionGone(res)) { handleSessionGone(); return; }
       if (!res || !res.ok) return;
       var items = res.items || [];
@@ -227,6 +228,7 @@
       items.forEach(function (it) { notifState.seen[it.id] = true; });
       notifState.items = items;
       notifState.unread = res.unread || 0;
+      notifState.total = res.total || items.length;
       notifState.loadedOnce = true;
       renderBell();
       if (opts.sheet) paintNotifsSheet();
@@ -255,7 +257,25 @@
         '<div class="notif-w">' + timeAgo(it.created_at) + '</div></span></a>';
     }).join('') : '<div class="center small muted" style="padding:22px 0">مفيش إشعارات لسه.<br>أول ما يحصل جديد على حسابك هيظهر هنا.</div>';
 
-    box.innerHTML = head + list + '<div style="margin-top:14px">' + browserNotifHTML() + '</div>';
+    var older = (items.length < (notifState.total || 0))
+      ? '<div style="margin-top:10px"><button class="btn btn-soft btn-block" id="n-more">شوف إشعارات أقدم (' + arNum((notifState.total || 0) - items.length) + ')</button></div>'
+      : '';
+
+    box.innerHTML = head + list + older + '<div style="margin-top:14px">' + browserNotifHTML() + '</div>';
+
+    var nm = document.getElementById('n-more');
+    if (nm) nm.addEventListener('click', function () {
+      var done = busy(nm, 'بنجيب...');
+      rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: (notifState.items || []).length })
+        .then(function (res) {
+          done();
+          var more = (res && res.items) || [];
+          notifState.items = (notifState.items || []).concat(more);
+          notifState.total = (res && res.total) || notifState.total;
+          more.forEach(function (it) { notifState.seen[it.id] = true; });
+          paintNotifsSheet();
+        }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+    });
 
     var ra = document.getElementById('n-read-all');
     if (ra) ra.addEventListener('click', function () {
@@ -637,6 +657,7 @@
 
   /* ---------------- قايمة الطلبات ---------------- */
   var filters = { type: '', gov: '' };
+  var PAGE_REQ = 30;   /* عدد الطلبات في الصفحة الواحدة */
   var govDefaulted = false;
 
   function renderRequests() {
@@ -672,6 +693,30 @@
       return '<div class="card" style="padding:32px 16px"><div class="spinner"></div>' +
         '<div class="small muted center" id="slow-hint" style="margin-top:10px" hidden>النت بطيء شوية، لسه بنجيب البيانات…</div></div>';
     }
+    /* صفحات قايمة الطلبات: بنجيب ٣٠ ونزود لما المستخدم يطلب، بدل ما الأقدم يختفي */
+    var all = [];
+    var total = 0;
+    function moreReqHTML() {
+      if (all.length >= total) return '';
+      return '<div style="margin-top:10px"><button class="btn btn-soft btn-block" id="more-req">شوف طلبات أقدم (' + arNum(total - all.length) + ')</button></div>';
+    }
+    function wireMore() {
+      var mr = $('#more-req');
+      if (!mr) return;
+      mr.addEventListener('click', function () {
+        var done = busy(mr, 'بنجيب...');
+        rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: PAGE_REQ, p_offset: all.length })
+          .then(function (res) {
+            done();
+            var more = (res && res.requests) || [];
+            all = all.concat(more);
+            total = (res && res.total) || total;
+            mount('<div class="stack">' + chrome() + '<div class="card flush">' + all.map(reqCard).join('') + '</div>' + moreReqHTML() + '</div>');
+            wire();
+            wireMore();
+          }, function () { done(); toast('مش قادر أجيب الباقي — جرب تاني'); });
+      });
+    }
     function load() {
       var keep = pendingScrollY;
       mount('<div class="stack">' + chrome() + listLoader() + '</div>');
@@ -682,11 +727,13 @@
         var h = document.getElementById('slow-hint');
         if (h) h.hidden = false;
       }, 8000);
-      rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: 60 }).then(function (res) {
+      rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: PAGE_REQ, p_offset: 0 }).then(function (res) {
         if (!alive(g)) return;
-        var reqs = res.requests || [];
+        all = (res && res.requests) || [];
+        total = (res && res.total) || all.length;
+        var reqs = all;
         var body = reqs.length
-          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>'
+          ? '<div class="card flush">' + reqs.map(reqCard).join('') + '</div>' + moreReqHTML()
           : (filters.gov || filters.type)
             ? '<div class="card">' + emptyBox('مفيش طلبات مطابقة',
                 (filters.type && filters.gov)
@@ -699,6 +746,7 @@
 
         mount('<div class="stack">' + chrome() + body + '</div>');
         wire();
+        wireMore();
       }, function (e) {
         if (!alive(g)) return;
         mount('<div class="stack">' + chrome() + '<div class="card"><div class="err" role="alert">' + esc(errText(e)) + '</div>' +
