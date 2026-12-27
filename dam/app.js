@@ -1216,7 +1216,9 @@
         p_gov: gov, p_area: $('#e-area').value.trim(),
         p_birth_year: $('#e-year').value ? parseInt($('#e-year').value, 10) : null,
         p_weight: $('#e-weight').value ? parseInt(toLatin($('#e-weight').value), 10) : null,
-        p_last_donation: $('#e-last').value || null, p_notes: ''
+        p_last_donation: $('#e-last').value || null,
+        /* مفيش خانة ملاحظات في الشاشة دي: null معناها «سيب اللي موجود» بدل ما نمسحه */
+        p_notes: null
       }).then(function (res) {
         if (!res || !res.ok) {
           saveDone();
