@@ -504,6 +504,71 @@ test('compatPhones: الأرقام الممسوحة مش بتدخل في الن�
   assert.deepStrictEqual(lib.compatPhones(list, 'O-'), ['01000000001']);
 });
 
+test('makeRpc: أخطاء الـHTTP مابتوصّلش نص إنجليزي داخلي للمستخدم', async function () {
+  /* أي خطأ من طبقة الـAPI (400/500) بيرجع نص Postgres إنجليزي — المستخدم
+     لازم يشوف رسالة عربية، وأي خطأ عربي من دوالنا يفضل زي ما هو. */
+  var cases = [
+    { status: 400, body: { code: '22P02', message: 'invalid input syntax for type integer: "x"' }, want: 'حصلت مشكلة مؤقتة' },
+    { status: 500, body: { code: 'XX000', message: 'internal error' }, want: 'حصلت مشكلة مؤقتة' },
+    { status: 404, body: { code: '42883', message: 'function does not exist' }, want: 'الخدمة مش متاحة' },
+    { status: 429, body: { message: 'Too Many Requests' }, want: 'محاولات كتير' },
+    { status: 400, body: { error: 'الجلسة انتهت، ادخل تاني' }, want: 'الجلسة انتهت' }
+  ];
+  for (var i = 0; i < cases.length; i++) {
+    var cc = cases[i];
+    var fake = function () {
+      return Promise.resolve({
+        ok: false, status: cc.status,
+        text: function () { return Promise.resolve(JSON.stringify(cc.body)); }
+      });
+    };
+    var rpc = lib.makeRpc('https://x.example', 'k');
+    var err = null;
+    var saved = global.fetch;
+    global.fetch = fake;
+    try { await rpc('bd_test', {}); } catch (e) { err = e; }
+    global.fetch = saved;
+    assert.ok(err, 'المفروض يرمي خطأ');
+    assert.ok(String(err.message).indexOf(cc.want) !== -1, 'الحالة ' + cc.status + ': ' + err.message);
+    assert.ok(!/[A-Za-z]{4,}/.test(err.message), 'فيه نص إنجليزي: ' + err.message);
+  }
+});
+
+test('countLabel: المثنى من غير رقم قبله', function () {
+  /* «٢ طلبين مفتوحين» غلط — المثنى بيقول اتنين لوحده */
+  assert.strictEqual(lib.countLabel(2, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح'), 'طلبين مفتوحين');
+  assert.strictEqual(lib.countLabel(1, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح'), '١ طلب مفتوح');
+  assert.strictEqual(lib.countLabel(3, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح'), '٣ طلبات مفتوحة');
+  assert.strictEqual(lib.countLabel(11, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح'), '١١ طلب مفتوح');
+  assert.strictEqual(lib.countLabel(0, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح'), '٠ طلب مفتوح');
+  assert.strictEqual(lib.countLabel(null, 'طلب مفتوح', 'طلبين مفتوحين', 'طلبات مفتوحة', 'طلب مفتوح'), '٠ طلب مفتوح');
+});
+
+test('arDays: يوم واحد / يومين / ٣ أيام / ١٢ يوم', function () {
+  assert.strictEqual(lib.arDays(1), 'يوم واحد');
+  assert.strictEqual(lib.arDays(2), 'يومين');
+  assert.strictEqual(lib.arDays(5), '٥ أيام');
+  assert.strictEqual(lib.arDays(90), '٩٠ يوم');
+  assert.strictEqual(lib.arDays(0), '٠ يوم');
+});
+
+test('agoText: المثنى في الوقت النسبي', function () {
+  assert.strictEqual(lib.agoText(1), 'من دقيقة');
+  assert.strictEqual(lib.agoText(2), 'من دقيقتين');
+  assert.strictEqual(lib.agoText(15), 'من ١٥ دقيقة');
+  assert.strictEqual(lib.agoText(120), 'من ساعتين');
+  assert.strictEqual(lib.agoText(300), 'من ٥ ساعات');
+  assert.strictEqual(lib.agoText(2880), 'من يومين');
+  assert.strictEqual(lib.agoText(0), 'الآن');
+  assert.strictEqual(lib.agoText(60 * 24 * 40), '');   /* شهر+ → التاريخ بدل «من كام يوم» */
+});
+
+test('blockedTitle: المثنى في الأيام', function () {
+  assert.strictEqual(lib.blockedTitle({ blocked_reason: 'wait', days_left: 2 }), 'لسه فاضل يومين');
+  assert.strictEqual(lib.blockedTitle({ blocked_reason: 'wait', days_left: 1 }), 'لسه فاضل يوم واحد');
+  assert.strictEqual(lib.blockedTitle({ blocked_reason: 'weight' }), 'الوزن أقل من الحد');
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
