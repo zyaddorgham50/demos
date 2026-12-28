@@ -515,6 +515,7 @@
 
   /* ---------------- شيت ---------------- */
   var sheetOpenedAt = 0;
+  var sheetHistPushed = false;   /* الشيت سجّل خطوة في تاريخ المتصفح؟ */
   var sheetReturnFocus = null;
   function sheetFocusables() {
     return Array.prototype.slice.call(sheetBody.querySelectorAll(
@@ -570,6 +571,12 @@
     sheetWrap.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     sheetOpenedAt = Date.now();
+    /* بنسجّل خطوة في تاريخ المتصفح بنفس العنوان، عشان زرار «رجوع» (خصوصًا
+       زرار أندرويد) يقفل الشيت ويرجّعك لنفس الصفحة، بدل ما يوديك لصفحة تانية
+       ويضيّع اللي كتبته (جولة ٢٠٩) */
+    if (!sheetHistPushed) {
+      try { history.pushState({ damSheet: 1 }, ''); sheetHistPushed = true; } catch (e) {}
+    }
     try { sheetEl.focus({ preventScroll: true }); } catch (e) { try { sheetEl.focus(); } catch (e2) {} }
     watchSheetErrors();
     /* أزرار «رجوع/تمام» جوه الشيت كانت onclick مضمّنة في HTML — CSP بيمنعها،
@@ -578,7 +585,7 @@
       b.addEventListener('click', function () { closeSheet(); });
     });
   }
-  function closeSheet() {
+  function closeSheet(skipHist) {
     sheetWrap.classList.remove('open');
     sheetWrap.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -589,6 +596,11 @@
       try { sheetReturnFocus.focus({ preventScroll: true }); } catch (e) {}
     }
     sheetReturnFocus = null;
+    /* شيل خطوة التاريخ اللي اتسجلت وقت الفتح — من غيرها «رجوع» هيتعلّق على نفس الصفحة */
+    if (sheetHistPushed) {
+      sheetHistPushed = false;
+      if (!skipHist) { try { history.back(); } catch (e) {} }
+    }
   }
   /* كيبورد الموبايل بيغطي خانة الفورم اللي بتتكتب — بنزوّم على الخانة نفسها
      بعد ما الكيبورد يفتح، بدل ما المستخدم يكتب وهو مش شايف اللي بيكتبه */
@@ -748,6 +760,12 @@
     topAction.setAttribute('href', state.me ? '#/me' : ('#/login' + (mReq ? '/q/' + mReq[1] : '')));
   }
   window.addEventListener('hashchange', function () { route(); });
+  /* «رجوع» والشيت مفتوح = اقفل الشيت بس (منرجعش في التاريخ تاني) */
+  window.addEventListener('popstate', function () {
+    if (!sheetWrap.classList.contains('open')) { sheetHistPushed = false; return; }
+    sheetHistPushed = false;
+    closeSheet(true);
+  });
 
   /* ---------------- وصولية التنقّل (جولة ١٧٦) ----------------
      التطبيق صفحة واحدة: التنقّل بيبدّل اللي جوّه <main> من غير ما الصفحة تتحمّل،
@@ -816,7 +834,7 @@
     else pendingScrollY = null;
     var parts = hash.replace(/^#\/?/, '').split('/');
     var page = parts[0] || '';
-    closeSheet();
+    closeSheet(true);
     if (page === '') return renderHome();
     if (page === 'requests') {
       /* اللينك ممكن يكون متشوّه (مثلاً #/requests/XYZ) — نطبّق الفلتر لو فصيلة معروفة بس
