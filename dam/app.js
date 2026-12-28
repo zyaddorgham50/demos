@@ -177,6 +177,7 @@
   }
   /* شاشة الطلب من غير نت: اللي المتبرع محتاجه فعليًا — المستشفى ومكانها ورقمها */
   function paintStaleRequest(cached, id) {
+    markStale();
     var r = (cached.res && cached.res.request) || {};
     var phone = r.contact_phone || '';
     mount('<div class="stack">' + staleBanner(cached.at, 'q-stale-retry') +
@@ -242,6 +243,7 @@
 
   /* شاشة «مش قادر أوصل للسيرفر» + زرار محاولة تانية (من غير ما نطرد حد) */
   function offlineCard(retry) {
+    markStale();
     mount('<div class="stack">' +
       '<div class="card center" style="padding:22px 16px">' +
         '<div style="font-weight:800;font-size:16px;margin-bottom:6px">مش قادر أوصل للسيرفر</div>' +
@@ -254,6 +256,23 @@
       refreshMe().then(function () { done(); retry(); });
     });
   }
+  /* شاشة معروضة من غير نت (نسخة محفوظة أو «مش قادر أوصل»): أول ما الشبكة ترجع
+     بنحدّثها لوحدنا بدل ما نسيب المستخدم يدوس «جرب تحدّث» بنفسه. */
+  var staleView = false;
+  function markStale() { staleView = true; }
+  function netBack() {
+    if (!staleView) return;
+    staleView = false;
+    toast('النت رجع — بنحدّث');
+    if (state.token) refreshMe().catch(function () {});
+    softNav = true;
+    route();
+  }
+  function netLost() {
+    /* تنبيه مرة واحدة: بعد كده الشاشات نفسها بتقول إنها محفوظة */
+    toast('النت قطع — لو الصفحة فيها نسخة محفوظة هتفضل ظاهرة');
+  }
+
   /* الجلسة انتهت (توكن قديم/محذوف): نطلّع المستخدم بره بدل ما نعرضله حالة غلط */
   function sessionGone(res) {
     return !!(res && res.ok === false && String(res.error || '').indexOf('الجلسة') !== -1);
@@ -715,6 +734,7 @@
   }
   var lastRoutedHash = null;
   function route() {
+    staleView = false;   /* تنقّل جديد = شاشة جديدة، مش شاشة محفوظة */
     var h = location.hash || '#/';
     var changed = lastRoutedHash !== null && lastRoutedHash !== h;
     routeInner();
@@ -992,6 +1012,7 @@
         if (!alive(g)) return;
         var cachedL = cachedList(filters);
         if (cachedL && cachedL.res && (cachedL.res.requests || []).length) {
+          markStale();
           var cr = cachedL.res.requests;
           mount('<div class="stack">' + chrome() + staleBanner(cachedL.at, 'list-retry') +
             '<div class="card flush">' + cr.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' +
@@ -2275,6 +2296,8 @@
   /* ---------------- البداية ---------------- */
   function boot() {
     state.token = loadToken();
+    window.addEventListener('online', netBack);
+    window.addEventListener('offline', netLost);
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});
