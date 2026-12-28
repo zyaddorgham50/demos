@@ -80,9 +80,9 @@ nav.main a:hover{background:var(--card2);color:var(--accent)}
 
 /* ---------- ticker ---------- */
 .ticker{background:var(--ink);padding:12px 0;overflow:hidden}
-.ticker-in{display:flex;gap:12px;width:max-content;animation:slide 34s linear infinite}
+.ticker-in{display:flex;gap:12px;width:max-content;animation:slide 42s linear infinite}
 .ticker-in img{width:132px;height:88px;object-fit:cover;border-radius:12px;opacity:.92}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-33.3333%)}}
 @media(prefers-reduced-motion:reduce){.ticker-in{animation:none}}
 @media(max-width:640px){.ticker-in img{width:104px;height:70px}}
 
