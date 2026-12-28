@@ -242,6 +242,36 @@ def main():
                   'مستشفى إرجاع' in rows2[1][1] and 'O+' in rows2[1][1], rows2[1][1])
             check('نص الرجوع بيقول إن الاستعداد لسه مسجل', 'استعدادك لسه مسجل' in rows2[1][1], rows2[1][1])
             check('نص الرجوع ما بيطلبش تسجيل جديد', 'وسجل استعدادك' not in rows2[1][1], rows2[1][1])
+        # ---------- الترتيب: طلب قديم رجع بيتقدّم فوق طلب أحدث منه ----------
+        # بنعمل طلبين: واحد «قديم» (٥ أيام) وواحد جديد، وبعدين نرجّع القديم ونشوف الترتيب.
+        def mkreq(urg):
+            rr = rpc('bd_create_request', {'p_token': htok2, 'p_blood': 'O+', 'p_units': 1, 'p_patient': '',
+                                           'p_hospital_name': 'مستشفى إرجاع', 'p_gov': 'المنيا', 'p_area': 'سمالوط',
+                                           'p_address': 'شارع', 'p_contact': PREFIX + '06', 'p_note': '',
+                                           'p_urgency': urg})
+            return rr['request']['id']
+        old_r = mkreq('normal')
+        cur.execute("update bd_requests set created_at = now() - interval '5 days' where id = %s", (old_r,))
+        new_r = mkreq('normal')
+        # نشر الطلبات بيبعت «طلب جديد» لمتبرعين متوافقين (منهم متبرع القسم ده) — بنشيلها
+        # عشان حسابات الإشعارات اللي بعد كده تفضل مضبوطة
+        cur.execute("delete from bd_notifications where user_id = %s and kind = 'new_request'", (did2,))
+        pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 10, 'p_offset': 0})
+        ids_pub = [x['id'] for x in (pub.get('requests') or [])]
+        check('قبل الإرجاع: الطلب الأحدث قبل الأقدم',
+              old_r in ids_pub and new_r in ids_pub and ids_pub.index(new_r) < ids_pub.index(old_r), ids_pub[:5])
+        rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': old_r, 'p_status': 'closed'})
+        rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': old_r, 'p_status': 'open'})
+        cur.execute("select reopened_at from bd_requests where id = %s", (old_r,))
+        t_first = cur.fetchone()[0]
+        check('reopened_at اتسجل على الطلب القديم', t_first is not None, t_first)
+        pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 10, 'p_offset': 0})
+        ids_pub = [x['id'] for x in (pub.get('requests') or [])]
+        check('بعد الإرجاع: الطلب القديم بقى قبل الأحدث',
+              old_r in ids_pub and new_r in ids_pub and ids_pub.index(old_r) < ids_pub.index(new_r), ids_pub[:5])
+        cur.execute("select reopened_at from bd_requests where id = %s", (new_r,))
+        check('الطلب اللي ما اتقفلش مفيش عليه reopened_at', cur.fetchone()[0] is None)
+
         a3 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'open'})
         check('إرجاع تاني والطلب مفتوح: مفيش إشعار', a3.get('back') == 0, a3)
         check('عدد الإشعارات ما اتغيرش', len(notifs(cur, did2)) == 2, len(notifs(cur, did2)))
@@ -250,6 +280,9 @@ def main():
         a4 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'open'})
         check('دورة تانية: رجوع واحد بس', a4.get('back') == 1, a4)
         check('بقى ٤ إشعارات (قفلة/رجوع/قفلة/رجوع)', len(notifs(cur, did2)) == 4, len(notifs(cur, did2)))
+        cur.execute("select reopened_at from bd_requests where id = %s", (old_r,))
+        check('حارس ٢٤ ساعة: الإرجاع التاني ما حرّكش reopened_at',
+              cur.fetchone()[0] == t_first, t_first)
         # الرجوع بيروح للمتبرعين بس — المستشفى ما بتاخدش إشعار رجوع
         check('المستشفى ما بياخدش إشعار رجوع',
               not any('رجع' in (r[0] or '') for r in notifs(cur, hid2)), notifs(cur, hid2))
