@@ -161,3 +161,12 @@ p{margin:0 0 1rem}
 .cg4 h3{margin:.25rem 0 .35rem}
 .cg4 p{color:var(--mut);font-size:.82rem;margin:0}
 @media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.prg{grid-template-columns:1fr}.cg4{grid-template-columns:1fr 1fr}}
+
+/* polish pass: scroll-spy, back-to-top, reduced motion */
+.nv a.on{color:var(--teal);font-weight:700}
+.btt{position:fixed;inset:auto auto 1.4rem 1.4rem;z-index:80;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btt svg{width:20px;height:20px}
+.btt.on{opacity:1;visibility:visible;transform:none}
+.btt:hover{color:var(--teal);border-color:var(--teal)}
+@media(max-width:760px){.btt{bottom:4.6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
