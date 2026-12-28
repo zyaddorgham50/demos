@@ -90,7 +90,7 @@ nav.main a:hover{color:var(--accent);opacity:1}
 .occ-card p{color:#7d5563;font-size:13.5px;line-height:1.9}
 .occ-card ul{margin:12px 0 0;padding-inline-start:18px;color:#7d5563;font-size:13px;line-height:2}
 .occ-card .add{margin-top:16px}
-.occ img{width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover}
+.occ img{width:100%;height:auto;border-radius:22px;aspect-ratio:4/5;object-fit:cover;display:block}
 @media(max-width:760px){.occ{grid-template-columns:1fr}.occ img{order:-1;aspect-ratio:16/10}}
 
 /* why */
