@@ -8,7 +8,8 @@
    - أي حاجة تانية: من الشبكة الأول مع كاش احتياطي.
    - لو الطلب مش من نوع «صفحة» ومفيش نسخة مخزّنة، بنرجّع خطأ حقيقي بدل ما نرجّع
      index.html مكان ملف جافاسكريبت (كان المتصفح بياخد HTML بدل السكربت). */
-var CACHE = 'dam-v3-141';
+var CACHE = 'dam-v3-142';
+var SLOW_MS = 3000;   /* قد إيه نستنى الشبكة قبل ما نعرض النسخة المخزّنة */
 var SHELL = ['./', './index.html', './styles.css', './lib.js', './app.js', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -20,6 +21,10 @@ self.addEventListener('activate', function (e) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+
+function offlinePage() {
+  return new Response('', { status: 504, statusText: 'offline' });
+}
 
 /* ملف ثابت المحتوى: الاسم بيتغيّر مع كل نشر أو إنه خط مش بيتغيّر */
 function immutable(url) {
@@ -51,6 +56,42 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
+  /* صفحة: بنجري بين الشبكة والكاش. على نت ضعيف (٢G) طلب الصفحة ممكن يعلّق
+     ثواني طويلة والمستخدم قاعد قدام شاشة بيضا، مع إن عنده نسخة مخزّنة شغالة.
+     فلو الشبكة ما ردّتش في SLOW_MS بنرجّع النسخة المخزّنة على طول، والطلب
+     بيكمّل في الخلفية وبيحدّث الكاش — الزيارة اللي بعدها تبقى على الجديد. */
+  if (req.mode === 'navigate') {
+    e.respondWith(new Promise(function (resolve) {
+      var done = false;
+      var fallback = null;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        (fallback || caches.match('./index.html')).then(function (r) {
+          if (r) resolve(r);
+          /* مفيش كاش خالص: بنستنى الشبكة لحد ما ترد أو تفشل */
+          else fetch(req).then(resolve, function () { resolve(offlinePage()); });
+        });
+      }, SLOW_MS);
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        }
+        if (done) return;
+        done = true; clearTimeout(timer); resolve(res);
+      }).catch(function () {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        (fallback || caches.match(req)).then(function (r) {
+          resolve(r || caches.match('./index.html').then(function (p) { return p || offlinePage(); }));
+        });
+      });
+      fallback = caches.match('./index.html');
+    }));
+    return;
+  }
+
   e.respondWith(
     fetch(req).then(function (res) {
       if (res && res.ok) {
@@ -61,8 +102,7 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () {
       return caches.match(req).then(function (r) {
         if (r) return r;
-        /* صفحة: نرجّع آخر نسخة من التطبيق. ملف: خطأ حقيقي. */
-        if (req.mode === 'navigate') return caches.match('./index.html');
+        /* ملف مش صفحة: خطأ حقيقي بدل ما نرجّع HTML مكان جافاسكريبت */
         return new Response('', { status: 504, statusText: 'offline' });
       });
     })
