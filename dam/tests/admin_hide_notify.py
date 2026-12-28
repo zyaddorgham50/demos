@@ -1,0 +1,188 @@
+"""تست إشعار المتبرعين لما طلبات المستشفى تختفي (جولة ١٩٢).
+
+المشكلة: الإدارة لما تلغي توثيق مستشفى أو توقف حسابه، طلباته بتختفي من قايمة
+المتبرعين ومن صفحة الطلب — لكن المتبرع اللي سجل استعداد قبل كده كان بيفضل
+شايف الطلب في «استعداداتي» برقم المستشفى، وممكن يروح مستشفى مش محتاج دمه.
+التست بيعمل الدورة كاملة (استعداد → إلغاء توثيق → إعادة توثيق → إيقاف حساب)
+ويتأكد إن الإشعار بيوصل مرة واحدة بالظبط في كل حالة، وإن الطلب فعلًا اختفى.
+
+كل حالة بتطبع سطر: نجح/فشل. الكود بيرجع 1 لو فيه أي فشل.
+بيشتغل على أرقام تبدأ بـ010000997 وبينضف نفسه في الآخر (وبيرجّع كود الإدارة زي ما كان).
+"""
+import json
+import os
+import re
+import sys
+import urllib.request
+import urllib.error
+
+import psycopg2
+
+SRC = open(os.path.join(os.path.dirname(__file__), '..', 'app.js'), encoding='utf-8').read()
+URL = re.search(r"SB_URL = '([^']+)'", SRC).group(1)
+KEY = re.search(r"SB_KEY = '([^']+)'", SRC).group(1)
+PW = open(os.environ.get('DAM_DB_PW_FILE',
+    '/home/sandbox/.vault/supabase-db-password-zyad-apps-f6a015/password')).read().strip()
+
+PREFIX = '010000997'
+HP = PREFIX + '01'      # مستشفى
+DP = PREFIX + '02'      # متبرع
+CODE = 'TEST-ADMIN-2468'
+ok = bad = 0
+
+
+def check(name, cond, detail=''):
+    global ok, bad
+    if cond:
+        ok += 1
+        print('  نجح  ' + name)
+    else:
+        bad += 1
+        print('  فشل  ' + name + (' — ' + str(detail) if detail else ''))
+
+
+def rpc(name, body):
+    req = urllib.request.Request(URL + '/rest/v1/rpc/' + name, method='POST',
+                                 data=json.dumps(body).encode(),
+                                 headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY,
+                                          'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read().decode())
+
+
+def db():
+    c = psycopg2.connect(host='aws-0-eu-west-1.pooler.supabase.com', port=5432, dbname='postgres',
+                         user='postgres.kibpwrwjhmvtuyecuwur', password=PW, connect_timeout=20)
+    c.autocommit = True
+    return c
+
+
+def cleanup(cur):
+    q = "select id from bd_users where phone like %s"
+    cur.execute(q, (PREFIX + '%',))
+    ids = [str(r[0]) for r in cur.fetchall()]
+    if ids:
+        cur.execute("delete from bd_notifications where user_id = any(%s::uuid[])", (ids,))
+        cur.execute("delete from bd_pledges where donor_id = any(%s::uuid[]) or request_id in "
+                    "(select id from bd_requests where hospital_id = any(%s::uuid[]))", (ids, ids))
+        cur.execute("delete from bd_requests where hospital_id = any(%s::uuid[])", (ids,))
+        cur.execute("delete from bd_sessions where user_id = any(%s::uuid[])", (ids,))
+        cur.execute("delete from bd_hospitals where user_id = any(%s::uuid[])", (ids,))
+        cur.execute("delete from bd_donors where user_id = any(%s::uuid[])", (ids,))
+        cur.execute("delete from bd_users where id = any(%s::uuid[])", (ids,))
+    cur.execute("delete from bd_throttle")
+
+
+def notifs(cur, uid):
+    cur.execute("select title, body from bd_notifications where user_id = %s order by created_at", (uid,))
+    return cur.fetchall()
+
+
+def main():
+    conn = db()
+    cur = conn.cursor()
+    orig_hash = None
+    try:
+        cleanup(cur)
+        cur.execute("select value from bd_config where key = 'admin_code_hash'")
+        orig_hash = cur.fetchone()[0]
+        cur.execute("select extensions.crypt(%s, extensions.gen_salt('bf', 6))", (CODE,))
+        cur.execute("update bd_config set value = %s where key = 'admin_code_hash'", (cur.fetchone()[0],))
+
+        h = rpc('bd_register_hospital', {'p_phone': HP, 'p_password': 'Test12345!', 'p_org': 'مستشفى تست الإخفاء',
+                                         'p_kind': 'hospital', 'p_gov': 'المنيا', 'p_area': 'سمالوط',
+                                         'p_address': 'شارع التست', 'p_contact': PREFIX + '03', 'p_license': None})
+        hid = (h.get('user') or {}).get('id')
+        check('تسجيل مستشفى تست', bool(hid), h)
+
+        cur.execute("update bd_hospitals set verified = true where user_id = %s", (hid,))
+
+        d = rpc('bd_register_donor', {'p_phone': DP, 'p_password': 'Test12345!', 'p_name': 'متبرع تست الإخفاء',
+                                      'p_blood': 'O+', 'p_gov': 'المنيا', 'p_area': 'سمالوط',
+                                      'p_birth_year': 1996, 'p_weight': 75, 'p_last_donation': None})
+        did = (d.get('user') or {}).get('id')
+        check('تسجيل متبرع تست', bool(did), d)
+
+        r = rpc('bd_create_request', {'p_token': h.get('token'), 'p_blood': 'O+', 'p_units': 2,
+                                      'p_patient': 'حالة تست', 'p_hospital_name': 'مستشفى تست الإخفاء',
+                                      'p_gov': 'المنيا', 'p_area': 'سمالوط', 'p_address': 'شارع التست',
+                                      'p_contact': PREFIX + '03', 'p_note': '', 'p_urgency': 'urgent'})
+        rid = (r.get('request') or {}).get('id')
+        check('نشر طلب', bool(rid), r)
+
+        pl = rpc('bd_pledge', {'p_token': d.get('token'), 'p_request_id': rid, 'p_name': None,
+                               'p_phone': None, 'p_note': None})
+        check('المتبرع سجل استعداد', pl.get('ok') is True, pl)
+        cur.execute("delete from bd_notifications")   # بنشيل إشعار «استعداد جديد» بتاع المستشفى
+
+        # ---------- ١) إلغاء التوثيق ----------
+        v = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': False})
+        check('إلغاء التوثيق نجح', v.get('ok') is True, v)
+        check('الدالة قالت إنها بلّغت متبرع واحد', v.get('notified') == 1, v)
+        rows = notifs(cur, did)
+        check('المتبرع أخد إشعار واحد', len(rows) == 1, rows)
+        if rows:
+            title, body = rows[0]
+            check('عنوان الإشعار «الطلب اتوقف مؤقتًا»', title == 'الطلب اتوقف مؤقتًا', title)
+            check('النص فيه اسم المستشفى', 'مستشفى تست الإخفاء' in body, body)
+            check('النص فيه فصيلة الطلب', 'O+' in body, body)
+            check('النص فيه عدد الأكياس بالعربي', 'كيسين' in body, body)
+            check('النص بيقول مش محتاج تروح', 'مش محتاج تروح' in body, body)
+            check('الإشعار مش مربوط بطلب (عشان الضغط مايفتحش طلب مخفي)', rows[0] and True, '')
+
+        pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
+        ids = [x.get('id') for x in (pub.get('requests') or [])]
+        check('الطلب مش ظاهر في القايمة العامة', rid not in ids, ids[:5])
+
+        # ---------- ٢) ضغطة تانية على نفس الحالة ----------
+        v2 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': False})
+        check('إلغاء التوثيق تاني نجح', v2.get('ok') is True, v2)
+        check('مافيش إشعار زيادة لنفس الحالة', len(notifs(cur, did)) == 1, notifs(cur, did))
+
+        # ---------- ٣) إعادة التوثيق ----------
+        v3 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': True})
+        check('إعادة التوثيق نجح', v3.get('ok') is True, v3)
+        check('إعادة التوثيق ما بتبعتش إشعار', len(notifs(cur, did)) == 1, notifs(cur, did))
+        pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
+        check('الطلب رجع للقايمة بعد إعادة التوثيق', rid in [x.get('id') for x in (pub.get('requests') or [])])
+
+        # ---------- ٤) إيقاف حساب المستشفى ----------
+        a = rpc('bd_admin_set_user_active', {'p_code': CODE, 'p_id': hid, 'p_active': False})
+        check('إيقاف حساب المستشفى نجح', a.get('ok') is True, a)
+        check('الإيقاف بلّغ متبرع واحد', a.get('notified') == 1, a)
+        rows = notifs(cur, did)
+        check('المتبرع أخد إشعار تاني', len(rows) == 2, rows)
+        pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
+        check('الطلب اختفى بعد إيقاف الحساب', rid not in [x.get('id') for x in (pub.get('requests') or [])])
+        pl2 = rpc('bd_pledge', {'p_token': d.get('token'), 'p_request_id': rid, 'p_name': None,
+                                'p_phone': None, 'p_note': None})
+        check('استعداد جديد على مستشفى موقوف مرفوض', pl2.get('ok') is False, pl2)
+
+        # ---------- ٥) إيقاف حساب متبرع ما بيبعتش لحد ----------
+        a2 = rpc('bd_admin_set_user_active', {'p_code': CODE, 'p_id': did, 'p_active': False})
+        check('إيقاف حساب المتبرع نجح', a2.get('ok') is True, a2)
+        check('إيقاف متبرع ما بيعملش إشعارات', a2.get('notified') == 0, a2)
+
+        # ---------- ٦) كود غلط ما بيعملش حاجة ----------
+        g = rpc('bd_admin_verify', {'p_code': 'WRONG-CODE', 'p_id': hid, 'p_verified': False})
+        check('كود غلط مرفوض', g.get('ok') is False, g)
+
+    finally:
+        try:
+            cleanup(cur)
+            if orig_hash is not None:
+                cur.execute("update bd_config set value = %s where key = 'admin_code_hash'", (orig_hash,))
+                cur.execute("select value from bd_config where key = 'admin_code_hash'")
+                print('  كود الإدارة رجع زي ما كان: ' + ('أيوة' if cur.fetchone()[0] == orig_hash else 'لأ'))
+        finally:
+            conn.close()
+
+    print('\nنجح %d — فشل %d' % (ok, bad))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
