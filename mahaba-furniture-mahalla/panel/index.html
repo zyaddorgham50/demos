@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم موقع المحبة للأثاث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6f1e8;--paper:#fbf8f2;--ink:#221a13;--ink2:#3b2f24;--muted:#7b6c5b;
+  --wood:#8a5a34;--brass:#c69a4b;--brass2:#e0bd7c;--line:rgba(34,26,19,.14);
+  --ok:#1f7a4d;--bad:#b03030;--r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:16px;line-height:1.7}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+a{color:inherit}
+button{font-family:inherit}
+.hide{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+
+/* gate */
+#gate{min-height:100dvh;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(120% 90% at 50% 0%,#fff8ec 0%,var(--cream) 60%)}
+.gate-card{width:100%;max-width:400px;background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(24px,5vw,36px);box-shadow:0 40px 80px -60px rgba(34,26,19,.7);text-align:center}
+.gate-mark{width:58px;height:58px;border-radius:16px;background:var(--ink);color:var(--brass2);display:grid;place-items:center;
+  font-weight:800;font-size:1.5rem;margin:0 auto 14px}
+.gate-card h1{font-size:1.25rem;margin-bottom:4px}
+.gate-card p{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.gate-card input{width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff;
+  font-family:inherit;font-size:1rem;text-align:center;letter-spacing:.08em}
+.gate-card input:focus{outline:2px solid var(--brass2);border-color:transparent}
+.gate-card button{width:100%;margin-top:12px;padding:.9rem;border:0;border-radius:12px;background:var(--ink);color:#fff;
+  font-weight:700;font-size:1rem;cursor:pointer}
+.gate-card button:hover{background:#000}
+.gate-err{color:var(--bad);font-size:.85rem;margin-top:10px;min-height:1.2em}
+
+/* app */
+header.top{position:sticky;top:0;z-index:30;background:rgba(246,241,232,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem}
+.brand .m{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--brass2);display:grid;place-items:center;font-size:1rem}
+.brand small{display:block;font-weight:500;font-size:.7rem;color:var(--muted)}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:.55rem .9rem;
+  font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.btn:hover{background:#fff;border-color:rgba(34,26,19,.28)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#000}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#241a0c}
+.btn.danger{color:var(--bad);border-color:rgba(176,48,48,.3)}
+.btn.sm{padding:.35rem .6rem;font-size:.78rem;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:default}
+
+nav.tabs{display:flex;gap:6px;overflow:auto;padding:12px 0 0}
+nav.tabs button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:.5rem 1.1rem;
+  font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted);white-space:nowrap}
+nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+main{padding:22px 0 90px}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.panel-head h2{font-size:1.15rem}
+.panel-head p{margin:0;color:var(--muted);font-size:.84rem;flex:1 1 240px}
+
+.list{display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.row .thumb{width:66px;height:66px;border-radius:10px;object-fit:cover;background:#e8e0d2;flex:none}
+.row .meta{flex:1;min-width:0}
+.row .meta b{display:block;font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta span{font-size:.78rem;color:var(--muted)}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:rgba(198,154,75,.18);color:#7a5a1c;margin-inline-start:6px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,22px);margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.84rem;font-weight:700;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.78rem}
+input[type=text],textarea,select{width:100%;padding:.7rem .85rem;border:1px solid var(--line);border-radius:11px;background:#fff;
+  font-family:inherit;font-size:.95rem;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid var(--brass2);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+
+.drop{border:1.5px dashed rgba(34,26,19,.25);border-radius:14px;padding:18px;text-align:center;color:var(--muted);
+  font-size:.86rem;cursor:pointer;background:rgba(255,255,255,.5)}
+.drop:hover{border-color:var(--brass);color:var(--ink)}
+.drop b{color:var(--wood)}
+
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.thumbs .t{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#e8e0d2;border:1px solid var(--line)}
+.thumbs .t img{width:100%;height:100%;object-fit:cover}
+.thumbs .t .x{position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;border-radius:50%;border:0;
+  background:rgba(20,15,10,.72);color:#fff;font-size:.8rem;cursor:pointer;line-height:1}
+.thumbs .t .mv{position:absolute;bottom:3px;inset-inline-start:3px;display:flex;gap:3px}
+.thumbs .t .mv button{width:20px;height:20px;border-radius:5px;border:0;background:rgba(20,15,10,.6);color:#fff;font-size:.7rem;cursor:pointer}
+.thumbs .t .tag{position:absolute;bottom:3px;inset-inline-end:3px;background:rgba(20,15,10,.7);color:#fff;font-size:.6rem;padding:0 5px;border-radius:4px}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gal .g{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal .g img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal .g .cap{padding:6px 8px;display:grid;gap:6px}
+.gal .g input{font-size:.8rem;padding:.35rem .5rem;border-radius:8px}
+.gal .g .acts{display:flex;gap:4px;padding:0 8px 8px;justify-content:space-between}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.vids .v{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vids .v .ph{aspect-ratio:16/9;background:#1b1510;position:relative}
+.vids .v .ph img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.vids .v .ph .play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(246,241,232,.9);display:grid;place-items:center;color:#221a13}
+.vids .v .info{padding:8px 10px;display:grid;gap:6px}
+.vids .v .info b{font-size:.86rem}
+
+.bar{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:60}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--wood));transition:width .2s}
+
+#toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:#fff;
+  padding:.7rem 1.1rem;border-radius:12px;font-size:.86rem;font-weight:600;opacity:0;transform:translateY(10px);
+  transition:.3s;pointer-events:none;z-index:80}
+#toast.on{opacity:1;transform:none}
+#toast.bad{background:var(--bad)}
+#toast.ok{background:var(--ok)}
+
+.busy{position:fixed;inset:0;background:rgba(246,241,232,.75);backdrop-filter:blur(2px);display:grid;place-items:center;z-index:70}
+.busy div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px;text-align:center;
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.6);font-weight:700;font-size:.92rem;max-width:320px}
+.busy small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:6px}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(34,26,19,.15);border-top-color:var(--wood);
+  margin:0 auto 10px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--muted);font-size:.88rem;padding:26px 10px;border:1.5px dashed rgba(34,26,19,.18);border-radius:14px}
+.note{font-size:.78rem;color:var(--muted);margin-top:8px}
+.warnbox{background:#fff6e6;border:1px solid rgba(198,154,75,.45);border-radius:12px;padding:10px 12px;font-size:.8rem;color:#6b4f18}
+footer.pf{text-align:center;color:var(--muted);font-size:.75rem;padding:10px 0 30px}
+</style>
+</head>
+<body>
+
+<div id="bar" class="bar"><i></i></div>
+
+<!-- ===== gate ===== -->
+<div id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-mark">م</div>
+    <h1>لوحة تحكم موقع المحبة للأثاث</h1>
+    <p>ادخل كلمة السر اللي وصلك من مسؤول الموقع</p>
+    <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
+    <button type="submit" id="gateBtn">دخول</button>
+    <div class="gate-err" id="gateErr"></div>
+  </form>
+</div>
+
+<!-- ===== app ===== -->
+<div id="app" class="hide">
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="brand"><span class="m">م</span><span>لوحة التحكم<small>موقع المحبة للأثاث</small></span></div>
+      <div class="spacer"></div>
+      <a class="btn sm" id="openSite" href="../" target="_blank" rel="noopener">فتح الموقع ↗</a>
+      <button class="btn sm" id="logout">خروج</button>
+    </div>
+    <div class="wrap">
+      <nav class="tabs" id="tabs">
+        <button data-tab="products" class="on">المنتجات</button>
+        <button data-tab="gallery">صور المعرض</button>
+        <button data-tab="videos">الفيديوهات</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- products -->
+    <section id="tab-products">
+      <div class="panel-head">
+        <h2>المنتجات</h2>
+        <p>أي منتج بتضيفه هنا بيظهر على الموقع فورًا، بكل صوره وفيديوه.</p>
+        <button class="btn primary" id="newProduct">＋ ضيف منتج جديد</button>
+      </div>
+      <div id="productFormHost"></div>
+      <div class="list" id="productList"></div>
+    </section>
+
+    <!-- gallery -->
+    <section id="tab-gallery" class="hide">
+      <div class="panel-head">
+        <h2>صور المعرض</h2>
+        <p>صور قسم «المعرض» على الموقع — تقدر تضيف أي عدد، ترتبهم، وتكتب تعليق لكل صورة.</p>
+        <button class="btn primary" id="addGallery">＋ ضيف صور</button>
+      </div>
+      <div class="gal" id="galleryList"></div>
+    </section>
+
+    <!-- videos -->
+    <section id="tab-videos" class="hide">
+      <div class="panel-head">
+        <h2>الفيديوهات</h2>
+        <p>ارفع فيديو من الورشة أو المعرض، وهو بينزل على الموقع لوحده في قسم «فيديوهات».</p>
+        <button class="btn primary" id="addVideo">＋ ضيف فيديو</button>
+      </div>
+      <div class="vids" id="videoList"></div>
+      <div class="warnbox" style="margin-top:14px">
+        الفيديو الأفضل يكون قصير (لحد دقيقة) وحجمه أقل من ٦٠ ميجا، عشان الموقع يفضل سريع.
+      </div>
+    </section>
+
+    <footer class="pf">كل التعديلات بتتحفظ على الموقع مباشرة — مفيش حاجة محتاجة تنزيل أو نشر.</footer>
+  </main>
+</div>
+
+<div id="toast"></div>
+<div id="busy" class="busy hide"><div><div class="spin"></div><span id="busyText">جاري الحفظ…</span><small id="busySub"></small></div></div>
+
+<input type="file" id="filePick" accept="image/*" multiple class="hide">
+<input type="file" id="vidPick" accept="video/*" class="hide">
+
+<script>
+(function(){
+"use strict";
+
+/* ================= إعدادات ================= */
+var CFG = {owner:"zyaddorgham50", repo:"mahaba-assets", branch:"main",
+  raw:"https://raw.githubusercontent.com/zyaddorgham50/mahaba-assets/main/"};
+var ENC = {s:"7kVVNfL0FO6j7hKZyZoJgQ==", i:"LrWEvylloH/P8ogY", d:"lsycLu0Fj7CHG/5GYoi4FKC1zlFH72bpNsre4S+y078IK72gBsfHqCMHKPP3tURxg1NUla9FV0xA8cP7d7vKFj9kNVFg6eL2VX0cgkjgbCCG0A+dd+6VwBY8uCHxX8jKF8+nBdMU7xq53rlcS+gwdHUd/9do6z6BPQ==", n:300000};
+var MAX_VIDEO_MB = 60;
+
+/* ================= أدوات ================= */
+var $ = function(s,c){ return (c||document).querySelector(s); };
+var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+function b64d(b){ var s=atob(b.replace(/\s/g,"")); var a=new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+function b64e(bytes){ var s="",ch=0x8000; for(var i=0;i<bytes.length;i+=ch){ s+=String.fromCharCode.apply(null, bytes.subarray(i,i+ch)); } return btoa(s); }
+function toast(msg, kind){ var t=$("#toast"); t.textContent=msg; t.className="on"+(kind?" "+kind:""); clearTimeout(t._h); t._h=setTimeout(function(){ t.className=""; }, 3200); }
+function busy(on, text, sub){ var b=$("#busy"); $("#busyText").textContent=text||"جاري الحفظ…"; $("#busySub").textContent=sub||""; b.classList.toggle("hide",!on); }
+function prog(p){ var el=$("#bar i"); el.style.width = p==null ? "0" : Math.round(p*100)+"%"; if(p==null||p>=1) setTimeout(function(){ el.style.width="0"; }, 500); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+/* ================= الدخول والتشفير ================= */
+var S = {token:null, sha:null, content:null, pass:null};
+
+async function unlock(pass){
+  var enc = new TextEncoder();
+  var base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64d(ENC.s), iterations:ENC.n, hash:"SHA-256"},
+    base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  var pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64d(ENC.i)}, key, b64d(ENC.d));
+  var obj = JSON.parse(new TextDecoder().decode(pt));
+  if(!obj || !obj.token) throw new Error("bad");
+  return obj.token;
+}
+
+$("#gateForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var pass = $("#pw").value.trim();
+  if(!pass) return;
+  $("#gateErr").textContent = "";
+  $("#gateBtn").disabled = true;
+  try{
+    var tok = await unlock(pass);
+    S.token = tok; S.pass = pass;
+    await start();
+    sessionStorage.setItem("mh_tok", tok);
+    sessionStorage.setItem("mh_pass", pass);
+  }catch(err){
+    $("#gateErr").textContent = "كلمة السر غلط — جرّب تاني";
+  }finally{
+    $("#gateBtn").disabled = false;
+  }
+});
+
+$("#logout").addEventListener("click", function(){
+  sessionStorage.removeItem("mh_tok"); sessionStorage.removeItem("mh_pass");
+  location.reload();
+});
+
+/* ================= GitHub API ================= */
+function api(path, opts){
+  opts = opts || {};
+  return fetch("https://api.github.com"+path, {
+    method: opts.method || "GET",
+    headers: Object.assign({"Authorization":"Bearer "+S.token, "Accept":"application/vnd.github+json"}, opts.headers||{}),
+    body: opts.body
+  }).then(function(r){
+    if(r.status === 204) return null;
+    return r.text().then(function(t){
+      if(!r.ok) throw new Error("HTTP "+r.status+(t?(" — "+t.slice(0,160)):""));
+      return t ? JSON.parse(t) : null;
+    });
+  });
+}
+
+function putFile(path, b64, message, onProgress){
+  return new Promise(function(resolve, reject){
+    var xhr = new XMLHttpRequest();
+    xhr.open("PUT", "https://api.github.com/repos/"+CFG.owner+"/"+CFG.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/"));
+    xhr.setRequestHeader("Authorization","Bearer "+S.token);
+    xhr.setRequestHeader("Content-Type","application/json");
+    xhr.upload.onprogress = function(e){ if(e.lengthComputable && onProgress) onProgress(e.loaded/e.total); };
+    xhr.onload = function(){
+      if(xhr.status>=200 && xhr.status<300){ try{ resolve(JSON.parse(xhr.responseText)); }catch(e){ resolve(null); } }
+      else { reject(new Error("فشل الرفع ("+xhr.status+") — "+(xhr.responseText||"").slice(0,120))); }
+    };
+    xhr.onerror = function(){ reject(new Error("مشكلة في الاتصال بالإنترنت")); };
+    xhr.send(JSON.stringify({message: message||"upload", content: b64, branch: CFG.branch}));
+  });
+}
+
+async function loadContent(){
+  var d = await api("/repos/"+CFG.owner+"/"+CFG.repo+"/contents/content.json?ref="+CFG.branch+"&t="+Date.now());
+  S.sha = d.sha;
+  S.content = JSON.parse(new TextDecoder().decode(b64d(d.content)));
+  if(!Array.isArray(S.content.categories)) S.content.categories = [];
+  if(!Array.isArray(S.content.products)) S.content.products = [];
+  if(!Array.isArray(S.content.gallery)) S.content.gallery = [];
+  if(!Array.isArray(S.content.videos)) S.content.videos = [];
+  return S.content;
+}
+
+async function saveContent(msg){
+  var c = S.content;
+  c.rev = (c.rev||0)+1;
+  c.updated = new Date().toISOString();
+  var body = JSON.stringify(c, null, 1);
+  var b64 = b64e(new TextEncoder().encode(body));
+  try{
+    var res = await api("/repos/"+CFG.owner+"/"+CFG.repo+"/contents/content.json", {
+      method:"PUT",
+      body: JSON.stringify({message: msg || ("تحديث الموقع — rev "+c.rev), content:b64, sha:S.sha, branch:CFG.branch})
+    });
+    if(res && res.content) S.sha = res.content.sha;
+  }catch(e){
+    if(/HTTP (409|422)/.test(String(e.message))){
+      await loadContent();
+      throw new Error("فيه تعديل تاني حصل في نفس الوقت — جرّب تحفظ تاني");
+    }
+    throw e;
+  }
+}
+
+/* ================= رفع الصور والفيديو ================= */
+function compress(file, maxSide, quality){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var sc = Math.min(1, maxSide/Math.max(w,h));
+      w = Math.max(1, Math.round(w*sc)); h = Math.max(1, Math.round(h*sc));
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img, 0, 0, w, h);
+      c.toBlob(function(b){ URL.revokeObjectURL(url); b ? resolve(b) : reject(new Error("مش قادر أجهّز الصورة")); }, "image/jpeg", quality||0.82);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("الصورة مش مقروءة")); };
+    img.src = url;
+  });
+}
+
+function blobToB64(blob){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){ var s = String(fr.result); resolve(s.slice(s.indexOf(",")+1)); };
+    fr.onerror = function(){ reject(new Error("مش قادر أقرا الملف")); };
+    fr.readAsDataURL(blob);
+  });
+}
+
+async function uploadPhoto(file, onProgress){
+  var blob = await compress(file, 1800, 0.82);
+  var b64 = await blobToB64(blob);
+  var name = "u/" + uid() + ".jpg";
+  await putFile(name, b64, "صورة جديدة", onProgress);
+  return CFG.raw + name;
+}
+
+function grabPoster(file){
+  return new Promise(function(resolve){
+    var url = URL.createObjectURL(file), v = document.createElement("video");
+    v.preload = "metadata"; v.muted = true; v.playsInline = true; v.src = url;
+    var done = false;
+    function finish(){
+      if(done) return; done = true;
+      try{
+        var w = v.videoWidth || 720, h = v.videoHeight || 405;
+        var sc = Math.min(1, 1200/Math.max(w,h));
+        var c = document.createElement("canvas"); c.width = Math.round(w*sc); c.height = Math.round(h*sc);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        c.toBlob(function(b){ URL.revokeObjectURL(url); resolve(b); }, "image/jpeg", 0.8);
+      }catch(e){ URL.revokeObjectURL(url); resolve(null); }
+    }
+    v.onloadeddata = function(){ try{ v.currentTime = Math.min(0.6, (v.duration||2)/3); }catch(e){ finish(); } };
+    v.onseeked = finish;
+    v.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+    setTimeout(function(){ if(!done) finish(); }, 5000);
+  });
+}
+
+async function uploadVideo(file, onProgress){
+  if(file.size > MAX_VIDEO_MB*1024*1024) throw new Error("الفيديو كبير — لازم يكون أقل من "+MAX_VIDEO_MB+" ميجا");
+  var ext = (file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"") || "mp4";
+  var base = "v/" + uid() + "." + ext;
+  var poster = null;
+  try{ poster = await grabPoster(file); }catch(e){ poster = null; }
+  var posterUrl = null;
+  if(poster){
+    try{
+      var pn = base.replace(/^v\//,"u/").replace(/\.[a-z0-9]+$/,"") + ".jpg";
+      await putFile(pn, await blobToB64(poster), "غلاف الفيديو");
+      posterUrl = CFG.raw + pn;
+    }catch(e){ posterUrl = null; }
+  }
+  var b64 = await blobToB64(file);
+  await putFile(base, b64, "فيديو جديد", onProgress);
+  return {src: CFG.raw + base, poster: posterUrl};
+}
+
+/* ================= واجهة: تبويبات ================= */
+$("#tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-tab]"); if(!b) return;
+  $$("#tabs button").forEach(function(x){ x.classList.toggle("on", x===b); });
+  ["products","gallery","videos"].forEach(function(t){ $("#tab-"+t).classList.toggle("hide", t!==b.dataset.tab); });
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ================= منتجات ================= */
+function catLabel(id){
+  var c = (S.content.categories||[]).filter(function(x){ return x.id===id; })[0];
+  return c ? c.label : (id||"");
+}
+
+function renderProducts(){
+  var host = $("#productList");
+  var ps = S.content.products || [];
+  if(!ps.length){ host.innerHTML = '<div class="empty">مفيش منتجات لسه — اضغط «ضيف منتج جديد».</div>'; return; }
+  host.innerHTML = ps.map(function(p,i){
+    var img = (p.imgs && p.imgs[0]) || p.img || "";
+    return '<div class="row">'+
+      '<img class="thumb" src="'+esc(img)+'" alt="">'+
+      '<div class="meta"><b>'+esc(p.n)+'</b><span>'+esc(catLabel(p.cat))+
+        ' · '+((p.imgs||[]).length||1)+' صورة'+(p.video?' · فيديو':'')+'</span></div>'+
+      '<div class="acts">'+
+        '<button class="btn sm" data-up="'+i+'" title="فوق">▲</button>'+
+        '<button class="btn sm" data-down="'+i+'" title="تحت">▼</button>'+
+        '<button class="btn sm" data-edit="'+i+'">تعديل</button>'+
+        '<button class="btn sm danger" data-del="'+i+'">حذف</button>'+
+      '</div></div>';
+  }).join("");
+}
+
+$("#productList").addEventListener("click", async function(e){
+  var t = e.target.closest("button"); if(!t) return;
+  var i;
+  if(t.dataset.edit !== undefined){ openProductForm(parseInt(t.dataset.edit,10)); return; }
+  if(t.dataset.del !== undefined){
+    i = parseInt(t.dataset.del,10);
+    var p = S.content.products[i];
+    if(!confirm('تحذف المنتج: ' + p.n + ' ؟')) return;
+    busy(true, "جاري الحذف…");
+    try{
+      S.content.products.splice(i,1);
+      await saveContent("حذف منتج: "+p.n);
+      renderProducts(); toast("تم الحذف", "ok");
+    }catch(err){ toast(err.message, "bad"); }
+    finally{ busy(false); }
+    return;
+  }
+  if(t.dataset.up !== undefined || t.dataset.down !== undefined){
+    i = parseInt(t.dataset.up !== undefined ? t.dataset.up : t.dataset.down, 10);
+    var j = t.dataset.up !== undefined ? i-1 : i+1;
+    if(j<0 || j>=S.content.products.length) return;
+    var arr = S.content.products;
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    busy(true, "جاري الترتيب…");
+    try{ await saveContent("ترتيب المنتجات"); renderProducts(); }
+    catch(err){ toast(err.message,"bad"); }
+    finally{ busy(false); }
+  }
+});
+
+/* ---- فورم المنتج ---- */
+var FORM = {imgs:[], video:null, editIndex:-1, pendingVideo:null, newCat:false};
+
+function openProductForm(index){
+  FORM.editIndex = (typeof index === "number") ? index : -1;
+  var p = FORM.editIndex >= 0 ? S.content.products[FORM.editIndex] : null;
+  FORM.imgs = p ? (p.imgs||[]).slice() : [];
+  FORM.video = p ? (p.video||null) : null;
+  FORM.pendingVideo = null;
+
+  var cats = S.content.categories || [];
+  var opts = cats.map(function(c){ return '<option value="'+esc(c.id)+'"'+(p&&p.cat===c.id?' selected':'')+'>'+esc(c.label)+'</option>'; }).join("");
+
+  $("#productFormHost").innerHTML =
+    '<div class="card" id="pForm">'+
+      '<h3 style="margin-bottom:14px">'+(p?'تعديل المنتج':'منتج جديد')+'</h3>'+
+      '<div class="field"><label>اسم المنتج *</label>'+
+        '<input type="text" id="fName" value="'+esc(p?p.n:"")+'" placeholder="مثال: غرفة نوم كلاسيك كاملة"></div>'+
+      '<div class="two">'+
+        '<div class="field"><label>القسم *</label>'+
+          '<select id="fCat">'+opts+'<option value="__new">+ قسم جديد</option></select>'+
+          '<input type="text" id="fCatNew" class="hide" style="margin-top:8px" placeholder="اسم القسم الجديد">'+
+        '</div>'+
+        '<div class="field"><label>الوصف *</label>'+
+          '<textarea id="fDesc" placeholder="سرير ١٨٠ + كومودينو + بنش. خشب زان ودهان لاكيه.">'+esc(p?p.d:"")+'</textarea></div>'+
+      '</div>'+
+      '<div class="field"><label>تفاصيل إضافية <span class="hint">(اختياري — المقاس، الخامة، مدة التصنيع…)</span></label>'+
+        '<input type="text" id="fMore" value="'+esc(p?(p.more||""):"")+'" placeholder="مثال: المقاس ١٨٠ — الخامة خشب زان — التصنيع ١٥ يوم"></div>'+
+      '<div class="field"><label>صور المنتج * <span class="hint">(تقدر تضيف أي عدد — أول صورة هي اللي تظهر في الكارت)</span></label>'+
+        '<div class="drop" id="pickImgs">اضغط لاختيار صور <b>(JPG / PNG)</b> — أو اختار كذا صورة مرة واحدة</div>'+
+        '<div class="thumbs" id="formThumbs"></div></div>'+
+      '<div class="field"><label>فيديو المنتج <span class="hint">(اختياري)</span></label>'+
+        '<div class="drop" id="pickVid">'+(FORM.video?'✓ فيه فيديو — اضغط لتغييره':'اضغط لاختيار فيديو')+'</div>'+
+        '<div id="vidState" class="note"></div></div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'+
+        '<button class="btn primary" id="saveProduct">حفظ المنتج</button>'+
+        '<button class="btn" id="cancelProduct">إلغاء</button>'+
+      '</div>'+
+    '</div>';
+
+  renderFormThumbs();
+
+  $("#fCat").addEventListener("change", function(){
+    $("#fCatNew").classList.toggle("hide", this.value!=="__new");
+    if(this.value==="__new") $("#fCatNew").focus();
+  });
+
+  $("#pickImgs").addEventListener("click", function(){ pickImages(function(files){ addImages(files); }); });
+  $("#pickVid").addEventListener("click", function(){
+    pickVideo(function(f){
+      if(f.size > MAX_VIDEO_MB*1024*1024){ toast("الفيديو أكبر من "+MAX_VIDEO_MB+" ميجا — قصّره الأول", "bad"); return; }
+      FORM.pendingVideo = f;
+      $("#vidState").textContent = "فيديو جديد: " + f.name + " (" + (f.size/1048576).toFixed(1) + " ميجا) — هيتحفظ مع المنتج";
+      $("#pickVid").textContent = "✓ " + f.name;
+    });
+  });
+  $("#cancelProduct").addEventListener("click", function(){ $("#productFormHost").innerHTML=""; });
+  $("#saveProduct").addEventListener("click", saveProduct);
+  $("#pForm").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderFormThumbs(){
+  var host = $("#formThumbs");
+  host.innerHTML = FORM.imgs.map(function(src,i){
+    return '<div class="t"><img src="'+esc(src)+'" alt="">'+
+      '<button class="x" data-rm="'+i+'" title="حذف">✕</button>'+
+      '<div class="mv"><button data-left="'+i+'">→</button><button data-right="'+i+'">←</button></div>'+
+      (i===0?'<span class="tag">الغلاف</span>':'')+'</div>';
+  }).join("");
+  host.onclick = function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.rm !== undefined){ FORM.imgs.splice(parseInt(b.dataset.rm,10),1); renderFormThumbs(); }
+    if(b.dataset.left !== undefined || b.dataset.right !== undefined){
+      var i = parseInt(b.dataset.left!==undefined?b.dataset.left:b.dataset.right,10);
+      var j = b.dataset.left!==undefined ? i-1 : i+1;
+      if(j<0||j>=FORM.imgs.length) return;
+      var t = FORM.imgs[i]; FORM.imgs[i]=FORM.imgs[j]; FORM.imgs[j]=t; renderFormThumbs();
+    }
+  };
+}
+
+function addImages(files){
+  if(!files || !files.length) return;
+  busy(true, "جاري تجهيز الصور…", "بنضغط الصور عشان الموقع يفضل سريع");
+  var done = 0;
+  var out = [];
+  var next = function(){
+    if(done >= files.length){
+      FORM.imgs = FORM.imgs.concat(out);
+      renderFormThumbs(); busy(false); return;
+    }
+    var f = files[done];
+    uploadPhoto(f, function(p){ prog((done + p) / files.length); }).then(function(url){
+      out.push(url); done++; next();
+    }).catch(function(err){ done++; toast(err.message, "bad"); next(); });
+  };
+  next();
+}
+
+async function saveProduct(){
+  var name = $("#fName").value.trim();
+  var desc = $("#fDesc").value.trim();
+  var catSel = $("#fCat").value;
+  var catNew = $("#fCatNew").value.trim();
+  var more = $("#fMore").value.trim();
+  if(!name){ toast("اكتب اسم المنتج", "bad"); return; }
+  if(!desc){ toast("اكتب وصف المنتج", "bad"); return; }
+  if(!FORM.imgs.length){ toast("لازم صورة واحدة على الأقل للمنتج", "bad"); return; }
+  if(catSel === "__new" && !catNew){ toast("اكتب اسم القسم الجديد", "bad"); return; }
+
+  busy(true, "جاري حفظ المنتج…");
+  try{
+    var catId = catSel;
+    if(catSel === "__new"){
+      catId = "c" + uid().slice(0,5);
+      S.content.categories.push({id:catId, label:catNew});
+    }
+    var videoUrl = FORM.video || null;
+    if(FORM.pendingVideo){
+      busy(true, "جاري رفع الفيديو…", "ممكن ياخد شوية دقايق حسب حجمه");
+      var v = await uploadVideo(FORM.pendingVideo, function(p){ prog(p); });
+      videoUrl = v.src;
+    }
+    var obj = {
+      id: (FORM.editIndex>=0 ? (S.content.products[FORM.editIndex].id || ("p"+uid())) : "p"+uid()),
+      n: name, d: desc, cat: catId, tag: catLabel(catId),
+      imgs: FORM.imgs.slice()
+    };
+    if(more) obj.more = more;
+    if(videoUrl) obj.video = videoUrl;
+    if(FORM.editIndex >= 0) S.content.products[FORM.editIndex] = obj;
+    else S.content.products.unshift(obj);
+
+    busy(true, "جاري نشر التعديل على الموقع…");
+    await saveContent((FORM.editIndex>=0?"تعديل منتج: ":"منتج جديد: ")+name);
+    $("#productFormHost").innerHTML = "";
+    renderProducts();
+    toast("تم حفظ المنتج — ظهر على الموقع", "ok");
+  }catch(err){
+    toast(err.message || "حصل خطأ", "bad");
+  }finally{
+    busy(false); prog(null);
+  }
+}
+
+$("#newProduct").addEventListener("click", function(){ openProductForm(-1); });
+
+/* ================= معرض الصور ================= */
+function renderGallery(){
+  var host = $("#galleryList");
+  var gs = S.content.gallery || [];
+  if(!gs.length){ host.innerHTML = '<div class="empty">مفيش صور في المعرض — اضغط «ضيف صور».</div>'; return; }
+  host.innerHTML = gs.map(function(g,i){
+    return '<div class="g"><img src="'+esc(g.src)+'" alt="">'+
+      '<div class="cap"><input type="text" value="'+esc(g.cap||"")+'" data-cap="'+i+'" placeholder="تعليق الصورة"></div>'+
+      '<div class="acts"><button class="btn sm" data-gup="'+i+'">▲</button><button class="btn sm" data-gdown="'+i+'">▼</button>'+
+      '<button class="btn sm danger" data-gdel="'+i+'">حذف</button></div></div>';
+  }).join("");
+}
+
+$("#addGallery").addEventListener("click", function(){
+  pickImages(function(files){ if(files && files.length) addGalleryImages(files); });
+});
+
+async function addGalleryImages(files){
+  busy(true, "جاري رفع الصور…", files.length + " صورة");
+  var ok = 0;
+  for(var i=0;i<files.length;i++){
+    try{
+      busy(true, "جاري رفع الصور…", (i+1) + " من " + files.length);
+      var url = await uploadPhoto(files[i], function(p){ prog((i+p)/files.length); });
+      S.content.gallery.push({src:url, cap:""});
+      ok++;
+    }catch(e){ toast("صورة فشلت: "+e.message, "bad"); }
+  }
+  try{
+    busy(true, "جاري نشر الصور على الموقع…");
+    await saveContent("صور معرض جديدة ("+ok+")");
+    renderGallery(); toast("تم رفع "+ok+" صورة", "ok");
+  }catch(e){ toast(e.message,"bad"); }
+  finally{ busy(false); prog(null); }
+}
+
+$("#galleryList").addEventListener("click", async function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  var gs = S.content.gallery, i;
+  if(b.dataset.gdel !== undefined){
+    i = parseInt(b.dataset.gdel,10);
+    if(!confirm("تحذف الصورة من المعرض؟")) return;
+    busy(true, "جاري الحذف…");
+    try{ gs.splice(i,1); await saveContent("حذف صورة من المعرض"); renderGallery(); }
+    catch(err){ toast(err.message,"bad"); } finally{ busy(false); }
+  }
+  if(b.dataset.gup !== undefined || b.dataset.gdown !== undefined){
+    i = parseInt(b.dataset.gup!==undefined?b.dataset.gup:b.dataset.gdown,10);
+    var j = b.dataset.gup!==undefined ? i-1 : i+1;
+    if(j<0||j>=gs.length) return;
+    var t = gs[i]; gs[i]=gs[j]; gs[j]=t;
+    busy(true, "جاري الترتيب…");
+    try{ await saveContent("ترتيب المعرض"); renderGallery(); }
+    catch(err){ toast(err.message,"bad"); } finally{ busy(false); }
+  }
+});
+
+$("#galleryList").addEventListener("change", async function(e){
+  var inp = e.target.closest("input[data-cap]"); if(!inp) return;
+  var i = parseInt(inp.dataset.cap,10);
+  S.content.gallery[i].cap = inp.value.trim();
+  busy(true, "جاري حفظ التعليق…");
+  try{ await saveContent("تعليق صورة"); toast("تم حفظ التعليق","ok"); }
+  catch(err){ toast(err.message,"bad"); } finally{ busy(false); }
+});
+
+/* ================= فيديوهات ================= */
+function renderVideos(){
+  var host = $("#videoList");
+  var vs = S.content.videos || [];
+  if(!vs.length){ host.innerHTML = '<div class="empty">مفيش فيديوهات — اضغط «ضيف فيديو».</div>'; return; }
+  host.innerHTML = vs.map(function(v,i){
+    return '<div class="v"><div class="ph">'+(v.poster?'<img src="'+esc(v.poster)+'" alt="">':'')+
+      '<span class="play"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span></div>'+
+      '<div class="info"><b>'+esc(v.title||"فيديو")+'</b>'+
+      '<div style="display:flex;gap:6px"><button class="btn sm" data-vup="'+i+'">▲</button><button class="btn sm" data-vdown="'+i+'">▼</button>'+
+      '<button class="btn sm danger" data-vdel="'+i+'">حذف</button></div></div></div>';
+  }).join("");
+}
+
+$("#addVideo").addEventListener("click", function(){
+  pickVideo(function(f){
+    if(f.size > MAX_VIDEO_MB*1024*1024){ toast("الفيديو أكبر من "+MAX_VIDEO_MB+" ميجا — قصّره الأول", "bad"); return; }
+    var title = prompt("اسم الفيديو اللي هيظهر على الموقع:", "شغل الورشة");
+    if(title === null) return;
+    doVideoUpload(f, title.trim() || "فيديو");
+  });
+});
+
+async function doVideoUpload(file, title){
+  busy(true, "جاري رفع الفيديو…", (file.size/1048576).toFixed(1) + " ميجا — سيب الصفحة مفتوحة");
+  try{
+    var v = await uploadVideo(file, function(p){ prog(p); });
+    S.content.videos.unshift({src:v.src, poster:v.poster||"", title:title});
+    busy(true, "جاري نشره على الموقع…");
+    await saveContent("فيديو جديد: "+title);
+    renderVideos(); toast("تم رفع الفيديو — ظهر على الموقع", "ok");
+  }catch(e){ toast(e.message,"bad"); }
+  finally{ busy(false); prog(null); }
+}
+
+$("#videoList").addEventListener("click", async function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  var vs = S.content.videos, i;
+  if(b.dataset.vdel !== undefined){
+    i = parseInt(b.dataset.vdel,10);
+    if(!confirm("تحذف الفيديو من الموقع؟")) return;
+    busy(true, "جاري الحذف…");
+    try{ vs.splice(i,1); await saveContent("حذف فيديو"); renderVideos(); }
+    catch(err){ toast(err.message,"bad"); } finally{ busy(false); }
+  }
+  if(b.dataset.vup !== undefined || b.dataset.vdown !== undefined){
+    i = parseInt(b.dataset.vup!==undefined?b.dataset.vup:b.dataset.vdown,10);
+    var j = b.dataset.vup!==undefined ? i-1 : i+1;
+    if(j<0||j>=vs.length) return;
+    var t = vs[i]; vs[i]=vs[j]; vs[j]=t;
+    busy(true, "جاري الترتيب…");
+    try{ await saveContent("ترتيب الفيديوهات"); renderVideos(); }
+    catch(err){ toast(err.message,"bad"); } finally{ busy(false); }
+  }
+});
+
+/* ================= اختيار ملفات ================= */
+var pickCb = null;
+$("#filePick").addEventListener("change", function(){
+  var files = Array.prototype.slice.call(this.files||[]);
+  this.value = "";
+  if(pickCb) { var cb = pickCb; pickCb = null; cb(files); }
+});
+$("#vidPick").addEventListener("change", function(){
+  var f = (this.files||[])[0];
+  this.value = "";
+  if(pickCb) { var cb = pickCb; pickCb = null; cb(f); }
+});
+function pickImages(cb){ pickCb = cb; $("#filePick").click(); }
+function pickVideo(cb){ pickCb = cb; $("#vidPick").click(); }
+
+/* ================= تشغيل ================= */
+async function start(){
+  busy(true, "جاري تحميل بيانات الموقع…");
+  try{
+    await loadContent();
+  }catch(e){
+    busy(false);
+    throw e;
+  }
+  busy(false);
+  $("#gate").classList.add("hide");
+  $("#app").classList.remove("hide");
+  renderProducts(); renderGallery(); renderVideos();
+}
+
+(function boot(){
+  var tok = sessionStorage.getItem("mh_tok"), pass = sessionStorage.getItem("mh_pass");
+  if(tok && pass){ S.token = tok; S.pass = pass; start().catch(function(){ sessionStorage.clear(); }); }
+})();
+
+})();
+</script>
+</body>
+</html>
