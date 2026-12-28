@@ -1359,6 +1359,15 @@
         pledgedNow[r.id] = false;
         closeSheet();
         toast('اتشال استعدادك من الطلب');
+        /* الرد فيه العدد الجديد: نرسم بيه بدل نداء تاني (~٣١٠ مللي) */
+        var hit = (lsGet(K_CACHE_REQ) || {})[r.id];
+        if (typeof res.pledges === 'number' && hit && hit.res && hit.res.request) {
+          hit.res.request.pledges = res.pledges;
+          hit.res.mine = false;
+          cacheReq(r.id, hit.res);
+          paintRequestDetail(r.id, hit.res);
+          return;
+        }
         renderRequestDetail(r.id);
       }, function () {
         back();
