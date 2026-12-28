@@ -79,7 +79,7 @@ test('validAnyPhone بيقبل النوعين', function () {
 });
 
 test('phoneError بيدي رسالة مناسبة لكل حالة', function () {
-  assert.strictEqual(lib.phoneError(''), 'اكتب رقم التليفون');
+  assert.strictEqual(lib.phoneError(''), 'اكتب رقم الموبايل');
   assert.ok(lib.phoneError('0100000020').indexOf('١١ رقم') > -1);
   assert.ok(lib.phoneError('088333333').indexOf('الأرضي') > -1);
   assert.ok(lib.phoneError('5555').indexOf('010xxxxxxxx') > -1);
