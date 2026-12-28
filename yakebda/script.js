@@ -80,5 +80,16 @@
   var hdr=document.querySelectorAll('.sec[id]');
   var spy=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var id=e.target.id; document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+id);}); } });},{threshold:.35});
   hdr.forEach(function(s){spy.observe(s);});
+  var prog=document.querySelector('.progress');
+  window.addEventListener('scroll',function(){
+    if(prog){var h=document.documentElement.scrollHeight-window.innerHeight;prog.style.transform='scaleX('+(h>0?window.scrollY/h:0)+')';}
+  },{passive:true});
+  var counted=new WeakSet();
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting||counted.has(e.target))return; counted.add(e.target);
+    var el=e.target, target=parseInt(el.dataset.count,10)||0, cur=0, step=Math.max(1,Math.round(target/28));
+    var t=setInterval(function(){cur+=step; if(cur>=target){cur=target;clearInterval(t);} el.textContent=el.dataset.fmt?cur.toLocaleString('ar-EG'):cur;},28);
+  });},{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
   render();
 })();
