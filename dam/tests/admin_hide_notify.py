@@ -283,9 +283,12 @@ def main():
         cur.execute("select reopened_at from bd_requests where id = %s", (old_r,))
         check('حارس ٢٤ ساعة: الإرجاع التاني ما حرّكش reopened_at',
               cur.fetchone()[0] == t_first, t_first)
-        # الرجوع بيروح للمتبرعين بس — المستشفى ما بتاخدش إشعار رجوع
-        check('المستشفى ما بياخدش إشعار رجوع',
-              not any('رجع' in (r[0] or '') for r in notifs(cur, hid2)), notifs(cur, hid2))
+        # المستشفى بتاخد إشعار «طلبك رجع مفتوح» مع كل رجوع فعلي (sql/070)،
+        # ومش بتاخد حاجة لما الإدارة تطلب نفس الحالة اللي هي عليها (a3 فوق)
+        hn = notifs(cur, hid2)
+        backs = [r for r in hn if 'رجع' in (r[0] or '')]
+        check('المستشفى بتاخد إشعار رجوع مع كل رجوع فعلي (٣ رجوعات)', len(backs) == 3, hn)
+        check('وكل إشعار رجوع معاه اسم الطلب', all((r[1] or '').strip() for r in backs), backs)
 
     finally:
         try:
