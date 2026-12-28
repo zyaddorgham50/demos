@@ -1045,6 +1045,59 @@ function a11y(doc, label) {
     navctx.w.close();
   }
 
+  /* ---------- نت ضعيف: نسخة محفوظة على الجهاز ---------- */
+  await (async function () {
+    var RID = '22222222-2222-2222-2222-222222222222';
+    var cachedReqRes = { ok: true, hospital_verified: true, request: {
+      id: RID, hospital_name: 'مستشفى محفوظ', blood_type: 'O+', units: 2, governorate: 'أسيوط',
+      area: 'الوليدية', address: 'شارع المحفوظ', contact_phone: '01000099603', status: 'open',
+      urgency: 'urgent', pledges: 3, created_at: new Date(Date.now() - 7200000).toISOString(), note: ''
+    } };
+    var ctx = boot('#/', {}, null);
+    /* بنحط الكاش قبل ما نمنع الشبكة، وبعدين بنقطّع الشبكة ونفتح الطلب */
+    ctx.w.localStorage.setItem('dam.v2.cache.req', JSON.stringify({ [RID]: { at: Date.now() - 3600000, res: cachedReqRes } }));
+    ctx.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
+    ctx.w.location.hash = '#/q/' + RID;
+    ctx.w.dispatchEvent(new ctx.w.Event('hashchange'));
+    await tick(250);
+    var d = ctx.w.document;
+    var txt = d.body.textContent || '';
+    check('من غير نت: الطلب المحفوظ بيتعرض باسم المستشفى', txt.indexOf('مستشفى محفوظ') !== -1, txt.slice(0, 160));
+    check('من غير نت: رقم المستشفى موجود عشان المتبرع يتصل', txt.indexOf('0100 009 9603') !== -1 || (d.body.innerHTML || '').indexOf('tel:01000099603') !== -1, txt.slice(0, 200));
+    check('من غير نت: بانر بيقول إنها نسخة محفوظة', txt.indexOf('نسخة محفوظة') !== -1, txt.slice(0, 200));
+    check('من غير نت: مفيش زرار «سجل استعدادي» (التسجيل محتاج نت)', !d.getElementById('pledge-btn'));
+    check('من غير نت: فيه زرار تحديث', !!d.getElementById('q-stale-retry'));
+    check('من غير نت: مفيش استثناء', ctx.errors.length === 0, ctx.errors.join(' | ').slice(0, 160));
+    ctx.w.close();
+
+    /* قايمة الطلبات: نفس الحكاية */
+    var ctx2 = boot('#/', {}, null);
+    var listRes = { ok: true, total: 1, requests: [cachedReqRes.request] };
+    ctx2.w.localStorage.setItem('dam.v2.cache.list', JSON.stringify({ '|': { at: Date.now() - 3600000, res: listRes } }));
+    ctx2.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
+    ctx2.w.location.hash = '#/requests';
+    ctx2.w.dispatchEvent(new ctx2.w.Event('hashchange'));
+    await tick(250);
+    var d2 = ctx2.w.document;
+    var t2 = d2.body.textContent || '';
+    check('من غير نت: القايمة المحفوظة بتتعرض', t2.indexOf('مستشفى محفوظ') !== -1, t2.slice(0, 200));
+    check('من غير نت: بانر القايمة بيقول نسخة محفوظة', t2.indexOf('نسخة محفوظة') !== -1, t2.slice(0, 200));
+    check('من غير نت: القايمة فيها زرار تحديث', !!d2.getElementById('list-retry'));
+    check('قايمة من غير نت: مفيش استثناء', ctx2.errors.length === 0, ctx2.errors.join(' | ').slice(0, 160));
+    ctx2.w.close();
+
+    /* من غير كاش ومن غير نت: رسالة واضحة وزرار محاولة (مش شاشة فاضية) */
+    var ctx3 = boot('#/', {}, null);
+    ctx3.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
+    ctx3.w.location.hash = '#/q/' + RID;
+    ctx3.w.dispatchEvent(new ctx3.w.Event('hashchange'));
+    await tick(250);
+    var t3 = ctx3.w.document.body.textContent || '';
+    check('من غير كاش: رسالة اتصال واضحة', t3.indexOf('اتصال') !== -1, t3.slice(0, 160));
+    check('من غير كاش: زرار «جرب تاني» موجود', !!ctx3.w.document.getElementById('q-retry'));
+    ctx3.w.close();
+  })();
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
