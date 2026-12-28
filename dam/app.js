@@ -333,8 +333,15 @@
       a.addEventListener('click', function () {
         var id = a.getAttribute('data-nid');
         var rid = a.getAttribute('data-rid');
-        rpc('bd_notifications_read', { p_token: state.token, p_id: id }).then(function () {
-          notifState.unread = Math.max(0, notifState.unread - 1); renderBell();
+        rpc('bd_notifications_read', { p_token: state.token, p_id: id }).then(function (res) {
+          /* العدد من السيرفر مش «ناقص واحد»: لو الإشعار كان مقروء قبل كده (أو دُست
+             عليه مرتين) كنا بننقص واحد كل مرة، فالشارة كانت بتوري رقم أقل من
+             الحقيقة لحد ما الـpoll الجاي يصححها */
+          notifState.unread = (res && typeof res.unread === 'number')
+            ? res.unread : Math.max(0, notifState.unread - 1);
+          /* الإشعار نفسه يتعلّم مقروء محليًا كمان، عشان لو رجعت للشيت قبل الـpoll */
+          (notifState.items || []).forEach(function (it) { if (it.id === id) it.is_read = true; });
+          renderBell();
         }, function () {});
         closeSheet();
         /* المستشفى: نفتح الطلب اللي الإشعار بيخصه ونوسّع قايمة متبرعيه على طول */
