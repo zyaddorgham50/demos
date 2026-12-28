@@ -1050,8 +1050,10 @@
     openSheet('<h2>إلغاء استعدادك؟</h2>' +
       '<p class="small muted" style="margin-bottom:14px">هنشيل اسمك ورقمك من الطلب ده، والمستشفى مش هتشوفهم تاني.</p>' +
       '<div id="u-err"></div>' +
-      '<button class="btn btn-lg btn-block btn-danger" id="u-go">أيوة، الغِله</button>' +
-      '<button class="btn btn-block btn-outline" style="margin-top:8px" onclick="sheetClose()">رجوع</button>');
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-lg btn-block btn-danger" id="u-go">أيوة، الغِله</button>' +
+        '<button class="btn btn-block btn-outline" style="margin-top:8px" onclick="sheetClose()">رجوع</button>' +
+      '</div>');
     $('#u-go').addEventListener('click', function () {
       var btn = this, errEl = $('#u-err');
       errEl.innerHTML = '';
@@ -1487,8 +1489,8 @@
           '<div class="hint">هي بس بتتكتب مع بياناتك، مش بتظهر لحد.</div></div>' +
           '<div class="hint">كل ما تسجل تبرع جديد، المنصة تحسب لك الميعاد المسموح للتبرع اللي بعده.</div>' +
         '<div id="e-err"></div>' +
-        '<button class="btn btn-lg btn-block" id="e-go">حفظ</button>' +
-      '</div>');
+      '</div>' +
+      '<div class="sheet-actions"><button class="btn btn-lg btn-block" id="e-go">حفظ</button></div>');
     var picked = wireTypePicker(me.blood_type);
     $('#e-go').addEventListener('click', function () {
       var b = this, err = $('#e-err'); err.innerHTML = '';
@@ -1535,8 +1537,8 @@
         field('تأكيد كلمة السر الجديدة', inp('pw-new2', { type: 'password', ac: 'new-password' })) +
         '<div class="hint">٦ حروف أو أرقام على الأقل، ومختلفة عن القديمة.</div>' +
         '<div id="pw-err"></div>' +
-        '<button class="btn btn-lg btn-block" id="pw-go">حفظ كلمة السر الجديدة</button>' +
-      '</div>');
+      '</div>' +
+      '<div class="sheet-actions"><button class="btn btn-lg btn-block" id="pw-go">حفظ كلمة السر الجديدة</button></div>');
     var b = $('#pw-go');
     function submit() {
       var err = $('#pw-err'); err.innerHTML = '';
@@ -1950,8 +1952,8 @@
         field('العنوان', inp('he-address', { value: me.address || '', maxlen: 200 })) +
         field('رقم الترخيص', inp('he-license', { value: me.license_no || '', maxlen: 40 })) +
         '<div id="he-err"></div>' +
-        '<button class="btn btn-lg btn-block" id="he-go">حفظ</button>' +
-      '</div>');
+      '</div>' +
+      '<div class="sheet-actions"><button class="btn btn-lg btn-block" id="he-go">حفظ</button></div>');
     $('#he-go').addEventListener('click', function () {
       var b = this, err = $('#he-err'); err.innerHTML = '';
       var hgov = $('#he-gov').value;
