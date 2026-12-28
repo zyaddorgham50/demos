@@ -142,10 +142,27 @@ def main():
         check('إلغاء التوثيق تاني نجح', v2.get('ok') is True, v2)
         check('مافيش إشعار زيادة لنفس الحالة', len(notifs(cur, did)) == 1, notifs(cur, did))
 
-        # ---------- ٣) إعادة التوثيق ----------
+        # ---------- ٣) إعادة التوثيق: إشعار رجوع واحد ----------
         v3 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': True})
         check('إعادة التوثيق نجح', v3.get('ok') is True, v3)
-        check('إعادة التوثيق ما بتبعتش إشعار', len(notifs(cur, did)) == 1, notifs(cur, did))
+        check('إعادة التوثيق بعت إشعار رجوع واحد', v3.get('back') == 1, v3)
+        rows = notifs(cur, did)
+        check('المتبرع بقى عنده إشعارين (توقف + رجوع)', len(rows) == 2, rows)
+        if len(rows) == 2:
+            check('عنوان إشعار الرجوع «الطلب رجع تاني»', rows[1][0] == 'الطلب رجع تاني', rows[1][0])
+            check('نص الرجوع فيه اسم المستشفى', 'مستشفى تست الإخفاء' in rows[1][1], rows[1][1])
+        v3b = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': True})
+        check('توثيق تاني من غير توقف ما بيعملش رجوع', v3b.get('back') == 0, v3b)
+        check('مفيش إشعار زيادة من التوثيق المتكرر', len(notifs(cur, did)) == 2, notifs(cur, did))
+        # توقف تاني → رجوع تاني (واحد لكل توقف، مش أكتر)
+        rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': False})
+        v3c = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': True})
+        check('دورة تانية: توقف جديد + رجوع واحد', v3c.get('back') == 1, v3c)
+        rows = notifs(cur, did)
+        check('بعد دورتين: ٤ إشعارات (٢ توقف + ٢ رجوع)', len(rows) == 4, rows)
+        check('الترتيب توقف/رجوع/توقف/رجوع',
+              [r[0] for r in rows] == ['الطلب اتوقف مؤقتًا', 'الطلب رجع تاني', 'الطلب اتوقف مؤقتًا', 'الطلب رجع تاني'],
+              [r[0] for r in rows])
         pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
         check('الطلب رجع للقايمة بعد إعادة التوثيق', rid in [x.get('id') for x in (pub.get('requests') or [])])
 
@@ -154,12 +171,20 @@ def main():
         check('إيقاف حساب المستشفى نجح', a.get('ok') is True, a)
         check('الإيقاف بلّغ متبرع واحد', a.get('notified') == 1, a)
         rows = notifs(cur, did)
-        check('المتبرع أخد إشعار تاني', len(rows) == 2, rows)
+        check('المتبرع أخد إشعار توقف تالت', len(rows) == 5, rows)
         pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
         check('الطلب اختفى بعد إيقاف الحساب', rid not in [x.get('id') for x in (pub.get('requests') or [])])
         pl2 = rpc('bd_pledge', {'p_token': d.get('token'), 'p_request_id': rid, 'p_name': None,
                                 'p_phone': None, 'p_note': None})
         check('استعداد جديد على مستشفى موقوف مرفوض', pl2.get('ok') is False, pl2)
+
+        # رجوع الحساب: إشعار رجوع واحد بس، والطلب بيرجع للقايمة
+        a_back = rpc('bd_admin_set_user_active', {'p_code': CODE, 'p_id': hid, 'p_active': True})
+        check('رجوع الحساب بعت إشعار رجوع واحد', a_back.get('back') == 1, a_back)
+        rows = notifs(cur, did)
+        check('بقى ٦ إشعارات (٣ توقف + ٣ رجوع)', len(rows) == 6, rows)
+        pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
+        check('الطلب رجع للقايمة بعد رجوع الحساب', rid in [x.get('id') for x in (pub.get('requests') or [])])
 
         # ---------- ٥) إيقاف حساب متبرع ما بيبعتش لحد ----------
         a2 = rpc('bd_admin_set_user_active', {'p_code': CODE, 'p_id': did, 'p_active': False})
