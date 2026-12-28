@@ -835,7 +835,7 @@ footer.site a:hover{color:var(--brass-2)}
 
   /* ---------- drawer ---------- */
   var drawer = $("#drawer"), overlay = $("#overlay");
-  function openCart(){ drawer.classList.add("open"); overlay.classList.add("on"); document.body.style.overflow="hidden"; }
+  function openCart(){ var _t=document.getElementById("toast"); if(_t) _t.classList.remove("on"); drawer.classList.add("open"); overlay.classList.add("on"); document.body.style.overflow="hidden"; }
   function closeCart(){ drawer.classList.remove("open"); overlay.classList.remove("on"); document.body.style.overflow=""; }
   $("#cartBtn").addEventListener("click", openCart);
   $("#mobileCart").addEventListener("click", openCart);
