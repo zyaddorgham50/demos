@@ -416,7 +416,7 @@ async function uploadVideo(file, onProgress){
   }
   var b64 = await blobToB64(file);
   await putFile(base, b64, "فيديو جديد", onProgress);
-  return {src: CFG.pages + base, poster: posterUrl};
+  return {src: CFG.raw + base, poster: posterUrl};
 }
 
 /* ================= واجهة: تبويبات ================= */
