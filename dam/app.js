@@ -499,9 +499,13 @@
     });
 
     Array.prototype.forEach.call(box.querySelectorAll('.notif-item'), function (a) {
-      a.addEventListener('click', function () {
+      a.addEventListener('click', function (e) {
         var id = a.getAttribute('data-nid');
         var rid = a.getAttribute('data-rid');
+        /* الضغط على الإشعار لازم يودّي مكانه. قبل كده closeSheet() كانت بتنادي
+           history.back() (خطوة الشيت في التاريخ) فتلغي التنقل — الشيت يتقفل
+           والمستخدم يفضل في نفس الصفحة (عيب جولة ٢٥٠). */
+        e.preventDefault();
         rpc('bd_notifications_read', { p_token: state.token, p_id: id }).then(function (res) {
           /* العدد من السيرفر مش «ناقص واحد»: لو الإشعار كان مقروء قبل كده (أو دُست
              عليه مرتين) كنا بننقص واحد كل مرة، فالشارة كانت بتوري رقم أقل من
@@ -512,9 +516,19 @@
           (notifState.items || []).forEach(function (it) { if (it.id === id) it.is_read = true; });
           renderBell();
         }, function () {});
-        closeSheet();
         /* المستشفى: نفتح الطلب اللي الإشعار بيخصه ونوسّع قايمة متبرعيه على طول */
-        if (isHospital() && rid) { pendingPledge = rid; renderHospital(); }
+        if (isHospital() && rid) { pendingPledge = rid; }
+        var target = notifTarget({ request_id: rid });
+        /* نقفل الشيت من غير history.back (اللي بيلغي التنقل)، وبعدين ننقل المستخدم */
+        sheetHistPushed = false;
+        closeSheet(true);
+        if (target && target !== (location.hash || '#/')) {
+          location.hash = target;
+        } else if (isHospital() && rid) {
+          renderHospital();
+        } else {
+          route();
+        }
       });
     });
 
