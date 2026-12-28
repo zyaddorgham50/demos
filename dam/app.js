@@ -1153,19 +1153,13 @@
       mount('<div class="card">' + emptyBox('الطلب مش موجود', 'اللينك ناقص أو مش مظبوط. اتأكد إنك فتحت اللينك كامل.') + '</div>');
       return;
     }
-    /* لو متبرع مسجل: بنجيب استعداداته مع الطلب عشان نعرف نعرض «إلغاء استعدادي» */
-    var mineQ = isDonor()
-      ? rpc('bd_my_pledges', { p_token: state.token }).catch(function () { return { pledges: [] }; })
-      : Promise.resolve({ pledges: [] });
-    Promise.all([rpc('bd_public_request', { p_id: id }), mineQ]).then(function (out) {
-      var res = out[0];
+    /* نداء واحد: السيرفر بيقول «هل أنا سجلت في الطلب ده؟» (mine).
+       قبل كده كنا بنجيب كل استعدادات المتبرع (حتى ١٠٠ صف ببيانات الطلب كاملة)
+       عشان boolean واحد — عشرات الكيلوبايتات على نت موبايل (جولة ٢٣٦). */
+    rpc('bd_public_request', { p_id: id, p_token: state.token || '' }).then(function (res) {
       if (!alive(g)) return;
       cacheReq(id, res);   /* نسخة على الجهاز للنت الضعيف */
-      var mine = (out[1] && out[1].pledges) || [];
-      var mineHere = false;
-      for (var mi = 0; mi < mine.length; mi++) {
-        if (mine[mi] && mine[mi].request && mine[mi].request.id === id) mineHere = true;
-      }
+      var mineHere = !!(res && res.ok && res.mine);
       /* لمتبرع مسجل: الحقيقة من السيرفر — لو مش مسجل في الطلب ده دلوقتي، أي أثر قديم يتشال
          (سجّل من جهاز تاني وألغى، أو جهاز مشترك). الزائر مالوش حساب، فبنعتمد على الجلسة. */
       if (isDonor()) { if (mineHere) pledgedNow[id] = true; else delete pledgedNow[id]; }
