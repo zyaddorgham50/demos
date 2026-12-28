@@ -2108,7 +2108,11 @@
             (total === 1 ? 'استعداد' : total === 2 ? 'استعدادين' : total <= 10 ? 'استعدادات' : 'استعداد') +
             (readyCount ? ' · ' + countLabel(readyCount, 'جاهز', 'جاهزين', 'جاهزين', 'جاهز') + ' دلوقتي' : '') + '</span>' +
           /* نسخ أرقام المتوافقين مرة واحدة: المستشفى تعمل رسالة واتساب جماعية بدل رقم رقم */
-          (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام المتوافقين (' + arNum(ph.length) + ')</button>' : '') +
+          /* اللي سجلوا من غير حساب فصيلتهم مش معروفة، فمش صح نسمّيهم «متوافقين».
+             لو القايمة فيها أي حد كده بنسمّي الزرار «أرقام المتبرعين» (جولة ٢٢٥) */
+          (ph.length ? '<button class="btn btn-sm btn-soft" id="pl-copy">انسخ أرقام ' +
+            (shown.some(function (p) { return !p.scrubbed && p.phone && !p.blood_type; }) ? 'المتبرعين' : 'المتوافقين') +
+            ' (' + arNum(ph.length) + ')</button>' : '') +
         '</div>' +
         shown.map(rowHTML).join('') +
         (extra ? '<div class="mt-10"><button class="btn btn-soft btn-block" id="pl-more">شوف استعدادات أقدم (' + arNum(extra) + ')</button></div>' : '');
