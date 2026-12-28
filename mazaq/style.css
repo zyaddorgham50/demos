@@ -53,7 +53,7 @@ nav.main+.head-actions{margin-inline-start:0}
 
 /* hero */
 .hero{padding:52px 0 30px}
-.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-in{display:grid;grid-template-columns:.92fr 1.08fr;gap:42px;align-items:center}
 .pill{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.3px;color:var(--accent);border:1px solid rgba(217,161,91,.35);background:rgba(217,161,91,.09);padding:7px 15px;border-radius:999px}
 .hero h1{font-family:var(--display);font-size:clamp(40px,6.4vw,74px);line-height:1.06;margin:16px 0 14px;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--accent);display:inline-block;position:relative}
@@ -66,7 +66,7 @@ nav.main+.head-actions{margin-inline-start:0}
 .hero-facts span{font-size:12.5px;color:var(--muted)}
 .hero-art{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:end}
 .ha-main img,.ha-side img{border-radius:26px;width:100%;height:100%;object-fit:cover;border:1px solid var(--line)}
-.ha-main{aspect-ratio:1/1.08;border-radius:26px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.ha-main{aspect-ratio:1/1.02;border-radius:26px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45)}
 .ha-side{aspect-ratio:1/1.15;border-radius:22px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.4);margin-bottom:26px}
 .ha-tag{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--rose);color:#251016;font-weight:900;font-size:12.5px;padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(224,121,141,.3)}
 @media(max-width:860px){
