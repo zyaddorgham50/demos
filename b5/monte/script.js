@@ -1,4 +1,14 @@
 (function(){
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
+    t.textContent=msg;t.classList.add('on');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1500);
+    var b=document.getElementById('cartN');
+    if(b){b.classList.add('bump');setTimeout(function(){b.classList.remove('bump')},420)}
+  }
+
   var root=document.documentElement,WA='201021003456';
   var sv=null;try{sv=localStorage.getItem('monte-theme')}catch(e){}
   if(sv)root.setAttribute('data-theme',sv);
@@ -73,7 +83,7 @@
       var media=p.img?'<img src="img/'+p.img+'.jpg" alt="'+p.n+'">':'<div class="ph"><span>'+p.n+'</span><i>'+p.c+'</i></div>';
       a.innerHTML=media+'<div class="pcb"><b>'+p.n+'</b><small>'+p.s+'</small><div class="pcf"><em>السعر على واتساب</em><button>أضف</button></div></div>';
       a.querySelector('button').addEventListener('click',function(ev){
-        cart[p.n]=(cart[p.n]||0)+1;save();paint();
+        cart[p.n]=(cart[p.n]||0)+1;save();paint();toast('اتضاف للسلة: '+p.n);
         var b=ev.currentTarget;b.textContent='اتضاف ✓';b.classList.add('done');
         setTimeout(function(){b.textContent='أضف';b.classList.remove('done')},1300);
       });

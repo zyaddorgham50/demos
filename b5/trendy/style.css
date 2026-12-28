@@ -174,3 +174,8 @@ p{margin:0 0 1rem}
  .hi .m2{display:none}
  .pc img{height:170px}
 }
+
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,14px);background:var(--ink);color:var(--bg);padding:.6rem 1.15rem;border-radius:99px;font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:130;box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cbtn span.bump{animation:bumpN .42s ease}
+@keyframes bumpN{50%{transform:scale(1.45)}}

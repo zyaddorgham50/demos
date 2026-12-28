@@ -1,4 +1,14 @@
 (function(){
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
+    t.textContent=msg;t.classList.add('on');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1500);
+    var b=document.getElementById('cartN');
+    if(b){b.classList.add('bump');setTimeout(function(){b.classList.remove('bump')},420)}
+  }
+
   var root=document.documentElement, WA='201001366035';
   var sv=null;try{sv=localStorage.getItem('king-theme')}catch(e){}
   if(sv)root.setAttribute('data-theme',sv);
@@ -89,8 +99,7 @@
   }
   function add(name){
     cart[name]=(cart[name]||0)+1;save();paintCart();
-    var ov=document.getElementById('ov'),ct=document.getElementById('cart');
-    if(ov&&ct){ov.classList.add('on');ct.classList.add('on')}
+    toast('اتضاف للسلة: '+name);
   }
   document.addEventListener('click',function(e){
     var p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');

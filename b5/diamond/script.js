@@ -1,4 +1,14 @@
 (function(){
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
+    t.textContent=msg;t.classList.add('on');
+    clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1500);
+    var b=document.getElementById('cartN');
+    if(b){b.classList.add('bump');setTimeout(function(){b.classList.remove('bump')},420)}
+  }
+
   var root=document.documentElement,WA='201017186862';
   var sv=null;try{sv=localStorage.getItem('diamond-theme')}catch(e){}
   if(sv)root.setAttribute('data-theme',sv);
@@ -37,12 +47,11 @@
     {n:'توابل وبهارات',c:'بقالة',s:'١٠٠ جم',img:'p_spice'},
     {n:'لبن طازج',c:'ألبان',s:'لتر',img:'p_milk'},
     {n:'جبنة رومي',c:'ألبان',s:'ربع كيلو',img:'p_cheese'},
-    {n:'جبنة بيضاء',c:'ألبان',s:'نصف كيلو',img:'p_yogurt'},
+    {n:'جبنة بيضاء',c:'ألبان',s:'نصف كيلو',img:'p_cheese'},
     {n:'فراخ طازة',c:'فراخ ولحوم',s:'كيلو',img:'p_chicken'},
     {n:'فراخ مجمدة',c:'فراخ ولحوم',s:'كيلو',img:'p_chicken2'},
     {n:'عيش بلدي',c:'مخبوزات',s:'٥ أرغفة',img:'p_bread'},
     {n:'توست / فينو',c:'مخبوزات',s:'كيس',img:'p_bread'},
-    {n:'زبادي',c:'ألبان',s:'علبة',img:'p_yogurt'},
     {n:'فواكه طازة',c:'بقالة',s:'كيلو',img:'p_fruit'},
     {n:'ورق مطبخ',c:'منظفات',s:'رول',img:'p_tissue'},
     {n:'منظف أرضيات',c:'منظفات',s:'١ لتر',img:'p_clean'},
@@ -84,7 +93,7 @@
       var a=document.createElement('article');a.className='pc';
       a.innerHTML='<img src="img/'+p.img+'.jpg" alt="'+p.n+'"><div class="pcb"><b>'+p.n+'</b><small>'+p.c+' · '+p.s+'</small><div class="pcf"><em>السعر في الفرع</em><button>أضف</button></div></div>';
       a.querySelector('button').addEventListener('click',function(ev){
-        cart[p.n]=(cart[p.n]||0)+1;save();paintCart();
+        cart[p.n]=(cart[p.n]||0)+1;save();paintCart();toast('اتضاف للسلة: '+p.n);
         var b=ev.currentTarget;b.textContent='اتضاف ✓';b.classList.add('done');
         setTimeout(function(){b.textContent='أضف';b.classList.remove('done')},1300);
       });
