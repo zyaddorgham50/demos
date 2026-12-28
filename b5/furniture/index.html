@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ابوليفة للأثاث — مطابخ HPL وأثاث من المصنع · أسيوط</title>
-<meta name="description" content="ابوليفة للأثاث بأسيوط: مطابخ HPL من المصنع مباشرة، غرف نوم ودواليب حسب الطلب، ومعاينة في المعرض. احجز زيارة على واتساب.">
+<title>ابوليفة للأثاث — مطابخ HPL وأثاث حسب الطلب · أسيوط</title>
+<meta name="description" content="ابوليفة للأثاث بأسيوط: مطابخ HPL من المصنع، دواليب ووحدات تخزين حسب المقاس، معاينة وقياس، وتنفيذ وتركيب. احجز زيارة على واتساب.">
 <meta name="theme-color" content="#12100e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,40 +12,66 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="progress" id="prog"></div>
 
-<div class="topline"><div class="wrap tl-in"><span>مصنع ومخزن · أسيوط</span><span class="tl-mid">تنفيذ حسب المقاس · تسليم وتركيب</span><a href="tel:01090133015">01090133015</a></div></div>
+<div class="topline"><div class="wrap tl-in"><span>مصنع وورشة · أسيوط</span><span class="tl-mid">تنفيذ حسب المقاس · تسليم وتركيب</span><a href="tel:01090133015">01090133015</a></div></div>
 
-<nav class="nav">
-  <div class="wrap nw">
+<header class="bar" id="bar">
+  <div class="wrap barw">
     <a class="logo" href="#top">ابوليفة<em>للأثاث والمطابخ</em></a>
-    <div class="nl"><a href="#gallery">المعرض</a><a href="#kitchens">المطابخ</a><a href="#process">طريقة الشغل</a><a href="#book">زيارة</a></div>
-    <a class="btn line" href="https://wa.me/201090133015?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">واتساب</a>
+    <nav class="bnav"><a href="#story">الورشة</a><a href="#gallery">المعرض</a><a href="#kitchens">المطابخ</a><a href="#materials">الخامات</a><a href="#book">زيارة</a></nav>
+    <div class="btools">
+      <button class="tgl" id="themeBtn" aria-label="تبديل الوضع الليلي">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="bbtn" href="https://wa.me/201090133015?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" rel="noopener">واتساب</a>
+    </div>
   </div>
-</nav>
+</header>
 
-<header class="hero" id="top">
+<section class="hero" id="top">
   <div class="wrap hgrid">
     <div class="htxt">
       <span class="kick">HPL · خشب طبيعي · حسب الطلب</span>
       <h1>المطبخ<br><span>بيتعمل</span><br>عندنا في المصنع</h1>
-      <p>ابوليفة بتصنّع المطابخ والدواليب في ورشتها، مش بتجيبها جاهزة. تقيس، تصمّم، وتنفّذ، وتسلّم وتركّب.</p>
-      <div class="hrow2">
-        <a class="btn solid" href="#gallery">شوف الشغل</a>
-        <a class="btn line" href="#book">احجز زيارة للمعرض</a>
+      <p>ابوليفة بتصنّع المطابخ والدواليب في ورشتها، مش بتجيبها جاهزة. قياس، تصميم، تنفيذ، وتسليم وتركيب.</p>
+      <div class="hrow2"><a class="btn solid" href="#gallery">شوف الشغل</a><a class="btn line" href="#book">احجز زيارة للمعرض</a></div>
+      <div class="hstats">
+        <div><b data-count="15">0</b><span>سنة في التصنيع</span></div>
+        <div><b data-count="3">0</b><span>خطوط منتجات</span></div>
+        <div><b>مقاس</b><span>على المكان</span></div>
       </div>
     </div>
-    <figure class="himg">
-      <img src="img/furniture1.jpg" alt="مطبخ HPL من ابوليفة">
-      <figcaption><b>مطبخ HPL</b><span>أبيض مطفي · رخام جرانيت</span></figcaption>
+    <figure class="himg" id="himg">
+      <img src="img/furniture2.jpg" alt="مطبخ HPL من ابوليفة">
+      <figcaption><b>مطبخ حرف U</b><span>HPL · وحدات معلقة</span></figcaption>
     </figure>
   </div>
-  <div class="wrap stats">
-    <div><b>من المصنع</b><span>بدون وسيط</span></div>
-    <div><b>حسب المقاس</b><span>قياس على المكان</span></div>
-    <div><b>HPL</b><span>ألواح مقاومة للرطوبة</span></div>
-    <div><b>تركيب</b><span>فريق من الورشة</span></div>
+  <div class="strip"><div class="strip-t" id="strip"><span>مطابخ HPL</span><i>—</i><span>دواليب</span><i>—</i><span>وحدات تخزين</span><i>—</i><span>أنتريه</span><i>—</i><span>مكاتب</span><i>—</i><span>تنفيذ حسب المقاس</span><i>—</i></div></div>
+</section>
+
+<section class="numbers">
+  <div class="wrap ngrid">
+    <div class="num"><b>من المصنع</b><span>بدون وسيط</span></div>
+    <div class="num"><b>قياس</b><span>على المكان</span></div>
+    <div class="num"><b>HPL</b><span>مقاوم للرطوبة</span></div>
+    <div class="num"><b>تركيب</b><span>فريق من الورشة</span></div>
   </div>
-</header>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap sgrid">
+    <div class="stxt rv">
+      <span class="kick">الورشة</span>
+      <h2>من الورقة للمطبخ</h2>
+      <p>ابوليفة ورشة تصنيع في أسيوط. كل وحدة بتتقص وتتجمع عندنا: ألواح HPL للجسم، مفصلات ومجاري، وتشطيب على حسب اختيارك.</p>
+      <p>الشغل بيبدأ بقياس المكان، ورسم توزيع الوحدات، وتحديد الألوان. بعد كده التصنيع، وفي الآخر التركيب في المكان وتسليمه نظيف.</p>
+      <div class="sfacts"><div><b>قص وتجميع</b><span>جوه الورشة</span></div><div><b>تشطيب</b><span>مطفي أو ملمس خشب</span></div><div><b>تركيب</b><span>بعد التصنيع</span></div></div>
+    </div>
+    <div class="simg rv" data-rv="clip"><img src="img/furniture2.jpg" alt="مطبخ حرف U من ابوليفة"></div>
+  </div>
+</section>
 
 <section class="gallery" id="gallery">
   <div class="wrap ggrid">
@@ -62,61 +88,91 @@
 
 <section class="kitchens" id="kitchens">
   <div class="wrap">
-    <div class="khead"><h2>المطابخ</h2><p>ثلاث طبقات تختار منها، والسعر بيتحدد بعد القياس.</p></div>
+    <div class="khead"><div><span class="kick">المطابخ</span><h2>تلات طبقات</h2></div><p>كل طبقة ليها استخدام وسعر مختلف — والسعر النهائي بعد القياس.</p></div>
     <div class="kgrid">
-      <article><h3>HPL</h3><p>ألواح مضغوطة بطبقة HPL، مقاومة للرطوبة والبقع، وأشهر اختيار للمطابخ.</p><ul><li>ألوان وملمس خشب أو مطفي</li><li>أدراج وجرارات بمقاساتك</li><li>مناسب للمطابخ الصغيرة</li></ul></article>
-      <article class="hot"><h3>خشب طبيعي</h3><p>وحدات خشب طبيعي للدواليب وغرف النوم، بتتنفذ حسب الطلب.</p><ul><li>تشطيب دهان أو لامينيشن</li><li>دواليب جرار أو مفصلي</li><li>مقاسات على الحائط</li></ul></article>
-      <article><h3>أثاث حسب الطلب</h3><p>أنتريه، مكتب، أو وحدة تخزين بتتفصل على مقاس المكان.</p><ul><li>رسم تصميم قبل التنفيذ</li><li>معاينة في المعرض</li><li>تسليم وتركيب</li></ul></article>
+      <article class="rv"><h3>HPL</h3><p>ألواح مضغوطة بطبقة HPL، مقاومة للرطوبة والبقع. أشهر اختيار للمطابخ.</p><ul><li>ألوان وملمس خشب أو مطفي</li><li>أدراج وجرارات بمقاساتك</li><li>مناسب للمساحات الصغيرة</li></ul></article>
+      <article class="hot rv"><h3>خشب طبيعي</h3><p>وحدات خشب طبيعي للدواليب وغرف النوم، بتتنفذ حسب الطلب.</p><ul><li>تشطيب دهان أو لامينيشن</li><li>دواليب جرار أو مفصلي</li><li>مقاسات على الحائط</li></ul></article>
+      <article class="rv"><h3>حسب الطلب</h3><p>أنتريه، مكتب، أو وحدة تخزين بتتفصل على مقاس المكان.</p><ul><li>رسم تصميم قبل التنفيذ</li><li>معاينة في المعرض</li><li>تسليم وتركيب</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="chead2"><div><span class="kick">الكتالوج</span><h2>الوحدات اللي بنعملها</h2></div><p>المقاسات والتفاصيل بتتظبط في القياس — دي أمثلة للشغل المتكرر.</p></div>
+    <div class="ctable" id="ctable"></div>
+  </div>
+</section>
+
+<section class="materials" id="materials">
+  <div class="wrap">
+    <div class="mhead"><span class="kick">الخامات</span><h2>الفرق بين الخامات</h2></div>
+    <div class="mgrid">
+      <article class="mcard rv"><h3>HPL</h3><div class="mrow"><span>الرطوبة</span><b>مقاوم عالي</b></div><div class="mrow"><span>التنظيف</span><b>سهل</b></div><div class="mrow"><span>الألوان</span><b>واسعة</b></div><div class="mrow"><span>الاستخدام</span><b>مطابخ وحمامات</b></div></article>
+      <article class="mcard rv"><h3>خشب طبيعي</h3><div class="mrow"><span>الرطوبة</span><b>محتاج عناية</b></div><div class="mrow"><span>التنظيف</span><b>وسط</b></div><div class="mrow"><span>الألوان</span><b>تشطيب دهان</b></div><div class="mrow"><span>الاستخدام</span><b>دواليب وغرف</b></div></article>
+      <article class="mcard rv"><h3>لامينيشن</h3><div class="mrow"><span>الرطوبة</span><b>جيد</b></div><div class="mrow"><span>التنظيف</span><b>سهل</b></div><div class="mrow"><span>الألوان</span><b>متوسطة</b></div><div class="mrow"><span>الاستخدام</span><b>وحدات تخزين</b></div></article>
     </div>
   </div>
 </section>
 
 <section class="process" id="process">
   <div class="wrap">
-    <h2>طريقة الشغل</h2>
+    <div class="phead"><span class="kick">طريقة الشغل</span><h2>أربع خطوات</h2></div>
     <ol class="pline">
-      <li><b>01</b><strong>قياس</strong><span>معاينة المكان أو قياس من الرسم.</span></li>
-      <li><b>02</b><strong>تصميم</strong><span>تحديد الألوان والوحدات والمساحات.</span></li>
-      <li><b>03</b><strong>تنفيذ</strong><span>التصنيع في الورشة على المقاس.</span></li>
-      <li><b>04</b><strong>تركيب</strong><span>تسليم وتركيب وتشطيب في المكان.</span></li>
+      <li class="rv"><b>01</b><strong>قياس</strong><span>معاينة المكان أو قياس من الرسم.</span></li>
+      <li class="rv"><b>02</b><strong>تصميم</strong><span>تحديد الألوان والوحدات والمساحات.</span></li>
+      <li class="rv"><b>03</b><strong>تنفيذ</strong><span>التصنيع في الورشة على المقاس.</span></li>
+      <li class="rv"><b>04</b><strong>تركيب</strong><span>تسليم وتركيب وتشطيب في المكان.</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="rhead"><span class="kick">آراء</span><h2>ناس عملت عندنا</h2></div>
+    <div class="rgrid">
+      <blockquote class="rv"><p>«المطبخ طلع زي الرسم بالظبط، والتركيب كان في يوم واحد.»</p><cite>— عمرو. ع</cite></blockquote>
+      <blockquote class="rv"><p>«الدولاب اتعمل على مقاس الحائط، مفيش فراغات.»</p><cite>— هالة. م</cite></blockquote>
+      <blockquote class="rv"><p>«السعر كان أقل من المعارض لأن الشغل من المصنع.»</p><cite>— طارق. س</cite></blockquote>
+    </div>
+    <p class="micro center">الآراء دي نماذج توضيحية على الصفحة التجريبية.</p>
   </div>
 </section>
 
 <section class="book" id="book">
   <div class="wrap bgrid2">
-    <div class="btxt">
+    <div class="btxt rv">
+      <span class="kick">زيارة</span>
       <h2>احجز زيارة للمعرض</h2>
-      <p>اكتب اسمك ورقمك واليوم اللي يناسبك، وهنبعتلك رسالة واتساب جاهزة تأكد الميعاد.</p>
-      <div class="brows">
-        <div><span>العنوان</span><b>شارع سيتي الأول — أسيوط</b></div>
-        <div><span>واتساب</span><b>01090133015</b></div>
-        <div><span>المواعيد</span><b>يوميًا · ١٠ ص — ١٠ م</b></div>
-      </div>
+      <p>اكتب اسمك واليوم اللي يناسبك، وهنبعتلك رسالة واتساب جاهزة تأكد الميعاد.</p>
+      <div class="brows"><div><span>العنوان</span><b>شارع سيتي الأول — أسيوط</b></div><div><span>واتساب</span><b>01090133015</b></div><div><span>المواعيد</span><b>يوميًا · ١٠ ص — ١٠ م</b></div></div>
     </div>
-    <form class="form" id="form">
+    <form class="form rv" id="form">
       <label>الاسم<input id="fname" type="text" placeholder="اسمك"></label>
-      <label>اليوم
-        <select id="fday"><option>النهاردة</option><option>بكرة</option><option>آخر الأسبوع</option><option>أي يوم</option></select>
-      </label>
-      <label>الميعاد
-        <select id="ftime"><option>١٠ ص — ١٢</option><option>١٢ — ٣ م</option><option>٣ — ٦ م</option><option>٦ — ٩ م</option></select>
-      </label>
-      <label>بتحتاج إيه؟
-        <select id="fneed"><option>مطبخ</option><option>دولاب / غرفة نوم</option><option>أنتريه</option><option>وحدة تخزين</option><option>لسه بستشير</option></select>
-      </label>
+      <label>اليوم<select id="fday"><option>النهاردة</option><option>بكرة</option><option>آخر الأسبوع</option><option>أي يوم</option></select></label>
+      <label>الميعاد<select id="ftime"><option>١٠ ص — ١٢</option><option>١٢ — ٣ م</option><option>٣ — ٦ م</option><option>٦ — ٩ م</option></select></label>
+      <label>بتحتاج إيه؟<select id="fneed"><option>مطبخ</option><option>دولاب / غرفة نوم</option><option>أنتريه</option><option>وحدة تخزين</option><option>لسه بستشير</option></select></label>
       <button class="btn solid" type="button" id="bookBtn">ابعت طلب الزيارة على واتساب</button>
-      <p class="fine">الزيارة للاستشارة والقياس المبدئي — الأسعار بعد القياس.</p>
+      <p class="micro">الزيارة للاستشارة والقياس المبدئي — الأسعار بعد القياس.</p>
     </form>
   </div>
 </section>
 
-<footer class="ft">
-  <div class="wrap fw">
-    <span>ابوليفة للأثاث والمطابخ · أسيوط · 01090133015</span>
-    <span>صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</span>
+<section class="faq">
+  <div class="wrap fgrid">
+    <div><span class="kick">أسئلة</span><h2>قبل ما تبدأ</h2></div>
+    <div class="acc" id="acc">
+      <div class="q"><button>المطبخ بياخد وقت قد إيه؟<i>+</i></button><div class="a"><p>من أسبوعين لثلاثة حسب الحجم والتشطيب، بعد القياس والاتفاق على التصميم.</p></div></div>
+      <div class="q"><button>بتقيسوا في البيت؟<i>+</i></button><div class="a"><p>أيوه، القياس في المكان هو الأساس — أو من الرسم لو المكان لسه بيتشطب.</p></div></div>
+      <div class="q"><button>الدفع إزاي؟<i>+</i></button><div class="a"><p>مقدم عند الاتفاق والباقي عند التسليم — التفاصيل على واتساب.</p></div></div>
+      <div class="q"><button>في ضمان؟<i>+</i></button><div class="a"><p>ضمان على المفصلات والمجاري والتركيب، بيتفق عليه في الاتفاق.</p></div></div>
+      <div class="q"><button>بتعملوا بره أسيوط؟<i>+</i></button><div class="a"><p>الشغل الأساسي في أسيوط والمراكز القريبة — اسأل على واتساب.</p></div></div>
+    </div>
   </div>
-</footer>
+</section>
+
+<footer class="ft"><div class="wrap ftw"><div class="fbrand">ابوليفة للأثاث والمطابخ<em>أسيوط · 01090133015</em></div><div class="fnote">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</div></div></footer>
+<div class="mbar"><a href="tel:01090133015">اتصال</a><a class="pri" href="https://wa.me/201090133015" target="_blank" rel="noopener">واتساب</a></div>
 <script src="script.js"></script>
 </body>
 </html>
