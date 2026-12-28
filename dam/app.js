@@ -967,20 +967,25 @@
      وأي عملية كتابة (استعداد/نشر/قفل) بتفضّيه على طول. */
   var HOME_TTL = 6000;
   var homeCache = { at: 0, data: null, failed: false };
-  function invalidateHome() { homeCache = { at: 0, data: null, failed: false }; }
+  var homePromise = null;
+  function invalidateHome() { homeCache = { at: 0, data: null, failed: false }; homePromise = null; }
   function homeData() {
     if (homeCache.data && (Date.now() - homeCache.at) < HOME_TTL) {
       return Promise.resolve({ res: homeCache.data, failed: false });
     }
+    /* جولة لسه شغالة: الرسمة التانية تستناها بدل ما تفتح جولة جديدة */
+    if (homePromise) return homePromise;
     var failed = false;
-    return Promise.all([
+    homePromise = Promise.all([
       rpc('bd_stats', {}).catch(function () { failed = true; return { ok: false }; }),
       rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; })
     ]).then(function (res) {
+      homePromise = null;
       /* الفشل مش بيتخزن: زرار «جرب تاني» لازم يجرّب فعلًا */
       if (!failed) homeCache = { at: Date.now(), data: res, failed: false };
       return { res: res, failed: failed };
-    });
+    }, function (e) { homePromise = null; throw e; });
+    return homePromise;
   }
 
   function renderHome() {
