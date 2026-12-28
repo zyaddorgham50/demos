@@ -1776,7 +1776,7 @@
       hm.addEventListener('click', function () {
         var done = busy(hm, 'بنجيب...');
         var offset = document.querySelectorAll('#h-list > .card').length || shown;
-        rpc('bd_my_requests', { p_token: state.token, p_limit: 30, p_offset: offset }).then(function (r2) {
+        rpc('bd_my_requests', { p_token: state.token, p_limit: 30, p_offset: offset, p_status: hFilter }).then(function (r2) {
           done();
           /* نفس مشكلة القايمة العامة: لو طلب جديد اتنشر فوق بين الصفحتين،
              الـoffset بيتزحزح والصفحة اللي بعدها بترجع طلب معروض. بنشيل المكرر
