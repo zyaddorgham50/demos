@@ -285,9 +285,8 @@ footer.site a:hover{color:var(--brass-2)}
 /* ---------- cart drawer ---------- */
 .overlay{position:fixed;inset:0;background:rgba(20,15,10,.5);backdrop-filter:blur(3px);z-index:140;opacity:0;visibility:hidden;transition:.4s}
 .overlay.on{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;inset-inline-start:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:150;transform:translateX(-102%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:var(--shadow-l)}
-html[dir=rtl] .drawer{transform:translateX(-102%)}
-.drawer.open{transform:none}
+.drawer{position:fixed;top:0;inset-inline-start:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:150;transform:translateX(102%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:var(--shadow-l)}
+.drawer.open,html[dir=rtl] .drawer.open{transform:none}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line)}
 .drawer-head h3{font-size:1.05rem}
 .drawer-body{flex:1;overflow:auto;padding:1rem 1.2rem;display:grid;gap:.8rem;align-content:start}
