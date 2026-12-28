@@ -56,8 +56,15 @@
           var data = null;
           try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
           if (!res.ok) {
-            var msg = (data && (data.message || data.hint || data.error)) || 'حصلت مشكلة في الاتصال بالسيرفر';
+            /* أخطاء الـHTTP بتيجي من طبقة الـAPI/قاعدة البيانات بنص إنجليزي داخلي
+               (زي «invalid input syntax for type integer»). المستخدم مش محتاج
+               يشوف ده — بنعرض رسالة عربية واضحة، وبنحتفظ بالعربي اللي بيجي من
+               دوالنا نفسها لو كان موجود. */
+            var raw = data && (data.error || data.message || data.hint);
+            var msg = 'حصلت مشكلة مؤقتة، جرب تاني';
             if (data && data.code === '42883') msg = 'الخدمة مش متاحة دلوقتي، جرب تاني';
+            else if (res.status === 429 || (data && String(data.code) === '429')) msg = 'محاولات كتير، استنى شوية وجرب تاني';
+            else if (raw && /[\u0600-\u06FF]/.test(String(raw))) msg = String(raw);
             throw new Error(msg);
           }
           return data;
