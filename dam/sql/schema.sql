@@ -1995,7 +1995,7 @@ CREATE OR REPLACE FUNCTION public.bd_unpledge(p_token text, p_request_id text)
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare u public.bd_users; r public.bd_requests; v_n int; v_name text; v_rid uuid;
+declare u public.bd_users; r public.bd_requests; v_n int; v_name text; v_rid uuid; v_count int;
 begin
   if p_request_id is null or p_request_id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
     return jsonb_build_object('ok', false, 'error', 'الطلب مش موجود'); end if;
@@ -2024,7 +2024,8 @@ begin
           'طلب ' || r.blood_type || ' — ' || public.bd_units_text(r.units) ||
             coalesce(' · ' || nullif(trim(coalesce(r.area, '')), ''), ''),
           r.id);
-  return jsonb_build_object('ok', true);
+  select count(*) into v_count from public.bd_pledges where request_id = v_rid;
+  return jsonb_build_object('ok', true, 'pledges', v_count);
 end $function$;
 CREATE OR REPLACE FUNCTION public.bd_update_donor(p_token text, p_name text, p_blood text, p_gov text, p_area text, p_birth_year integer, p_weight integer, p_last_donation date, p_notes text)
  RETURNS jsonb
