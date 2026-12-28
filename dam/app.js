@@ -102,7 +102,7 @@
     var key = fn + '|' + JSON.stringify(args || {});
     if (inflight[key]) return inflight[key];
     var hadToken = !!state.token;
-    var p = rpcRaw(fn, args);
+    var p = rpcRaw(fn, args, READ_RPCS[fn] ? READ_MS : 0);
     inflight[key] = p;
     /* أي نداء من المستخدم بيرجع «الجلسة انتهت» بنطلّعه على شاشة الدخول من هنا،
        مرة واحدة للكل — بدل ما كل زرار في التطبيق يفضل يعرض نفس الخطأ.
@@ -118,6 +118,15 @@
   }
   /* النقل نفسه بقى في lib.js — نسخة واحدة للتطبيق ولوحة الإدارة */
   var rpcRaw = L.makeRpc(SB_URL, SB_KEY);
+  /* نداءات قراءة بس: مدة انتظار أقصر (١٥ ثانية) — بعدها بنعرض النسخة المحفوظة
+     أو شاشة «مش قادر أوصل» بدل سبينر ٤٥ ثانية على نت ضعيف. أي نداء مش في القايمة
+     دي بيسيب المدة الافتراضية ٤٥ ثانية (كتابة/تسجيل/نشر — ما ينفعش تتكرر بالغلط). */
+  var READ_MS = 15000;
+  var READ_RPCS = {
+    bd_public_requests: 1, bd_public_request: 1, bd_stats: 1, bd_matching_requests: 1,
+    bd_my_pledges: 1, bd_my_requests: 1, bd_notifications: 1, bd_request_pledges: 1,
+    bd_me_json: 1, bd_admin_stats: 1, bd_admin_hospitals: 1, bd_admin_requests: 1, bd_admin_donors: 1
+  };
 
   function errText(e) { return (e && e.message) ? e.message : 'حصلت مشكلة، جرب تاني'; }
 
