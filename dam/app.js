@@ -100,6 +100,8 @@
   function rpc(fn, args, bg) {
     var key = fn + '|' + JSON.stringify(args || {});
     if (inflight[key]) return inflight[key];
+    /* أي كتابة بتغيّر أرقام الرئيسية والقايمة، فالكاش القصير بيتفضّى معاها */
+    if (!READ_RPCS[fn]) invalidateHome();
     var hadToken = !!state.token;
     var p = withRetry(fn, args);
     inflight[key] = p;
@@ -957,14 +959,36 @@
       ' تقدر تساعد فيها بفصيلة ' + esc(state.me.blood_type) + '</div>';
   }
 
-  function renderHome() {
-    var g = paintGen;
+  /* الرئيسية بتترسم مرتين في أول تحميل: مرة على طول باللي معانا، ومرة تانية
+     بعد ما نتأكد من الجلسة (عشان نغيّر الهيرو والتابس). الرسمة التانية كانت
+     بتعيد نفس النداءين (bd_stats + bd_public_requests) من الأول، فالمستخدم على
+     نت موبايل كان بيستنى جولتين كاملتين (~٧٧٠ مللي لكل واحدة) قبل ما يشوف
+     القايمة. الكاش القصير ده بيخلي الرسمة التانية تستخدم نفس اللي وصل للتو؛
+     وأي عملية كتابة (استعداد/نشر/قفل) بتفضّيه على طول. */
+  var HOME_TTL = 6000;
+  var homeCache = { at: 0, data: null, failed: false };
+  function invalidateHome() { homeCache = { at: 0, data: null, failed: false }; }
+  function homeData() {
+    if (homeCache.data && (Date.now() - homeCache.at) < HOME_TTL) {
+      return Promise.resolve({ res: homeCache.data, failed: false });
+    }
     var failed = false;
-    loadingBox();
-    Promise.all([
+    return Promise.all([
       rpc('bd_stats', {}).catch(function () { failed = true; return { ok: false }; }),
       rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; })
     ]).then(function (res) {
+      /* الفشل مش بيتخزن: زرار «جرب تاني» لازم يجرّب فعلًا */
+      if (!failed) homeCache = { at: Date.now(), data: res, failed: false };
+      return { res: res, failed: failed };
+    });
+  }
+
+  function renderHome() {
+    var g = paintGen;
+    loadingBox();
+    homeData().then(function (out) {
+      var failed = out.failed;
+      var res = out.res;
       if (!alive(g)) return;
       var s = res[0] || {};
       var reqs = (res[1] && res[1].requests) || [];
