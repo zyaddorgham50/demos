@@ -44,6 +44,8 @@
   var arDate = L.arDate, timeAgo = L.timeAgo, todayISO = L.todayISO;
   var errBox = L.errBox, URG = L.URG, pledgeText = L.pledgeText, waLink = L.waLink, unitsText = L.unitsText, arCount = L.arCount, countLabel = L.countLabel, arDays = L.arDays, arNum = L.arNum, toLatin = L.toLatin;
   var passProblem = L.passProblem, mergeById = L.mergeById;
+  /* معرّف طلب جاي من اللينك: بنتحقق من شكله قبل ما نستخدمه في أي مسار */
+  var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   var blockedTitle = L.blockedTitle, blockedText = L.blockedText, compatWarn = L.compatWarn, compatPhones = L.compatPhones, requestShareText = L.requestShareText;
   function toast(msg) {
     toastEl.textContent = msg;
@@ -681,7 +683,7 @@
     }
     if (page === 'q') return renderRequestDetail(parts[1]);
     if (page === 'login') return renderLogin();
-    if (page === 'register') return renderRegister(parts[1] || 'donor');
+    if (page === 'register') return renderRegister(parts[1] || 'donor', parts[2] === 'q' ? parts[3] : '');
     if (page === 'welcome') return renderWelcome();
     if (page === 'help') return renderHelp();
     if (page === 'me') return renderMe();
@@ -981,7 +983,7 @@
                    بدل ما يحتاج حد يفتح الطلب ويبعتله. من غير حساب مفيش إشعارات خالص. */
                 : state.me ? ''
                 : '<div class="small mt-10">عايز الطلبات اللي محتاجة فصيلتك توصلك لوحدها؟ ' +
-                  '<a href="#/register/donor" style="color:inherit;font-weight:800;text-decoration:underline">اعمل حساب متبرع</a>' +
+                  '<a href="#/register/donor/q/' + esc(r.id) + '" style="color:inherit;font-weight:800;text-decoration:underline">اعمل حساب متبرع</a>' +
                   ' — بياخد دقيقة، وبعدها بنبعتلك إشعار أول ما مستشفى تنشر طلب يناسبك.</div>') + '</div>'
             : (isHospital()
                 ? '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small mt-4">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>'
@@ -1099,7 +1101,7 @@
         '</div>' +
         '<div id="p-err"></div>' +
         '<button class="btn btn-lg btn-block mt-14" id="p-go">ابعت للمستشفى</button>' +
-        '<div class="tiny muted center mt-10"><a href="#/register/donor" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>');
+        '<div class="tiny muted center mt-10"><a href="#/register/donor/q/' + esc(r.id) + '" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>');
     }
     $('#p-go').addEventListener('click', function () {
       var btn = this;
@@ -1223,9 +1225,12 @@
     return out + '</select>';
   }
 
-  function renderRegister(kind) {
+  /* nextReq: لو المستخدم جه من صفحة طلب معيّن، نرجّعه له بعد التسجيل
+     بدل ما نرميه على صفحة ترحيب عامة ويضيّع الطلب اللي كان بيسجل عشانه */
+  function renderRegister(kind, nextReq) {
     if (state.me) { go('#/me'); return; }
     var isHosp = kind === 'hospital';
+    var backTo = UUID_RE.test(String(nextReq || '')) ? String(nextReq) : '';
     var seg = '<div class="seg" style="margin-bottom:6px">' +
       '<button type="button" data-k="donor" aria-pressed="' + (!isHosp) + '">متبرع</button>' +
       '<button type="button" data-k="hospital" aria-pressed="' + isHosp + '">مستشفى / بنك دم</button></div>';
@@ -1327,6 +1332,9 @@
         if (isHosp) {
           toast('اتسجلت. حسابك مستني تفعيل من الإدارة');
           go('#/hospital');
+        } else if (backTo) {
+          toast('أهلاً بيك. حسابك جاهز — تقدر تسجل استعدادك في الطلب ده');
+          go('#/q/' + backTo);
         } else {
           toast('أهلاً بيك. حسابك جاهز');
           go('#/welcome');
