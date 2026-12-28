@@ -48,7 +48,7 @@ nav.main a:hover{color:#8a6400;opacity:1}
 .hero{padding:36px 0 20px;position:relative}
 .hero-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:center}
 .hero-art{position:relative}
-.hero-art img{width:100%;border-radius:14px;aspect-ratio:4/5;object-fit:cover}
+.hero-art img{width:100%;height:auto;border-radius:14px;aspect-ratio:4/5;object-fit:cover;display:block}
 .hero-art .badge{position:absolute;bottom:-14px;inset-inline-end:-6px;background:var(--accent);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:800;font-size:12.5px;box-shadow:0 12px 26px rgba(0,0,0,.14);line-height:1.4;text-align:center}
 .tag{display:inline-block;border:1.5px solid var(--ink);border-radius:4px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.02em}
 .hero h1{font-size:clamp(32px,5.8vw,54px);margin:16px 0 12px;line-height:1.5}
