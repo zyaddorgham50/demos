@@ -212,6 +212,19 @@ function a11y(doc, label) {
     hctx.w.close();
   }
 
+  /* المثنى في عدّاد الطلبات: «طلبين مفتوحين» مش «٢ طلبين مفتوحين» */
+  var twoResp = JSON.parse(JSON.stringify(hResp));
+  twoResp.bd_my_requests = { ok: true, requests: [oneRequest], total: 2, open: 2, pledges: 3, shown: 1, offset: 0 };
+  var tctx;
+  try { tctx = boot('#/hospital', twoResp, 'tok-hospital'); } catch (e) { tctx = null; }
+  if (tctx) {
+    await tick(120);
+    var ttxt = (tctx.w.document.getElementById('app').textContent || '');
+    check('المثنى: «طلبين مفتوحين» من غير رقم', ttxt.indexOf('طلبين مفتوحين') !== -1, ttxt.slice(0, 160));
+    check('المثنى: مفيش «٢ طلبين»', ttxt.indexOf('٢ طلبين') === -1, ttxt.slice(0, 160));
+    tctx.w.close();
+  }
+
   var donorMe = { ok: true, user: { id: 'd1', role: 'donor', name: 'متبرع فحص', blood_type: 'A+', governorate: 'أسيوط',
     is_active: true, can_donate: true, phone: '01000000002' } };
   var dResp = {
@@ -316,12 +329,187 @@ function a11y(doc, label) {
         var pc2 = qctx.w.__calls.filter(function (c) { return c.name === 'bd_pledge'; })[0];
         check('الاستعداد بيتبعت للطلب الصح', !!pc2 && pc2.body.p_request_id === '11111111-1111-1111-1111-111111111111', JSON.stringify(pc2 && pc2.body));
         check('الملاحظة بتتبعت مع الاستعداد', !!pc2 && pc2.body.p_note === 'أقدر أجي بعد العصر', JSON.stringify(pc2 && pc2.body));
+        await tick(120);
+        var dcta = [].filter.call(qctx.w.document.querySelectorAll('#app a'), function (a) {
+          return (a.getAttribute('href') || '').indexOf('#/register/donor') === 0;
+        })[0];
+        check('المتبرع المسجل مش بيتعرض عليه «اعمل حساب»', !dcta, 'ظهر لينك تسجيل لمتبرع مسجل');
         a11y(qctx.w.document, '#/q (شيت الاستعداد)');
       }
     }
     check('صفحة الطلب من غير استثناء', qctx.errors.length === 0, qctx.errors.join(' | ').slice(0, 160));
     qctx.w.close();
   }
+
+  /* ---------- تسجيل من صفحة طلب: الرجوع لنفس الطلب بعد التسجيل (جولة ١٨٤) ---------- */
+  var rqResp = {
+    bd_me_json: { ok: false, error: 'الجلسة انتهت' },
+    bd_public_request: { ok: true, request: { id: '11111111-1111-1111-1111-111111111111', blood_type: 'A+', units: 1,
+      hospital_name: 'مستشفى أ', governorate: 'أسيوط', area: 'الوليدية', address: 'شارع ١', note: '', urgency: 'normal',
+      status: 'open', created_at: new Date().toISOString(), pledges: 0, contact_phone: '01000000009' } },
+    bd_register_donor: { ok: true, token: 'tok-new', user: { id: 'd9', role: 'donor', name: 'متبرع جديد', blood_type: 'A+',
+      governorate: 'أسيوط', is_active: true, can_donate: true, phone: '01000000077' } },
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_pledges: { ok: true, pledges: [], total: 0 },
+    bd_stats: { ok: true, donors: 1, hospitals: 1, open_requests: 1, fulfilled: 0, governorates: 1 },
+    bd_public_requests: { ok: true, requests: [], total: 0, shown: 0, offset: 0 }
+  };
+  var rctx;
+  try { rctx = boot('#/register/donor/q/11111111-1111-1111-1111-111111111111', rqResp, null); } catch (e) { rctx = null; }
+  if (rctx) {
+    await tick(120);
+    var rd = rctx.w.document;
+    check('صفحة التسجيل بتفتح من لينك الطلب', !!rd.getElementById('r-go'), (rd.getElementById('app').textContent || '').slice(0, 80));
+    var setV = function (id, v) {
+      var el = rd.getElementById(id);
+      if (!el) return;
+      el.value = v;
+      el.dispatchEvent(new rctx.w.Event('input', { bubbles: true }));
+    };
+    setV('r-name', 'متبرع جديد');
+    setV('r-phone', '01000000077');
+    setV('r-pass', 'Test12345');
+    var tp = rd.querySelector('#tp [data-t="A+"]');
+    if (tp) tp.dispatchEvent(new rctx.w.Event('click', { bubbles: true }));
+    var gsel = rd.getElementById('r-gov');
+    if (gsel) { gsel.value = 'أسيوط'; gsel.dispatchEvent(new rctx.w.Event('change', { bubbles: true })); }
+    rd.getElementById('r-go').dispatchEvent(new rctx.w.Event('click', { bubbles: true }));
+    await tick(300);
+    check('بعد التسجيل بيرجع لنفس الطلب', rctx.w.location.hash === '#/q/11111111-1111-1111-1111-111111111111',
+      'المسار: ' + rctx.w.location.hash);
+    rctx.w.close();
+  }
+
+  /* معرّف مش UUID في اللينك: يتجاهَل ويروح صفحة الترحيب */
+  var badResp = JSON.parse(JSON.stringify(rqResp));
+  var bctx;
+  try { bctx = boot('#/register/donor/q/not-a-uuid', badResp, null); } catch (e) { bctx = null; }
+  if (bctx) {
+    await tick(120);
+    var bd2 = bctx.w.document;
+    var setV2 = function (id, v) {
+      var el = bd2.getElementById(id);
+      if (!el) return;
+      el.value = v;
+      el.dispatchEvent(new bctx.w.Event('input', { bubbles: true }));
+    };
+    setV2('r-name', 'متبرع جديد');
+    setV2('r-phone', '01000000077');
+    setV2('r-pass', 'Test12345');
+    var tp2 = bd2.querySelector('#tp [data-t="A+"]');
+    if (tp2) tp2.dispatchEvent(new bctx.w.Event('click', { bubbles: true }));
+    var gs2 = bd2.getElementById('r-gov');
+    if (gs2) { gs2.value = 'أسيوط'; gs2.dispatchEvent(new bctx.w.Event('change', { bubbles: true })); }
+    bd2.getElementById('r-go').dispatchEvent(new bctx.w.Event('click', { bubbles: true }));
+    await tick(300);
+    check('معرّف غلط في اللينك مابيوجّهش لمكان غريب', bctx.w.location.hash === '#/welcome', 'المسار: ' + bctx.w.location.hash);
+    bctx.w.close();
+  }
+
+  /* ---------- الدخول من صفحة طلب: الرجوع لنفس الطلب (جولة ١٨٥) ---------- */
+  var liResp = {
+    bd_me_json: { ok: false, error: 'الجلسة انتهت' },
+    bd_public_request: { ok: true, request: { id: '11111111-1111-1111-1111-111111111111', blood_type: 'A+', units: 1,
+      hospital_name: 'مستشفى أ', governorate: 'أسيوط', area: 'الوليدية', address: 'شارع ١', note: '', urgency: 'normal',
+      status: 'open', created_at: new Date().toISOString(), pledges: 0, contact_phone: '01000000009' } },
+    bd_login: { ok: true, token: 'tok-donor', user: { id: 'd1', role: 'donor', name: 'متبرع', blood_type: 'A+',
+      governorate: 'أسيوط', is_active: true, can_donate: true, phone: '01000000002' } },
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_pledges: { ok: true, pledges: [], total: 0 },
+    bd_stats: { ok: true, donors: 1, hospitals: 1, open_requests: 1, fulfilled: 0, governorates: 1 },
+    bd_public_requests: { ok: true, requests: [], total: 0, shown: 0, offset: 0 }
+  };
+  /* لينك «دخول» في الهيدر لازم يحمل رقم الطلب */
+  var lkctx;
+  try { lkctx = boot('#/q/11111111-1111-1111-1111-111111111111', JSON.parse(JSON.stringify(liResp)), null); } catch (e) { lkctx = null; }
+  if (lkctx) {
+    await tick(120);
+    var ta = lkctx.w.document.getElementById('topbar-action');
+    check('لينك الدخول في الهيدر بياخد رقم الطلب',
+      !!ta && ta.getAttribute('href') === '#/login/q/11111111-1111-1111-1111-111111111111',
+      ta ? ta.getAttribute('href') : 'مفيش');
+    lkctx.w.close();
+  }
+
+  var lctx3;
+  try { lctx3 = boot('#/login/q/11111111-1111-1111-1111-111111111111', JSON.parse(JSON.stringify(liResp)), null); } catch (e) { lctx3 = null; }
+  if (lctx3) {
+    await tick(120);
+    var ld = lctx3.w.document;
+    var lp = ld.getElementById('l-phone'), lpw = ld.getElementById('l-pass'), lg = ld.getElementById('l-go');
+    check('صفحة الدخول بتفتح من لينك الطلب', !!lg, (ld.getElementById('app').textContent || '').slice(0, 80));
+    if (lp && lpw && lg) {
+      lp.value = '01000000002'; lp.dispatchEvent(new lctx3.w.Event('input', { bubbles: true }));
+      lpw.value = 'Test12345'; lpw.dispatchEvent(new lctx3.w.Event('input', { bubbles: true }));
+      var regLink = [].filter.call(ld.querySelectorAll('#app a'), function (a) {
+        return (a.getAttribute('href') || '').indexOf('#/register/donor') === 0;
+      })[0];
+      check('لينك التسجيل من صفحة الدخول بياخد رقم الطلب', !!regLink &&
+        regLink.getAttribute('href') === '#/register/donor/q/11111111-1111-1111-1111-111111111111',
+        regLink ? regLink.getAttribute('href') : 'مفيش');
+      lg.dispatchEvent(new lctx3.w.Event('click', { bubbles: true }));
+      await tick(300);
+      check('بعد الدخول بيرجع لنفس الطلب', lctx3.w.location.hash === '#/q/11111111-1111-1111-1111-111111111111',
+        'المسار: ' + lctx3.w.location.hash);
+    }
+    lctx3.w.close();
+  }
+
+  /* دخول عادي (مش من صفحة طلب) لسه بيروح «حسابي» */
+  var pctx2;
+  try { pctx2 = boot('#/login', JSON.parse(JSON.stringify(liResp)), null); } catch (e) { pctx2 = null; }
+  if (pctx2) {
+    await tick(120);
+    var pd2 = pctx2.w.document;
+    var p1 = pd2.getElementById('l-phone'), p2 = pd2.getElementById('l-pass'), p3 = pd2.getElementById('l-go');
+    if (p1 && p2 && p3) {
+      p1.value = '01000000002'; p1.dispatchEvent(new pctx2.w.Event('input', { bubbles: true }));
+      p2.value = 'Test12345'; p2.dispatchEvent(new pctx2.w.Event('input', { bubbles: true }));
+      p3.dispatchEvent(new pctx2.w.Event('click', { bubbles: true }));
+      await tick(300);
+      check('دخول عادي بيروح حسابي', pctx2.w.location.hash === '#/me', 'المسار: ' + pctx2.w.location.hash);
+    }
+    pctx2.w.close();
+  }
+
+  /* ---------- الدخول ما يسيّبش شاشة الدخول في تاريخ المتصفح (جولة ١٨٦) ---------- */
+  var hctx2;
+  try { hctx2 = boot('#/login', JSON.parse(JSON.stringify(liResp)), null); } catch (e) { hctx2 = null; }
+  if (hctx2) {
+    await tick(120);
+    var hd = hctx2.w.document;
+    var hl = hctx2.w.history.length;
+    var hp = hd.getElementById('l-phone'), hpw = hd.getElementById('l-pass'), hg = hd.getElementById('l-go');
+    if (hp && hpw && hg) {
+      hp.value = '01000000002'; hp.dispatchEvent(new hctx2.w.Event('input', { bubbles: true }));
+      hpw.value = 'Test12345'; hpw.dispatchEvent(new hctx2.w.Event('input', { bubbles: true }));
+      hg.dispatchEvent(new hctx2.w.Event('click', { bubbles: true }));
+      await tick(300);
+      check('الدخول بيروح حسابي', hctx2.w.location.hash === '#/me', 'المسار: ' + hctx2.w.location.hash);
+      check('الدخول مبيضيفش صفحة جديدة للتاريخ', hctx2.w.history.length === hl,
+        'قبل: ' + hl + ' بعد: ' + hctx2.w.history.length);
+      hctx2.w.history.back();
+      await tick(250);
+      check('زرار الرجوع بعد الدخول مبيرجعش لشاشة الدخول', hctx2.w.location.hash !== '#/login',
+        'المسار: ' + hctx2.w.location.hash);
+    }
+    hctx2.w.close();
+  }
+
+  /* ---------- الشيت: مفيش إطار تركيز أحمر حواليه (جولة ١٨٩) ---------- */
+  var cssText = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  check('قاعدة إلغاء إطار الفوكس حوالين الشيت موجودة', /\.sheet-wrap \.sheet:focus[^{]*\{[^}]*outline:none/.test(cssText),
+    'القاعدة اتشالت من styles.css');
+  check('الشيت لسه بياخد الفوكس برمجيًا', (function () {
+    var c2 = null;
+    try { c2 = boot('#/', null, null); } catch (e) { return false; }
+    var d2 = c2.w.document;
+    var wrap = d2.getElementById('sheet-wrap');
+    var sh = d2.querySelector('.sheet');
+    var okv = !!sh && sh.getAttribute('tabindex') === '-1' && !!wrap;
+    c2.w.close();
+    return okv;
+  })(), 'الشيت لازم يفضل tabindex=-1');
 
   /* ---------- جرس الإشعارات: العدد، الفتح، والتعليم كمقروء ---------- */
   var nResp = {
@@ -411,6 +599,16 @@ function a11y(doc, label) {
         var gc = gctx.w.__calls.filter(function (c) { return c.name === 'bd_pledge'; })[0];
         check('الزائر بيبعت استعداد بتوكن فاضي', !!gc && gc.body.p_token === '', JSON.stringify(gc && gc.body));
         check('رقم الزائر بيتبعت', !!gc && gc.body.p_phone === '01000000099', JSON.stringify(gc && gc.body));
+        /* بعد ما الزائر يسجل: لازم نعرض عليه حساب — من غير حساب مفيش إشعارات */
+        await tick(120);
+        var gtxt = (gctx.w.document.getElementById('app').textContent || '');
+        check('الزائر شايف تأكيد الاستعداد', gtxt.indexOf('سجلت استعدادك') !== -1, gtxt.slice(0, 120));
+        var cta = [].filter.call(gctx.w.document.querySelectorAll('#app a'), function (a) {
+          return (a.getAttribute('href') || '').indexOf('#/register/donor') === 0;
+        })[0];
+        check('الزائر بيتعرض عليه حساب بعد الاستعداد', !!cta, 'مفيش لينك تسجيل');
+        check('لينك الحساب بيرجّعه لنفس الطلب', !!cta && cta.getAttribute('href') === '#/register/donor/q/11111111-1111-1111-1111-111111111111',
+          cta ? cta.getAttribute('href') : 'مفيش');
       }
     }
     check('صفحة الزائر من غير استثناء', gctx.errors.length === 0, gctx.errors.join(' | ').slice(0, 160));
@@ -726,6 +924,58 @@ function a11y(doc, label) {
     check('المستشفى غير الموثّق شايف «مستني تفعيل»', pdtxt.indexOf('مستني تفعيل') !== -1, pdtxt.slice(0, 120));
     check('المستشفى غير الموثّق مفيش عنده زرار نشر', !pdctx.w.document.getElementById('h-new'));
     pdctx.w.close();
+  }
+
+  /* ---------- وصولية التنقّل (جولة ١٧٦): إعلان الصفحة + الفوكس + skip link ---------- */
+  var navctx;
+  try { navctx = boot('#/', null, null); } catch (e) { check('صفحة التنقّل بتحمّل', false, String(e && e.message).slice(0, 120)); navctx = null; }
+  if (navctx) {
+    var nd = navctx.w.document;
+    await tick(80);
+    check('أول تحميل مبيخطفش الفوكس', nd.activeElement === nd.body || nd.activeElement === null,
+      nd.activeElement ? nd.activeElement.tagName : 'null');
+    var skip = nd.getElementById('skip-link');
+    check('skip link موجود', !!skip, 'مفيش #skip-link');
+    if (skip) {
+      check('skip link أول عنصر في الصفحة', nd.body.firstElementChild === skip,
+        nd.body.firstElementChild ? nd.body.firstElementChild.tagName : 'فاضي');
+      check('skip link بيشاور على المحتوى', (skip.getAttribute('href') || '') === '#app', skip.getAttribute('href'));
+      var appEl = nd.getElementById('app');
+      skip.dispatchEvent(new navctx.w.MouseEvent('click', { bubbles: true, cancelable: true }));
+      await tick(30);
+      check('skip link بينقل الفوكس للمحتوى', nd.activeElement === appEl,
+        nd.activeElement ? nd.activeElement.tagName : 'مفيش فوكس');
+      check('skip link مبيغيّرش المسار', navctx.w.location.hash === '#/', 'المسار: ' + navctx.w.location.hash);
+    }
+    check('main عليه tabindex=-1', nd.getElementById('app').getAttribute('tabindex') === '-1',
+      String(nd.getElementById('app').getAttribute('tabindex')));
+    var ann = nd.getElementById('route-announcer');
+    check('منطقة إعلان الصفحة موجودة', !!ann);
+    if (ann) {
+      check('منطقة الإعلان live polite', ann.getAttribute('aria-live') === 'polite' && ann.getAttribute('role') === 'status',
+        ann.getAttribute('aria-live') + '/' + ann.getAttribute('role'));
+      check('مفيش إعلان عند أول تحميل', (ann.textContent || '') === '', ann.textContent);
+    }
+
+    /* التنقّل الحقيقي: المسار بيتغيّر → إعلان + فوكس على المحتوى */
+    navctx.w.location.hash = '#/help';
+    await tick(120);
+    if (ann) check('الإعلان بيقول اسم الصفحة الجديدة', (ann.textContent || '').indexOf('إزاي تستخدمه') !== -1, ann.textContent);
+    check('التنقّل بينقل الفوكس للمحتوى', nd.activeElement === nd.getElementById('app'),
+      nd.activeElement ? nd.activeElement.tagName : 'مفيش فوكس');
+    var tabLinks = [].slice.call(nd.querySelectorAll('#tabbar a'));
+    var cur = tabLinks.filter(function (a) { return a.getAttribute('aria-current') === 'page'; });
+    check('التبويب الحالي معلّم بـaria-current', cur.length <= 1, 'عدد المعلّم: ' + cur.length);
+    navctx.w.location.hash = '#/requests';
+    await tick(120);
+    tabLinks = [].slice.call(nd.querySelectorAll('#tabbar a'));
+    var cur2 = tabLinks.filter(function (a) { return a.getAttribute('aria-current') === 'page'; });
+    check('تبويب الطلبات معلّم', cur2.length === 1 && (cur2[0].getAttribute('href') || '') === '#/requests',
+      JSON.stringify(cur2.map(function (a) { return a.getAttribute('href'); })));
+    if (ann) check('الإعلان اتحدّث للطلبات', (ann.textContent || '').indexOf('الطلبات') !== -1, ann.textContent);
+    check('التنقّل من غير استثناء', navctx.errors.length === 0, navctx.errors.join(' | ').slice(0, 160));
+    a11y(nd, 'تنقّل');
+    navctx.w.close();
   }
 
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
