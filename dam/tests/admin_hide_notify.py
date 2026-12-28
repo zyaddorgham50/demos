@@ -240,6 +240,8 @@ def main():
             check('عنوان الرجوع «الطلب رجع تاني»', rows2[1][0] == 'الطلب رجع تاني', rows2[1][0])
             check('نص الرجوع فيه اسم المستشفى والفصيلة',
                   'مستشفى إرجاع' in rows2[1][1] and 'O+' in rows2[1][1], rows2[1][1])
+            check('نص الرجوع بيقول إن الاستعداد لسه مسجل', 'استعدادك لسه مسجل' in rows2[1][1], rows2[1][1])
+            check('نص الرجوع ما بيطلبش تسجيل جديد', 'وسجل استعدادك' not in rows2[1][1], rows2[1][1])
         a3 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'open'})
         check('إرجاع تاني والطلب مفتوح: مفيش إشعار', a3.get('back') == 0, a3)
         check('عدد الإشعارات ما اتغيرش', len(notifs(cur, did2)) == 2, len(notifs(cur, did2)))
