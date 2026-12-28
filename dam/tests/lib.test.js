@@ -569,6 +569,40 @@ test('blockedTitle: المثنى في الأيام', function () {
   assert.strictEqual(lib.blockedTitle({ blocked_reason: 'weight' }), 'الوزن أقل من الحد');
 });
 
+test('makeRpc: مدة انتظار مخصّصة لكل نداء (القراءة تخلص بسرعة)', async function () {
+  var calls = [];
+  var realFetch = global.fetch;
+  global.fetch = function (url, opts) {
+    calls.push(opts);
+    return new Promise(function (_, reject) {
+      if (opts.signal) opts.signal.addEventListener('abort', function () {
+        var e = new Error('aborted'); e.name = 'AbortError'; reject(e);
+      });
+    });
+  };
+  try {
+    var rpc = lib.makeRpc('https://x.test', 'k', 45000);
+    var t0 = Date.now();
+    var msg = '';
+    /* حارس: لو المدة المخصّصة اتلغت، التست يفشل بسرعة بدل ما يعلّق التنفيذ */
+    var guard = new Promise(function (r) { setTimeout(function () { r('__hang__'); }, 3000); });
+    var call = rpc('bd_public_requests', {}, 80).then(function () { return '__ok__'; }, function (e) { return e.message; });
+    var out = await Promise.race([call, guard]);
+    msg = out === '__hang__' ? 'النداء ما اتلغاش (مفيش مدة مخصّصة)' : out;
+    var took = Date.now() - t0;
+    assert.ok(msg.indexOf('السيرفر مش بيرد') !== -1, 'لازم رسالة «السيرفر مش بيرد»: ' + msg);
+    assert.ok(took < 2000, 'لازم تخلص بسرعة مش تستنى ٤٥ ثانية: ' + took + 'ms');
+    assert.ok(calls.length === 1, 'كل نداء بيعمل طلب واحد');
+    /* نداء من غير مدة مخصّصة بيسيب الافتراضي (مش هيخلص هنا) */
+    var p2 = rpc('bd_pledge', {}, 0).catch(function () {});
+    await new Promise(function (r) { setTimeout(r, 100); });
+    assert.ok(calls.length === 2, 'النداء التاني كمان بيتبعت');
+    void p2;
+  } finally {
+    global.fetch = realFetch;
+  }
+});
+
 queue.then(function () {
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);
