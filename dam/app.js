@@ -8,7 +8,6 @@
   var TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
   var MSG_MORE_FAIL = 'مش قادر أجيب الباقي — جرب تاني';   /* نفس الرسالة في ٤ أماكن */
   var K_TOKEN = 'dam.v2.token';
-  var STATUS = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
 
   var app = document.getElementById('app');
   var tabbar = document.getElementById('tabbar');
@@ -763,7 +762,7 @@
     return '<span class="pill ' + cls + '"><span class="pill-dot"></span>' + (URG[u] || URG.normal) + '</span>';
   }
   function statusPill(s) {
-    return '<span class="pill ' + (s === 'open' ? 'pill-open' : 'pill-done') + '">' + (STATUS[s] || s) + '</span>';
+    return '<span class="pill ' + (s === 'open' ? 'pill-open' : 'pill-done') + '">' + (L.STATUS[s] || s) + '</span>';
   }
 
   /* ---------------- التبويبات ---------------- */
