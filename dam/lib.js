@@ -7,7 +7,11 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  /* التسميات المشتركة بين التطبيق ولوحة الإدارة — كانت مكتوبة نسختين، ونسخة
+     الإدارة كانت بتقول «حرج» بدل «حالة حرجة» و«مركز» بدل «مركز تجميع» (جولة ٢٣٨) */
   var URG = { normal: 'عادي', urgent: 'مستعجل', critical: 'حالة حرجة' };
+  var STATUS = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
+  var KIND = { hospital: 'مستشفى', bloodbank: 'بنك دم', center: 'مركز تجميع' };
 
   /* محافظات مصر — كانت مكتوبة في app.js والقايمة بتتبني بنفس الكود في مكانين
      (اختيار المحافظة في التسجيل/الفلتر)، فأي تعديل كان لازم يتكرر. */
@@ -341,6 +345,8 @@
 
   return {
     URG: URG,
+    STATUS: STATUS,
+    KIND: KIND,
     esc: esc,
     errBox: errBox,
     makeRpc: makeRpc,
