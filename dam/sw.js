@@ -8,7 +8,7 @@
    - أي حاجة تانية: من الشبكة الأول مع كاش احتياطي.
    - لو الطلب مش من نوع «صفحة» ومفيش نسخة مخزّنة، بنرجّع خطأ حقيقي بدل ما نرجّع
      index.html مكان ملف جافاسكريبت (كان المتصفح بياخد HTML بدل السكربت). */
-var CACHE = 'dam-v3-140';
+var CACHE = 'dam-v3-141';
 var SHELL = ['./', './index.html', './styles.css', './lib.js', './app.js', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', function (e) {
