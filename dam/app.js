@@ -572,6 +572,11 @@
     sheetOpenedAt = Date.now();
     try { sheetEl.focus({ preventScroll: true }); } catch (e) { try { sheetEl.focus(); } catch (e2) {} }
     watchSheetErrors();
+    /* أزرار «رجوع/تمام» جوه الشيت كانت onclick مضمّنة في HTML — CSP بيمنعها،
+       فبقيت class وبنربطها هنا (وبكده كمان مفيش كود جوه نص) */
+    Array.prototype.forEach.call(sheetBody.querySelectorAll('.sheet-x'), function (b) {
+      b.addEventListener('click', function () { closeSheet(); });
+    });
   }
   function closeSheet() {
     sheetWrap.classList.remove('open');
@@ -1201,7 +1206,7 @@
       '<div id="u-err"></div>' +
       '<div class="sheet-actions">' +
         '<button class="btn btn-lg btn-block btn-danger" id="u-go">أيوة، الغِله</button>' +
-        '<button class="btn btn-block btn-outline" style="margin-top:8px" onclick="sheetClose()">رجوع</button>' +
+        '<button class="btn btn-block btn-outline sheet-x" style="margin-top:8px">رجوع</button>' +
       '</div>');
     $('#u-go').addEventListener('click', function () {
       var btn = this, errEl = $('#u-err');
@@ -1239,7 +1244,7 @@
     if (donor && !donor.can_donate) {
       openSheet('<h2>' + blockedTitle(donor) + '</h2>' +
         '<p class="small muted" style="margin-bottom:14px">' + blockedText(donor) + '</p>' +
-        '<button class="btn btn-block btn-outline" onclick="sheetClose()">تمام</button>');
+        '<button class="btn btn-block btn-outline sheet-x">تمام</button>');
       return;
     }
     if (donor) {
