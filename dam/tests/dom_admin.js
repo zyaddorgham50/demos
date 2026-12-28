@@ -180,6 +180,131 @@ var hospResp = { ok: true, total: 250, hospitals: [
   }
   d.w.close();
 
+  console.log('\n٤ب) المثنى في أرقام اللوحة');
+  var dualStats = { ok: true, stats: {
+    donors: 2, hospitals: 2, hospitals_pending: 2, open_requests: 2, open_requests_visible: 2, pledges: 2,
+    last_scrub: { at: new Date(Date.now() - 7200 * 1000).toISOString(), result: {} },
+    last_cleanup: { at: new Date(Date.now() - 2 * 24 * 3600 * 1000).toISOString(), result: {} }
+  } };
+  var dc2 = boot({ bd_admin_login: { ok: true }, bd_admin_stats: dualStats,
+    bd_admin_hospitals: { ok: true, total: 0, hospitals: [] } });
+  await tick(60);
+  var dci = dc2.w.document.getElementById('a-code');
+  dci.value = 'DAM-TEST-CODE';
+  dci.dispatchEvent(new dc2.w.Event('input', { bubbles: true }));
+  dc2.w.document.getElementById('a-go').dispatchEvent(new dc2.w.Event('click', { bubbles: true }));
+  await tick(200);
+  var stxt = (dc2.w.document.getElementById('stats').textContent || '');
+  check('اللوحة: «مستنيين» مش «٢ مستني»', stxt.indexOf('مستنيين') !== -1 && stxt.indexOf('٢ مستني)') === -1, stxt.slice(0, 200));
+  check('اللوحة: «من ساعتين» مش «من ٢ ساعة»', stxt.indexOf('من ساعتين') !== -1, stxt.slice(0, 220));
+  check('اللوحة: «من يومين» مش «من ٢ يوم»', stxt.indexOf('من يومين') !== -1, stxt.slice(0, 220));
+  check('اللوحة: مفيش «٢ ساعة» ولا «٢ يوم»', stxt.indexOf('٢ ساعة') === -1 && stxt.indexOf('٢ يوم') === -1, stxt.slice(0, 220));
+  dc2.w.close();
+
+  console.log('\n٥) حوار التأكيد: فوكس، Escape، حبس الفوكس، ورجوع الفوكس');
+  async function openConfirm() {
+    var resp = { bd_admin_login: { ok: true }, bd_admin_stats: statsResp,
+      bd_admin_donors: { ok: true, total: 1, donors: [
+        { id: 'd1', name: 'متبرع للحذف', phone: '01000000003', blood_type: 'O+', governorate: 'أسيوط', is_active: true, created_at: new Date().toISOString() }
+      ] },
+      bd_admin_delete_user: { ok: true } };
+    var d = boot(resp);
+    await tick(60);
+    var di = d.w.document.getElementById('a-code');
+    di.value = 'DAM-TEST-CODE';
+    di.dispatchEvent(new d.w.Event('input', { bubbles: true }));
+    d.w.document.getElementById('a-go').dispatchEvent(new d.w.Event('click', { bubbles: true }));
+    await tick(150);
+    var dt = [].filter.call(d.w.document.querySelectorAll('.seg button'), function (b) { return b.getAttribute('data-tab') === 'donors'; })[0];
+    dt.dispatchEvent(new d.w.Event('click', { bubbles: true }));
+    await tick(150);
+    var del = d.w.document.querySelector('[data-deluser]');
+    d.w.__calls = [];
+    /* الفوكس على الزرار الأول زي ما بيحصل لما المستخدم يوصله بالكيبورد
+       (jsdom مابيفوكسش الزرار لوحده مع click صناعي) */
+    del.focus();
+    del.dispatchEvent(new d.w.Event('click', { bubbles: true }));
+    await tick(80);
+    return { d: d, del: del };
+  }
+
+  var c1 = await openConfirm();
+  var cd1 = c1.d.w.document;
+  check('الحوار المفتوح عليه role=dialog وaria-modal', cd1.getElementById('cf').getAttribute('role') === 'dialog' &&
+    cd1.getElementById('cf').getAttribute('aria-modal') === 'true');
+  check('الفوكس دخل جوه الحوار على «رجوع»', cd1.activeElement === cd1.getElementById('cf-no'),
+    cd1.activeElement ? (cd1.activeElement.id || cd1.activeElement.tagName) : 'مفيش فوكس');
+  check('الصفحة اللي ورا الحوار مابتسكرولش', c1.d.w.document.body.style.overflow === 'hidden', c1.d.w.document.body.style.overflow);
+  /* الترتيب في الصفحة: cf-ok ثم cf-no. Tab من الآخر (cf-no) لازم يلف للأول (cf-ok) */
+  cd1.getElementById('cf-no').focus();
+  cd1.getElementById('cf-no').dispatchEvent(new c1.d.w.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  await tick(20);
+  check('Tab من آخر زرار بيلف لأول زرار', cd1.activeElement === cd1.getElementById('cf-ok'),
+    cd1.activeElement ? cd1.activeElement.id : 'مفيش');
+  cd1.getElementById('cf-ok').dispatchEvent(new c1.d.w.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }));
+  await tick(20);
+  check('Shift+Tab من أول زرار بيرجع لآخر زرار', cd1.activeElement === cd1.getElementById('cf-no'),
+    cd1.activeElement ? cd1.activeElement.id : 'مفيش');
+  cd1.body.focus();
+  cd1.body.dispatchEvent(new c1.d.w.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+  await tick(20);
+  check('Tab والفوكس بره الحوار بيرجّعه جوه', cd1.activeElement === cd1.getElementById('cf-ok'),
+    cd1.activeElement ? cd1.activeElement.id : 'مفيش');
+  cd1.dispatchEvent(new c1.d.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await tick(60);
+  check('Escape بيقفل الحوار', cd1.getElementById('cf').getAttribute('aria-hidden') === 'true' && !cd1.getElementById('cf').classList.contains('open'));
+  check('Escape مابيبعتش حذف', c1.d.w.__calls.filter(function (c) { return c.name === 'bd_admin_delete_user'; }).length === 0,
+    JSON.stringify(c1.d.w.__calls.map(function (c) { return c.name; })));
+  check('الفوكس رجع لزرار اللي فتح الحوار', cd1.activeElement === c1.del,
+    cd1.activeElement ? (cd1.activeElement.id || cd1.activeElement.tagName) : 'مفيش فوكس');
+  check('قفل الحوار رجّع السكرول', cd1.body.style.overflow === '', cd1.body.style.overflow);
+  c1.d.w.close();
+
+  /* حوارين مع بعض: التاني بيترفض ومفيش عمليتين */
+  var c2 = await openConfirm();
+  var cd2 = c2.d.w.document;
+  c2.del.dispatchEvent(new c2.d.w.Event('click', { bubbles: true }));
+  await tick(60);
+  cd2.getElementById('cf-ok').dispatchEvent(new c2.d.w.Event('click', { bubbles: true }));
+  await tick(150);
+  var dels = c2.d.w.__calls.filter(function (c) { return c.name === 'bd_admin_delete_user'; });
+  check('دوسة مكررة على الزرار مش بتعمل حذفين', dels.length === 1, 'عدد نداءات الحذف: ' + dels.length);
+  check('الحوار قفل بعد التأكيد', cd2.getElementById('cf').getAttribute('aria-hidden') === 'true');
+  /* بعد التأكيد الجدول بيترسم من الأول والزرار القديم اتشال، فالفوكس بيروح لصندوق الجدول
+     مش لـbody (كان بيضيع خالص) */
+  check('الفوكس ماضاعش بعد تحديث الجدول', cd2.activeElement && cd2.activeElement.id === 'body',
+    cd2.activeElement ? (cd2.activeElement.id || cd2.activeElement.tagName) : 'مفيش فوكس');
+  c2.d.w.close();
+
+  /* حقن HTML من داتا السيرفر في جداول اللوحة */
+  console.log('\n٩) حقن HTML في اللوحة');
+  var XSS = '"><img src=x onerror="window.__xss=1">';
+  var ax = boot({
+    bd_admin_login: { ok: true },
+    bd_admin_stats: statsResp,
+    bd_admin_hospitals: { ok: true, total: 1, hospitals: [
+      { id: 'hx', org_name: XSS, phone: '01000000001', governorate: XSS, verified: false, is_active: true, created_at: new Date().toISOString() }] },
+    bd_admin_requests: { ok: true, total: 1, requests: [
+      { id: 'rx', hospital_name: XSS, blood_type: 'O+', units: 2, governorate: XSS, area: XSS, urgency: 'urgent', pledges: 1, status: 'open', created_at: new Date().toISOString(), hospital_verified: true }] },
+    bd_admin_donors: { ok: true, total: 1, donors: [
+      { id: 'dx', name: XSS, phone: '01000000002', blood_type: 'O+', governorate: XSS, area: XSS, pledges: 1, created_at: new Date().toISOString(), is_active: true }] }
+  }, 'CODE');
+  await tick(250);
+  var ad = ax.w.document;
+  check('اللوحة: مفيش img متزرع', ad.querySelectorAll('img[src="x"]').length === 0);
+  check('اللوحة: مفيش onerror في أي عنصر',
+    !Array.prototype.some.call(ad.querySelectorAll('*'), function (el) { return el.hasAttribute && el.hasAttribute('onerror'); }));
+  check('اللوحة: النص الخبيث ظاهر كنص', (ad.body.textContent || '').indexOf('<img') !== -1);
+  ['الطلبات', 'المتبرعين'].forEach(function () {});
+  var tabBtns = Array.prototype.slice.call(ad.querySelectorAll('[data-tab]'));
+  for (var ti = 0; ti < tabBtns.length; ti++) {
+    tabBtns[ti].dispatchEvent(new ax.w.Event('click', { bubbles: true }));
+    await tick(200);
+    check('اللوحة (تاب ' + (tabBtns[ti].textContent || '').trim() + '): مفيش حقن',
+      ad.querySelectorAll('img[src="x"]').length === 0 && !ax.w.__xss);
+  }
+  ax.w.close();
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
