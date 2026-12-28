@@ -92,7 +92,8 @@ function reqOf(url, mode, method) {
   });
   var p = fire(env, reqOf('https://zyaddorgham50.github.io/demos/dam/', 'navigate'));
   check('صفحة على نت بطيء: فيه رد', !!p);
-  var res = await Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, 6000); })];
+  var guard = new Promise(function (r) { setTimeout(function () { r(null); }, 6000); });
+  var res = await Promise.race([p, guard]);
   var took = Date.now() - t0;
   check('صفحة على نت بطيء: النسخة المخزّنة ظهرت', res && res.body === 'cached-page', res && res.body);
   check('صفحة على نت بطيء: ظهرت في أقل من ٥ ثواني', took < 5000, took + 'ms');
