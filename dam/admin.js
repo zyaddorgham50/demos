@@ -325,7 +325,10 @@
           '<td class="tiny">' + arDate(r.created_at) + '</td>' +
           '<td><div class="acts">' +
             (r.status === 'open' ? '<button class="mini on" data-st="fulfilled" data-id="' + r.id + '">اتغطى</button>' +
-              '<button class="mini" data-st="closed" data-id="' + r.id + '">اقفل</button>' : '') +
+              '<button class="mini" data-st="closed" data-id="' + r.id + '">اقفل</button>'
+              /* طلب اتقفل بالغلط: المستشفى مش قادرة ترجّعه، والإدارة كانت كمان مش عندها زرار
+                 (الدالة بتقبل «open» بس مفيش واجهة بتستدعيها) — فبقى فيه زرار هنا */
+              : '<button class="mini on" data-st="open" data-id="' + r.id + '">ارجّع مفتوح</button>') +
             '<button class="mini danger" data-del="' + r.id + '">حذف</button>' +
           '</div></td>' +
         '</tr>';
@@ -339,8 +342,10 @@
         /* القفلة من هنا مش ليها رجوع من اللوحة، وبتوصل إشعار للمتبرعين على طول — تأكيد قبل التنفيذ */
         askConfirm(st === 'fulfilled'
           ? 'تحويل الطلب لـ«اتغطى»؟ هيختفي من قايمة المتبرعين، واللي سجلوا استعداد هيوصلهم إشعار إن الطلب اتغطى.'
-          : 'قفل الطلب؟ هيختفي من قايمة المتبرعين، واللي سجلوا استعداد هيوصلهم إشعار إن الطلب اتقفل.',
-          st === 'fulfilled' ? 'اتغطى' : 'اقفل').then(function (yes) {
+          : st === 'open'
+            ? 'إرجاع الطلب مفتوح؟ هيرجع يظهر للمتبرعين تاني. المتبرعين اللي سجلوا استعداد قبل كده مش هيوصلهم إشعار إن الطلب رجع.'
+            : 'قفل الطلب؟ هيختفي من قايمة المتبرعين، واللي سجلوا استعداد هيوصلهم إشعار إن الطلب اتقفل.',
+          st === 'fulfilled' ? 'اتغطى' : st === 'open' ? 'ارجّعه مفتوح' : 'اقفل').then(function (yes) {
           if (!yes) return;
           rpc('bd_admin_set_status', { p_code: code, p_id: b.getAttribute('data-id'), p_status: st })
             .then(function (r) { toast(r && r.ok ? 'اتحدّث' : (r && r.error ? r.error : 'فشل')); load(); });
