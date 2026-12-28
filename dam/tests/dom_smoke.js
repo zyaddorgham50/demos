@@ -608,6 +608,10 @@ function a11y(doc, label) {
         await tick(120);
         var rc = nctx.w.__calls.filter(function (c) { return c.name === 'bd_notifications_read'; })[0];
         check('فتح إشعار بيعلمه مقروء على السيرفر', !!rc, JSON.stringify(nctx.w.__calls.map(function (c) { return c.name; })));
+        /* السيرفر قال صفر غير مقروء — الشارة لازم تختفي، مش تنقص واحد (كانت بتفضل ١) */
+        var bc2 = nctx.w.document.getElementById('bell-count');
+        check('شارة الجرس بتاخد العدد من السيرفر مش «ناقص واحد»',
+          !!bc2 && (bc2.hidden === true || bc2.textContent.indexOf('١') === -1), bc2 ? ('hidden=' + bc2.hidden + ' txt=' + bc2.textContent) : 'مفيش');
       } else {
         check('في إشعار قابل للضغط في الشيت', false, 'مفيش .notif-item');
       }
