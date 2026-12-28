@@ -114,3 +114,6 @@ nav.main a:hover{color:#8a6400;opacity:1}
 /* review pass 3: bigger tap targets */
 .add{min-height:38px}
 .dclose{width:38px;height:38px;display:grid;place-items:center;font-size:16px}
+
+/* legibility: digits in headings render badly in the display font */
+.bx h3{font-family:var(--font);font-weight:800}
