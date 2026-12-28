@@ -1096,6 +1096,29 @@ function a11y(doc, label) {
     check('من غير كاش: رسالة اتصال واضحة', t3.indexOf('اتصال') !== -1, t3.slice(0, 160));
     check('من غير كاش: زرار «جرب تاني» موجود', !!ctx3.w.document.getElementById('q-retry'));
     ctx3.w.close();
+
+    /* الشبكة رجعت: الشاشة المحفوظة بتتحدّث لوحدها من غير ما المستخدم يدوس حاجة */
+    var ctx4 = boot('#/', {}, null);
+    ctx4.w.localStorage.setItem('dam.v2.cache.req', JSON.stringify({ [RID]: { at: Date.now() - 3600000, res: cachedReqRes } }));
+    var online = ctx4.w.fetch;
+    ctx4.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
+    ctx4.w.location.hash = '#/q/' + RID;
+    ctx4.w.dispatchEvent(new ctx4.w.Event('hashchange'));
+    await tick(250);
+    check('قبل الرجوع: النسخة المحفوظة ظاهرة', (ctx4.w.document.body.textContent || '').indexOf('نسخة محفوظة') !== -1);
+    /* نرجّع الشبكة ونقول للمتصفح إنها رجعت */
+    ctx4.w.fetch = online;
+    ctx4.w.__resp = { bd_public_request: { ok: true, hospital_verified: true, request: {
+      id: RID, hospital_name: 'مستشفى لايف', blood_type: 'O+', units: 2, governorate: 'أسيوط',
+      area: 'الوليدية', address: 'شارع لايف', contact_phone: '01000099603', status: 'open',
+      urgency: 'urgent', pledges: 1, created_at: new Date().toISOString(), note: '' } } };
+    ctx4.w.dispatchEvent(new ctx4.w.Event('online'));
+    await tick(300);
+    var t4 = ctx4.w.document.body.textContent || '';
+    check('رجوع الشبكة بيحدّث الشاشة لوحده', t4.indexOf('مستشفى لايف') !== -1, t4.slice(0, 160));
+    check('بعد التحديث: البانر اختفى', t4.indexOf('نسخة محفوظة') === -1, t4.slice(0, 160));
+    check('رجوع الشبكة: مفيش استثناء', ctx4.errors.length === 0, ctx4.errors.join(' | ').slice(0, 160));
+    ctx4.w.close();
   })();
 
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
