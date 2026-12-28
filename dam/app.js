@@ -1213,6 +1213,22 @@
        عشان boolean واحد — عشرات الكيلوبايتات على نت موبايل (جولة ٢٣٦). */
     rpc('bd_public_request', { p_id: id, p_token: state.token || '' }).then(function (res) {
       if (!alive(g)) return;
+      paintRequestDetail(id, res);
+    }, function (e) {
+      if (!alive(g)) return;
+      /* النت قطع: لو الطلب ده اتفتح قبل كده على الجهاز، نعرضه محفوظ ببانر واضح */
+      var cached = cachedReq(id);
+      if (cached && cached.res && cached.res.request) { paintStaleRequest(cached, id); return; }
+      mount('<div class="card">' + errBox(errText(e)) +
+        '<div class="mt-12"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
+      $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
+    });
+  }
+
+  /* رسم صفحة الطلب من رد جاهز: بعد ما المتبرع يسجل استعداده السيرفر بيرجّع العدد
+     الجديد في نفس الرد، فنرسم بيه على طول بدل نداء تاني (~٤٠٠ مللي كانت بتتستنى
+     بعد ما يدوس «ابعت رقمي للمستشفى»). */
+  function paintRequestDetail(id, res) {
       cacheReq(id, res);   /* نسخة على الجهاز للنت الضعيف */
       var mineHere = !!(res && res.ok && res.mine);
       /* لمتبرع مسجل: الحقيقة من السيرفر — لو مش مسجل في الطلب ده دلوقتي، أي أثر قديم يتشال
@@ -1311,15 +1327,6 @@
       if (pb) pb.addEventListener('click', function () { openPledge(r); });
       var ub = $('#unpledge-btn');
       if (ub) ub.addEventListener('click', function () { openUnpledge(r); });
-    }, function (e) {
-      if (!alive(g)) return;
-      /* النت قطع: لو الطلب ده اتفتح قبل كده على الجهاز، نعرضه محفوظ ببانر واضح */
-      var cached = cachedReq(id);
-      if (cached && cached.res && cached.res.request) { paintStaleRequest(cached, id); return; }
-      mount('<div class="card">' + errBox(errText(e)) +
-        '<div class="mt-12"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
-      $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
-    });
   }
 
   /* ---------------- إلغاء الاستعداد ---------------- */
@@ -1437,6 +1444,15 @@
           if (!donor) savePledgeClaim(r.id, res.claim, name, phone);
           closeSheet();
           toast(res.message || 'تم');
+          /* الرد فيه العدد الجديد للاستعدادات: نرسم بيه على طول بدل نداء تاني */
+          var hit = (lsGet(K_CACHE_REQ) || {})[r.id];
+          if (typeof res.pledges === 'number' && hit && hit.res && hit.res.request) {
+            hit.res.request.pledges = res.pledges;
+            hit.res.mine = true;
+            cacheReq(r.id, hit.res);
+            paintRequestDetail(r.id, hit.res);
+            return;
+          }
           renderRequestDetail(r.id);
         }, function (e) {
           pledgeDone();
