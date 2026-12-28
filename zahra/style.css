@@ -1,8 +1,8 @@
 /* الزهراء — أسيوط · premium editorial template */
 :root{
-  --bg:#0f1a16; --ink:#eef4ee; --muted:#a9bcae; --line:#22332b; --card:#16241d;
-  --accent:#c8a24a; --accent2:#4f7a5f;
-  --serif:El Messiri,Georgia,serif; --sans:Alexandria,system-ui,sans-serif;
+  --bg:#faf5ec; --ink:#241a15; --muted:#7d6a5c; --line:#ece0cf; --card:#fffdf8;
+  --accent:#7a2f3f; --accent2:#c1903f;
+  --serif:Cairo Play,Georgia,serif; --sans:Almarai,system-ui,sans-serif;
   --r:18px; --wrap:1220px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -18,7 +18,7 @@ button{font-family:inherit}
 .topbar{background:var(--ink);color:#d9d2c6;font-size:12.5px}
 .topbar .wrap{display:flex;align-items:center;gap:10px;padding:9px 0;flex-wrap:wrap}
 .topbar a{margin-inline-start:auto;color:#fff;font-weight:600;letter-spacing:.06em}
-.site{position:sticky;top:0;z-index:120;background:rgba(15,26,22,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:padding .3s}
+.site{position:sticky;top:0;z-index:120;background:rgba(250,245,236,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:padding .3s}
 .site .wrap{display:flex;align-items:center;gap:24px;padding:16px 0;transition:padding .3s}
 .site.small .wrap{padding:9px 0}
 .brand{display:flex;flex-direction:column;line-height:1;flex:none}
@@ -64,7 +64,7 @@ button{font-family:inherit}
 .hero-meta span::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .hero-shot{position:relative;margin:0}
 .hero-shot img{width:100%;height:clamp(360px,46vw,560px);object-fit:cover;border-radius:24px;box-shadow:0 34px 80px rgba(23,21,15,.2);will-change:transform}
-.hero-shot figcaption{position:absolute;inset-inline-start:18px;bottom:18px;background:rgba(15,26,22,.92);backdrop-filter:blur(6px);font-size:12px;padding:7px 14px;border-radius:999px;color:#3b352c}
+.hero-shot figcaption{position:absolute;inset-inline-start:18px;bottom:18px;background:rgba(250,245,236,.92);backdrop-filter:blur(6px);font-size:12px;padding:7px 14px;border-radius:999px;color:#3b352c}
 .hero.full{padding:0}
 .hero.full .hero-grid{grid-template-columns:1fr;gap:0}
 .hero.full .hero-shot img{height:min(74vh,660px);border-radius:0}
