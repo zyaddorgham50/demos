@@ -496,6 +496,33 @@ function a11y(doc, label) {
     hctx2.w.close();
   }
 
+  /* ---------- شيت الاستعداد: زرار الإرسال في شريط ثابت (جولة ١٩٠) ---------- */
+  var saResp = {
+    bd_me_json: { ok: false, error: 'الجلسة انتهت' },
+    bd_public_request: { ok: true, request: { id: '11111111-1111-1111-1111-111111111111', blood_type: 'A+', units: 1,
+      hospital_name: 'مستشفى أ', governorate: 'أسيوط', area: 'الوليدية', address: 'شارع ١', note: '', urgency: 'normal',
+      status: 'open', created_at: new Date().toISOString(), pledges: 0, contact_phone: '01000000009' } },
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 }
+  };
+  var sactx;
+  try { sactx = boot('#/q/11111111-1111-1111-1111-111111111111', saResp, null); } catch (e) { sactx = null; }
+  if (sactx) {
+    await tick(120);
+    var sb2 = sactx.w.document.getElementById('pledge-btn');
+    if (sb2) {
+      sb2.dispatchEvent(new sactx.w.Event('click', { bubbles: true }));
+      await tick(100);
+      var sdoc = sactx.w.document;
+      var sgo = sdoc.getElementById('p-go');
+      check('شيت الزائر: زرار الإرسال موجود', !!sgo);
+      var bar = sgo ? sgo.closest('.sheet-actions') : null;
+      check('شيت الزائر: الزرار جوه شريط ثابت', !!bar, 'مفيش .sheet-actions');
+      var rlink = sdoc.querySelector('.sheet-actions a[href^="#/register/donor"]');
+      check('شيت الزائر: لينك الحساب جوه الشريط كمان', !!rlink, 'اللينك بره الشريط');
+    }
+    sactx.w.close();
+  }
+
   /* ---------- الشيت: مفيش إطار تركيز أحمر حواليه (جولة ١٨٩) ---------- */
   var cssText = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   check('قاعدة إلغاء إطار الفوكس حوالين الشيت موجودة', /\.sheet-wrap \.sheet:focus[^{]*\{[^}]*outline:none/.test(cssText),
