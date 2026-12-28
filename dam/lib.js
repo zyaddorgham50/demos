@@ -117,7 +117,7 @@
 
   function phoneError(raw) {
     var d = cleanPhone(raw);
-    if (!d) return 'اكتب رقم التليفون';
+    if (!d) return 'اكتب رقم الموبايل';
     if (/^01/.test(d)) return 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
     if (/^0/.test(d)) return 'الرقم الأرضي لازم يبقى 0 + كود المحافظة + الرقم (٩ أو ١٠ أرقام)';
     return 'اكتب الرقم بالشكل ده: 010xxxxxxxx أو 0xx xxxxxxx';
