@@ -186,6 +186,18 @@ def main():
         pub = rpc('bd_public_requests', {'p_type': None, 'p_gov': None, 'p_limit': 100, 'p_offset': 0})
         check('الطلب رجع للقايمة بعد رجوع الحساب', rid in [x.get('id') for x in (pub.get('requests') or [])])
 
+        # ---------- ٤ب) الطلب اتقفل والمستشفى رجعت: مفيش إشعار رجوع ----------
+        rpc('bd_set_request_status', {'p_token': h.get('token'), 'p_id': rid, 'p_status': 'fulfilled'})
+        before = len(notifs(cur, did))
+        v4 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': False})
+        check('توقف تاني بعد ما الطلب اتقفل: مفيش إشعار توقف جديد', v4.get('notified') == 0, v4)
+        v5 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': True})
+        check('الرجوع ما بعتش إشعار لطلب مقفول', v5.get('back') == 0, v5)
+        check('عدد الإشعارات ما اتغيرش', len(notifs(cur, did)) == before, len(notifs(cur, did)))
+        v6 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': False})
+        v7 = rpc('bd_admin_verify', {'p_code': CODE, 'p_id': hid, 'p_verified': True})
+        check('إشعار التوقف اللي اتردّ ما بيرجعش يتبعت تاني', v7.get('back') == 0, v7)
+
         # ---------- ٥) إيقاف حساب متبرع ما بيبعتش لحد ----------
         a2 = rpc('bd_admin_set_user_active', {'p_code': CODE, 'p_id': did, 'p_active': False})
         check('إيقاف حساب المتبرع نجح', a2.get('ok') is True, a2)
