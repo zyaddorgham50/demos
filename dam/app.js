@@ -1642,6 +1642,9 @@
       /* ممكن الجلسة تقع في نص الطلب — بدل ما الصفحة ترمي استثناء وتفضل فاضية */
       if (!me) { renderMe(); return; }
       var reqs = m.requests || [];
+      /* العدد من السيرفر: القايمة بترجّع ٦٠ كحد أقصى، فالعدد الحقيقي ممكن يكون أكبر
+         (كان بيعرض عدد الصفوف، فمحافظة مزدحمة تشوف رقم أقل من الحقيقة — جولة ٢٤٠) */
+      var matchN = (typeof m.total === 'number') ? m.total : reqs.length;
       var elig = me.can_donate
         ? '<span class="pill pill-open"><span class="pill-dot"></span>تقدر تتبرع دلوقتي</span>'
         : '<span class="pill pill-urgent"><span class="pill-dot"></span>' + blockedTitle(me) + '</span>';
@@ -1681,9 +1684,9 @@
           /* الرقم ده لكل المحافظات (طلبات متوافقة مع فصيلتك)، فلازم اللينك يفتح القايمة
              من غير فلتر المحافظة الافتراضي — وإلا المتبرع يشوف رقم وميلاقيش زيه */
           ? '<a class="card row" href="#/requests/all" id="see-matches" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
-              '<span>' + arNum(reqs.length) + ' ' + (me.can_donate
-                ? arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه') + ' بفصيلتك ' + esc(me.blood_type)
-                : arCount(reqs.length, 'طلب متوافق', 'طلبين متوافقين', 'طلبات متوافقة', 'طلب متوافق') + ' مع فصيلة ' + esc(me.blood_type)) +
+              '<span>' + arNum(matchN) + ' ' + (me.can_donate
+                ? arCount(matchN, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه') + ' بفصيلتك ' + esc(me.blood_type)
+                : arCount(matchN, 'طلب متوافق', 'طلبين متوافقين', 'طلبات متوافقة', 'طلب متوافق') + ' مع فصيلة ' + esc(me.blood_type)) +
               '</span><span style="color:var(--red)">‹</span></a>'
           : '') +
         '<div class="section-title"><h2>استعداداتي</h2></div>' +
