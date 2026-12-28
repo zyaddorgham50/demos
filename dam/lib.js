@@ -41,9 +41,13 @@
      (التطبيق كان فيه سقف انتظار ومعالجة أخطاء أحسن، واللوحة لأ).
      دلوقتي نسخة واحدة: سقف ٤٥ ثانية، ورسائل عربية واضحة. */
   function makeRpc(url, key, timeoutMs) {
-    return function (fn, args) {
+    /* timeoutMsOverride: كل نداء ممكن يحدد مدة انتظار أقل. القراءة (قوايم/طلب/إشعارات)
+       مش محتاجة ٤٥ ثانية — على نت ضعيف المستخدم بيقعد قدام سبينر طويل بلا داعي،
+       والكتابة (تسجيل/نشر) بتسيب المدة كاملة عشان ما نكررش العملية بالغلط. */
+    return function (fn, args, timeoutMsOverride) {
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 45000) : null;
+      var wait = timeoutMsOverride || timeoutMs || 45000;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, wait) : null;
       var opts = {
         method: 'POST',
         headers: { 'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
