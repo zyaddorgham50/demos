@@ -1938,7 +1938,8 @@
 
   function newRequestSheet() {
     var me = state.me;
-    var idem = uuidv4();   /* ثابت طول ما الشيت مفتوح */
+    var idem = uuidv4();   /* ثابت طول ما البيانات ما بتتغيرش (حماية من التكرار) */
+    var lastSig = '';      /* بصمة آخر محاولة نشر: لو البيانات اتغيرت بنولّد مفتاح جديد */
     openSheet('<h2>طلب دم جديد</h2>' +
       '<div class="stack mt-12">' +
         '<div class="field"><label class="label">الفصيلة المطلوبة</label>' + typePicker('') + '</div>' +
@@ -1977,14 +1978,22 @@
       if (!$('#n-address').value.trim()) return fail('اكتب العنوان', '#n-address');
       if (!validAnyPhone($('#n-contact').value)) return fail(phoneError($('#n-contact').value), '#n-contact');
       publishDone = busy(b, 'بينشر...');
-      rpc('bd_create_request', {
+      var payload = {
         p_token: state.token, p_blood: picked(), p_units: units,
         p_patient: $('#n-patient').value.trim(), p_hospital_name: '',
         p_gov: $('#n-gov').value, p_area: $('#n-area').value.trim(),
         p_address: $('#n-address').value.trim(), p_contact: $('#n-contact').value.trim(),
-        p_note: $('#n-note').value.trim(), p_urgency: $('#n-urg').value,
-        p_idem: idem
-      }).then(function (res) {
+        p_note: $('#n-note').value.trim(), p_urgency: $('#n-urg').value
+      };
+      /* مفتاح التكرار بيمنع نشر نسختين لو الإرسال اتكرر (نت قطع). لكن لو المستخدم
+         **عدّل البيانات** بعد محاولة فاشلة، المفتاح القديم هيرجّع الطلب القديم
+         ببياناته القديمة والسيرفر هيقول «تم» — يعني التعديل يضيع في صمت.
+         فبنولّد مفتاح جديد أول ما البيانات تتغير. */
+      var sig = JSON.stringify(payload);
+      if (lastSig && sig !== lastSig) idem = uuidv4();
+      lastSig = sig;
+      payload.p_idem = idem;
+      rpc('bd_create_request', payload).then(function (res) {
         if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أنشر');
         closeSheet(); toast('الطلب اتنشر'); renderHospital();
       }, function (e) { fail(errText(e)); });
