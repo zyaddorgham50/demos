@@ -81,7 +81,7 @@
   function paintCart(){
     var n=count();
     var a=document.getElementById('cartN'),b=document.getElementById('cartN2');
-    if(a)a.textContent=n;if(b)b.textContent=n;
+    if(a){a.textContent=n;a.style.display=n?'inline-flex':'none'}if(b)b.textContent=n;
     var body=document.getElementById('cbody'),cc=document.getElementById('cCount');
     if(cc)cc.textContent=n;
     if(!body)return;

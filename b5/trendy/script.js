@@ -49,7 +49,10 @@
     {n:'فستان طويل',c:'فساتين',s:'M L',img:'model3'},
     {n:'طقم قطعتين',c:'فساتين',s:'S M L',img:'model2'},
     {n:'تيشيرت بيسيك',c:'بلوزات',s:'S M L XL',img:'rail2'},
-    {n:'جيب بليسيه',c:'فساتين',s:'S M L',img:'shop'}
+    {n:'جيب بليسيه',c:'فساتين',s:'S M L',img:'shop'},    {n:'طقم رياضي',c:'بلوزات',s:'S M L',img:'model1'},
+    {n:'بلوزة كتان',c:'شميزات',s:'S M L',img:'rail3'},
+    {n:'بنطلون قماش',c:'جينز',s:'S M L XL',img:'denim2'},
+    {n:'فستان سواريه',c:'فساتين',s:'S M L',img:'model3'}
   ];
   var cart={};try{cart=JSON.parse(localStorage.getItem('trendy-cart')||'{}')}catch(e){cart={}}
   function save(){try{localStorage.setItem('trendy-cart',JSON.stringify(cart))}catch(e){}}
@@ -57,7 +60,7 @@
   function paint(){
     var n=count();
     var a=document.getElementById('cartN'),b=document.getElementById('cartN2'),cc=document.getElementById('cCount');
-    if(a)a.textContent=n;if(b)b.textContent=n;if(cc)cc.textContent=n;
+    if(a){a.textContent=n;a.style.display=n?'inline-flex':'none'}if(b)b.textContent=n;if(cc)cc.textContent=n;
     var body=document.getElementById('cbody');if(!body)return;
     if(!n){body.innerHTML='<p class="cempty">السلة فاضية — اختاري من المتجر.</p>';return}
     var html='';

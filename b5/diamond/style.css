@@ -71,6 +71,7 @@ p{margin:0 0 1rem}
 
 .cats{padding:1.4rem 0;border-bottom:1px solid var(--line)}
 .cg{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem}
+@media(max-width:760px){.cg{grid-template-columns:repeat(3,1fr);gap:.5rem}.cat{padding:.6rem .4rem;font-size:.74rem;border-radius:11px}.cat em{font-size:1rem;margin-bottom:.1rem}}
 .cat{border:1px solid var(--line);border-radius:14px;padding:.9rem .6rem;text-align:center;background:var(--card);cursor:pointer;transition:.25s;font-size:.82rem;font-weight:700}
 .cat:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px)}
 .cat em{display:block;font-style:normal;font-size:1.2rem;margin-bottom:.2rem}
