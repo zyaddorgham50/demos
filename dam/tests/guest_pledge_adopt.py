@@ -1,12 +1,17 @@
-"""استعداد الزائر بيتربط بحسابه (جولة ٢٣٣).
+"""استعداد الزائر بيتربط بحسابه بإثبات من نفس المتصفح (جولات ٢٣٣ و٢٣٤).
 
-العيب اللي التست بيحميه: الزائر بيسجل استعداد برقمه (donor_id = null)، وبعدها التطبيق
-بيعرض عليه «اعمل حساب متبرع» على طول. قبل الإصلاح الاستعداد كان يفضل من غير صاحب:
-ما يظهرش في «استعداداتي»، ولا توصله إشعارات قفل الطلب، والمستشفى تشوفه «مش مسجل»،
-وزرار «أنا متبرع» يرجع يظهر في صفحة الطلب وبيرد «انت مسجل خلاص» — طريق مسدود.
+المشكلة الأصلية (٢٣٣): الزائر بيسجل استعداد برقمه (donor_id = null)، والتطبيق بيعرض
+عليه «اعمل حساب متبرع» على طول — والاستعداد كان يفضل من غير صاحب: ما يظهرش في
+«استعداداتي»، ولا توصله إشعارات قفل الطلب، والمستشفى تشوفه «مش مسجل».
 
-التست بيغطي الاتجاهين: استعداد قبل الحساب (بيتبنّى وقت التسجيل)، واستعداد بعد الحساب
-من غير دخول (بيتربط وقت الاستعداد نفسه). وفي الآخر بينضّف الداتا ويتأكد إنها رجعت.
+والمشكلة اللي ظهرت بعد كده (٢٣٤): ربط الاستعداد بالحساب بمجرد تطابق رقم الموبايل
+معناها إن أي حد يعمل حساب برقم شخص تاني (مفيش تأكيد بكود) ياخد استعدادات صاحب
+الرقم: اسمه، ملاحظته، والمستشفى اللي ساعدها. فبقى الربط بإثبات (claim) بيرجع
+لمتصفح صاحب الاستعداد بس، وبيتبعت بعد التسجيل/الدخول من نفس المتصفح.
+
+التست بيغطي: الإثبات بيرجع للزائر، الحساب اللي بيسجل بنفس الرقم من غير الإثبات
+ما يشوفش حاجة (الخصوصية)، الإثبات الصح بيربط، الإثبات الغلط أو بتاع رقم تاني
+ما بيربطش، والإثبات بيستخدم مرة واحدة. وفي الآخر بينضّف ويتأكد إن الداتابيز رجعت.
 
 التشغيل: python3 tests/guest_pledge_adopt.py
 """
@@ -93,49 +98,57 @@ r1 = rpc('bd_create_request', {'p_token': htok, 'p_blood': 'O+', 'p_units': 2, '
 rid = (r1.get('request') or {}).get('id', '')
 check('الطلب اتنشر', bool(rid), str(r1)[:150])
 
-print('\n٢) زائر بيسجل استعداد، وبعدها بيعمل حساب بنفس الرقم')
+print('\n٢) زائر بيسجل استعداد وبيرجع له إثبات (claim)')
 g = rpc('bd_pledge', {'p_token': '', 'p_request_id': rid, 'p_name': 'زائر ٢٣٣', 'p_phone': D1, 'p_note': 'بعد العصر'})
 check('استعداد الزائر اتسجل', g.get('ok') is True, str(g)[:150])
-cur.execute("select donor_id, blood_type from bd_pledges where request_id=%s", (rid,))
+claim = g.get('claim') or ''
+check('السيرفر رجّع إثبات للمتصفح', bool(claim), str(g)[:150])
+cur.execute("select donor_id, blood_type, claim_hash from bd_pledges where request_id=%s", (rid,))
 row = cur.fetchone()
-check('قبل الحساب: الاستعداد من غير صاحب', row and row[0] is None, str(row))
+check('الاستعداد لسه من غير صاحب', row and row[0] is None, str(row))
+check('وفيه هاش الإثبات', bool(row and row[2]), str(row))
+check('والهاش مش الإثبات نفسه', bool(row and row[2] != claim))
 
-reg = rpc('bd_register_donor', {'p_phone': D1, 'p_password': 'Dam12345', 'p_name': 'متبرع ٢٣٣',
-                                'p_blood': 'O-', 'p_gov': 'أسيوط', 'p_area': '', 'p_birth_year': 1996,
-                                'p_weight': 70, 'p_last_donation': None, 'p_notes': ''})
-dtok = reg.get('token', '')
-check('التسجيل نجح', bool(dtok), str(reg)[:150])
-cur.execute("select donor_id, blood_type from bd_pledges where request_id=%s", (rid,))
-row = cur.fetchone()
-check('بعد التسجيل: الاستعداد بقى على الحساب', row and str(row[0]) == str(reg.get('user', {}).get('id')), str(row))
-check('وفصيلته من البروفايل (O-)', row and row[1] == 'O-', str(row))
-
-print('\n٣) اللي المتبرع نفسه بيشوفه')
-mp = rpc('bd_my_pledges', {'p_token': dtok})
-rows = (mp or {}).get('pledges') or []
-check('الاستعداد ظاهر في «استعداداتي»', len(rows) == 1, str(mp)[:200])
-check('وعلى الطلب الصح', bool(rows) and (rows[0].get('request') or {}).get('id') == rid, str(rows)[:200])
-
-print('\n٤) اللي المستشفى بتشوفه')
+print('\n٣) الخصوصية: حد بيعمل حساب بنفس الرقم من متصفح تاني (من غير الإثبات)')
+sq = rpc('bd_register_donor', {'p_phone': D1, 'p_password': 'Dam12345', 'p_name': 'حد تاني',
+                               'p_blood': 'O-', 'p_gov': 'أسيوط', 'p_area': '', 'p_birth_year': 1996,
+                               'p_weight': 70, 'p_last_donation': None, 'p_notes': ''})
+stok = sq.get('token', '')
+check('التسجيل بالرقم نجح (مفيش تأكيد بكود في المنصة)', bool(stok), str(sq)[:150])
+mp = rpc('bd_my_pledges', {'p_token': stok})
+check('ما شافش استعدادات صاحب الرقم', len((mp or {}).get('pledges') or []) == 0, str(mp)[:200])
+cur.execute("select donor_id from bd_pledges where request_id=%s", (rid,))
+check('والاستعداد فضل من غير صاحب', cur.fetchone()[0] is None)
+wrong = rpc('bd_claim_pledges', {'p_token': stok, 'p_claims': ['0' * 32, 'wrongclaim']})
+check('إثبات غلط ما بيربطش حاجة', (wrong or {}).get('claimed') == 0, str(wrong)[:150])
 pl = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 50, 'p_offset': 0})
-prows = (pl or {}).get('pledges') or []
-p0 = prows[0] if prows else {}
-check('المتبرع معلّم «مسجل»', p0.get('registered') is True, str(p0)[:200])
-check('وفصيلته ظاهرة', p0.get('blood_type') == 'O-', str(p0.get('blood_type')))
-check('واسمه زي ما كتبه وقت الاستعداد', p0.get('name') == 'زائر ٢٣٣', str(p0.get('name')))
-check('والاستعداد محسوب في «جاهز» (متوافق وجاهز)', (pl or {}).get('ready_count') == 1, str(pl.get('ready_count')))
+p0 = ((pl or {}).get('pledges') or [{}])[0]
+check('والمستشفى لسه شايفاه «مش مسجل»', p0.get('registered') is False, str(p0)[:160])
 
-print('\n٥) الاتجاه التاني: حساب موجود، والاستعداد اتعمل من غير دخول')
-reg2 = rpc('bd_register_donor', {'p_phone': D2, 'p_password': 'Dam12345', 'p_name': 'متبرع ٢٣٣ ب',
-                                 'p_blood': 'O+', 'p_gov': 'أسيوط', 'p_area': '', 'p_birth_year': 1990,
-                                 'p_weight': 80, 'p_last_donation': None, 'p_notes': ''})
-dtok2 = reg2.get('token', '')
-check('الحساب التاني اتسجل', bool(dtok2), str(reg2)[:150])
-g2 = rpc('bd_pledge', {'p_token': '', 'p_request_id': rid, 'p_name': 'اسم من الفورم', 'p_phone': D2, 'p_note': ''})
-check('استعداد من غير دخول اتسجل', g2.get('ok') is True, str(g2)[:150])
-mp2 = rpc('bd_my_pledges', {'p_token': dtok2})
-rows2 = (mp2 or {}).get('pledges') or []
-check('وظهر في حساب صاحبه على طول', len(rows2) == 1, str(mp2)[:200])
+print('\n٤) صاحب الاستعداد بيدخل من نفس المتصفح وبيبعث الإثبات')
+good = rpc('bd_claim_pledges', {'p_token': stok, 'p_claims': [claim]})
+check('الإثبات الصح ربط الاستعداد', (good or {}).get('claimed') == 1, str(good)[:150])
+mp2 = rpc('bd_my_pledges', {'p_token': stok})
+rows = (mp2 or {}).get('pledges') or []
+check('بقى ظاهر في «استعداداتي»', len(rows) == 1, str(mp2)[:200])
+check('وعلى الطلب الصح', bool(rows) and (rows[0].get('request') or {}).get('id') == rid, str(rows)[:160])
+cur.execute("select donor_id, blood_type, claim_hash from bd_pledges where request_id=%s", (rid,))
+row = cur.fetchone()
+check('واتربط بالحساب', str(row[0]) == str(sq.get('user', {}).get('id')), str(row))
+check('وفصيلته من البروفايل (O-)', row[1] == 'O-', str(row))
+check('والإثبات اتشال بعد الاستخدام', row[2] is None, str(row))
+again = rpc('bd_claim_pledges', {'p_token': stok, 'p_claims': [claim]})
+check('الإثبات ما يشتغلش مرتين', (again or {}).get('claimed') == 0, str(again)[:150])
+pl2 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 50, 'p_offset': 0})
+p1 = ((pl2 or {}).get('pledges') or [{}])[0]
+check('والمستشفى بقى شايفه «مسجل» وفصيلته', p1.get('registered') is True and p1.get('blood_type') == 'O-', str(p1)[:160])
+
+print('\n٥) إثبات بتاع رقم تاني ما ينفعش لحساب مختلف')
+g2 = rpc('bd_pledge', {'p_token': '', 'p_request_id': rid, 'p_name': 'زائر ب', 'p_phone': D2, 'p_note': ''})
+claim2 = g2.get('claim') or ''
+check('الزائر التاني أخد إثبات', bool(claim2), str(g2)[:120])
+cross = rpc('bd_claim_pledges', {'p_token': stok, 'p_claims': [claim2]})
+check('حساب برقم مختلف ما يقدرش ياخد استعداد غيره', (cross or {}).get('claimed') == 0, str(cross)[:150])
 
 print('\n٦) الحماية من التكرار لسه شغالة')
 dup = rpc('bd_pledge', {'p_token': '', 'p_request_id': rid, 'p_name': 'تاني', 'p_phone': D1, 'p_note': ''})
