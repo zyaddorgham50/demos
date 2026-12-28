@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://kibpwrwjhmvtuyecuwur.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دم — منصة التبرع بالدم</title>
 <meta name="description" content="منصة تربط المستشفيات وبنوك الدم بالمتبرعين: المستشفى تنشر طلب الدم، والمتبرع المسجل يشوف الطلبات المتوافقة مع فصيلته ويوصلها في دقيقة.">
@@ -36,7 +38,7 @@
 <meta name="twitter:image" content="https://zyaddorgham50.github.io/demos/dam/assets/og-cover.png">
 <link rel="preconnect" href="https://kibpwrwjhmvtuyecuwur.supabase.co" crossorigin>
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=178">
+<link rel="stylesheet" href="styles.css?v=179">
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#app">تخطي إلى المحتوى</a>
@@ -82,28 +84,8 @@
   </div>
 </div>
 
-<script src="lib.js?v=178"></script>
-<script src="app.js?v=178"></script>
-<script>
-/* لو ملفات التطبيق ما وصلتش (شبكة قطعت أو خطأ مؤقت من الاستضافة) الصفحة بتفضل فاضية —
-   بنقول للمستخدم إيه اللي حصل بدل شاشة بيضا، ومعاها زرار يجرّب تاني.
-   العلامة إن app.js اشتغل: window.sheetClose (بيتحط أول ما الملف يتنفذ). */
-(function () {
-  window.__damBootCheck = function (force) {
-    var app = document.getElementById('app');
-    if (!app || app.getAttribute('data-boot-fallback') === '1') return false;
-    if (!force && typeof window.sheetClose === 'function') return false;
-    app.setAttribute('data-boot-fallback', '1');
-    app.innerHTML = '<div class="card stack" style="margin-top:24px">' +
-      '<b style="font-size:17px">الصفحة مش حملت</b>' +
-      '<div class="small muted">النت فصل أو السيرفر رد بخطأ مؤقت. اتأكد من الاتصال وجرب تاني.</div>' +
-      '<button class="btn btn-lg btn-block" id="boot-retry">جرب تاني</button></div>';
-    var b = document.getElementById('boot-retry');
-    if (b) b.addEventListener('click', function () { location.reload(); });
-    return true;
-  };
-  setTimeout(function () { window.__damBootCheck(); }, 7000);
-})();
-</script>
+<script src="lib.js?v=179"></script>
+<script src="app.js?v=179"></script>
+<script src="boot.js?v=179"></script>
 </body>
 </html>
