@@ -803,7 +803,7 @@ function a11y(doc, label) {
     var ow = null;
     try { ow = bootOffline(offPages[oi], 'tok-hospital'); } catch (e) { ow = null; }
     if (!ow) { check('النت واقع على ' + offPages[oi] + ': الصفحة بتحمّل', false, 'استثناء'); continue; }
-    await tick(200);
+    await tick(1700);   /* محاولة شبكة تانية بتأخّر ظهور الرسالة ~١.٢ ثانية */
     var otext = (ow.document.getElementById('app').textContent || '');
     check('النت واقع على ' + offPages[oi] + ': مفيش طرد للدخول', ow.location.hash.indexOf('#/login') !== 0,
       'المسار: ' + ow.location.hash);
@@ -1059,7 +1059,7 @@ function a11y(doc, label) {
     ctx.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
     ctx.w.location.hash = '#/q/' + RID;
     ctx.w.dispatchEvent(new ctx.w.Event('hashchange'));
-    await tick(250);
+    await tick(1800);
     var d = ctx.w.document;
     var txt = d.body.textContent || '';
     check('من غير نت: الطلب المحفوظ بيتعرض باسم المستشفى', txt.indexOf('مستشفى محفوظ') !== -1, txt.slice(0, 160));
@@ -1077,7 +1077,7 @@ function a11y(doc, label) {
     ctx2.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
     ctx2.w.location.hash = '#/requests';
     ctx2.w.dispatchEvent(new ctx2.w.Event('hashchange'));
-    await tick(250);
+    await tick(1800);
     var d2 = ctx2.w.document;
     var t2 = d2.body.textContent || '';
     check('من غير نت: القايمة المحفوظة بتتعرض', t2.indexOf('مستشفى محفوظ') !== -1, t2.slice(0, 200));
@@ -1091,7 +1091,7 @@ function a11y(doc, label) {
     ctx3.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
     ctx3.w.location.hash = '#/q/' + RID;
     ctx3.w.dispatchEvent(new ctx3.w.Event('hashchange'));
-    await tick(250);
+    await tick(1800);
     var t3 = ctx3.w.document.body.textContent || '';
     check('من غير كاش: رسالة اتصال واضحة', t3.indexOf('اتصال') !== -1, t3.slice(0, 160));
     check('من غير كاش: زرار «جرب تاني» موجود', !!ctx3.w.document.getElementById('q-retry'));
@@ -1104,7 +1104,7 @@ function a11y(doc, label) {
     ctx4.w.fetch = function () { return Promise.reject(new TypeError('Failed to fetch')); };
     ctx4.w.location.hash = '#/q/' + RID;
     ctx4.w.dispatchEvent(new ctx4.w.Event('hashchange'));
-    await tick(250);
+    await tick(1800);
     check('قبل الرجوع: النسخة المحفوظة ظاهرة', (ctx4.w.document.body.textContent || '').indexOf('نسخة محفوظة') !== -1);
     /* نرجّع الشبكة ونقول للمتصفح إنها رجعت */
     ctx4.w.fetch = online;
@@ -1119,6 +1119,35 @@ function a11y(doc, label) {
     check('بعد التحديث: البانر اختفى', t4.indexOf('نسخة محفوظة') === -1, t4.slice(0, 160));
     check('رجوع الشبكة: مفيش استثناء', ctx4.errors.length === 0, ctx4.errors.join(' | ').slice(0, 160));
     ctx4.w.close();
+  })();
+
+  /* ---------- فشل شبكة عابر في القراءة: محاولة تانية لوحدها ---------- */
+  await (async function () {
+    var ctx = boot('#/', {}, null);
+    var realFetch = ctx.w.fetch;
+    var first = true;
+    ctx.w.fetch = function (url, opts) {
+      /* أول نداء لقراءة القايمة يفشل كأن الشبكة قطعت لحظة، والباقي عادي */
+      if (String(url).indexOf('bd_public_requests') !== -1 && first) {
+        first = false;
+        return Promise.reject(new TypeError('Failed to fetch'));
+      }
+      return realFetch(url, opts);
+    };
+    ctx.w.__resp = { bd_public_requests: { ok: true, total: 1, shown: 1, offset: 0, requests: [{
+      id: '33333333-3333-3333-3333-333333333333', hospital_name: 'مستشفى المحاولة', blood_type: 'A+',
+      units: 1, governorate: 'أسيوط', area: 'الوليدية', address: 'شارع', contact_phone: '01000099603',
+      status: 'open', urgency: 'normal', pledges: 0, created_at: new Date().toISOString(), note: '' }] } };
+    ctx.w.location.hash = '#/requests';
+    ctx.w.dispatchEvent(new ctx.w.Event('hashchange'));
+    await tick(2200);
+    var txt = ctx.w.document.body.textContent || '';
+    check('فشل شبكة عابر: المحاولة التانية نجحت من غير شاشة خطأ', txt.indexOf('مستشفى المحاولة') !== -1, txt.slice(0, 160));
+    check('فشل شبكة عابر: مفيش رسالة «مفيش اتصال»', txt.indexOf('مفيش اتصال') === -1, txt.slice(0, 160));
+    var calls = ctx.w.__calls.filter(function (c) { return c.name === 'bd_public_requests'; });
+    check('فشل شبكة عابر: فيه محاولتين على الأقل', calls.length >= 2, calls.length);
+    check('فشل شبكة عابر: مفيش استثناء', ctx.errors.length === 0, ctx.errors.join(' | ').slice(0, 160));
+    ctx.w.close();
   })();
 
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
