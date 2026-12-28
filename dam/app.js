@@ -997,6 +997,28 @@
     listPending = {};
     hospCache = {};
     hospPending = {};
+    donorHomeCache = { at: 0, res: null, failed: false };
+    donorHomePromise = null;
+  }
+  /* صفحة «حسابي» للمتبرع: نفس فكرة الكاش القصير — التنقل بينها وبين التابات
+     التانية كان بيعمل نداءين كل مرة لنفس البيانات. */
+  var donorHomeCache = { at: 0, res: null, failed: false };
+  var donorHomePromise = null;
+  function donorHomeData() {
+    if (donorHomeCache.res && (Date.now() - donorHomeCache.at) < LIST_TTL) {
+      return Promise.resolve({ res: donorHomeCache.res, failed: false });
+    }
+    if (donorHomePromise) return donorHomePromise;
+    var failed = false;
+    donorHomePromise = Promise.all([
+      rpc('bd_matching_requests', { p_token: state.token }).catch(function () { failed = true; return { requests: [] }; }),
+      rpc('bd_my_pledges', { p_token: state.token }).catch(function () { failed = true; return { pledges: [] }; })
+    ]).then(function (res) {
+      donorHomePromise = null;
+      if (!failed) donorHomeCache = { at: Date.now(), res: res, failed: false };
+      return { res: res, failed: failed };
+    }, function (e) { donorHomePromise = null; throw e; });
+    return donorHomePromise;
   }
   /* لوحة المستشفى: نفس فكرة كاش الرئيسية/القايمة. لازم لأن قفل الشيت بيرجّع
      الراوتر يرسم الصفحة تاني، فكانت كل عملية كتابة بتعمل نداءين للوحة. */
@@ -1753,11 +1775,10 @@
     var g = paintGen;
     var failed = false;
     loadingBox();
-    Promise.all([
-      rpc('bd_matching_requests', { p_token: state.token }).catch(function () { failed = true; return { requests: [] }; }),
-      rpc('bd_my_pledges', { p_token: state.token }).catch(function () { failed = true; return { pledges: [] }; })
-    ]).then(function (res) {
+    donorHomeData().then(function (out) {
       if (!alive(g)) return;
+      failed = out.failed;
+      var res = out.res;
       if (sessionGone(res[0]) || sessionGone(res[1])) { noteSessionGone(); return; }
       var m = res[0] || {}, pledges = (res[1] && res[1].pledges) || [];
       var myTotal = (res[1] && res[1].total) || pledges.length;
