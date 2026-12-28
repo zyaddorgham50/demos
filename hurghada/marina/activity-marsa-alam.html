@@ -5,69 +5,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marsa Alam — MERIDIAN RED SEA</title>
 <meta name="description" content="Dolphins at Sataya, turtles at Abu Dabbab — the quiet south.">
+<meta name="theme-color" content="#0b1622">
+<meta property="og:title" content="Marsa Alam — MERIDIAN RED SEA">
+<meta property="og:description" content="Dolphins at Sataya, turtles at Abu Dabbab — the quiet south.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/dolphin2.jpg" imagesrcset="img/dolphin2@700.jpg 700w, img/dolphin2.jpg 1400w" imagesizes="100vw"><link rel="stylesheet" href="style.css">
 </head>
-<body class="t-marina"><header class="hdr solid" id="hdr">
+<body class="t-marina" data-tpl="marina">
+<div class="prog" id="prog"></div><header class="hdr solid" id="hdr">
   <div class="wrap hrow">
     <a class="brand" href="index.html"><b>MERIDIAN RED SEA</b><span>Tours & Activities in Hurghada</span></a>
     <nav class="nav" id="nav">
       <a href="index.html">Home</a><a href="activities.html" class="on">Activities</a><a href="about.html">About</a>
-      <a class="btn btn-acc" href="https://wa.me/201000000000" target="_blank" rel="noopener">Book on WhatsApp</a>
+      <a class="btn btn-acc" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>Book on WhatsApp</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
 </header>
 <section class="ahero">
-  <div class="ahero-img"><img src="img/sea1.jpg" alt="" id="heroImg"></div>
-  <div class="wrap ahero-in"><span class="kick rv">Full day · 06:00–18:00</span><h1 class="rv">Marsa Alam</h1>
-  <p class="lede rv">Dolphins at Sataya, turtles at Abu Dabbab — the quiet south.</p><div class="acts rv"><a class="btn btn-acc" href="https://wa.me/201000000000" target="_blank" rel="noopener">Book this trip</a><span class="price">from $85 per person</span></div></div>
+  <div class="ahero-img"><img src="img/dolphin2.jpg" srcset="img/dolphin2@700.jpg 700w, img/dolphin2.jpg 1400w" sizes="100vw" alt="" decoding="async" fetchpriority="high"></div>
+  <div class="wrap ahero-in">
+    <div class="crumbs rv"><a href="index.html">Home</a><span>/</span><a href="activities.html">Activities</a><span>/</span><span>Marsa Alam</span></div>
+    <span class="kick rv">Full day · 06:00–18:00</span><h1 class="rv">Marsa Alam</h1>
+    <p class="lede rv">Dolphins at Sataya, turtles at Abu Dabbab — the quiet south.</p>
+    <div class="acts rv"><a class="btn btn-acc" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>Book this trip</a><span class="price">from $85 per person</span></div>
+  </div>
 </section>
+<div class="facts">
+  <div class="fact"><span>Duration</span><b>Full day · 06:00–18:00</b></div>
+  <div class="fact"><span>Pickup</span><b>From your hotel</b></div>
+  <div class="fact"><span>Group size</span><b>Max 12 guests</b></div>
+  <div class="fact"><span>Languages</span><b>EN · DE · RU · AR</b></div>
+</div>
 <section class="sec"><div class="wrap two">
-  <div class="rv"><span class="kick">The trip</span><h2>What happens</h2><p>South to Marsa Alam: Sataya reef for the spinner dolphins, then Abu Dabbab for turtles and dugongs in the seagrass. Long day, worth it.</p><div class="pills"><span class="pill">Sataya dolphin reef</span><span class="pill">Abu Dabbab turtles</span><span class="pill">Seagrass bay</span></div></div>
-  <aside class="rv box"><h3>What's included</h3><ul class="inc"><li>4x4 transfer</li><li>Boat to Sataya</li><li>Snorkeling with dolphins</li><li>Lunch</li><li>Marine guide</li></ul>
-    <div class="boxrow"><span>Duration</span><b>Full day · 06:00–18:00</b></div>
-    <div class="boxrow"><span>From</span><b>from $85</b></div>
+  <div class="rv"><span class="kick">The trip</span><h2>What happens</h2><p>South to Marsa Alam: Sataya reef for the spinner dolphins, then Abu Dabbab for turtles and dugongs in the seagrass. A long day, and worth it.</p><div class="pills"><span class="pill">Sataya dolphin reef</span><span class="pill">Abu Dabbab turtles</span><span class="pill">Seagrass bay</span></div>
+    <div class="itin" style="margin-top:38px"><div class="step rv"><div class="st-t">06:00</div><div><h4>Pickup</h4><p>Transfer south along the coast road to Hamata.</p></div></div><div class="step rv"><div class="st-t">09:00</div><div><h4>Boat to Sataya</h4><p>Out to the reef where the spinner dolphins rest during the day.</p></div></div><div class="step rv"><div class="st-t">10:00</div><div><h4>In the water</h4><p>Two snorkeling sessions with the dolphins, following the marine guide's rules.</p></div></div><div class="step rv"><div class="st-t">12:00</div><div><h4>Lunch</h4><p>On the boat, then the run back in.</p></div></div><div class="step rv"><div class="st-t">14:00</div><div><h4>Abu Dabbab</h4><p>Turtles and dugongs in the seagrass bay, from the beach.</p></div></div><div class="step rv"><div class="st-t">18:00</div><div><h4>Back at your hotel</h4><p></p></div></div></div></div>
+  <aside class="box rv"><h3>What's included</h3><ul class="inc"><li>4x4 transfer from Hurghada</li><li>Boat to Sataya reef</li><li>Snorkeling with dolphins</li><li>Lunch on the boat</li><li>Marine guide</li><li>Snorkeling gear</li></ul>
+    <h3 style="margin-top:22px">Not included</h3><ul class="inc x"><li>Diving at Abu Dabbab</li><li>Photos from the guide</li><li>Extra drinks</li></ul>
+    <div class="boxrow"><span>From</span><b>from $85 pp</b></div>
+    <div class="boxrow"><span>Pickup</span><b>Included</b></div>
     <a class="btn btn-acc full" href="https://wa.me/201000000000" target="_blank" rel="noopener">Check availability</a>
+    <a class="btn btn-line full" href="https://www.tripadvisor.com/" target="_blank" rel="noopener">Also on TripAdvisor</a>
   </aside>
 </div></section>
-<section class="sec alt"><div class="wrap"><div class="gal"><img class="rv" src="img/dolphin1.jpg" alt=""><img class="rv" src="img/sea1.jpg" alt=""><img class="rv" src="img/boat2.jpg" alt=""></div></div></section>
-<section class="sec"><div class="wrap"><div class="shead rv"><span class="kick">More</span><h2>Other activities</h2></div><div class="cgrid"><a class="card rv" href="activity-cairo.html">
-  <div class="cimg"><img src="img/pyramids1.jpg" alt="Cairo Day Trips" loading="lazy"></div>
-  <div class="cbody"><span class="ctag">Full day · 05:00–22:00</span><h3>Cairo Day Trips</h3><p>Pyramids, museum and old Cairo in one long day — private car, guide and lunch.</p>
-  <span class="cmore">View activity →</span></div>
-</a><a class="card rv" href="activity-luxor.html">
-  <div class="cimg"><img src="img/luxor1.jpg" alt="Luxor Day Trips" loading="lazy"></div>
-  <div class="cbody"><span class="ctag">Full day · 04:30–21:00</span><h3>Luxor Day Trips</h3><p>Karnak, the Valley of the Kings and the Nile — the world's largest open-air museum.</p>
-  <span class="cmore">View activity →</span></div>
-</a><a class="card rv" href="activity-aswan.html">
-  <div class="cimg"><img src="img/nile4.jpg" alt="Aswan &amp; Abu Simbel" loading="lazy"></div>
-  <div class="cbody"><span class="ctag">2 days · overnight</span><h3>Aswan &amp; Abu Simbel</h3><p>Abu Simbel at sunrise, the High Dam and a felucca around Elephantine island.</p>
-  <span class="cmore">View activity →</span></div>
+<section class="sec alt"><div class="wrap two">
+  <div class="rv"><span class="kick">Prices</span><h2>What it costs</h2>
+    <table class="ptable"><thead><tr><th>Option</th><th style="text-align:right">Price</th></tr></thead><tbody><tr><td>Adult<small>per person</small></td><td>$85</td></tr><tr><td>Child 4–11<small>per person</small></td><td>$55</td></tr><tr><td>Private 4x4, up to 6<small>flat</small></td><td>$240</td></tr></tbody></table>
+    <p class="muted" style="margin-top:18px;font-size:13px">Prices are per person unless stated. Children under 4 travel free on most trips. Pay cash on the day, by card, or online.</p></div>
+  <div class="rv"><span class="kick">Before you go</span><h2>What to bring</h2><ul class="inc"><li>Passport or ID</li><li>Swimwear</li><li>Reef-safe sunscreen</li><li>Warm layer for the early start</li></ul>
+    <h2 style="margin-top:30px">Good to know</h2><ul class="inc"><li>Long day, about 12 hours</li><li>Dolphin encounters follow the marine park rules</li><li>No touching or chasing the animals</li><li>Free cancellation up to 24 hours before</li></ul></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="shead rv"><span class="kick">Gallery</span><h2>The day itself</h2></div><div class="gal rv"><img src="img/dolphin2.jpg" srcset="img/dolphin2@700.jpg 700w, img/dolphin2.jpg 1400w" sizes="(max-width:1000px) 50vw, 33vw" alt="Marsa Alam" decoding="async" loading="lazy"><img src="img/dolphin4.jpg" srcset="img/dolphin4@700.jpg 700w, img/dolphin4.jpg 1400w" sizes="(max-width:1000px) 50vw, 33vw" alt="Marsa Alam" decoding="async" loading="lazy"><img src="img/coral5.jpg" srcset="img/coral5@700.jpg 700w, img/coral5.jpg 1400w" sizes="(max-width:1000px) 50vw, 33vw" alt="Marsa Alam" decoding="async" loading="lazy"><img src="img/coral4.jpg" srcset="img/coral4@700.jpg 700w, img/coral4.jpg 1400w" sizes="(max-width:1000px) 50vw, 33vw" alt="Marsa Alam" decoding="async" loading="lazy"></div></div></section>
+<section class="sec alt"><div class="wrap wrap-n"><div class="shead rv"><span class="kick">Questions</span><h2>Good to ask</h2></div><div class="faq rv"><details class="qa"><summary>Will we definitely see dolphins?</summary><p>Sataya is a resting reef and sightings are very common, but they are wild animals — we never promise a sighting.</p></details><details class="qa"><summary>Can we swim with them?</summary><p>You can snorkel in the water while the guide keeps a respectful distance. Chasing them is not allowed.</p></details><details class="qa"><summary>Are turtles guaranteed?</summary><p>Abu Dabbab has resident green turtles in the seagrass, and they are there almost every day.</p></details></div></div></section>
+<section class="sec"><div class="wrap"><div class="shead rv"><span class="kick">More</span><h2>Other activities</h2></div><div class="cgrid"><a class="card rv" href="activity-snorkeling.html">
+  <div class="cimg"><img src="img/coral1.jpg" srcset="img/coral1@700.jpg 700w, img/coral1.jpg 1400w" sizes="(max-width:900px) 91vw, (max-width:1300px) 44vw, 300px" alt="Snorkeling Trips" decoding="async" loading="lazy"><span class="cnum">00</span></div>
+  <div class="cbody"><span class="ctag">6 hours · 09:00–15:00</span><h3>Snorkeling Trips</h3><p>Orange Bay, Giftun and Mahmya — the reefs you can reach in a morning.</p>
+  <div class="cfoot"><span class="cprice">from $35 per person</span><span class="cmore">View →</span></div></div>
+</a><a class="card rv" href="activity-diving.html">
+  <div class="cimg"><img src="img/diving3.jpg" srcset="img/diving3@700.jpg 700w, img/diving3.jpg 1400w" sizes="(max-width:900px) 91vw, (max-width:1300px) 44vw, 300px" alt="Diving &amp; PADI" decoding="async" loading="lazy"><span class="cnum">01</span></div>
+  <div class="cbody"><span class="ctag">Half day or full day</span><h3>Diving &amp; PADI</h3><p>Try dives, PADI courses and day boats to the best Red Sea sites — small groups, own equipment.</p>
+  <div class="cfoot"><span class="cprice">from $55 per person</span><span class="cmore">View →</span></div></div>
+</a><a class="card rv" href="activity-cairo.html">
+  <div class="cimg"><img src="img/pyramids3.jpg" srcset="img/pyramids3@700.jpg 700w, img/pyramids3.jpg 1400w" sizes="(max-width:900px) 91vw, (max-width:1300px) 44vw, 300px" alt="Cairo Day Trips" decoding="async" loading="lazy"><span class="cnum">02</span></div>
+  <div class="cbody"><span class="ctag">Full day · 05:00–22:00</span><h3>Cairo Day Trips</h3><p>Pyramids, the Grand Egyptian Museum and old Cairo in one long day — private car, guide and lunch.</p>
+  <div class="cfoot"><span class="cprice">from $95 per person</span><span class="cmore">View →</span></div></div>
 </a></div></div></section>
+<section class="cta"><div class="wrap cta-in">
+  <div class="rv"><h2>Book Marsa Alam</h2><p>Pickup from your hotel at 06:00. The drive south is about two and a half hours.</p></div>
+  <div class="rv acts" style="margin:0"><a class="btn btn-acc" href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp +20 100 000 0000</a><a class="btn btn-ghost" href="tel:+201000000000">Call us</a></div>
+</div></section>
+<div class="bookbar"><div><span>Full day</span><b>from $85 pp</b></div><a class="btn btn-acc" href="https://wa.me/201000000000" target="_blank" rel="noopener">Book on WhatsApp</a></div>
 <footer class="ftr">
   <div class="wrap">
     <div class="fgrid">
       <div>
         <div class="fbrand">MERIDIAN RED SEA</div>
-        <p class="fmuted">Tours & Activities in Hurghada. Hurghada, Red Sea, Egypt.</p>
-        <p class="fmuted">Licensed tour operator · partners across Cairo, Luxor, Aswan, Marsa Alam and Sharm.</p>
+        <p class="fmuted">Tours & Activities in Hurghada. Sheraton Road, Hurghada, Red Sea, Egypt.</p>
+        <p class="fmuted">Licensed tour operator · own trips in Hurghada, partner operators in Cairo, Luxor, Aswan, Sharm and Marsa Alam.</p>
       </div>
       <div><h4>Contact</h4>
         <a href="tel:+201000000000">+20 100 000 0000</a>
         <a href="tel:+201000000001">+20 100 000 0001</a>
         <a href="mailto:hello@meridian-redsea.com">hello@meridian-redsea.com</a>
+        <a href="about.html">About &amp; contact page</a>
       </div>
-      <div><h4>Social</h4><a href="https://instagram.com/" target="_blank" rel="noopener"><b>Instagram</b><span>@meridianredsea</span></a><a href="https://facebook.com/" target="_blank" rel="noopener"><b>Facebook</b><span>/meridianredsea</span></a><a href="https://tiktok.com/" target="_blank" rel="noopener"><b>TikTok</b><span>@meridianredsea</span></a><a href="https://youtube.com/" target="_blank" rel="noopener"><b>YouTube</b><span>@meridianredsea</span></a><a href="https://www.tripadvisor.com/" target="_blank" rel="noopener"><b>TripAdvisor</b><span>Read our reviews</span></a><a href="https://www.booking.com/" target="_blank" rel="noopener"><b>Booking.com</b><span>Book experiences</span></a></div>
+      <div><h4>Social</h4><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram — @meridianredsea</a><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook — /meridianredsea</a><a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok — @meridianredsea</a><a href="https://youtube.com/" target="_blank" rel="noopener">YouTube — @meridianredsea</a></div>
       <div><h4>Book</h4>
         <a href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener">TripAdvisor</a>
         <a href="https://www.booking.com/" target="_blank" rel="noopener">Booking.com</a>
+        <a href="activities.html">All activities</a>
       </div>
     </div>
-    <div class="fbot"><span>© <span id="yr">2026</span> MERIDIAN RED SEA. All rights reserved.</span><span>Hurghada · Egypt</span></div>
+    <div class="fbot"><span>© <span id="yr">2026</span> MERIDIAN RED SEA. All rights reserved.</span><span>Hurghada · Red Sea · Egypt</span></div>
   </div>
 </footer>
 <script src="script.js"></script>
