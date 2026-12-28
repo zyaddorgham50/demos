@@ -308,6 +308,10 @@ textarea.input{min-height:88px;resize:vertical;line-height:1.6}
   transform:translateY(12px);animation:sheetIn .22s ease forwards;
 }
 @keyframes sheetIn{to{transform:translateY(0)}}
+/* الشيت نفسه بياخد الفوكس برمجيًا عند الفتح (عشان قارئ الشاشة يبدأ منه)،
+   لكنه مش عنصر تفاعلي — فإطار التركيز الأحمر حواليه كان بيبان كأنه عيب
+   (خط أحمر حوالين الشيت كله على الموبايل). قارئ الشاشة مش محتاج الإطار ده. */
+.sheet:focus,.sheet:focus-visible{outline:none}
 .sheet-grab{width:44px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 14px}
 /* الشيت اللي فيه شريط أزرار ثابت: الشريط بيقفل آخر الشيت بنفسه، فمن غير حشوة تحت خالص.
    الحشوة كانت بتسيب فراغ تحت الشريط بيبان منه محتوى الفورم اللي وراه (خصوصًا في الوضع الأفقي) */
