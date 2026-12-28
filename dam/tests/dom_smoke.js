@@ -1161,6 +1161,31 @@ function a11y(doc, label) {
     ctx.w.close();
   })();
 
+  /* ---------- طلب رجع بعد قفلة: بادج «رجع تاني» ---------- */
+  await (async function () {
+    var base = { id: '55555555-5555-5555-5555-555555555555', hospital_name: 'مستشفى راجع', blood_type: 'O+',
+      units: 2, governorate: 'أسيوط', area: 'الوليدية', address: 'شارع', contact_phone: '01000099603',
+      status: 'open', urgency: 'normal', pledges: 0, created_at: new Date(Date.now() - 3 * 86400000).toISOString(), note: '' };
+    var ctx = boot('#/requests', { bd_public_requests: { ok: true, total: 1, shown: 1, offset: 0,
+      requests: [Object.assign({}, base, { reopened_at: new Date().toISOString() })] } }, null);
+    await tick(250);
+    check('القايمة: الطلب اللي رجع عليه بادج «رجع تاني»',
+      (ctx.w.document.body.textContent || '').indexOf('رجع تاني') !== -1, (ctx.w.document.body.textContent || '').slice(0, 120));
+    ctx.w.close();
+
+    var ctx2 = boot('#/requests', { bd_public_requests: { ok: true, total: 1, shown: 1, offset: 0, requests: [base] } }, null);
+    await tick(250);
+    check('القايمة: الطلب العادي من غير بادج', (ctx2.w.document.body.textContent || '').indexOf('رجع تاني') === -1);
+    ctx2.w.close();
+
+    var ctx3 = boot('#/q/' + base.id, { bd_public_request: { ok: true, hospital_verified: true,
+      request: Object.assign({}, base, { reopened_at: new Date().toISOString() }) } }, null);
+    await tick(250);
+    check('صفحة الطلب: بادج «رجع تاني» موجود',
+      (ctx3.w.document.body.textContent || '').indexOf('رجع تاني') !== -1, (ctx3.w.document.body.textContent || '').slice(0, 120));
+    ctx3.w.close();
+  })();
+
   /* ---------- حقن HTML من داتا السيرفر: كل حاجة لازم تتعرض كنص ---------- */
   await (async function () {
     var XSS = '"><img src=x onerror="window.__xss=1">';
