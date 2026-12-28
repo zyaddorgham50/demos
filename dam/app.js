@@ -968,7 +968,32 @@
   var HOME_TTL = 6000;
   var homeCache = { at: 0, data: null, failed: false };
   var homePromise = null;
-  function invalidateHome() { homeCache = { at: 0, data: null, failed: false }; homePromise = null; }
+  /* كاش قصير لقايمة الطلبات: التنقل بين «الرئيسية» و«الطلبات» كان بيعمل نداء
+     جديد كل مرة (~٣٠٠–٨٠٠ مللي) لنفس القايمة بالظبط. نفس فكرة كاش الرئيسية:
+     ٦ ثواني، وبيتفرّغ مع أي عملية كتابة. */
+  var listCache = {};
+  var listPending = {};
+  var LIST_TTL = 6000;
+  function listData(type, gov) {
+    var key = (type || '') + '|' + (gov || '');
+    var hit = listCache[key];
+    if (hit && (Date.now() - hit.at) < LIST_TTL) return Promise.resolve(hit.res);
+    if (listPending[key]) return listPending[key];
+    var p = rpc('bd_public_requests', { p_type: type, p_gov: gov, p_limit: PAGE_REQ, p_offset: 0 })
+      .then(function (res) {
+        delete listPending[key];
+        listCache[key] = { at: Date.now(), res: res };
+        return res;
+      }, function (e) { delete listPending[key]; throw e; });
+    listPending[key] = p;
+    return p;
+  }
+  function invalidateHome() {
+    homeCache = { at: 0, data: null, failed: false };
+    homePromise = null;
+    listCache = {};
+    listPending = {};
+  }
   function homeData() {
     if (homeCache.data && (Date.now() - homeCache.at) < HOME_TTL) {
       return Promise.resolve({ res: homeCache.data, failed: false });
@@ -1151,7 +1176,7 @@
         var h = document.getElementById('slow-hint');
         if (h) h.hidden = false;
       }, 8000);
-      rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: PAGE_REQ, p_offset: 0 }).then(function (res) {
+      listData(filters.type, filters.gov).then(function (res) {
         if (!alive(g)) return;
         all = (res && res.requests) || [];
         fetched = all.length;
