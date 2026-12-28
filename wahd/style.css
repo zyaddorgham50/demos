@@ -280,3 +280,8 @@ button{font-family:inherit}
 /* counters */
 .stats b{font-variant-numeric:tabular-nums}
 
+
+/* hero contrast */
+.hero h1,.hero h1 em{color:#fff}
+.hero h1 em{color:#f2b134}
+.hero p.lede,.hero .lede{color:#f3e7da}
