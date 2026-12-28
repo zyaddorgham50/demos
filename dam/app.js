@@ -227,7 +227,7 @@
     if (t) rpc('bd_logout', { p_token: t }).catch(function () {});
     renderBell();
     toast('خرجت من الحساب');
-    go('#/');
+    go('#/', true);
     renderTabs();
   }
 
@@ -483,7 +483,14 @@
   if (bellEl) bellEl.addEventListener('click', openNotifs);
 
   /* ---------------- تنقل ---------------- */
-  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  /* replace=true: نستبدل الصفحة الحالية في تاريخ المتصفح بدل ما نضيف واحدة.
+     بيستخدم بعد الدخول/التسجيل/الخروج — عشان زرار «رجوع» مايرجعش لشاشة
+     فورم خلصنا منها (كان بيرجع للدخول وبعدها يتحوّل لـ«حسابي» فيبان كأنه معلّق). */
+  function go(hash, replace) {
+    if (location.hash === hash) { route(); return; }
+    if (replace) { location.replace(location.pathname + location.search + hash); return; }
+    location.hash = hash;
+  }
   var BACK = {
     q: { href: '#/requests', label: 'الطلبات' },
     help: { href: '#/', label: 'الرئيسية' },
@@ -1207,7 +1214,7 @@
         /* لو كان اتطرد من شاشة معينة، نرجّعه لها بدل ما نرميه على «حسابي».
            وكمان لو دخل من لينك فيه طلب معيّن، نرجّعه للطلب نفسه. */
         var back = takeReturnTo(res.user.role) || (backTo ? '#/q/' + backTo : null);
-        go(back || (res.user.role === 'hospital' ? '#/hospital' : '#/me'));
+        go(back || (res.user.role === 'hospital' ? '#/hospital' : '#/me'), true);
       }, function (e) {
         loginDone();
         err.innerHTML = errBox(errText(e));
@@ -1338,13 +1345,13 @@
         fetchNotifs({});
         if (isHosp) {
           toast('اتسجلت. حسابك مستني تفعيل من الإدارة');
-          go('#/hospital');
+          go('#/hospital', true);
         } else if (backTo) {
           toast('أهلاً بيك. حسابك جاهز — تقدر تسجل استعدادك في الطلب ده');
-          go('#/q/' + backTo);
+          go('#/q/' + backTo, true);
         } else {
           toast('أهلاً بيك. حسابك جاهز');
-          go('#/welcome');
+          go('#/welcome', true);
         }
       }, function (e) { fail(errText(e)); });
     });
