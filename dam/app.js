@@ -1603,7 +1603,9 @@
               '<div class="t2">' + esc(r.governorate || '') + ' · ' + timeAgo(p.created_at) + '</div></div>' +
               statusPill(r.status) + '</a>';
           }).join('') + '</div>'
-        : '<div class="card small muted center" style="padding:18px">لسه ما سجلتش استعدادك في أي طلب.</div>';
+        /* حالة فاضية من غير أي زرار كانت طريق مسدود — بنودّيه على الطلبات (جولة ٢٢٦) */
+        : '<div class="card center small muted" style="padding:18px">لسه ما سجلتش استعدادك في أي طلب.' +
+          '<div class="mt-12"><a class="btn btn-soft btn-sm" href="#/requests">شوف الطلبات المفتوحة</a></div></div>';
 
       mount('<div class="stack">' +
         '<h1 class="sr-only">حسابي</h1>' +
