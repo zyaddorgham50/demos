@@ -1,105 +1,128 @@
-const PHONE = "201004156554";
+(function(){
+ var root=document.documentElement, WA='201004156554';
+ var sv=null;try{sv=localStorage.getItem('mahab-theme')}catch(e){}
+ if(sv)root.setAttribute('data-theme',sv);
+ else if(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)root.setAttribute('data-theme','dark');
+ function ms(){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',root.getAttribute('data-theme')==='dark'?'#1a1018':'#faf4ee')}
+ ms();
+ var tb=document.getElementById('themeBtn');
+ tb&&tb.addEventListener('click',function(){
+   document.body.classList.add('theming');
+   var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+   root.setAttribute('data-theme',n);try{localStorage.setItem('mahab-theme',n)}catch(e){}ms();
+   setTimeout(function(){document.body.classList.remove('theming')},520);
+ });
+ var pr=document.getElementById('prog');
+ function sc(){
+   var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+   if(pr)pr.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+   var hi=document.getElementById('hi');
+   if(hi&&window.innerWidth>900&&window.scrollY<900)hi.style.transform='translateY('+(window.scrollY*.05)+'px)';
+ }
+ addEventListener('scroll',sc,{passive:true});sc();
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(!e.isIntersecting)return;var el=e.target;co.unobserve(el);
+   var end=parseInt(el.dataset.count,10)||0,t=0,st=Math.max(1,Math.round(end/26));
+   var id=setInterval(function(){t+=st;if(t>=end){t=end;clearInterval(id)}el.textContent=t},45);
+ })},{threshold:.5});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-count]'),function(e){co.observe(e)});
+ var tk=document.getElementById('tick');if(tk)tk.innerHTML+=tk.innerHTML;
 
-const MOODS = [
-  {
-    k: "شرقي · عود", name: "عود ملكي", img: "img/perfume4.jpg",
-    desc: "عود دافئ مع بخور وخشب الصندل. عطر ثقيل بيفضل على الهدوم.",
-    notes: [["البداية", "بخور · ورد", 78], ["القلب", "عود · صندل", 92], ["القاعدة", "مسك · عنبر", 100]]
-  },
-  {
-    k: "حلو · دهني", name: "عطر فرنسي حلو", img: "img/perfume8.jpg",
-    desc: "فانيليا وكراميل مع لمسة فواكه، مناسب للسهرات.",
-    notes: [["البداية", "برجموت · فواكه", 70], ["القلب", "فانيليا · ياسمين", 86], ["القاعدة", "كراميل · مسك", 96]]
-  },
-  {
-    k: "منعش · يومي", name: "عطر نهاري منعش", img: "img/perfume6.jpg",
-    desc: "حمضيات ومسك أبيض، خفيف ومناسب للشغل والصيف.",
-    notes: [["البداية", "ليمون · برجموت", 88], ["القلب", "نعناع · لافندر", 66], ["القاعدة", "مسك أبيض", 54]]
-  },
-  {
-    k: "عود · دهن", name: "دهن عود", img: "img/perfume7.jpg",
-    desc: "دهن عود مركّز، نقطة واحدة تكفي. للّي بيحب العود الصافي.",
-    notes: [["البداية", "عود خام", 96], ["القلب", "خشب · دخان", 88], ["القاعدة", "عنبر · مسك", 100]]
-  },
-  {
-    k: "هدية", name: "علبة هدية", img: "img/perfume3.jpg",
-    desc: "علبة فيها عطر وعود صغير، بتتلف هدية بمناسبة أو من غير.",
-    notes: [["البداية", "ورد · فواكه", 72], ["القلب", "عود · زهور", 80], ["القاعدة", "مسك · فانيليا", 90]]
+ var notes=[
+  {t:'المقدمة',h:'أول ١٥ دقيقة',d:'الريحة الخفيفة اللي بتشمها أول ما تحط العطر — حمضيات أو أزهار. بتختفي بسرعة وبتفتح الطريق للي بعدها.',
+   b:[['حمضيات',92],['أزهار',70],['أخشاب',35]]},
+  {t:'القلب',h:'من ٣٠ دقيقة لـ ٣ ساعات',d:'قلب العطر: التوابل والأزهار والمسك. هنا بتظهر شخصية الريحة الحقيقية.',
+   b:[['مسك',80],['توابل',65],['ياسمين',72]]},
+  {t:'القاعدة',h:'بعد ٣ ساعات',d:'الثقيل اللي بيفضل على الهدوم لآخر اليوم — عود وعنبر وصندل وفانيليا. القاعدة هي اللي بتخلي الريحة «تفضل معاك».',
+   b:[['عود',95],['عنبر',82],['فانيليا',68]]}
+ ];
+ var nt=document.getElementById('ntabs'),nb=document.getElementById('nbody');
+ function paintNote(i){
+  var n=notes[i];
+  nb.innerHTML='<h3>'+n.t+'</h3><p style="color:var(--rose);font-size:.8rem;letter-spacing:.12em">'+n.h+'</p><p>'+n.d+'</p><div class="bars">'+
+   n.b.map(function(x){return '<div class="bar"><span><em style="font-style:normal">'+x[0]+'</em><em style="font-style:normal">'+x[1]+'%</em></span><i><b data-w="'+x[1]+'"></b></i></div>'}).join('')+'</div>';
+  Array.prototype.forEach.call(nt.children,function(b,idx){b.classList.toggle('on',idx===i)});
+  setTimeout(function(){Array.prototype.forEach.call(nb.querySelectorAll('.bar b'),function(b){b.style.width=b.dataset.w+'%'})},60);
+ }
+ if(nt){notes.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+n.t+'</b><span>'+n.h+'</span>';b.addEventListener('click',function(){paintNote(i)});nt.appendChild(b)});paintNote(0)}
+
+ var prods=[
+  {n:'عود كمبودي',c:'شرقي',g:'رجالي',d:'عود ثقيل بدخان خفيف وثبات طويل.',img:'perfume1.jpg'},
+  {n:'عنبر ليلي',c:'شرقي',g:'رجالي',d:'عنبر دافي مع لمسة بخور.',img:'perfume3.jpg'},
+  {n:'مسك أبيض',c:'مسكي',g:'مشترك',d:'مسك ناعم مناسب للاستخدام اليومي.',img:'perfume4.jpg'},
+  {n:'ياسمين مصري',c:'زهري',g:'نسائي',d:'ياسمين خفيف للصبح والجو الحار.',img:''},
+  {n:'دهن عود',c:'عود',g:'مشترك',d:'مركّز — نقطة تكفي، ثبات لليوم.',img:''},
+  {n:'علبة هدايا',c:'هدايا',g:'مشترك',d:'عطر + تغليف وكارت بالاسم.',img:'perfume2.jpg'}
+ ];
+ var pg=document.getElementById('pg'),flt=document.getElementById('flt');
+ var groups=['الكل','رجالي','نسائي','مشترك'];
+ function drawProd(g){
+  pg.innerHTML='';
+  prods.filter(function(p){return g==='الكل'||p.g===g}).forEach(function(p){
+   var a=document.createElement('article');a.className='pc';
+   a.innerHTML=(p.img?'<img src="img/'+p.img+'" alt="'+p.n+'">':'<div class="ph"><span>'+p.n+'</span><i>'+p.c+'</i></div>')+'<div class="pcb"><em>'+p.c+'</em><b>'+p.n+'</b><p>'+p.d+'</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أعرف سعر '+p.n)+'" target="_blank" rel="noopener">السعر على واتساب ←</a></div>';
+   pg.appendChild(a);
+  });
+ }
+ if(pg){
+  groups.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g;if(i===0)b.className='on';
+   b.addEventListener('click',function(){Array.prototype.forEach.call(flt.children,function(x){x.classList.remove('on')});b.classList.add('on');drawProd(g)});
+   flt.appendChild(b)});
+  drawProd('الكل');
+ }
+
+ var picks=[],pickEl=document.getElementById('pick'),smg=document.getElementById('smgrid'),sendSet=document.getElementById('sendSet');
+ function paintPick(){
+  if(pickEl)pickEl.textContent=picks.length+' / ٣';
+  if(sendSet){
+   if(picks.length===3)sendSet.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز طقم عينات: '+picks.join(' + '));
+   else sendSet.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أعرف تفاصيل طقم العينات');
   }
-];
+ }
+ if(smg){
+  prods.forEach(function(p){
+   var b=document.createElement('button');b.type='button';b.className='sm';
+   b.innerHTML='<span>'+p.n+'</span><i>'+p.c+'</i>';
+   b.addEventListener('click',function(){
+     var i=picks.indexOf(p.n);
+     if(i>-1){picks.splice(i,1);b.classList.remove('on')}
+     else if(picks.length<3){picks.push(p.n);b.classList.add('on')}
+     paintPick();
+   });
+   smg.appendChild(b);
+  });
+  paintPick();
+ }
 
-const SAMPLES = ["عود ملكي", "دهن عود", "مسك أبيض", "عنبر", "ورد طائفي", "فانيليا", "بخور", "صندل", "ياسمين", "لافندر"];
+ var rows=[
+  ['عود كمبودي','شرقي','٣٠ / ٥٠ / ١٠٠ مل','ثبات ١٠—١٢ ساعة'],
+  ['دهن عود','عود','٣ / ٦ / ١٢ مل','مركّز بدون كحول'],
+  ['مسك أبيض','مسكي','٥٠ / ١٠٠ مل','مناسب للنهار'],
+  ['عنبر ليلي','شرقي','٥٠ / ١٠٠ مل','للمسا والشتا'],
+  ['ياسمين مصري','زهري','٥٠ مل','خفيف للصبح'],
+  ['فانيليا وقرفة','حلو','٥٠ / ١٠٠ مل','دافي'],
+  ['حمضيات الصيف','حمضي','١٠٠ مل','منعش'],
+  ['بخور ملكي','بخور','٥٠ / ١٠٠ مل','تقليدي'],
+  ['طقم عينات','مختلط','٣ × ٣ مل','تختار ٣ عطور'],
+  ['علبة هدايا','—','حسب الطلب','تغليف وكارت']
+ ];
+ var ct=document.getElementById('ct');
+ if(ct){
+  var hd=document.createElement('div');hd.className='cr hd';
+  hd.innerHTML='<span>العطر</span><span>العائلة</span><span>الأحجام</span><span>ملاحظات</span>';ct.appendChild(hd);
+  rows.forEach(function(r){var d=document.createElement('div');d.className='cr';
+   d.innerHTML='<span><b>'+r[0]+'</b></span><span>'+r[1]+'</span><span>'+r[2]+'</span><span>'+r[3]+'</span>';ct.appendChild(d)});
+ }
 
-const moods = document.getElementById("moods");
-const pyr = document.getElementById("pyr");
-let cur = 0;
-
-MOODS.forEach((m, i) => {
-  const b = document.createElement("button");
-  b.textContent = m.k;
-  if (!i) b.className = "on";
-  b.onclick = () => { cur = i; document.querySelectorAll(".moods button").forEach(x => x.classList.remove("on")); b.classList.add("on"); show(); };
-  moods.appendChild(b);
-});
-
-function show() {
-  const m = MOODS[cur];
-  document.getElementById("cimg").src = m.img;
-  document.getElementById("ck").textContent = m.k;
-  document.getElementById("cname").textContent = m.name;
-  document.getElementById("cdesc").textContent = m.desc;
-  pyr.innerHTML = m.notes.map(([l, n, w]) => `<div class="bar"><i>${l}</i><span style="width:${w}%">${n}</span></div>`).join("");
-  document.getElementById("cask").href = `https://wa.me/${PHONE}?text=${encodeURIComponent("مساء الخير، عايز أسأل عن " + m.name + " من مهاب للعطور")}`;
-}
-show();
-
-const chips = document.getElementById("chips");
-const picked = new Set();
-SAMPLES.forEach(s => {
-  const b = document.createElement("button");
-  b.textContent = s;
-  b.onclick = () => {
-    if (picked.has(s)) picked.delete(s); else if (picked.size < 3) picked.add(s);
-    b.classList.toggle("on", picked.has(s));
-    document.querySelectorAll("#chips button").forEach(x => x.disabled = !picked.has(x.textContent) && picked.size >= 3);
-    document.getElementById("count").textContent = picked.size;
-  };
-  chips.appendChild(b);
-});
-
-document.getElementById("sendSamples").onclick = () => {
-  if (!picked.size) { document.getElementById("samples").scrollIntoView({ behavior: "smooth" }); return; }
-  const L = ["مساء الخير، عايز أطلب علبة عينات من مهاب للعطور:", ""];
-  [...picked].forEach((s, i) => L.push(`${i + 1}. ${s}`));
-  L.push("", "ممكن تأكدوا السعر والتوفر والشحن؟", "الاسم: ", "المحافظة: ");
-  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(L.join("\n"))}`, "_blank");
-};
-
-const PRODS = [
-  { n: "عود ملكي", d: "عود · بخور · مسك", img: "img/perfume4.jpg" },
-  { n: "دهن عود", d: "عود خام مركّز", img: "img/perfume7.jpg" },
-  { n: "عطر فرنسي حلو", d: "فانيليا · كراميل", img: "img/perfume8.jpg" },
-  { n: "مجموعة عطور", d: "تشكيلة زجاجات صغيرة", img: "img/perfume2.jpg" },
-  { n: "علبة هدية", d: "عطر + عود صغير", img: "img/perfume3.jpg" },
-  { n: "عطر نهاري", d: "حمضيات · مسك أبيض", img: "img/perfume6.jpg" },
-  { n: "كريم عطري", d: "بمكونات عطرية", img: "img/perfume5.jpg" },
-  { n: "زيت عطري", d: "عطر مركّز", img: "img/perfume1.jpg" }
-];
-const pg = document.getElementById("pgrid");
-PRODS.forEach(p => {
-  const el = document.createElement("article");
-  el.className = "pc";
-  el.innerHTML = `<img src="${p.img}" alt="${p.n}" loading="lazy"><div class="pi"><b>${p.n}</b><span>${p.d}</span>
-    <a href="https://wa.me/${PHONE}?text=${encodeURIComponent("مساء الخير، عايز أسأل عن " + p.n + " من مهاب")}" target="_blank" rel="noopener">السعر على واتساب ›</a></div>`;
-  pg.appendChild(el);
-});
-
-window.addEventListener("scroll", () => document.querySelector(".hd").classList.toggle("on", scrollY > 60));
-
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = "none"; } }), { threshold: .1 });
-document.querySelectorAll(".pc,.card,.sh,.eh,.sbar,.shipw div").forEach((el, i) => {
-  el.style.opacity = 0; el.style.transform = "translateY(14px)";
-  el.style.transition = `opacity .55s ${i * 25}ms, transform .55s ${i * 25}ms`;
-  io.observe(el);
-});
-setTimeout(() => document.querySelectorAll(".pc,.card,.sh,.eh,.sbar,.shipw div").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; }), 1800);
+ var acc=document.getElementById('acc');
+ if(acc)Array.prototype.forEach.call(acc.querySelectorAll('.q'),function(q){
+   var b=q.querySelector('button'),a=q.querySelector('.a');
+   b.addEventListener('click',function(){
+     var open=q.classList.contains('open');
+     Array.prototype.forEach.call(acc.querySelectorAll('.q'),function(o){o.classList.remove('open');o.querySelector('.a').style.maxHeight=null});
+     if(!open){q.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+   });
+ });
+})();
