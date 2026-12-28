@@ -2266,6 +2266,31 @@
 
   /* ---------------- التثبيت ---------------- */
   var deferredPrompt = null;
+  /* التطبيق مفتوح كتطبيق مثبّت؟ (أندرويد/ديسكتوب: display-mode — آيفون: navigator.standalone) */
+  function appInstalled() {
+    try { if (navigator.standalone === true) return true; } catch (e) {}
+    try {
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (e) {}
+    return false;
+  }
+  /* آيفون/آيباد: beforeinstallprompt مبيوصلش خالص — التثبيت من قايمة المشاركة في سفاري */
+  function isIOS() {
+    var ua = (navigator.userAgent || '');
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    /* آيباد iOS 13+ بيعرّف نفسه كـ Mac — بنفرقه بلمس الشاشة */
+    return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  /* شرح خطوات التثبيت على الآيفون — مرة واحدة، وبعدها البانر مبيظهرش تاني */
+  function iosInstallHelp() {
+    openSheet('<h2>ثبّت «دم» على الآيفون</h2>' +
+      '<div class="small muted mt-6">التثبيت على الآيفون من سفاري في خطوتين، من غير App Store.</div>' +
+      '<div class="card mt-10 small"><b>١.</b> دوس على زرار المشاركة <span aria-hidden="true">⤴</span> اللي تحت في سفاري.</div>' +
+      '<div class="card mt-6 small"><b>٢.</b> اختار «إضافة إلى الشاشة الرئيسية» ← «إضافة».</div>' +
+      '<div class="small muted mt-10">بعدها هتلاقي أيقونة «دم» على شاشتك، وتفتح زي أي تطبيق.</div>' +
+      '<button class="btn btn-block btn-outline sheet-x" style="margin-top:12px">تمام</button>');
+  }
   function installHidden() {
     try { return localStorage.getItem('dam.v2.installx') === '1'; } catch (e) { return false; }
   }
@@ -2286,7 +2311,8 @@
   function syncInstallBtn() {
     var b = document.getElementById('install-btn');
     if (!b) return;
-    b.hidden = !deferredPrompt || installHidden();
+    /* مثبّت خلاص؟ مفيش بانر. آيفون؟ البانر بيظهر بشرح الخطوات بدل prompt المتصفح. */
+    b.hidden = installHidden() || appInstalled() || (!deferredPrompt && !isIOS());
   }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
@@ -2310,7 +2336,13 @@
     if (!t.closest('#install-go')) return;
     e.preventDefault();
     if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-    else { toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»'); }
+    else if (isIOS()) {
+      /* مفيش prompt على الآيفون — بنشرح الخطوات مرة واحدة وبعدها البانر يختفي */
+      try { localStorage.setItem('dam.v2.installx', '1'); } catch (err) {}
+      iosInstallHelp();
+      syncInstallBtn();
+      return;
+    } else { toast('من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»'); }
     syncInstallBtn();
   });
 
