@@ -357,7 +357,8 @@
 
   /* ---------------- الإشعارات ---------------- */
   var PAGE_NOTIF = 30;   /* عدد الإشعارات في الصفحة الواحدة */
-  var notifState = { items: [], unread: 0, seen: {}, loadedOnce: false, total: 0 };
+  /* fetched = عدد الصفوف اللي وصلت من السيرفر (مش المعروض) — نفس سبب fetched في قايمة الطلبات */
+  var notifState = { items: [], unread: 0, seen: {}, loadedOnce: false, total: 0, fetched: 0 };
 
   function renderBell() {
     if (!bellEl) return;
@@ -392,6 +393,7 @@
       }
       items.forEach(function (it) { notifState.seen[it.id] = true; });
       notifState.items = items;
+      notifState.fetched = items.length;
       notifState.unread = res.unread || 0;
       notifState.total = res.total || items.length;
       notifState.loadedOnce = true;
@@ -433,13 +435,20 @@
     var nm = document.getElementById('n-more');
     if (nm) nm.addEventListener('click', function () {
       var done = busy(nm, 'بنجيب...');
-      rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: (notifState.items || []).length })
+      rpc('bd_notifications', { p_token: state.token, p_limit: PAGE_NOTIF, p_offset: (notifState.fetched || 0) })
         .then(function (res) {
           done();
           var more = (res && res.items) || [];
+          var before = (notifState.items || []).length;
+          notifState.fetched = (notifState.fetched || 0) + more.length;
           notifState.items = mergeById(notifState.items || [], more);
           notifState.total = (res && res.total) || notifState.total;
           more.forEach(function (it) { notifState.seen[it.id] = true; });
+          /* مفيش جديد خالص: بنشيل الزرار بدل ما يفضل بيطلب نفس الصفحة للأبد */
+          if (!more.length && (notifState.items || []).length === before) {
+            notifState.total = (notifState.items || []).length;
+            toast('مفيش إشعارات أقدم من كده');
+          }
           paintNotifsSheet();
         }, function () { done(); toast(MSG_MORE_FAIL); });
     });
@@ -1014,6 +1023,10 @@
     /* صفحات قايمة الطلبات: بنجيب ٣٠ ونزود لما المستخدم يطلب، بدل ما الأقدم يختفي */
     var all = [];
     var total = 0;
+    /* رقم الصفحة بيتحسب من عدد الصفوف اللي وصلت من السيرفر، مش من عدد اللي معروض:
+       لما بنشيل المكرر (طلب جديد اتنشر بين الصفحتين) الرقم المعروض بيقل، ولو
+       حسبنا الـoffset بيه بنفضل نطلب نفس الصفحة للأبد. */
+    var fetched = 0;
     function moreReqHTML() {
       if (all.length >= total) return '';
       return '<div class="mt-10"><button class="btn btn-soft btn-block" id="more-req">شوف طلبات أقدم (' + arNum(total - all.length) + ')</button></div>';
@@ -1023,12 +1036,23 @@
       if (!mr) return;
       mr.addEventListener('click', function () {
         var done = busy(mr, 'بنجيب...');
-        rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: PAGE_REQ, p_offset: all.length })
+        rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: PAGE_REQ, p_offset: fetched })
           .then(function (res) {
             done();
             var more = (res && res.requests) || [];
+            var before = all.length;
+            fetched += more.length;
             all = mergeById(all, more);
             total = (res && res.total) || total;
+            /* الصفحة دي كلها معروضة قبل كده (القايمة اتزحزحت): بدل ما الزرار يفضل
+               بيطلب نفس الحاجة كل مرة، بنقول للمستخدم إن مفيش جديد ونشيله */
+            if (all.length === before && !more.length) {
+              pendingScrollY = window.scrollY;
+              mount('<div class="stack">' + chrome() + fitSummaryHTML(all) + '<div class="card flush">' + all.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' + '</div>');
+              wire();
+              toast('مفيش طلبات أقدم من كده');
+              return;
+            }
             /* القايمة بتترسم من الأول بعد «شوف طلبات أقدم»، فبنحافظ على مكان المستخدم
                بدل ما نرجّعه لأول الصفحة ويلاقي نفسه فوق وهو كان تحت */
             pendingScrollY = window.scrollY;
@@ -1051,6 +1075,7 @@
       rpc('bd_public_requests', { p_type: filters.type, p_gov: filters.gov, p_limit: PAGE_REQ, p_offset: 0 }).then(function (res) {
         if (!alive(g)) return;
         all = (res && res.requests) || [];
+        fetched = all.length;
         total = (res && res.total) || all.length;
         cacheList(filters, res);   /* نسخة على الجهاز للنت الضعيف */
         var reqs = all;
@@ -1775,7 +1800,9 @@
       hm.__wired = true;
       hm.addEventListener('click', function () {
         var done = busy(hm, 'بنجيب...');
-        var offset = document.querySelectorAll('#h-list > .card').length || shown;
+        /* offset من عدد الصفوف اللي وصلت من السيرفر: المكرر اللي بنشيله بيقلّل
+           عدد الكروت على الشاشة، فلو حسبنا بيه بنفضل نطلب نفس الصفحة */
+        var offset = hFetched || shown;
         rpc('bd_my_requests', { p_token: state.token, p_limit: 30, p_offset: offset, p_status: hFilter }).then(function (r2) {
           done();
           /* نفس مشكلة القايمة العامة: لو طلب جديد اتنشر فوق بين الصفحتين،
@@ -1785,7 +1812,9 @@
           Array.prototype.forEach.call(document.querySelectorAll('#h-list [data-pledges]'), function (b) {
             seenIds[b.getAttribute('data-pledges')] = 1;
           });
-          var more = L.excludeIds((r2 && r2.requests) || [], seenIds);
+          var rows = (r2 && r2.requests) || [];
+          hFetched = offset + rows.length;
+          var more = L.excludeIds(rows, seenIds);
           var holder = document.getElementById('h-list');
           if (holder && more.length) holder.insertAdjacentHTML('beforeend', more.map(cardFn).join(''));
           var newShown = offset + more.length;
@@ -1809,6 +1838,7 @@
   }
 
   var hFilter = '';   /* فلتر حالة الطلبات في لوحة المستشفى: '' | open | fulfilled | closed */
+  var hFetched = 0;   /* كام صف وصل من السيرفر في القايمة دي (للـoffset) */
 
   function renderHospital() {
     if (!state.me && state.token && !state.booted) { loadingBox(); return; }
@@ -1821,6 +1851,7 @@
       if (!alive(g)) return;
       if (sessionGone(res)) { noteSessionGone(); return; }
       var reqs = (res && res.requests) || [];
+      hFetched = reqs.length;
       var me = state.me;
       /* الأرقام من السيرفر (على كل الطلبات) — القايمة بقت بصفحات فمينفعش نحسبها منها */
       var open = (res && typeof res.open === 'number') ? res.open : reqs.filter(function (r) { return r.status === 'open'; }).length;
