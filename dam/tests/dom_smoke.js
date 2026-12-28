@@ -320,6 +320,17 @@ function a11y(doc, label) {
       check('شيت الاستعداد فيه خانة ملاحظة', !!note);
       var pgo = qctx.w.document.getElementById('p-go');
       check('شيت الاستعداد فيه زرار الإرسال', !!pgo);
+      /* CSP بيمنع onclick المضمّنة: أي زرار لازم يكون مربوط من الكود */
+      check('مفيش onclick مضمّنة في أي عنصر (شرط الـCSP)',
+        qctx.w.document.querySelectorAll('[onclick]').length === 0,
+        qctx.w.document.querySelectorAll('[onclick]').length);
+      check('index.html فيه سياسة أمان محتوى (CSP)',
+        (qctx.w.document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content
+          ? true : false);
+      var csp = (qctx.w.document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || '';
+      var scriptDir = (csp.match(/script-src[^;]*/) || [''])[0];
+      check('CSP بيمنع السكربتات المضمّنة (script-src من غير unsafe-inline)',
+        scriptDir.indexOf("'self'") !== -1 && scriptDir.indexOf('unsafe-inline') === -1, scriptDir);
       if (note && pgo) {
         note.value = 'أقدر أجي بعد العصر';
         note.dispatchEvent(new qctx.w.Event('input', { bubbles: true }));
