@@ -872,6 +872,55 @@ function a11y(doc, label) {
     nctx2.w.close();
   }
 
+  /* ---------- مفتاح التكرار بيتغير لما البيانات تتغير (تعديل بعد فشل) ---------- */
+  await (async function () {
+    var resp = {
+      bd_me_json: hospitalMe,
+      bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+      bd_my_requests: { ok: true, requests: [], total: 0, open: 0, pledges: 0, shown: 0, offset: 0 },
+      bd_create_request: { ok: true, request: { id: 'r10' } }
+    };
+    var ctx = boot('#/hospital', resp, 'tok-hospital');
+    await tick(150);
+    var doc = ctx.w.document;
+    var nb = doc.getElementById('h-new');
+    if (!nb) { check('شيت الطلب الجديد متاح للتست', false); ctx.w.close(); return; }
+    nb.dispatchEvent(new ctx.w.Event('click', { bubbles: true }));
+    await tick(120);
+    var tp = doc.querySelectorAll('.type-picker button');
+    if (!tp.length) { check('في اختيار فصيلة', false); ctx.w.close(); return; }
+    tp[0].dispatchEvent(new ctx.w.Event('click', { bubbles: true }));
+    doc.getElementById('n-units').value = '2';
+    doc.getElementById('n-address').value = 'شارع التست';
+    doc.getElementById('n-contact').value = '01000000001';
+
+    /* كل إرسال بيفشل على مستوى الشبكة — عشان الشيت يفضل مفتوح ونقدر نعدّل */
+    var bodies = [];
+    var realFetch = ctx.w.fetch;
+    ctx.w.fetch = function (url, opts) {
+      if (String(url).indexOf('bd_create_request') !== -1) {
+        bodies.push(JSON.parse((opts && opts.body) || '{}'));
+        return Promise.reject(new TypeError('Failed to fetch'));
+      }
+      return realFetch(url, opts);
+    };
+    var go = doc.getElementById('n-go');
+    go.dispatchEvent(new ctx.w.Event('click', { bubbles: true }));
+    await tick(1600);
+    go.dispatchEvent(new ctx.w.Event('click', { bubbles: true }));
+    await tick(1600);
+    check('محاولتين بنفس البيانات: نفس مفتاح التكرار', bodies.length === 2 && bodies[0].p_idem === bodies[1].p_idem,
+      JSON.stringify(bodies.map(function (b) { return b.p_idem; })));
+    /* المستخدم بيعدّل عدد الأكياس وبعيد الإرسال */
+    doc.getElementById('n-units').value = '5';
+    go.dispatchEvent(new ctx.w.Event('click', { bubbles: true }));
+    await tick(1600);
+    check('بعد تعديل البيانات: مفتاح تكرار جديد',
+      bodies.length === 3 && bodies[2].p_idem !== bodies[0].p_idem && bodies[2].p_units === 5,
+      JSON.stringify(bodies.map(function (b) { return [b.p_units, (b.p_idem || '').slice(0, 6)]; })));
+    ctx.w.close();
+  })();
+
   /* ---------- المتبرع بيعدّل بياناته ---------- */
   var edResp = {
     bd_me_json: donorMe,
