@@ -250,6 +250,8 @@ button{font-family:inherit}
 .hero.cinema .eyebrow{color:#fff;opacity:.85}
 .hero.cinema h1{color:#fff;font-size:clamp(40px,6.4vw,84px);margin-top:14px;text-shadow:0 6px 40px rgba(0,0,0,.35)}
 .hero.cinema h1 em{color:#fff;opacity:.62;font-style:normal}
+.hero h1,.hero h1 em{color:#fff}
+.hero .lede{color:rgba(255,255,255,.9)}
 .hero.cinema .lede{color:#eee6da;max-width:36em}
 .hero.cinema .hero-meta{color:#d9d0c4}
 .hero.cinema .hero-meta span::before{background:#fff}
@@ -280,8 +282,3 @@ button{font-family:inherit}
 /* counters */
 .stats b{font-variant-numeric:tabular-nums}
 
-
-/* hero contrast */
-.hero h1,.hero h1 em{color:#fff}
-.hero h1 em{color:#f2b134}
-.hero p.lede,.hero .lede{color:#f3e7da}
