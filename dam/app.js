@@ -973,6 +973,8 @@
      ٦ ثواني، وبيتفرّغ مع أي عملية كتابة. */
   var listCache = {};
   var listPending = {};
+  var hospCache = {};
+  var hospPending = {};
   var LIST_TTL = 6000;
   function listData(type, gov) {
     var key = (type || '') + '|' + (gov || '');
@@ -993,6 +995,24 @@
     homePromise = null;
     listCache = {};
     listPending = {};
+    hospCache = {};
+    hospPending = {};
+  }
+  /* لوحة المستشفى: نفس فكرة كاش الرئيسية/القايمة. لازم لأن قفل الشيت بيرجّع
+     الراوتر يرسم الصفحة تاني، فكانت كل عملية كتابة بتعمل نداءين للوحة. */
+  function hospitalData(statusFilter) {
+    var key = statusFilter || '';
+    var hit = hospCache[key];
+    if (hit && (Date.now() - hit.at) < LIST_TTL) return Promise.resolve(hit.res);
+    if (hospPending[key]) return hospPending[key];
+    var p = rpc('bd_my_requests', { p_token: state.token, p_status: statusFilter })
+      .then(function (res) {
+        delete hospPending[key];
+        hospCache[key] = { at: Date.now(), res: res };
+        return res;
+      }, function (e) { delete hospPending[key]; throw e; });
+    hospPending[key] = p;
+    return p;
   }
   function homeData() {
     if (homeCache.data && (Date.now() - homeCache.at) < HOME_TTL) {
@@ -1985,7 +2005,7 @@
     if (!isHospital()) { go('#/me'); return; }
     var g = paintGen;
     loadingBox();
-    rpc('bd_my_requests', { p_token: state.token, p_status: hFilter }).then(function (res) {
+    hospitalData(hFilter).then(function (res) {
       if (!alive(g)) return;
       if (sessionGone(res)) { noteSessionGone(); return; }
       /* الرسم اتفصل في paintHospital عشان نقدر نرسم من رد جاهز بعد النشر */
@@ -2005,6 +2025,13 @@
   /* رسم لوحة المستشفى من رد جاهز: بعد «نشر الطلب» السيرفر بيرجّع الطلب الجديد
      في نفس الرد، فنرسم بيه على طول بدل نداء تاني (~٧٧٠ مللي). */
   var lastHospitalRes = null;
+  /* نرسم ونسجّل الرد في الكاش كمان — عشان لو الراوتر رسم الصفحة تاني بعد
+     قفل الشيت، ما يعملش نداء جديد (فقط في الفلتر اللي احنا واقفين عليه). */
+  function seedHospital(res) {
+    var key = hFilter || '';
+    hospCache[key] = { at: Date.now(), res: res };
+    paintHospital(res);
+  }
   function paintHospital(res) {
       lastHospitalRes = res;
       var reqs = (res && res.requests) || [];
@@ -2154,7 +2181,32 @@
         rpc('bd_set_request_status', { p_token: state.token, p_id: id, p_status: b.getAttribute('data-st') })
           .then(function (res) {
             if (!res || !res.ok) { unlock(res && res.error ? res.error : 'مش قادر'); return; }
-            closeSheet(); toast('اتقفل'); renderHospital();
+            closeSheet(); toast('اتقفل');
+            /* الرد فيه الطلب بعد التقفيل: نحدّثه في الكاش ونرسم — بدل ما نعمل
+               نداءين للوحة (واحد منهم كان جاي من الراوتر بعد قفل الشيت). */
+            var fresh = res && res.request;
+            var prev = lastHospitalRes;
+            if (fresh && fresh.id && prev && (prev.requests || []).some(function (x) { return x.id === fresh.id; })) {
+              var wasOpen = false;
+              var list = (prev.requests || []).map(function (x) {
+                if (x.id !== fresh.id) return x;
+                wasOpen = x.status === 'open';
+                return fresh;
+              });
+              /* لو الفلتر الحالي مش بيسمح بالحالة الجديدة، الطلب بيتشال من العرض */
+              if (hFilter && hFilter !== fresh.status) {
+                list = list.filter(function (x) { return x.id !== fresh.id; });
+              }
+              seedHospital({
+                ok: true,
+                requests: list,
+                open: Math.max(0, (prev.open || 0) + (fresh.status === 'open' ? 1 : 0) - (wasOpen ? 1 : 0)),
+                pledges: prev.pledges || 0,
+                total: prev.total || list.length
+              });
+              return;
+            }
+            renderHospital();
           }, function (e) { unlock(errText(e)); });
       });
     });
@@ -2225,7 +2277,7 @@
         var fresh = res && res.request;
         if (fresh && fresh.id && lastHospitalRes && (hFilter === '' || hFilter === 'open') &&
             !((lastHospitalRes.requests || []).some(function (x) { return x.id === fresh.id; }))) {
-          paintHospital({
+          seedHospital({
             ok: true,
             requests: [fresh].concat(lastHospitalRes.requests || []),
             open: (lastHospitalRes.open || 0) + (fresh.status === 'open' ? 1 : 0),
