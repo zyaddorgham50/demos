@@ -852,6 +852,8 @@
           '<span>·</span><span>' + timeAgo(r.created_at) + '</span>' +
         '</div>' +
         '<div class="req-tags">' + urgencyPill(r.urgency) +
+          /* الطلب رجع بعد قفلة: بنقولها صريحة عشان تاريخ النشر القديم ما يلخبطش المتبرع */
+          (r.reopened_at ? '<span class="pill pill-open" title="الطلب كان اتقفل ورجع تاني">رجع تاني</span>' : '') +
           (forMe ? '<span class="pill pill-open">تقدر تساعد</span>' : '') +
           '<span class="pill">' + unitsText(r.units) + '</span>' +
           (r.pledges ? '<span class="pill pill-open">' + countLabel(r.pledges, 'متبرع سجل', 'متبرعين سجلوا', 'متبرعين سجلوا', 'متبرع سجل') + '</span>' : '') +
@@ -1117,7 +1119,8 @@
         '<div class="detail-hero">' +
           '<div class="detail-top">' + typeBadge(r.blood_type, 'lg') +
             '<div><h1>' + esc(r.hospital_name) + '</h1>' +
-            '<div class="req-tags">' + urgencyPill(r.urgency) + statusPill(r.status) + '</div></div>' +
+            '<div class="req-tags">' + urgencyPill(r.urgency) + statusPill(r.status) +
+              (r.reopened_at ? '<span class="pill pill-open">رجع تاني</span>' : '') + '</div></div>' +
           '</div>' +
           '<div class="divider"></div>' +
           '<dl class="kv">' +
