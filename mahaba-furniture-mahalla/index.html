@@ -805,6 +805,7 @@ footer.site a:hover{color:var(--brass-2)}
   renderCart();
 
   function toast(text){
+    if(drawer.classList.contains("open")) return;
     var t = $("#toast"); $("#toastMsg").textContent = text;
     t.classList.add("on"); clearTimeout(t._h);
     t._h = setTimeout(function(){ t.classList.remove("on"); }, 2200);
