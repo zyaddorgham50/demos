@@ -1922,7 +1922,13 @@
       }
     }, function (e) {
       if (!alive(g)) return;
-      mount('<div class="card">' + errBox(errText(e)) + '</div>');
+      /* النت قطع في لوحة المستشفى: قبل كده كانت شاشة خطأ من غير أي زرار —
+         المستشفى كان لازم يقفل الصفحة ويفتحها تاني. بقى فيه «جرب تاني» زي
+         قايمة الطلبات وصفحة الطلب (جولة ٢١٣) */
+      mount('<div class="card">' + errBox(errText(e)) +
+        '<div class="mt-12"><button class="btn btn-soft btn-block" id="h-retry">جرب تاني</button></div></div>');
+      var hr = $('#h-retry');
+      if (hr) hr.addEventListener('click', function () { renderHospital(); });
     });
   }
 
