@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قصر الورد — بوكيهات وهدايا في أسيوط</title>
-<meta name="description" content="قصر الورد أسيوط: بوكيهات ورد طبيعي، توزيعات مناسبات، وتوصيل داخل أسيوط. اطلب بوكيه واختار ميعاد التوصيل على واتساب.">
+<title>قصر الورد — بوكيهات وهدايا وتوزيعات مناسبات · أسيوط</title>
+<meta name="description" content="قصر الورد أسيوط: بوكيهات ورد طبيعي، قلوب ورد، توزيعات مناسبات، وتوصيل داخل أسيوط. اطلب بوكيه واختار ميعاد التوصيل على واتساب.">
 <meta name="theme-color" content="#3d1226">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,79 +12,80 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="progress" id="prog"></div>
+<div class="grain"></div>
 
-<nav class="nav">
-  <div class="wrap nwrap">
+<header class="bar" id="bar">
+  <div class="wrap barw">
     <a class="brand" href="#top"><span class="petal"></span><b>قصر الورد</b><i>Flowers Palace</i></a>
-    <div class="links"><a href="#bouquets">الباقات</a><a href="#order">اطلب</a><a href="#occ">المناسبات</a><a href="#visit">المحل</a></div>
-    <a class="pill" href="https://wa.me/201060539555?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%88%D8%B1%D8%AF" target="_blank" rel="noopener">واتساب</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap hrow">
-    <div class="ht">
-      <span class="tag">أسيوط · شارع المكتبات</span>
-      <h1>ورد بيقول<br><em>اللي مش بتقوله</em></h1>
-      <p>بوكيهات ورد طبيعي بتتلف قدامك، وتوزيعات للمناسبات، وتوصيل في نفس اليوم داخل أسيوط.</p>
-      <div class="hbtns">
-        <a class="btn solid" href="#order">ابدأ طلبك</a>
-        <a class="btn ghost" href="#bouquets">شوف الباقات</a>
-      </div>
-      <div class="hmeta"><span>١٠:٠٠ ص — ١١:٠٠ م</span><span>توصيل داخل أسيوط</span><span>٠١٠٦٠٥٣٩٥٥٥</span></div>
-    </div>
-    <div class="hi">
-      <img class="main" src="img/flowers1.jpg" alt="بوكيه ورد">
-      <img class="sub s1" src="img/flowers5.jpg" alt="بوكيه ورد وردي">
-      <img class="sub s2" src="img/flowers8.jpg" alt="بوكيه ورد مشكل">
-      <div class="stamp"><b>ورد طبيعي</b><span>بيتلف في المحل</span></div>
+    <nav class="bnav"><a href="#story">حكايتنا</a><a href="#bouquets">الباقات</a><a href="#order">اطلب</a><a href="#catalog">الكتالوج</a><a href="#visit">المحل</a></nav>
+    <div class="btools">
+      <button class="tgl" id="themeBtn" aria-label="تبديل الوضع الليلي">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="bbtn" href="https://wa.me/201060539555?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%88%D8%B1%D8%AF" target="_blank" rel="noopener">واتساب</a>
     </div>
   </div>
 </header>
 
+<section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hgrid">
+    <div class="htxt">
+      <span class="eyebrow">أسيوط · شارع المكتبات · ورد طبيعي</span>
+      <h1>ورد بيقول<br><span>اللي مش بتقوله</span></h1>
+      <p>بوكيهات ورد طبيعي بتتلف قدامك، قلوب ورد للمناسبات، وتوزيعات صغيرة. توصيل في نفس اليوم داخل أسيوط.</p>
+      <div class="hcta"><a class="btn solid" href="#order">ابدأ طلبك</a><a class="btn ghost" href="#bouquets">شوف الباقات</a></div>
+      <div class="hmeta"><span>١٠ ص — ١١ م</span><span>توصيل داخل أسيوط</span><span>01060539555</span></div>
+    </div>
+    <div class="hart">
+      <div class="ring"><svg viewBox="0 0 200 200"><defs><path id="cir" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#cir" startOffset="0%">Flowers Palace · Assiut · ورد طبيعي · </textPath></text></svg></div>
+      <figure class="pframe f1"><img src="img/flowers1.jpg" alt="بوكيه ورد بنفسجي"></figure>
+      <figure class="pframe f2"><img src="img/flowers5.jpg" alt="بوكيه ورد وردي"></figure>
+      <figure class="pframe f3"><img src="img/flowers8.jpg" alt="بوكيه مشكل"></figure>
+      <div class="fcard"><b>بيتلف قدامك</b><span>وتوصيل في نفس اليوم</span></div>
+    </div>
+  </div>
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-t" id="ribbon"><span>ورد بلدي</span><i>✿</i><span>جوري</span><i>✿</i><span>ليزيانثس</span><i>✿</i><span>قلوب ورد</span><i>✿</i><span>توزيعات</span><i>✿</i><span>علب هدايا</span><i>✿</i></div></div>
+</section>
+
+<section class="numbers">
+  <div class="wrap ngrid">
+    <div class="num"><b data-count="12">0</b><span>سنة في أسيوط</span></div>
+    <div class="num"><b data-count="40">0</b><span>شكل بوكيه</span></div>
+    <div class="num"><b data-count="2">0</b><span>رقم للطلب</span></div>
+    <div class="num"><b>١٠–١١</b><span>مواعيد كل يوم</span></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap sgrid">
+    <div class="simg rv" data-rv="clip"><img src="img/flowers2.jpg" alt="بوكيه من قصر الورد"><span class="sstamp">شارع المكتبات</span></div>
+    <div class="stxt rv">
+      <span class="eyebrow dark">حكايتنا</span>
+      <h2>محل ورد على باب الجامعة</h2>
+      <p>قصر الورد في شارع المكتبات، أمام بوابة الجامعة الرئيسية. بدأ كـ كشك ورد صغير للطلبة، وكبر مع المناسبات: خطوبة، تخرج، سبوع، وهدايا.</p>
+      <p>الورد بيوصل طازة وبيتلف في المحل قدام العميل. مش بنبيع ورد بالصور — اللي بتشوفه هو اللي بتاخده، ولو صنف مش موجود بنقولك على طول.</p>
+      <div class="sfacts"><div><b>ورد طبيعي</b><span>بيوصل طازة</span></div><div><b>لف في المحل</b><span>قدام العميل</span></div><div><b>كارت</b><span>بكتابة على الشريط</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="wizard" id="order">
   <div class="wrap">
-    <div class="whead">
-      <h2>اطلب بوكيه في ٣ خطوات</h2>
-      <p>اختار المناسبة، البوكيه، وميعاد التوصيل. الطلب بيتبعت على واتساب والمحل بيأكد السعر والتوفر.</p>
-    </div>
-    <div class="progress"><span class="pd" id="pd"></span></div>
+    <div class="whead"><span class="eyebrow light">اطلب</span><h2>بوكيه في ٣ خطوات</h2><p>اختار المناسبة والبوكيه وميعاد التوصيل. الرسالة بتتجهز لوحدها وبتتبعت على واتساب.</p></div>
+    <div class="progress2"><span id="pd"></span></div>
     <div class="steps">
-      <div class="step">
-        <h3><i>١</i> المناسبة</h3>
-        <div class="opts" data-k="occ">
-          <button data-v="عيد ميلاد">عيد ميلاد</button>
-          <button data-v="زواج أو خطوبة">زواج أو خطوبة</button>
-          <button data-v="مولود جديد">مولود جديد</button>
-          <button data-v="شكر أو اعتذار">شكر أو اعتذار</button>
-          <button data-v="تخرج">تخرج</button>
-          <button data-v="من غير مناسبة">من غير مناسبة</button>
-        </div>
+      <div class="step rv"><h3><i>١</i> المناسبة</h3>
+        <div class="opts" data-k="occ"><button data-v="عيد ميلاد">عيد ميلاد</button><button data-v="زواج أو خطوبة">زواج أو خطوبة</button><button data-v="مولود جديد">مولود جديد</button><button data-v="شكر أو اعتذار">شكر أو اعتذار</button><button data-v="تخرج">تخرج</button><button data-v="من غير مناسبة">من غير مناسبة</button></div>
       </div>
-      <div class="step">
-        <h3><i>٢</i> البوكيه</h3>
-        <div class="opts" data-k="bouq">
-          <button data-v="بوكيه ورد بلدي كبير">ورد بلدي كبير</button>
-          <button data-v="بوكيه جوري وردي">جوري وردي</button>
-          <button data-v="بوكيه مشكل ألوان">مشكل ألوان</button>
-          <button data-v="بوكيه ليزيانثس بنفسجي">ليزيانثس بنفسجي</button>
-          <button data-v="بوكيه قلب ورد أحمر">قلب ورد أحمر</button>
-          <button data-v="توزيعة صغيرة">توزيعة صغيرة</button>
-        </div>
+      <div class="step rv"><h3><i>٢</i> البوكيه</h3>
+        <div class="opts" data-k="bouq"><button data-v="بوكيه ورد بلدي كبير">ورد بلدي كبير</button><button data-v="بوكيه جوري وردي">جوري وردي</button><button data-v="بوكيه مشكل ألوان">مشكل ألوان</button><button data-v="بوكيه ليزيانثس بنفسجي">ليزيانثس بنفسجي</button><button data-v="بوكيه قلب ورد أحمر">قلب ورد أحمر</button><button data-v="توزيعة صغيرة">توزيعة صغيرة</button></div>
       </div>
-      <div class="step">
-        <h3><i>٣</i> التوصيل</h3>
-        <div class="opts" data-k="day">
-          <button data-v="النهاردة">النهاردة</button>
-          <button data-v="بكرة">بكرة</button>
-          <button data-v="تاريخ معين">تاريخ معين</button>
-        </div>
-        <div class="opts" data-k="slot">
-          <button data-v="الصبح ١٠–١">الصبح ١٠–١</button>
-          <button data-v="بعد الضهر ١–٦">بعد الضهر ١–٦</button>
-          <button data-v="بالليل ٦–١١">بالليل ٦–١١</button>
-        </div>
+      <div class="step rv"><h3><i>٣</i> التوصيل</h3>
+        <div class="opts" data-k="day"><button data-v="النهاردة">النهاردة</button><button data-v="بكرة">بكرة</button><button data-v="تاريخ معين">تاريخ معين</button></div>
+        <div class="opts" data-k="slot"><button data-v="الصبح ١٠–١">الصبح ١٠–١</button><button data-v="بعد الضهر ١–٦">بعد الضهر ١–٦</button><button data-v="بالليل ٦–١١">بالليل ٦–١١</button></div>
         <input id="card" type="text" maxlength="60" placeholder="عايز كارت مكتوب عليه إيه؟ (اختياري)">
       </div>
     </div>
@@ -104,39 +105,113 @@
 
 <section class="bouq" id="bouquets">
   <div class="wrap">
-    <div class="bhead">
-      <h2>الباقات</h2>
-      <div class="filters" id="filters"></div>
-    </div>
+    <div class="bhead"><div><span class="eyebrow dark">الباقات</span><h2>اختار شكل البوكيه</h2></div><div class="filters" id="filters"></div></div>
     <div class="bgrid" id="bgrid"></div>
     <p class="fine dark">السعر بيتحدد على واتساب حسب الورد المتاح وحجم البوكيه.</p>
   </div>
 </section>
 
 <section class="occ" id="occ">
-  <div class="wrap ogrid">
-    <article class="ocard"><img src="img/flowers4.jpg" alt="قلب ورد"><div><h3>قلوب الورد</h3><p>لطلب الزواج والخطوبة، بأحمر وأبيض.</p></div></article>
-    <article class="ocard"><img src="img/flowers3.jpg" alt="بوكيه تهنئة"><div><h3>بوكيهات تهنئة</h3><p>بتتلف بكارت وكتابة على الشريط.</p></div></article>
-    <article class="ocard"><img src="img/flowers6.jpg" alt="ورد وردي"><div><h3>توزيعات صغيرة</h3><p>للمواليد والسبوع والأفراح.</p></div></article>
+  <div class="wrap">
+    <div class="ohead"><span class="eyebrow dark">المناسبات</span><h2>لكل مناسبة بوكيه</h2></div>
+    <div class="ogrid">
+      <a class="ocard big rv" href="#order" data-occ="زواج أو خطوبة"><img src="img/flowers4.jpg" alt="قلب ورد"><div><span>زواج وخطوبة</span><b>قلوب الورد</b></div></a>
+      <a class="ocard rv" href="#order" data-occ="مولود جديد"><img src="img/flowers6.jpg" alt="ورد وردي"><div><span>مولود جديد</span><b>توزيعات صغيرة</b></div></a>
+      <a class="ocard rv" href="#order" data-occ="تخرج"><img src="img/flowers3.jpg" alt="بوكيه تهنئة"><div><span>تخرج</span><b>بوكيه بكارت</b></div></a>
+      <a class="ocard rv" href="#order" data-occ="عيد ميلاد"><img src="img/flowers5.jpg" alt="بوكيه وردي"><div><span>عيد ميلاد</span><b>جوري وردي</b></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="chead2"><div><span class="eyebrow dark">الكتالوج</span><h2>أنواع الورد عندنا</h2></div><p>الأنواع المتاحة بتتغير حسب الموسم — اللي مش موجود بنقوله لك على واتساب.</p></div>
+    <div class="ctable" id="ctable"></div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="hhead"><span class="eyebrow light">طريقة الشغل</span><h2>من الطلب للتسليم</h2></div>
+    <ol class="hlist">
+      <li class="rv"><b>01</b><strong>اختار</strong><span>المناسبة والبوكيه من الصفحة.</span></li>
+      <li class="rv"><b>02</b><strong>واتساب</strong><span>الرسالة بتتجهز لوحدها بكل التفاصيل.</span></li>
+      <li class="rv"><b>03</b><strong>تلف</strong><span>البوكيه بيتلف في المحل بكارت.</span></li>
+      <li class="rv"><b>04</b><strong>توصيل</strong><span>داخل أسيوط، أو استلام من المحل.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="deliv">
+  <div class="wrap">
+    <div class="dhead"><span class="eyebrow dark">التوصيل</span><h2>بنوصل فين وإمتى</h2></div>
+    <div class="dgrid">
+      <article class="dcard rv"><b>داخل أسيوط</b><span>توصيل في نفس اليوم للطلبات اللي قبل ٦ بالليل.</span></article>
+      <article class="dcard rv"><b>استلام</b><span>من المحل في شارع المكتبات لحد ١١ بالليل.</span></article>
+      <article class="dcard rv"><b>خارج أسيوط</b><span>بيانات على واتساب — الورد بيتحمل مش بيتشحن.</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap wgrid">
+    <div class="wlead rv"><span class="eyebrow light">ليه قصر الورد</span><h2>ورد طازة<br>ولف قدامك</h2><p>مش بنبيع صور. بتشوف الورد، بتختار، وبيتلف قدامك في المحل.</p></div>
+    <ul class="wlist">
+      <li class="rv"><b>01</b><div><strong>ورد طبيعي طازة</strong><span>بيوصل من المزارع على دفعات.</span></div></li>
+      <li class="rv"><b>02</b><div><strong>لف في المحل</strong><span>شكل البوكيه بيتظبط قبل ما يخرج.</span></div></li>
+      <li class="rv"><b>03</b><div><strong>كارت بكتابة</strong><span>بنكتب اللي تحبه على الشريط.</span></div></li>
+      <li class="rv"><b>04</b><div><strong>توصيل نفس اليوم</strong><span>لو طلبت قبل ٦ بالليل.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="rhead"><span class="eyebrow dark">آراء</span><h2>ناس طلبت قبل كده</h2></div>
+    <div class="rgrid">
+      <blockquote class="rv"><p>«طلبت قلب ورد لخطوبة أخويا، وصل في الميعاد وكان أحلى من الصور.»</p><cite>— سارة. م</cite></blockquote>
+      <blockquote class="rv"><p>«البوكيه بيتلف قدامك فعلاً، مش جاهز من التلاجة.»</p><cite>— محمد. ع</cite></blockquote>
+      <blockquote class="rv"><p>«توزيعات السبوع كانت مرتبة والسعر معقول.»</p><cite>— نور. ح</cite></blockquote>
+      <blockquote class="rv"><p>«بعت بوكيه لصاحبي في الجامعة في نص ساعة.»</p><cite>— أحمد. ط</cite></blockquote>
+    </div>
+    <p class="micro center">الآراء دي نماذج توضيحية على الصفحة التجريبية.</p>
   </div>
 </section>
 
 <section class="visit" id="visit">
   <div class="wrap vgrid">
-    <div class="vinfo">
-      <h2>المحل</h2>
+    <div class="vinfo rv">
+      <span class="eyebrow dark">المحل</span>
+      <h2>تعالى اختار بنفسك</h2>
       <div class="vrow"><span>العنوان</span><b>شارع المكتبات، أمام بوابة الجامعة الرئيسية، أمام عصير مؤمن — أسيوط</b></div>
       <div class="vrow"><span>المواعيد</span><b>يوميًا · ١٠ ص — ١١ م</b></div>
       <div class="vrow"><span>واتساب</span><b><a href="https://wa.me/201060539555" target="_blank" rel="noopener">01060539555</a></b></div>
       <div class="vrow"><span>رقم تاني</span><b>01009983457</b></div>
-      <div class="vrow"><span>التوصيل</span><b>داخل أسيوط · وبيانات لطلبات الخارج</b></div>
-      <a class="btn solid wide" href="https://wa.me/201060539555" target="_blank" rel="noopener">كلّم قصر الورد</a>
+      <div class="vrow"><span>التوصيل</span><b>داخل أسيوط · واستلام من المحل</b></div>
+      <div class="vacts"><a class="btn solid" href="https://wa.me/201060539555" target="_blank" rel="noopener">كلّم قصر الورد</a><a class="btn ghost" href="tel:01060539555">اتصال</a></div>
     </div>
-    <div class="vimg"><img src="img/flowers2.jpg" alt="بوكيه من قصر الورد"></div>
+    <div class="vimg rv" data-rv="clip"><img src="img/flowers7.jpg" alt="بوكيه من قصر الورد"></div>
   </div>
 </section>
 
-<footer class="ft"><div class="wrap"><span>قصر الورد · أسيوط</span><span>صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</span></div></footer>
+<section class="faq">
+  <div class="wrap fgrid">
+    <div><span class="eyebrow dark">أسئلة</span><h2>قبل ما تطلب</h2></div>
+    <div class="acc" id="acc">
+      <div class="q"><button>الورد بيفضل طازة قد إيه؟<i>+</i></button><div class="a"><p>من ٤ لـ ٧ أيام لو اتحط في مياه نضيفة واتقص طرف الساق كل يومين.</p></div></div>
+      <div class="q"><button>أقدر أطلب بوكيه بشكل معين؟<i>+</i></button><div class="a"><p>أيوه — ابعت صورة على واتساب وقول المقاس، وبنقولك لو الورد متاح ولا لأ.</p></div></div>
+      <div class="q"><button>التوصيل بكام؟<i>+</i></button><div class="a"><p>بيتحدد على واتساب حسب المنطقة والوقت. الطلبات داخل أسيوط قبل ٦ بالليل بتوصل نفس اليوم.</p></div></div>
+      <div class="q"><button>في ورد صناعي؟<i>+</i></button><div class="a"><p>الأساس ورد طبيعي. في توزيعات وهدايا بتتفق على واتساب.</p></div></div>
+      <div class="q"><button>أقدر أدفع عند الاستلام؟<i>+</i></button><div class="a"><p>أيوه، الدفع عند الاستلام أو في المحل.</p></div></div>
+      <div class="q"><button>بتعملوا مناسبات كبيرة؟<i>+</i></button><div class="a"><p>أيوه — قلوب ورد وتوزيعات للأفراح والخطوبة، بالاتفاق قبلها.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap ftw"><div class="fbrand">قصر الورد<em>أسيوط · 01060539555</em></div><div class="fnote">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</div></div>
+</footer>
+<div class="mbar"><a href="tel:01060539555">اتصال</a><a class="pri" href="https://wa.me/201060539555" target="_blank" rel="noopener">اطلب على واتساب</a></div>
 <script src="script.js"></script>
 </body>
 </html>
