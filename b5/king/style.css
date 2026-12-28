@@ -203,3 +203,13 @@ p{margin:0 0 1rem}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .cbtn span.bump{animation:bumpN .42s ease}
 @keyframes bumpN{50%{transform:scale(1.45)}}
+
+.delivery{padding:clamp(3rem,7vw,5.5rem) 0;background:var(--bg2)}
+.dg2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.dt2 p{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:.35rem .85rem;font-size:.78rem;color:var(--mut);background:var(--card)}
+.dcard{border:1px solid var(--line);border-radius:18px;padding:1.3rem;background:var(--card)}
+.dcard b{font-size:1.05rem;color:var(--fire)}
+.dcard p{color:var(--mut);font-size:.86rem;margin:.4rem 0 .9rem}
+@media(max-width:900px){.dg2{grid-template-columns:1fr}}
