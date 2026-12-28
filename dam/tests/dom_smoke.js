@@ -496,6 +496,42 @@ function a11y(doc, label) {
     hctx2.w.close();
   }
 
+  /* ---------- كل شيت فيه زرار أساسي: الشريط الثابت (جولة ١٩١) ---------- */
+  var barResp = {
+    bd_me_json: { ok: true, user: { id: 'd1', role: 'donor', name: 'متبرع فحص', blood_type: 'A+', governorate: 'أسيوط',
+      area: 'الوليدية', is_active: true, can_donate: true, phone: '01000000002', weight: 70, birth_year: 1995 } },
+    bd_notifications: { ok: true, items: [], total: 0, unread: 0 },
+    bd_my_pledges: { ok: true, pledges: [], total: 0 },
+    bd_stats: { ok: true, donors: 1, hospitals: 1, open_requests: 1, fulfilled: 0, governorates: 1 },
+    bd_public_requests: { ok: true, requests: [], total: 0, shown: 0, offset: 0 }
+  };
+  var bctx3;
+  try { bctx3 = boot('#/me', JSON.parse(JSON.stringify(barResp)), 'tok-donor'); } catch (e) { bctx3 = null; }
+  if (bctx3) {
+    await tick(200);
+    var bd3 = bctx3.w.document;
+    var editBtn = bd3.getElementById('d-edit');
+    check('زرار «تعديل بياناتي» موجود', !!editBtn, (bd3.getElementById('app').textContent || '').slice(0, 100));
+    if (editBtn) {
+      editBtn.dispatchEvent(new bctx3.w.Event('click', { bubbles: true }));
+      await tick(120);
+      var ego = bd3.getElementById('e-go');
+      check('شيت تعديل البيانات: زرار الحفظ جوه شريط ثابت',
+        !!ego && !!ego.closest('.sheet-actions'), ego ? 'مش جوه شريط' : 'مفيش زرار');
+      bctx3.w.sheetClose && bctx3.w.sheetClose();
+      await tick(60);
+    }
+    var passBtn = bd3.getElementById('d-pass');
+    if (passBtn) {
+      passBtn.dispatchEvent(new bctx3.w.Event('click', { bubbles: true }));
+      await tick(120);
+      var pwgo = bd3.getElementById('pw-go');
+      check('شيت كلمة السر: زرار الحفظ جوه شريط ثابت',
+        !!pwgo && !!pwgo.closest('.sheet-actions'), pwgo ? 'مش جوه شريط' : 'مفيش زرار');
+    }
+    bctx3.w.close();
+  }
+
   /* ---------- شيت الاستعداد: زرار الإرسال في شريط ثابت (جولة ١٩٠) ---------- */
   var saResp = {
     bd_me_json: { ok: false, error: 'الجلسة انتهت' },
