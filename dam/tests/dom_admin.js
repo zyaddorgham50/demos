@@ -276,6 +276,46 @@ var hospResp = { ok: true, total: 250, hospitals: [
     cd2.activeElement ? (cd2.activeElement.id || cd2.activeElement.tagName) : 'مفيش فوكس');
   c2.d.w.close();
 
+  /* طلب مقفول: زرار «ارجّع مفتوح» بيبعت p_status=open */
+  console.log('\n١٠) إرجاع طلب مقفول');
+  var rc = boot({
+    bd_admin_login: { ok: true },
+    bd_admin_stats: statsResp,
+    bd_admin_hospitals: { ok: true, total: 0, hospitals: [] },
+    bd_admin_requests: { ok: true, total: 2, requests: [
+      { id: 'r-closed', hospital_name: 'مستشفى أ', blood_type: 'O+', units: 2, governorate: 'أسيوط',
+        urgency: 'urgent', pledges: 3, status: 'closed', created_at: new Date().toISOString(), hospital_verified: true },
+      { id: 'r-open', hospital_name: 'مستشفى ب', blood_type: 'A+', units: 1, governorate: 'القاهرة',
+        urgency: 'normal', pledges: 0, status: 'open', created_at: new Date().toISOString(), hospital_verified: true }
+    ] },
+    bd_admin_set_status: { ok: true }
+  }, 'CODE');
+  await tick(200);
+  var rd = rc.w.document;
+  var tabs = Array.prototype.slice.call(rd.querySelectorAll('[data-tab]'));
+  var reqTab = tabs.filter(function (b) { return (b.textContent || '').trim() === 'الطلبات'; })[0];
+  if (reqTab) { reqTab.dispatchEvent(new rc.w.Event('click', { bubbles: true })); await tick(250); }
+  var reopen = rd.querySelector('[data-st="open"][data-id="r-closed"]');
+  check('الطلب المقفول عنده زرار «ارجّع مفتوح»', !!reopen, (rd.body.textContent || '').slice(0, 120));
+  check('الطلب المفتوح مش عنده زرار إرجاع', !rd.querySelector('[data-id="r-open"][data-st="open"]'));
+  if (reopen) {
+    rc.w.__calls = [];
+    reopen.dispatchEvent(new rc.w.Event('click', { bubbles: true }));
+    await tick(150);
+    var cf = rd.getElementById('cf');
+    check('الإرجاع بيطلب تأكيد', cf && cf.getAttribute('aria-hidden') === 'false', cf && cf.getAttribute('aria-hidden'));
+    var okBtn = rd.getElementById('cf-ok');
+    if (okBtn) {
+      check('نص زرار التأكيد «ارجّعه مفتوح»', (okBtn.textContent || '').trim() === 'ارجّعه مفتوح', okBtn.textContent);
+      okBtn.dispatchEvent(new rc.w.Event('click', { bubbles: true }));
+      await tick(200);
+      var call = rc.w.__calls.filter(function (c) { return c.name === 'bd_admin_set_status'; })[0];
+      check('الإرجاع بيبعت p_status=open للطلب الصح',
+        !!call && call.body.p_status === 'open' && call.body.p_id === 'r-closed', JSON.stringify(call && call.body));
+    }
+  }
+  rc.w.close();
+
   /* حقن HTML من داتا السيرفر في جداول اللوحة */
   console.log('\n٩) حقن HTML في اللوحة');
   var XSS = '"><img src=x onerror="window.__xss=1">';
