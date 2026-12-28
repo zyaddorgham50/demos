@@ -1760,7 +1760,9 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
       if (b.__wired) return; b.__wired = true;
-      b.addEventListener('click', function () { closeRequest(b.getAttribute('data-close')); });
+      b.addEventListener('click', function () {
+        closeRequest(b.getAttribute('data-close'), parseInt(b.getAttribute('data-pl') || '0', 10));
+      });
     });
     var hm = $('#h-more');
     if (hm && !hm.__wired) {
@@ -1845,7 +1847,7 @@
           '<div class="grid-2 mt-12">' +
             '<button class="btn btn-sm btn-soft" data-pledges="' + r.id + '">المتبرعين' + (r.pledges ? ' (' + arNum(r.pledges) + ')' : '') + '</button>' +
             (r.status === 'open'
-              ? '<button class="btn btn-sm ' + ((r.pledges || 0) >= r.units ? 'btn-soft' : 'btn-outline') + '" data-close="' + r.id + '">اقفل الطلب</button>'
+              ? '<button class="btn btn-sm ' + ((r.pledges || 0) >= r.units ? 'btn-soft' : 'btn-outline') + '" data-close="' + r.id + '" data-pl="' + (r.pledges || 0) + '">اقفل الطلب</button>'
               : '<a class="btn btn-sm btn-outline" href="#/q/' + r.id + '">صفحة الطلب</a>') +
           '</div>' +
         '</div>';
@@ -1920,9 +1922,16 @@
     });
   }
 
-  function closeRequest(id) {
+  function closeRequest(id, pledges) {
+    /* المستشفى لازم يعرف مين هيتأثر بالتقفيل: المتبرعين اللي سجلوا هيوصلهم إشعار (جولة ٢١١) */
+    var nPl = pledges || 0;
     openSheet('<h2>تقفيل الطلب</h2>' +
-      '<p class="small muted" style="margin:6px 0 14px">اختار سبب التقفيل. الطلب المقفول مش هيظهر للمتبرعين تاني.</p>' +
+      '<p class="small muted" style="margin:6px 0 12px">اختار سبب التقفيل. الطلب المقفول مش هيظهر للمتبرعين تاني.</p>' +
+      '<div class="card banner ' + (nPl ? 'banner-warn' : 'banner-info') + ' small" style="margin-bottom:12px">' +
+        (nPl
+          ? 'المتبرعين اللي سجلوا استعداد (' + arNum(nPl) + ') هيوصلهم إشعار إن الطلب اتقفل، ومش محتاجين يروحوا.'
+          : 'مفيش متبرعين سجلوا على الطلب ده لسه — مش هيتبعت لحد إشعار.') +
+      '</div>' +
       '<div class="stack">' +
         '<button class="btn btn-block" data-st="fulfilled">اتغطى — لقينا متبرعين</button>' +
         '<button class="btn btn-outline btn-block" data-st="closed">إلغاء الطلب</button>' +
@@ -2117,7 +2126,9 @@
     }, function (e) { plFail(errText(e)); });
   }
 
-  function hospitalEditSheet() {
+  /* draft: القيم اللي المستخدم كتبها قبل ما نطلّع له شاشة التأكيد — عشان «رجوع»
+     يرجّعه للفورم بنفس اللي كتبه، مش بنسخة قديمة (جولة ٢١١) */
+  function hospitalEditSheet(draft) {
     var me = state.me;
     openSheet('<h2>بيانات المستشفى</h2>' +
       '<div class="stack mt-12">' +
@@ -2138,30 +2149,64 @@
         '<div id="he-err"></div>' +
       '</div>' +
       '<div class="sheet-actions"><button class="btn btn-lg btn-block" id="he-go">حفظ</button></div>');
-    $('#he-go').addEventListener('click', function () {
-      var b = this, err = $('#he-err'); err.innerHTML = '';
-      var hgov = $('#he-gov').value;
-      if (!hgov) { err.innerHTML = errBox('اختار المحافظة'); return; }
-      var hospDone = busy(b, 'ثانية واحدة...');
-      rpc('bd_update_hospital', {
-        p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
-        p_gov: hgov, p_area: $('#he-area').value.trim(),
-        p_address: $('#he-address').value.trim(), p_contact: $('#he-contact').value.trim(),
-        p_license: $('#he-license').value.trim()
-      }).then(function (res) {
+    function saveHospital(payload, btn) {
+      var err = $('#he-err');
+      var done = btn ? busy(btn, 'ثانية واحدة...') : null;
+      rpc('bd_update_hospital', payload).then(function (res) {
         if (!res || !res.ok) {
-          hospDone();
+          if (done) done();
           err.innerHTML = errBox(res && res.error ? res.error : 'مش قادر أحفظ');
           return;
         }
         setMe(res.user); closeSheet();
-        /* غيّرت الاسم أو الترخيص؟ الحساب رجع للمراجعة — نقول له ليه بدل ما يتفاجئ */
-        toast(res.reverify ? 'اتحفظ — حسابك رجع للمراجعة عشان غيّرت الاسم أو رقم الترخيص' : 'اتحفظ');
+        /* غيّرت الاسم أو الترخيص؟ الحساب رجع للمراجعة — نقول له إيه اللي اتغير كمان */
+        toast(res.reverify
+          ? 'اتحفظ — حسابك رجع للمراجعة، وطلباتك المفتوحة مش هتظهر للمتبرعين لحد ما يتم التفعيل'
+          : 'اتحفظ');
         renderHospital();
       }, function (e) {
-        hospDone();
+        if (done) done();
         err.innerHTML = errBox(errText(e));
       });
+    }
+    if (draft) {
+      $('#he-org').value = draft.p_org || '';
+      $('#he-kind').value = draft.p_kind || me.kind;
+      $('#he-gov').value = draft.p_gov || me.governorate;
+      $('#he-area').value = draft.p_area || '';
+      $('#he-contact').value = draft.p_contact || '';
+      $('#he-address').value = draft.p_address || '';
+      $('#he-license').value = draft.p_license || '';
+    }
+    $('#he-go').addEventListener('click', function () {
+      var b = this, err = $('#he-err'); err.innerHTML = '';
+      var hgov = $('#he-gov').value;
+      if (!hgov) { err.innerHTML = errBox('اختار المحافظة'); return; }
+      var payload = {
+        p_token: state.token, p_org: $('#he-org').value.trim(), p_kind: $('#he-kind').value,
+        p_gov: hgov, p_area: $('#he-area').value.trim(),
+        p_address: $('#he-address').value.trim(), p_contact: $('#he-contact').value.trim(),
+        p_license: $('#he-license').value.trim()
+      };
+      var changed = payload.p_org !== (me.org_name || '').trim() ||
+                    payload.p_license !== (me.license_no || '').trim();
+      /* تغيير الاسم أو الترخيص بيرجّع الحساب للمراجعة، وطلباته المفتوحة تختفي من
+         قايمة المتبرعين لحد التفعيل — نتأكد قبل الحفظ مش بعده (جولة ٢١١) */
+      if (me.verified && changed) {
+        openSheet('<h2>متأكد من التعديل؟</h2>' +
+          '<div class="card banner banner-warn small" style="margin:8px 0 12px">' +
+            'تغيير اسم المستشفى أو رقم الترخيص بيرجّع حسابك لـ«مستني تفعيل». ' +
+            'طلباتك المفتوحة مش هتظهر للمتبرعين لحد ما الإدارة تفعّلك تاني.' +
+          '</div>' +
+          '<div class="stack">' +
+            '<button class="btn btn-block" id="hv-yes">كمّل التعديل</button>' +
+            '<button class="btn btn-outline btn-block" id="hv-no">رجوع للبيانات</button>' +
+          '</div>');
+        $('#hv-yes').addEventListener('click', function () { saveHospital(payload, this); });
+        $('#hv-no').addEventListener('click', function () { hospitalEditSheet(payload); });
+        return;
+      }
+      saveHospital(payload, b);
     });
   }
 
