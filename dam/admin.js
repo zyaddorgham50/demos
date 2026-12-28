@@ -263,7 +263,7 @@
       '</tr></thead><tbody>' + list.map(function (h) {
         return '<tr>' +
           '<td><b>' + esc(h.org_name) + '</b><div class="tiny muted">' + arDate(h.created_at) + '</div></td>' +
-          '<td>' + (h.kind === 'bloodbank' ? 'بنك دم' : h.kind === 'center' ? 'مركز' : 'مستشفى') + '</td>' +
+          '<td>' + esc(L.KIND[h.kind] || 'مستشفى') + '</td>' +
           '<td>' + esc(h.governorate) + (h.area ? '<div class="tiny muted">' + esc(h.area) + '</div>' : '') + '</td>' +
           '<td><span dir="ltr">' + esc(h.phone) + '</span></td>' +
           '<td class="tiny">' + esc(h.license_no || '—') + '</td>' +
@@ -309,8 +309,9 @@
     var list = (res && res.requests) || [];
     var body = document.getElementById('body');
     if (!list.length) { body.innerHTML = '<div class="card center small muted" style="padding:26px">مفيش طلبات' + (q ? ' بالبحث ده' : '') + '.</div>'; return; }
-    var urg = { normal: 'عادي', urgent: 'مستعجل', critical: 'حرج' };
-    var st = { open: 'مفتوح', fulfilled: 'اتغطى', closed: 'مقفول' };
+    /* نفس تسميات التطبيق بالظبط — قبل كده كانت «حرج» هنا و«حالة حرجة» هناك */
+    var urg = L.URG;
+    var st = L.STATUS;
     body.innerHTML = '<div class="scroll"><table class="tbl"><thead><tr>' +
       '<th>المستشفى</th><th>الفصيلة</th><th>أكياس</th><th>المكان</th><th>الاستعجال</th><th>استعدادات</th><th>الحالة</th><th>التاريخ</th><th><span class="sr-only">إجراءات</span></th>' +
       '</tr></thead><tbody>' + list.map(function (r) {
