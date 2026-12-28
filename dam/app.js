@@ -1918,6 +1918,13 @@
         if (cardBtn) {
           cardBtn.scrollIntoView({ block: 'center' });
           pledgesSheet(want);
+        } else if (hFilter) {
+          /* الإشعار بيخص طلب مش ظاهر في الفلتر الحالي (مثلاً طلب مقفول وانت واقف
+             على «مفتوح») — قبل كده كان الضغط على الإشعار مبيعملش أي حاجة.
+             بنرجّع الفلتر لـ«الكل» ونفتح الطلب (جولة ٢٢١) */
+          hFilter = '';
+          pendingPledge = want;
+          renderHospital();
         }
       }
     }, function (e) {
