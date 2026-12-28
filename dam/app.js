@@ -1988,6 +1988,25 @@
     rpc('bd_my_requests', { p_token: state.token, p_status: hFilter }).then(function (res) {
       if (!alive(g)) return;
       if (sessionGone(res)) { noteSessionGone(); return; }
+      /* الرسم اتفصل في paintHospital عشان نقدر نرسم من رد جاهز بعد النشر */
+      paintHospital(res);
+    }, function (e) {
+      if (!alive(g)) return;
+      /* النت قطع في لوحة المستشفى: قبل كده كانت شاشة خطأ من غير أي زرار —
+         المستشفى كان لازم يقفل الصفحة ويفتحها تاني. بقى فيه «جرب تاني» زي
+         قايمة الطلبات وصفحة الطلب (جولة ٢١٣) */
+      mount('<div class="card">' + errBox(errText(e)) +
+        '<div class="mt-12"><button class="btn btn-soft btn-block" id="h-retry">جرب تاني</button></div></div>');
+      var hr = $('#h-retry');
+      if (hr) hr.addEventListener('click', function () { renderHospital(); });
+    });
+  }
+
+  /* رسم لوحة المستشفى من رد جاهز: بعد «نشر الطلب» السيرفر بيرجّع الطلب الجديد
+     في نفس الرد، فنرسم بيه على طول بدل نداء تاني (~٧٧٠ مللي). */
+  var lastHospitalRes = null;
+  function paintHospital(res) {
+      lastHospitalRes = res;
       var reqs = (res && res.requests) || [];
       hFetched = reqs.length;
       var me = state.me;
@@ -2098,16 +2117,6 @@
           renderHospital();
         }
       }
-    }, function (e) {
-      if (!alive(g)) return;
-      /* النت قطع في لوحة المستشفى: قبل كده كانت شاشة خطأ من غير أي زرار —
-         المستشفى كان لازم يقفل الصفحة ويفتحها تاني. بقى فيه «جرب تاني» زي
-         قايمة الطلبات وصفحة الطلب (جولة ٢١٣) */
-      mount('<div class="card">' + errBox(errText(e)) +
-        '<div class="mt-12"><button class="btn btn-soft btn-block" id="h-retry">جرب تاني</button></div></div>');
-      var hr = $('#h-retry');
-      if (hr) hr.addEventListener('click', function () { renderHospital(); });
-    });
   }
 
   function closeRequest(id, pledges) {
@@ -2210,7 +2219,22 @@
       payload.p_idem = idem;
       rpc('bd_create_request', payload).then(function (res) {
         if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أنشر');
-        closeSheet(); toast('الطلب اتنشر'); renderHospital();
+        closeSheet(); toast('الطلب اتنشر');
+        /* السيرفر بيرجّع الطلب الجديد في نفس الرد: نحطه أول القايمة ونرسم على طول
+           بدل نداء bd_my_requests تاني (~٧٧٠ مللي بعد كل نشر). */
+        var fresh = res && res.request;
+        if (fresh && fresh.id && lastHospitalRes && (hFilter === '' || hFilter === 'open') &&
+            !((lastHospitalRes.requests || []).some(function (x) { return x.id === fresh.id; }))) {
+          paintHospital({
+            ok: true,
+            requests: [fresh].concat(lastHospitalRes.requests || []),
+            open: (lastHospitalRes.open || 0) + (fresh.status === 'open' ? 1 : 0),
+            pledges: lastHospitalRes.pledges || 0,
+            total: (lastHospitalRes.total || 0) + 1
+          });
+          return;
+        }
+        renderHospital();
       }, function (e) { fail(errText(e)); });
     });
   }
