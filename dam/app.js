@@ -2595,9 +2595,13 @@
     renderTabs();
     route();
     startNotifPolling();
+    /* جرّس الإشعارات بيحتاج التوكن بس (موجود على الجهاز من الأول)، فمفيش
+       سبب يستنى التحقق من الجلسة — قبل كده كان بيبدأ بعد ما bd_me_json يرجع
+       (٧٥٠ مللي زيادة قبل ما جرّس الإشعارات يظهر رقمه). */
+    var notifFirst = state.token ? fetchNotifs({}) : null;
     refreshMe().then(function () {
       renderTabs();
-      fetchNotifs({});
+      if (!notifFirst) fetchNotifs({});
       /* نفس الشرط اللي في visibilitychange — قبل كده كان ناقصه #/requests،
          فمتبرع بيفتح التطبيق على القايمة على طول كان بيشوف نسخة الزائر
          (من غير شارة «تقدر تساعد») لحد ما يتنقل لصفحة تانية. */
