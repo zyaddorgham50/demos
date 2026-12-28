@@ -224,7 +224,8 @@ footer.pf{text-align:center;color:var(--muted);font-size:.75rem;padding:10px 0 3
 
 /* ================= إعدادات ================= */
 var CFG = {owner:"zyaddorgham50", repo:"mahaba-assets", branch:"main",
-  raw:"https://raw.githubusercontent.com/zyaddorgham50/mahaba-assets/main/"};
+  raw:"https://raw.githubusercontent.com/zyaddorgham50/mahaba-assets/main/",
+  pages:"https://zyaddorgham50.github.io/mahaba-assets/"};
 var ENC = {s:"7kVVNfL0FO6j7hKZyZoJgQ==", i:"LrWEvylloH/P8ogY", d:"lsycLu0Fj7CHG/5GYoi4FKC1zlFH72bpNsre4S+y078IK72gBsfHqCMHKPP3tURxg1NUla9FV0xA8cP7d7vKFj9kNVFg6eL2VX0cgkjgbCCG0A+dd+6VwBY8uCHxX8jKF8+nBdMU7xq53rlcS+gwdHUd/9do6z6BPQ==", n:300000};
 var MAX_VIDEO_MB = 60;
 
@@ -415,7 +416,7 @@ async function uploadVideo(file, onProgress){
   }
   var b64 = await blobToB64(file);
   await putFile(base, b64, "فيديو جديد", onProgress);
-  return {src: CFG.raw + base, poster: posterUrl};
+  return {src: CFG.pages + base, poster: posterUrl};
 }
 
 /* ================= واجهة: تبويبات ================= */
