@@ -599,7 +599,10 @@
     renderBell();
     if (state.me) topAction.textContent = 'حسابي';
     else topAction.textContent = 'دخول';
-    topAction.setAttribute('href', state.me ? '#/me' : '#/login');
+    /* زائر واقف على صفحة طلب ودوس «دخول»: اللينك بياخد رقم الطلب معاه
+       عشان بعد الدخول يرجع لنفس الطلب مش لـ«حسابي» */
+    var mReq = /^#\/q\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i.exec(location.hash || '');
+    topAction.setAttribute('href', state.me ? '#/me' : ('#/login' + (mReq ? '/q/' + mReq[1] : '')));
   }
   window.addEventListener('hashchange', function () { route(); });
 
@@ -682,7 +685,7 @@
       return renderRequests();
     }
     if (page === 'q') return renderRequestDetail(parts[1]);
-    if (page === 'login') return renderLogin();
+    if (page === 'login') return renderLogin(parts[1] === 'q' ? parts[2] : '');
     if (page === 'register') return renderRegister(parts[1] || 'donor', parts[2] === 'q' ? parts[3] : '');
     if (page === 'welcome') return renderWelcome();
     if (page === 'help') return renderHelp();
@@ -1165,8 +1168,11 @@
   }
 
   /* ---------------- دخول ---------------- */
-  function renderLogin() {
+  /* nextReq: لو المستخدم دخل من صفحة طلب، نرجّعه للطلب بعد الدخول
+     (زي ما بنعمل في التسجيل) — بدل ما نرميه على «حسابي» */
+  function renderLogin(nextReq) {
     if (state.me) { go('#/me'); return; }
+    var backTo = UUID_RE.test(String(nextReq || '')) ? String(nextReq) : '';
     mount('<div class="stack">' +
       '<div><h1 style="font-size:21px;font-weight:800">دخول</h1>' +
       '<div class="small muted">برقم الموبايل وكلمة السر.</div></div>' +
@@ -1176,7 +1182,7 @@
         '<div id="l-err"></div>' +
         '<button class="btn btn-lg btn-block" id="l-go">دخول</button>' +
       '</div>' +
-      '<div class="card center small">معندكش حساب؟ <a href="#/register/donor" style="color:var(--red);font-weight:800">سجّل كمتبرع</a> أو <a href="#/register/hospital" style="color:var(--red);font-weight:800">كمستشفى</a></div>' +
+      '<div class="card center small">معندكش حساب؟ <a href="#/register/donor' + (backTo ? '/q/' + backTo : '') + '" style="color:var(--red);font-weight:800">سجّل كمتبرع</a> أو <a href="#/register/hospital" style="color:var(--red);font-weight:800">كمستشفى</a></div>' +
     '</div>');
     function submit() {
       var phone = $('#l-phone').value.trim(), pass = $('#l-pass').value;
@@ -1198,8 +1204,9 @@
         toast('أهلاً ' + (res.user.name || ''));
         renderTabs();
         fetchNotifs({});
-        /* لو كان اتطرد من شاشة معينة، نرجّعه لها بدل ما نرميه على «حسابي» */
-        var back = takeReturnTo(res.user.role);
+        /* لو كان اتطرد من شاشة معينة، نرجّعه لها بدل ما نرميه على «حسابي».
+           وكمان لو دخل من لينك فيه طلب معيّن، نرجّعه للطلب نفسه. */
+        var back = takeReturnTo(res.user.role) || (backTo ? '#/q/' + backTo : null);
         go(back || (res.user.role === 'hospital' ? '#/hospital' : '#/me'));
       }, function (e) {
         loginDone();
