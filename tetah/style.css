@@ -97,11 +97,11 @@ nav.main a:hover{opacity:1;color:var(--accent)}
 .add:hover{background:var(--accent);transform:translateY(-1px)}
 .add.done{background:#1f9d55}
 @media(max-width:560px){
-  .prow{grid-template-columns:48px 1fr auto;grid-template-areas:"th nm price" ". act act";row-gap:8px}
-  .prow .th{width:48px;height:48px;grid-area:th}
+  .prow{grid-template-columns:48px 1fr auto;grid-template-areas:"th nm nm" "th price add";row-gap:4px;align-items:center;padding:13px 0}
+  .prow .th{width:48px;height:48px;grid-area:th;align-self:start;margin-top:3px}
   .prow .pn{grid-area:nm}
-  .prow .price{grid-area:price}
-  .prow .add{grid-area:act;justify-self:start}
+  .prow .price{grid-area:price;justify-self:start}
+  .prow .add{grid-area:add;justify-self:end;padding:8px 13px}
 }
 
 /* why */
