@@ -102,7 +102,7 @@
     var key = fn + '|' + JSON.stringify(args || {});
     if (inflight[key]) return inflight[key];
     var hadToken = !!state.token;
-    var p = rpcRaw(fn, args, READ_RPCS[fn] ? READ_MS : 0);
+    var p = withRetry(fn, args);
     inflight[key] = p;
     /* أي نداء من المستخدم بيرجع «الجلسة انتهت» بنطلّعه على شاشة الدخول من هنا،
        مرة واحدة للكل — بدل ما كل زرار في التطبيق يفضل يعرض نفس الخطأ.
@@ -118,6 +118,29 @@
   }
   /* النقل نفسه بقى في lib.js — نسخة واحدة للتطبيق ولوحة الإدارة */
   var rpcRaw = L.makeRpc(SB_URL, SB_KEY);
+  /* فشل شبكة في نداء قراءة (مش ردّ من السيرفر): محاولة تانية بعد لحظة.
+     على نت متقطع، أول محاولة بتفشل كتير واللي بعدها بتنجح — قبل كده كان
+     المستخدم بيشوف شاشة خطأ (أو نسخة محفوظة) على فشل عابر. القراءة آمنة
+     إنها تتكرر، والكتابة لأ (بنسيبها للمستخدم يقرر). */
+  function isNetErr(e) {
+    var m = String((e && e.message) || '');
+    return m.indexOf('اتصال') !== -1 || m.indexOf('مش بيرد') !== -1;
+  }
+  function withRetry(fn, args) {
+    /* لو الجهاز عارف إنه أوفلاين أصلًا، المحاولة التانية مالهاش لازمة — بنعرض
+       الشاشة المحفوظة على طول بدل ما نستنى ١.٢ ثانية بلا فايدة */
+    var off = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    var tries = (READ_RPCS[fn] && !off) ? 2 : 1;
+    function attempt(left) {
+      return rpcRaw(fn, args, READ_RPCS[fn] ? READ_MS : 0).catch(function (e) {
+        if (left > 1 && isNetErr(e)) {
+          return new Promise(function (r) { setTimeout(r, 1200); }).then(function () { return attempt(left - 1); });
+        }
+        throw e;
+      });
+    }
+    return attempt(tries);
+  }
   /* نداءات قراءة بس: مدة انتظار أقصر (١٥ ثانية) — بعدها بنعرض النسخة المحفوظة
      أو شاشة «مش قادر أوصل» بدل سبينر ٤٥ ثانية على نت ضعيف. أي نداء مش في القايمة
      دي بيسيب المدة الافتراضية ٤٥ ثانية (كتابة/تسجيل/نشر — ما ينفعش تتكرر بالغلط). */
