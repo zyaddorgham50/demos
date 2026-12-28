@@ -133,6 +133,79 @@
   /* ---------------- الجلسة ---------------- */
   function saveToken(t) { state.token = t || null; try { if (t) localStorage.setItem(K_TOKEN, t); else localStorage.removeItem(K_TOKEN); } catch (e) {} }
   function loadToken() { try { return localStorage.getItem(K_TOKEN); } catch (e) { return null; } }
+
+  /* ---------------- نسخة محفوظة على الجهاز (نت ضعيف / أوفلاين) ----------------
+     المتبرع بيفتح لينك طلب وهو على نت متقطع، وبعدها بيلاقي نفسه في مستشفى مفيش
+     شبكة — لازم على الأقل يشوف اسم المستشفى ورقمها. بنحفظ آخر ١٥ طلب اتفتحوا
+     وآخر ٦ قوايم، وبنعرضهم ببانر واضح إنهم مش نسخة لايف. */
+  var K_CACHE_REQ = 'dam.v2.cache.req';
+  var K_CACHE_LIST = 'dam.v2.cache.list';
+  var CACHE_REQ_MAX = 15;
+  var CACHE_LIST_MAX = 6;
+  function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function pruneOld(all, max) {
+    var ids = Object.keys(all || {});
+    if (ids.length <= max) return all;
+    ids.sort(function (a, b) { return (all[a] && all[a].at ? all[a].at : 0) - (all[b] && all[b].at ? all[b].at : 0); });
+    for (var i = 0; i < ids.length - max; i++) delete all[ids[i]];
+    return all;
+  }
+  function cacheReq(id, res) {
+    if (!id || !res || !res.ok || !res.request) return;
+    var all = lsGet(K_CACHE_REQ) || {};
+    all[id] = { at: Date.now(), res: { ok: true, request: res.request, hospital_verified: !!res.hospital_verified } };
+    lsSet(K_CACHE_REQ, pruneOld(all, CACHE_REQ_MAX));
+  }
+  function cachedReq(id) { var all = lsGet(K_CACHE_REQ) || {}; return all[id] || null; }
+  function cacheListKey(f) { return String((f && f.type) || '') + '|' + String((f && f.gov) || ''); }
+  function cacheList(f, res) {
+    if (!res || !res.ok) return;
+    var all = lsGet(K_CACHE_LIST) || {};
+    all[cacheListKey(f)] = { at: Date.now(), res: { ok: true, requests: (res.requests || []).slice(0, 30), total: res.total || 0 } };
+    lsSet(K_CACHE_LIST, pruneOld(all, CACHE_LIST_MAX));
+  }
+  function cachedList(f) { var all = lsGet(K_CACHE_LIST) || {}; return all[cacheListKey(f)] || null; }
+  /* بانر واضح: البيانات دي محفوظة من آخر مرة، مش لايف */
+  function staleBanner(at, retryId) {
+    return '<div class="card banner banner-warn" style="display:block">' +
+      '<b>مفيش نت دلوقتي — دي نسخة محفوظة.</b>' +
+      '<div class="small mt-4">آخر تحديث ' + timeAgo(new Date(at).toISOString()) +
+        '. ممكن تكون قديمة، فاتأكد من المستشفى قبل ما تروح.</div>' +
+      (retryId ? '<button class="btn btn-sm btn-soft mt-10" id="' + retryId + '">جرب تحدّث</button>' : '') +
+    '</div>';
+  }
+  /* شاشة الطلب من غير نت: اللي المتبرع محتاجه فعليًا — المستشفى ومكانها ورقمها */
+  function paintStaleRequest(cached, id) {
+    var r = (cached.res && cached.res.request) || {};
+    var phone = r.contact_phone || '';
+    mount('<div class="stack">' + staleBanner(cached.at, 'q-stale-retry') +
+      '<div class="card stack">' +
+        '<div class="row" style="align-items:flex-start">' +
+          '<div class="grow"><h1 style="font-size:18px;margin:0">' + esc(r.hospital_name || '') + '</h1>' +
+            '<div class="small muted mt-4">' + esc(r.governorate || '') + (r.area ? ' — ' + esc(r.area) : '') + '</div></div>' +
+          typeBadge(r.blood_type || '', 'lg') +
+        '</div>' +
+        '<div class="divider"></div>' +
+        '<dl class="kv">' +
+          '<dt>عدد الأكياس</dt><dd>' + unitsText(r.units || 0) + '</dd>' +
+          '<dt>العنوان</dt><dd>' + esc(r.address || '—') + '</dd>' +
+          (phone ? '<dt>رقم التواصل</dt><dd dir="ltr" style="text-align:right">' + esc(prettyPhone(phone)) + '</dd>' : '') +
+          '<dt>وقت النشر</dt><dd>' + timeAgo(r.created_at) + '</dd>' +
+        '</dl>' +
+        (phone
+          ? '<div class="' + (validMobile(phone) ? 'grid-2' : '') + '">' +
+              '<a class="btn btn-outline btn-block" href="tel:' + esc(normPhone(phone)) + '">اتصل بالمستشفى</a>' +
+              (validMobile(phone) ? '<a class="btn btn-outline" target="_blank" rel="noopener" href="' +
+                waLink(phone, 'بخصوص طلب الدم ' + (r.blood_type || '')) + '">واتساب</a>' : '') +
+            '</div>'
+          : '') +
+      '</div>' +
+      '<div class="small muted center">التسجيل في الطلب محتاج نت — جرب تحدّث لما الشبكة ترجع.</div>' +
+    '</div>');
+    var b = document.getElementById('q-stale-retry');
+    if (b) b.addEventListener('click', function () { renderRequestDetail(id); });
+  }
   function isDonor() { return state.me && state.me.role === 'donor'; }
   function isHospital() { return state.me && state.me.role === 'hospital'; }
 
@@ -898,6 +971,7 @@
         if (!alive(g)) return;
         all = (res && res.requests) || [];
         total = (res && res.total) || all.length;
+        cacheList(filters, res);   /* نسخة على الجهاز للنت الضعيف */
         var reqs = all;
         var body = reqs.length
           ? fitSummaryHTML(reqs) + '<div class="card flush">' + reqs.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' + moreReqHTML()
@@ -916,6 +990,17 @@
         wireMore();
       }, function (e) {
         if (!alive(g)) return;
+        var cachedL = cachedList(filters);
+        if (cachedL && cachedL.res && (cachedL.res.requests || []).length) {
+          var cr = cachedL.res.requests;
+          mount('<div class="stack">' + chrome() + staleBanner(cachedL.at, 'list-retry') +
+            '<div class="card flush">' + cr.map(function (r) { return reqCard(r, fitsMe(r)); }).join('') + '</div>' +
+            '<div class="small muted center">القايمة دي محفوظة من آخر مرة — مش كل الطلبات الجديدة.</div></div>');
+          wire();
+          var lb = $('#list-retry');
+          if (lb) lb.addEventListener('click', function () { load(); });
+          return;
+        }
         mount('<div class="stack">' + chrome() + '<div class="card">' + errBox(errText(e)) +
           '<div class="mt-12"><button class="btn btn-soft btn-block" id="list-retry">جرب تاني</button></div></div></div>');
         wire();
@@ -944,6 +1029,7 @@
     Promise.all([rpc('bd_public_request', { p_id: id }), mineQ]).then(function (out) {
       var res = out[0];
       if (!alive(g)) return;
+      cacheReq(id, res);   /* نسخة على الجهاز للنت الضعيف */
       var mine = (out[1] && out[1].pledges) || [];
       var mineHere = false;
       for (var mi = 0; mi < mine.length; mi++) {
@@ -1046,6 +1132,9 @@
       if (ub) ub.addEventListener('click', function () { openUnpledge(r); });
     }, function (e) {
       if (!alive(g)) return;
+      /* النت قطع: لو الطلب ده اتفتح قبل كده على الجهاز، نعرضه محفوظ ببانر واضح */
+      var cached = cachedReq(id);
+      if (cached && cached.res && cached.res.request) { paintStaleRequest(cached, id); return; }
       mount('<div class="card">' + errBox(errText(e)) +
         '<div class="mt-12"><button class="btn btn-soft btn-block" id="q-retry">جرب تاني</button></div></div>');
       $('#q-retry').addEventListener('click', function () { renderRequestDetail(id); });
