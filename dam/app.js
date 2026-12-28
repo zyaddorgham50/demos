@@ -975,7 +975,14 @@
         '<div class="stack">' +
           (pledgedNow[r.id]
             ? '<div class="card banner banner-ok"><b>سجلت استعدادك في الطلب ده.</b> اسمك ورقمك وصلوا للمستشفى، وهما هيكلموك.' +
-              (isDonor() ? '<div class="mt-10"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>' : '') + '</div>'
+              (isDonor()
+                ? '<div class="mt-10"><button class="btn btn-sm btn-outline" id="unpledge-btn">إلغاء استعدادي</button></div>'
+                /* زائر سجل استعداد: ده أوعى وقت نعرض عليه حساب — عشان الطلبات الجديدة توصله
+                   بدل ما يحتاج حد يفتح الطلب ويبعتله. من غير حساب مفيش إشعارات خالص. */
+                : state.me ? ''
+                : '<div class="small mt-10">عايز الطلبات اللي محتاجة فصيلتك توصلك لوحدها؟ ' +
+                  '<a href="#/register/donor" style="color:inherit;font-weight:800;text-decoration:underline">اعمل حساب متبرع</a>' +
+                  ' — بياخد دقيقة، وبعدها بنبعتلك إشعار أول ما مستشفى تنشر طلب يناسبك.</div>') + '</div>'
             : (isHospital()
                 ? '<div class="card banner banner-info" style="display:block"><b>انت داخل بحساب مستشفى.</b><div class="small mt-4">الاستعداد للتبرع بيتاح لحسابات المتبرعين بس.</div></div>'
                 /* متبرع مسجل ولسه فاضل على ما يحق له يتبرع: نقول له ده قبل ما يدوس، بدل ما يملا شيت ويرجع
