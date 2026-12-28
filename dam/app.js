@@ -198,6 +198,30 @@
     lsSet(K_CACHE_LIST, pruneOld(all, CACHE_LIST_MAX));
   }
   function cachedList(f) { var all = lsGet(K_CACHE_LIST) || {}; return all[cacheListKey(f)] || null; }
+
+  /* إثبات استعداد الزائر: السيرفر بيرجّع «claim» عشوائي وقت ما الزائر يسجل استعداد،
+     وبنحفظه هنا مع الاسم والرقم اللي كتبهم. بعد التسجيل/الدخول بنبعت الإثبات عشان
+     الاستعداد يتربط بحسابه — من غير ما نطابق أرقام (رقم مش متأكَّد منه بكود)،
+     فمتصفح تاني بيعمل حساب بنفس الرقم ما يشوفش استعدادات حد تاني. */
+  var K_PLEDGE = 'dam.v2.pledges';
+  function pledgeStore() { return lsGet(K_PLEDGE) || {}; }
+  function savePledgeClaim(requestId, claim, name, phone) {
+    if (!requestId || !claim) return;
+    var all = pledgeStore();
+    all[requestId] = { claim: claim, name: String(name || ''), phone: String(phone || ''), at: Date.now() };
+    lsSet(K_PLEDGE, pruneOld(all, 10));
+  }
+  function claimMyPledges() {
+    if (!state.token) return;
+    var all = pledgeStore();
+    var claims = [];
+    Object.keys(all).forEach(function (k) { if (all[k] && all[k].claim) claims.push(all[k].claim); });
+    if (!claims.length) return;
+    rpc('bd_claim_pledges', { p_token: state.token, p_claims: claims.slice(0, 20) }).then(function (res) {
+      /* اتربطوا (أو الإثبات مش بتاع الحساب ده): الإثباتات خلصت دورها */
+      if (res && res.ok) lsSet(K_PLEDGE, {});
+    }, function () {});
+  }
   /* بانر واضح: البيانات دي محفوظة من آخر مرة، مش لايف */
   function staleBanner(at, retryId) {
     return '<div class="card banner banner-warn" style="display:block">' +
@@ -1361,6 +1385,7 @@
             return;
           }
           pledgedNow[r.id] = true;
+          if (!donor) savePledgeClaim(r.id, res.claim, name, phone);
           closeSheet();
           toast(res.message || 'تم');
           renderRequestDetail(r.id);
@@ -1418,6 +1443,7 @@
           return;
         }
         saveToken(res.token); setMe(res.user);
+        claimMyPledges();
         toast('أهلاً ' + (res.user.name || ''));
         renderTabs();
         fetchNotifs({});
@@ -1505,6 +1531,15 @@
       b.addEventListener('click', function () { go('#/register/' + b.getAttribute('data-k')); });
     });
     var picked = wireTypePicker('');
+    /* جاي من استعداد زائر على نفس الطلب؟ الاسم والرقم اللي كتبهم بنفسه بنملّيهم —
+       كان بيتبعت لفورم فاضي تمامًا ويكتبهم تاني (جولة ٢٣٤) */
+    if (!isHosp && backTo) {
+      var draft = pledgeStore()[backTo];
+      if (draft) {
+        if ($('#r-name') && !$('#r-name').value && draft.name) $('#r-name').value = draft.name;
+        if ($('#r-phone') && !$('#r-phone').value && draft.phone) $('#r-phone').value = draft.phone;
+      }
+    }
 
     $('#r-go').addEventListener('click', function () {
       var b = this, err = $('#r-err'); err.innerHTML = '';
@@ -1551,6 +1586,7 @@
       rpc(isHosp ? 'bd_register_hospital' : 'bd_register_donor', p).then(function (res) {
         if (!res || !res.ok) return fail(res && res.error ? res.error : 'مش قادر أسجل', (res && res.error && res.error.indexOf('متسجل') !== -1) ? (isHosp ? '#h-phone' : '#r-phone') : null);
         saveToken(res.token); setMe(res.user);
+        claimMyPledges();   /* استعداد الزائر اللي اتعمل من نفس المتصفح */
         renderTabs();
         fetchNotifs({});
         if (isHosp) {
