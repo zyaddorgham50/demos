@@ -207,6 +207,51 @@ def main():
         g = rpc('bd_admin_verify', {'p_code': 'WRONG-CODE', 'p_id': hid, 'p_verified': False})
         check('كود غلط مرفوض', g.get('ok') is False, g)
 
+        # ---------- ٦) إرجاع طلب مقفول: إشعار رجوع واحد للمتبرعين ----------
+        # (قرار زياد: كل قفلة ليها رجوع واحد، ومفيش إشعار لو الطلب مفتوح أصلًا)
+        h2 = rpc('bd_register_hospital', {'p_phone': PREFIX + '05', 'p_password': 'Test12345!',
+                                          'p_org': 'مستشفى إرجاع', 'p_kind': 'hospital', 'p_gov': 'المنيا',
+                                          'p_area': 'سمالوط', 'p_address': 'شارع', 'p_contact': PREFIX + '06',
+                                          'p_license': None})
+        hid2, htok2 = h2['user']['id'], h2['token']
+        cur.execute("update bd_hospitals set verified = true where user_id = %s", (hid2,))
+        d2 = rpc('bd_register_donor', {'p_phone': PREFIX + '07', 'p_password': 'Test12345!', 'p_name': 'متبرع إرجاع',
+                                       'p_blood': 'O+', 'p_gov': 'المنيا', 'p_area': 'سمالوط',
+                                       'p_birth_year': 1996, 'p_weight': 75, 'p_last_donation': None})
+        did2, dtok2 = d2['user']['id'], d2['token']
+        rr = rpc('bd_create_request', {'p_token': htok2, 'p_blood': 'O+', 'p_units': 2, 'p_patient': '',
+                                       'p_hospital_name': 'مستشفى إرجاع', 'p_gov': 'المنيا', 'p_area': 'سمالوط',
+                                       'p_address': 'شارع', 'p_contact': PREFIX + '06', 'p_note': '',
+                                       'p_urgency': 'urgent'})
+        rid2 = rr['request']['id']
+        rpc('bd_pledge', {'p_token': dtok2, 'p_request_id': rid2, 'p_name': None, 'p_phone': None, 'p_note': None})
+        cur.execute("delete from bd_notifications where user_id in (%s, %s)", (did2, hid2))
+        a1 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'closed'})
+        check('قفل الطلب من الإدارة نجح', a1.get('ok') is True, a1)
+        check('القفلة ما بتبعتش «رجوع»', a1.get('back') in (0, None), a1)
+        rows2 = notifs(cur, did2)
+        check('المتبرع أخد إشعار قفلة واحد', len(rows2) == 1, rows2)
+        a2 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'open'})
+        check('إرجاع الطلب نجح', a2.get('ok') is True, a2)
+        check('الإرجاع بعت إشعار رجوع واحد', a2.get('back') == 1, a2)
+        rows2 = notifs(cur, did2)
+        check('بقى عنده إشعارين (قفلة + رجوع)', len(rows2) == 2, rows2)
+        if len(rows2) == 2:
+            check('عنوان الرجوع «الطلب رجع تاني»', rows2[1][0] == 'الطلب رجع تاني', rows2[1][0])
+            check('نص الرجوع فيه اسم المستشفى والفصيلة',
+                  'مستشفى إرجاع' in rows2[1][1] and 'O+' in rows2[1][1], rows2[1][1])
+        a3 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'open'})
+        check('إرجاع تاني والطلب مفتوح: مفيش إشعار', a3.get('back') == 0, a3)
+        check('عدد الإشعارات ما اتغيرش', len(notifs(cur, did2)) == 2, len(notifs(cur, did2)))
+        # دورة تانية كاملة: قفلة جديدة → رجوع جديد (واحد لكل قفلة)
+        rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'fulfilled'})
+        a4 = rpc('bd_admin_set_status', {'p_code': CODE, 'p_id': rid2, 'p_status': 'open'})
+        check('دورة تانية: رجوع واحد بس', a4.get('back') == 1, a4)
+        check('بقى ٤ إشعارات (قفلة/رجوع/قفلة/رجوع)', len(notifs(cur, did2)) == 4, len(notifs(cur, did2)))
+        # الرجوع بيروح للمتبرعين بس — المستشفى ما بتاخدش إشعار رجوع
+        check('المستشفى ما بياخدش إشعار رجوع',
+              not any('رجع' in (r[0] or '') for r in notifs(cur, hid2)), notifs(cur, hid2))
+
     finally:
         try:
             cleanup(cur)
