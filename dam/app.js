@@ -842,7 +842,11 @@
       if (parts[1]) {
         var rt = '';
         try { rt = decodeURIComponent(parts[1]); } catch (e) { rt = ''; }
-        if (TYPES.indexOf(rt) >= 0) filters.type = rt;
+        /* #/requests/all = «كل المحافظات»: المستخدم جاي من رقم بيعد كل المحافظات
+           (زي «٥ طلبات تقدر تساعد فيها» في حسابي)، فمنضيّقش القايمة على محافظته
+           من غير ما يقول — كان بيشوف رقم ٥ وبعدين قايمة فاضية (جولة ٢١٢) */
+        if (rt === 'all') { govDefaulted = true; filters.gov = ''; filters.type = ''; }
+        else if (TYPES.indexOf(rt) >= 0) filters.type = rt;
       }
       return renderRequests();
     }
@@ -947,7 +951,7 @@
         intro +
         '<div class="section-title mt-6">' +
           '<h2>طلبات محتاجة دم دلوقتي</h2>' +
-          '<a href="#/requests">الكل' + (s.open_requests ? ' (' + arNum(s.open_requests) + ')' : '') + '</a>' +
+          '<a href="#/requests/all">الكل' + (s.open_requests ? ' (' + arNum(s.open_requests) + ')' : '') + '</a>' +
         '</div>' +
         list +
         '<a class="card row" href="#/help" style="gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700">' +
@@ -1620,7 +1624,7 @@
         (reqs.length
           /* الرقم ده لكل المحافظات (طلبات متوافقة مع فصيلتك)، فلازم اللينك يفتح القايمة
              من غير فلتر المحافظة الافتراضي — وإلا المتبرع يشوف رقم وميلاقيش زيه */
-          ? '<a class="card row" href="#/requests" id="see-matches" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
+          ? '<a class="card row" href="#/requests/all" id="see-matches" style="gap:10px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700">' +
               '<span>' + arNum(reqs.length) + ' ' + (me.can_donate
                 ? arCount(reqs.length, 'طلب تقدر تساعد فيه', 'طلبين تقدر تساعد فيهم', 'طلبات تقدر تساعد فيها', 'طلب تقدر تساعد فيه') + ' بفصيلتك ' + esc(me.blood_type)
                 : arCount(reqs.length, 'طلب متوافق', 'طلبين متوافقين', 'طلبات متوافقة', 'طلب متوافق') + ' مع فصيلة ' + esc(me.blood_type)) +
