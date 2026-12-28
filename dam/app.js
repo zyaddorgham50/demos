@@ -1099,7 +1099,9 @@
         '<div class="field" style="margin-bottom:14px"><label class="label" for="p-note">ملاحظة (اختياري)</label>' +
         '<input class="input" id="p-note" maxlength="500" placeholder="مثلاً: أقدر أجي بعد العصر"></div>' +
         '<div id="p-err"></div>' +
-        '<button class="btn btn-lg btn-block mt-10" id="p-go">ابعت للمستشفى</button>');
+        /* الشريط ثابت تحت: على شاشة قصيرة (موبايل بالعرض ٣٢٠ بكسل) الزرار كان
+           بيتزحلق بره الشاشة والمستخدم لازم يدوّر عليه — بقى ظاهر دايمًا */
+        '<div class="sheet-actions"><button class="btn btn-lg btn-block" id="p-go">ابعت للمستشفى</button></div>');
     } else {
       openSheet('<h2>أنا متبرع</h2>' +
         '<p class="small muted" style="margin-bottom:12px">اكتب اسمك ورقمك، والمستشفى هيكلمك. رقمك مش بيظهر غير للمستشفى اللي بتساعده.</p>' +
@@ -1110,8 +1112,10 @@
           field('ملاحظة (اختياري)', inp('p-note', { ph: 'مثلاً: فصيلتي ⁦O+⁩', maxlen: 500 })) +
         '</div>' +
         '<div id="p-err"></div>' +
-        '<button class="btn btn-lg btn-block mt-14" id="p-go">ابعت للمستشفى</button>' +
-        '<div class="tiny muted center mt-10"><a href="#/register/donor/q/' + esc(r.id) + '" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>');
+        '<div class="sheet-actions">' +
+          '<button class="btn btn-lg btn-block" id="p-go">ابعت للمستشفى</button>' +
+          '<div class="tiny muted center mt-6"><a href="#/register/donor/q/' + esc(r.id) + '" style="color:var(--red);font-weight:700">عايز تسجل حساب متبرع دائم؟</a></div>' +
+        '</div>');
     }
     $('#p-go').addEventListener('click', function () {
       var btn = this;
