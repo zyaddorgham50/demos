@@ -164,7 +164,13 @@
   }
 
   /* ---------------- الجلسة ---------------- */
-  function saveToken(t) { state.token = t || null; try { if (t) localStorage.setItem(K_TOKEN, t); else localStorage.removeItem(K_TOKEN); } catch (e) {} }
+  function saveToken(t) {
+    var had = !!state.token;
+    state.token = t || null;
+    try { if (t) localStorage.setItem(K_TOKEN, t); else localStorage.removeItem(K_TOKEN); } catch (e) {}
+    /* دخل/خرج: كاش الرئيسية بيتغير شكله (الزائر بيشوف القايمة، المسجّل لأ) */
+    if (had !== !!state.token) invalidateHome();
+  }
   function loadToken() { try { return localStorage.getItem(K_TOKEN); } catch (e) { return null; } }
   /* بيانات المستخدم على الجهاز: نسخة الطلبات للنت الضعيف + إثباتات استعداد الزائر
      (وفيها الاسم والرقم اللي كتبهم). على موبايل مشترك لازم تتشال مع الخروج —
@@ -966,7 +972,7 @@
      القايمة. الكاش القصير ده بيخلي الرسمة التانية تستخدم نفس اللي وصل للتو؛
      وأي عملية كتابة (استعداد/نشر/قفل) بتفضّيه على طول. */
   var HOME_TTL = 6000;
-  var homeCache = { at: 0, data: null, failed: false };
+  var homeCache = { at: 0, data: null, failed: false, withList: null };
   var homePromise = null;
   /* كاش قصير لقايمة الطلبات: التنقل بين «الرئيسية» و«الطلبات» كان بيعمل نداء
      جديد كل مرة (~٣٠٠–٨٠٠ مللي) لنفس القايمة بالظبط. نفس فكرة كاش الرئيسية:
@@ -1037,19 +1043,26 @@
     return p;
   }
   function homeData() {
-    if (homeCache.data && (Date.now() - homeCache.at) < HOME_TTL) {
+    /* قايمة الرئيسية بتتعرض للزائر بس (المستخدم المسجّل بيشوف كارت حسابه مكانها).
+       قبل كده كنا بنجيب الـ٨ كروت لكل حد ونرميهم للمستخدم المسجّل — طلب و~٢.٤
+       كيلوبايت على الفاضي. */
+    var needList = !state.token;
+    if (homeCache.data && homeCache.withList === needList && (Date.now() - homeCache.at) < HOME_TTL) {
       return Promise.resolve({ res: homeCache.data, failed: false });
     }
     /* جولة لسه شغالة: الرسمة التانية تستناها بدل ما تفتح جولة جديدة */
     if (homePromise) return homePromise;
     var failed = false;
+    var listP = needList
+      ? rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; })
+      : Promise.resolve({ requests: [] });
     homePromise = Promise.all([
       rpc('bd_stats', {}).catch(function () { failed = true; return { ok: false }; }),
-      rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; })
+      listP
     ]).then(function (res) {
       homePromise = null;
       /* الفشل مش بيتخزن: زرار «جرب تاني» لازم يجرّب فعلًا */
-      if (!failed) homeCache = { at: Date.now(), data: res, failed: false };
+      if (!failed) homeCache = { at: Date.now(), data: res, failed: false, withList: needList };
       return { res: res, failed: failed };
     }, function (e) { homePromise = null; throw e; });
     return homePromise;
