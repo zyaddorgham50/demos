@@ -1150,6 +1150,54 @@ function a11y(doc, label) {
     ctx.w.close();
   })();
 
+  /* ---------- حقن HTML من داتا السيرفر: كل حاجة لازم تتعرض كنص ---------- */
+  await (async function () {
+    var XSS = '"><img src=x onerror="window.__xss=1">';
+    var XSS2 = '<script>window.__xss=1<\/script>';
+    var evil = {
+      id: '44444444-4444-4444-4444-444444444444', hospital_name: XSS, blood_type: 'O+', units: 2,
+      patient_name: XSS2, governorate: 'أسيوط', area: XSS, address: XSS2, contact_phone: '01000099603',
+      status: 'open', urgency: 'urgent', pledges: 1, note: XSS, created_at: new Date().toISOString()
+    };
+    var ctx = boot('#/requests', {
+      bd_public_requests: { ok: true, total: 1, shown: 1, offset: 0, requests: [evil] },
+      bd_public_request: { ok: true, hospital_verified: true, request: evil },
+      bd_notifications: { ok: true, unread: 1, total: 1, items: [{
+        id: 'n9', kind: 'new_request', title: XSS, body: XSS2, is_read: false,
+        created_at: new Date().toISOString(), request_id: evil.id }] }
+    }, null);
+    await tick(300);
+    var doc = ctx.w.document;
+    check('حقن HTML: مفيش img متزرع في القايمة', doc.querySelectorAll('img[src="x"]').length === 0);
+    check('حقن HTML: مفيش سكربت متزرع من الداتا',
+      !Array.prototype.some.call(doc.querySelectorAll('script'), function (sc) {
+        return (sc.textContent || '').indexOf('__xss') !== -1;
+      }));
+    check('حقن HTML: مفيش onerror في أي عنصر',
+      !Array.prototype.some.call(doc.querySelectorAll('*'), function (el) { return el.hasAttribute && el.hasAttribute('onerror'); }));
+    check('حقن HTML: الاسم ظاهر كنص عادي', (doc.body.textContent || '').indexOf('<img') !== -1, (doc.body.textContent || '').slice(0, 80));
+    check('حقن HTML: مفيش تنفيذ', !ctx.w.__xss);
+
+    /* صفحة الطلب */
+    ctx.w.location.hash = '#/q/' + evil.id;
+    ctx.w.dispatchEvent(new ctx.w.Event('hashchange'));
+    await tick(300);
+    check('حقن HTML في صفحة الطلب: مفيش عنصر متزرع',
+      doc.querySelectorAll('img[src="x"]').length === 0 && !ctx.w.__xss);
+    check('حقن HTML في صفحة الطلب: العنوان ظاهر كنص',
+      (doc.body.textContent || '').indexOf('<script>') !== -1, (doc.body.textContent || '').slice(0, 80));
+
+    /* شيت الإشعارات */
+    var bell = doc.getElementById('bell');
+    if (bell) {
+      bell.dispatchEvent(new ctx.w.Event('click', { bubbles: true }));
+      await tick(200);
+      check('حقن HTML في الإشعارات: مفيش عنصر متزرع', doc.querySelectorAll('img[src="x"]').length === 0 && !ctx.w.__xss);
+    }
+    check('حقن HTML: مفيش استثناء', ctx.errors.length === 0, ctx.errors.join(' | ').slice(0, 160));
+    ctx.w.close();
+  })();
+
   console.log('\n' + ok + ' نجح، ' + bad + ' فشل');
   process.exit(bad ? 1 : 0);
 }());
