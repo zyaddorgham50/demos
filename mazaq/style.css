@@ -164,3 +164,7 @@ nav.main+.head-actions{margin-inline-start:0}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot strong{font-family:var(--display);font-size:20px;display:block}
 .foot span,.foot p{font-size:12.5px;color:var(--muted)}
+
+/* review pass 3: bigger tap targets */
+.add{min-height:38px}
+.dclose{width:38px;height:38px;display:grid;place-items:center;font-size:16px}
