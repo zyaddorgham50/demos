@@ -247,3 +247,24 @@ h2{font-size:clamp(26px,4.2vw,42px)}
   .dr{width:100%;height:min(88vh,700px);border-radius:20px 20px 0 0;transform:translateY(100%)}
 }
 @media (prefers-reduced-motion: reduce){.hbg{animation:none}}
+
+/* --- v2: sections added on review pass --- */
+.why{background:var(--bg2)}
+.qual .vg{padding-block:clamp(6px,1vw,12px)}
+.qual .vt p{color:var(--mut);font-size:15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.g2 figure{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh)}
+.g2 img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.g2 figure:hover img{transform:scale(1.045)}
+.g3t{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g3t>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+.g3t h3{font-size:17px;margin:0 0 6px}
+.g3t p{margin:0;color:var(--mut);font-size:14px}
+.why3 .wc p{line-height:1.85}
+@media (max-width:960px){
+  .vg{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .g3t{grid-template-columns:1fr}
+  .qual .vi{order:-1}
+}
+@media (max-width:640px){.gg{grid-template-columns:repeat(2,1fr)}.gitem{aspect-ratio:1/1}}
