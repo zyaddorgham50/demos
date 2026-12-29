@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1628'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%2338d6c4' font-family='sans-serif' font-weight='bold'%3E%D9%81%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Mada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/p1.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"مستر عمرو أبو العطا — فيزياء","address":{"@type":"PostalAddress","addressLocality":"طنطا","addressRegion":"الغربية","addressCountry":"EG"},"telephone":"+201550136516","sameAs":["https://youtube.com/channel/UC65jU_Jhw9n0_CkmKt7fOhA"],"url":"https://zyaddorgham50.github.io/demos/b5/amr/"}</script>
 </head>
@@ -39,7 +40,7 @@
       <div class="card3"><span>الشرح</span><b>قوانين + تطبيق</b></div>
       <div class="card3"><span>الامتحانات</span><b>بعد كل جزء</b></div>
       <div class="card3"><span>المتابعة</span><b>درجة كل امتحان</b></div>
-      <img src="img/p1.jpg" alt="فيزياء">
+      <img src="img/p1.jpg" alt="فيزياء" fetchpriority="high" decoding="async">
     </div>
   </div>
 </section>
@@ -116,7 +117,7 @@
   <div class="wrap">
     <h2>جو الحصص</h2>
     <p class="note">صور توضيحية للشكل العام — مش صور من الحصص.</p>
-    <div class="gg"><img src="img/p4.jpg" alt=""><img src="img/p5.jpg" alt=""><img src="img/p6.jpg" alt=""><img src="img/p7.jpg" alt=""><img src="img/p8.jpg" alt=""><img src="img/p9.jpg" alt=""></div>
+    <div class="gg"><img src="img/p4.jpg" alt="" loading="lazy" decoding="async"><img src="img/p5.jpg" alt="" loading="lazy" decoding="async"><img src="img/p6.jpg" alt="" loading="lazy" decoding="async"><img src="img/p7.jpg" alt="" loading="lazy" decoding="async"><img src="img/p8.jpg" alt="" loading="lazy" decoding="async"><img src="img/p9.jpg" alt="" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -143,7 +144,7 @@
       <div class="vr"><span>القناة</span><b><a href="https://youtube.com/channel/UC65jU_Jhw9n0_CkmKt7fOhA" target="_blank" rel="noopener">يوتيوب</a></b></div>
       <a class="btn solid wide" href="https://wa.me/201550136516" target="_blank" rel="noopener">افتح واتساب</a>
     </div>
-    <div class="ctm"><img src="img/p3.jpg" alt="فيزياء"><div class="pin"><b>مستر عمرو أبو العطا</b><span>فيزياء · طنطا</span></div></div>
+    <div class="ctm"><img src="img/p3.jpg" alt="فيزياء" loading="lazy" decoding="async"><div class="pin"><b>مستر عمرو أبو العطا</b><span>فيزياء · طنطا</span></div></div>
   </div>
 </section>
 
@@ -164,6 +165,8 @@
   </aside>
 </div>
 <div class="toast" id="toast">اتضاف للطلبات ✓</div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
