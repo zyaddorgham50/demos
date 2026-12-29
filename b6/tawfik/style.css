@@ -235,3 +235,6 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
   .pc__f span{text-align:center}
   .pc__f button{width:100%;padding:.4em 0}
 }
+
+/* a11y: standalone footer links get a >=24px tap target */
+.ft li a,.ft p a{display:inline-block;min-height:24px;padding-block:.28em;line-height:1.35}
