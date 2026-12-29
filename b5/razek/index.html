@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1030'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%23d98f4a' font-family='sans-serif' font-weight='bold'%3E%D8%B1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/m1.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"مستر عبدالرازق نبيل — رياضيات","address":{"@type":"PostalAddress","addressLocality":"المنيا","addressRegion":"المنيا","addressCountry":"EG"},"telephone":"+201149462471","url":"https://zyaddorgham50.github.io/demos/b5/razek/"}</script>
 </head>
@@ -36,7 +37,7 @@
       <div class="rate"><b>المنيا</b><span>مجموعات سناتر · متابعة أونلاين · دعم علمي</span></div>
     </div>
     <div class="hi">
-      <img src="img/m1.jpg" alt="رياضيات">
+      <img src="img/m1.jpg" alt="رياضيات" fetchpriority="high" decoding="async">
       <div class="stat"><span>المواد</span><b>بحتة · تطبيقية · إحصاء</b></div>
       <div class="stat"><span>الصفوف</span><b>ثانوية عامة وأزهرية</b></div>
     </div>
@@ -65,7 +66,7 @@
       <div class="mini"><b>المذكرة:</b> مذكرة صغيرة مع كل معسكر</div>
       <a class="btn solid" href="#plan">احجز في المعسكر</a>
     </div>
-    <div class="ci2"><img src="img/m2.jpg" alt="مراجعة"><img src="img/m3.jpg" alt="مراجعة"><img src="img/m4.jpg" alt="مراجعة"></div>
+    <div class="ci2"><img src="img/m2.jpg" alt="مراجعة" loading="lazy" decoding="async"><img src="img/m3.jpg" alt="مراجعة" loading="lazy" decoding="async"><img src="img/m4.jpg" alt="مراجعة" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -119,7 +120,7 @@
   <div class="wrap">
     <h2>جو المراجعة</h2>
     <p class="note">صور توضيحية للشكل العام — مش صور من الحصص.</p>
-    <div class="gg"><img src="img/m6.jpg" alt=""><img src="img/m7.jpg" alt=""><img src="img/m8.jpg" alt=""><img src="img/m9.jpg" alt=""><img src="img/m11.jpg" alt=""><img src="img/m5.jpg" alt=""></div>
+    <div class="gg"><img src="img/m6.jpg" alt="" loading="lazy" decoding="async"><img src="img/m7.jpg" alt="" loading="lazy" decoding="async"><img src="img/m8.jpg" alt="" loading="lazy" decoding="async"><img src="img/m9.jpg" alt="" loading="lazy" decoding="async"><img src="img/m11.jpg" alt="" loading="lazy" decoding="async"><img src="img/m5.jpg" alt="" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -146,7 +147,7 @@
       <div class="vr"><span>المكان</span><b>المنيا — قرية بهدال مركز المنيا · أكاديمية الفنار</b></div>
       <a class="btn solid wide" href="https://wa.me/201149462471" target="_blank" rel="noopener">افتح واتساب</a>
     </div>
-    <div class="ctm"><img src="img/m7.jpg" alt="مراجعة"><div class="pin"><b>مستر عبدالرازق نبيل</b><span>رياضيات · المنيا</span></div></div>
+    <div class="ctm"><img src="img/m7.jpg" alt="مراجعة" loading="lazy" decoding="async"><div class="pin"><b>مستر عبدالرازق نبيل</b><span>رياضيات · المنيا</span></div></div>
   </div>
 </section>
 
@@ -167,6 +168,8 @@
   </aside>
 </div>
 <div class="toast" id="toast">اتضاف للطلبات ✓</div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
