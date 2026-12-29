@@ -277,3 +277,16 @@ h2{font-size:clamp(26px,4.2vw,42px)}
 .hero .hrow b{color:#f6dda8;font-size:15px}
 .hero .hrow span{color:#ddcbb8}
 .hero .kick{color:#f0d59a;border-color:rgba(240,213,154,.55);background:rgba(20,11,9,.45)}
+
+/* --- v2: sections added on review pass --- */
+.choose{padding-top:0}
+.choose .vt p{color:var(--mut);font-size:15px}
+.who{padding-top:0}
+
+/* --- v2 fixes --- */
+@media (max-width:900px){
+  .choose .vg,.who .why3{grid-template-columns:1fr}
+  .choose .vi{order:-1}
+  .choose .vi img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+  .choose .vlist li{flex-direction:column;align-items:flex-start;gap:2px}
+}
