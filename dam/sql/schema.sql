@@ -354,6 +354,12 @@ CREATE INDEX IF NOT EXISTS bd_pledges_req_idx ON public.bd_pledges USING btree (
 CREATE UNIQUE INDEX IF NOT EXISTS bd_pledges_uniq ON public.bd_pledges USING btree (request_id, donor_phone);
 CREATE INDEX IF NOT EXISTS bd_requests_hospital_idx ON public.bd_requests USING btree (hospital_id, created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS bd_requests_idem_uniq ON public.bd_requests USING btree (hospital_id, idem_key) WHERE (idem_key IS NOT NULL);
+CREATE INDEX IF NOT EXISTS bd_requests_open_feed_idx ON public.bd_requests USING btree ((
+CASE urgency
+    WHEN 'critical'::text THEN 0
+    WHEN 'urgent'::text THEN 1
+    ELSE 2
+END), GREATEST(created_at, COALESCE(reopened_at, created_at)) DESC, id DESC) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_open_gov_idx ON public.bd_requests USING btree (hospital_id, governorate) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_open_idx ON public.bd_requests USING btree (status, created_at DESC);
 CREATE INDEX IF NOT EXISTS bd_requests_type_idx ON public.bd_requests USING btree (blood_type, status);
@@ -1609,13 +1615,18 @@ declare out jsonb; v_total bigint; v_lim int; v_off int;
 begin
   v_lim := greatest(1, least(coalesce(p_limit, 40), 100));
   v_off := greatest(0, coalesce(p_offset, 0));
-  select coalesce(jsonb_agg(x.j order by x.rank, x.sort_at desc, x.id desc), '[]'::jsonb),
-         coalesce(max(x.total), 0) into out, v_total
-    from (
+  select count(*) into v_total
+    from public.bd_requests r
+   where r.status = 'open'
+     and r.hospital_id in (select h.user_id from public.bd_hospitals h
+                             join public.bd_users hu on hu.id = h.user_id
+                            where h.verified and hu.is_active)
+     and (p_type is null or p_type = '' or r.blood_type = p_type)
+     and (p_gov is null or p_gov = '' or r.governorate = p_gov);
+  select coalesce(jsonb_agg(x.j order by x.rank, x.sort_at desc, x.id desc), '[]'::jsonb) into out from (
     select public.bd_request_json(r, (select count(*) from public.bd_pledges pl where pl.request_id = r.id), false) as j,
            case r.urgency when 'critical' then 0 when 'urgent' then 1 else 2 end as rank,
-           greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) as sort_at, r.id,
-           count(*) over () as total
+           greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) as sort_at, r.id
       from public.bd_requests r
      where r.status = 'open'
        and r.hospital_id in (select h.user_id from public.bd_hospitals h
@@ -1626,18 +1637,6 @@ begin
      order by rank, greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) desc, r.id desc
      limit v_lim offset v_off
   ) x;
-  /* لو الصفحة فاضية (offset عدّى آخر صف) الـover () مش بيرجع حاجة، فبنعدّ
-     بالطريقة القديمة في الحالة النادرة دي بس — الرقم لازم يفضل صح. */
-  if jsonb_array_length(out) = 0 then
-    select count(*) into v_total
-      from public.bd_requests r
-     where r.status = 'open'
-       and r.hospital_id in (select h.user_id from public.bd_hospitals h
-                               join public.bd_users hu on hu.id = h.user_id
-                              where h.verified and hu.is_active)
-       and (p_type is null or p_type = '' or r.blood_type = p_type)
-       and (p_gov is null or p_gov = '' or r.governorate = p_gov);
-  end if;
   return jsonb_build_object('ok', true, 'requests', out, 'total', v_total,
     'shown', (select count(*) from jsonb_array_elements(out)), 'offset', v_off);
 end $function$;
