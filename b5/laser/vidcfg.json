@@ -1,0 +1,33 @@
+{
+ "font": "Changa",
+ "bg": "#0d0d0d",
+ "fg": "#f4f4f0",
+ "accent": "#c8f135",
+ "dur": 3.2,
+ "scenes": [
+  {
+   "kick": "ليزر وان — أسيوط",
+   "title": "ستايل لكل يوم",
+   "sub": "أبراج السعوديين — كورنيش النيل",
+   "img": "/workspace/lead5/laser/img/f1.jpg"
+  },
+  {
+   "kick": "القسم",
+   "title": "ملابس",
+   "sub": "قطع يومية وخروج",
+   "img": "/workspace/lead5/laser/img/f2.jpg"
+  },
+  {
+   "kick": "القسم",
+   "title": "أحذية وإكسسوارات",
+   "sub": "تكمل اللوك",
+   "img": "/workspace/lead5/laser/img/f3.jpg"
+  },
+  {
+   "kick": "الطلب",
+   "title": "كلّمنا على واتساب",
+   "sub": "01030855764",
+   "img": "/workspace/lead5/laser/img/f4.jpg"
+  }
+ ]
+}
