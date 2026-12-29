@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d0d'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%23c8f135' font-family='sans-serif' font-weight='bold'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&family=Mada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/f1.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"ليزر وان أسيوط","address":{"@type":"PostalAddress","streetAddress":"أبراج السعوديين، كورنيش النيل","addressLocality":"أسيوط","addressRegion":"قسم ثان أسيوط","addressCountry":"EG"},"telephone":"+201030855764","openingHours":"Mo-Su 10:00-23:00","url":"https://zyaddorgham50.github.io/demos/b5/laser/"}</script>
 </head>
@@ -35,7 +36,7 @@
       <div class="cta"><a class="btn solid" href="#order">ابعت طلبك</a><a class="btn ghost" href="#look">شوف اللوك بوك</a></div>
       <div class="rate"><b>٤.٨</b><span>من ١٧٢ تقييم · والفرع ٥.٠ من ٨ تقييمات</span></div>
     </div>
-    <div class="hi"><img src="img/f1.jpg" alt="لوك"><img src="img/f2.jpg" alt="لوك"><img src="img/f3.jpg" alt="لوك"></div>
+    <div class="hi"><img src="img/f1.jpg" alt="لوك" fetchpriority="high" decoding="async"><img src="img/f2.jpg" alt="لوك" loading="lazy" decoding="async"><img src="img/f3.jpg" alt="لوك" loading="lazy" decoding="async"></div>
   </div>
   <div class="mq" aria-hidden="true"><div class="mqt" id="mq"><span>ملابس</span><i>/</i><span>أحذية</span><i>/</i><span>إكسسوارات</span><i>/</i><span>طلب على واتساب</span><i>/</i></div></div>
 </section>
@@ -56,7 +57,7 @@
   <div class="wrap">
     <div class="lh"><div><span class="kick">لوك بوك</span><h2>أشكال من الستايل</h2></div><p>صور توضيحية للشكل العام — القطع المتاحة بتتغير، واسأل عن المتوفر على واتساب.</p></div>
     <div class="lg2">
-      <img src="img/f7.jpg" alt=""><img src="img/f8.jpg" alt=""><img src="img/f9.jpg" alt=""><img src="img/f10.jpg" alt=""><img src="img/f11.jpg" alt=""><img src="img/f12.jpg" alt="">
+      <img src="img/f7.jpg" alt="" loading="lazy" decoding="async"><img src="img/f8.jpg" alt="" loading="lazy" decoding="async"><img src="img/f9.jpg" alt="" loading="lazy" decoding="async"><img src="img/f10.jpg" alt="" loading="lazy" decoding="async"><img src="img/f11.jpg" alt="" loading="lazy" decoding="async"><img src="img/f12.jpg" alt="" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -127,7 +128,7 @@
       <div class="vr"><span>واتساب</span><b><a href="https://wa.me/201030855764" target="_blank" rel="noopener">01030855764</a></b></div>
       <a class="btn solid wide" href="https://wa.me/201030855764" target="_blank" rel="noopener">افتح واتساب</a>
     </div>
-    <div class="vm"><img src="img/f2.jpg" alt="الفرع"><div class="pin"><b>ليزر وان</b><span>كورنيش النيل — أسيوط</span></div></div>
+    <div class="vm"><img src="img/f2.jpg" alt="الفرع" loading="lazy" decoding="async"><div class="pin"><b>ليزر وان</b><span>كورنيش النيل — أسيوط</span></div></div>
   </div>
 </section>
 
@@ -148,6 +149,8 @@
   </aside>
 </div>
 <div class="toast" id="toast">اتضاف للطلبات ✓</div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
