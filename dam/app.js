@@ -8,6 +8,7 @@
   var TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
   var MSG_MORE_FAIL = 'مش قادر أجيب الباقي — جرب تاني';   /* نفس الرسالة في ٤ أماكن */
   var K_TOKEN = 'dam.v2.token';
+  var K_ROLE = 'dam.v2.role';   /* آخر دور معروف (متبرع/مستشفى) — بيتحفظ عشان نبدأ جلب الشاشة قبل التحقق من الجلسة */
 
   var app = document.getElementById('app');
   var tabbar = document.getElementById('tabbar');
@@ -292,10 +293,15 @@
     notifState = { items: [], unread: 0, seen: {}, loadedOnce: false, total: 0 };
   }
   function setMe(u) {
-    if (!u) { state.me = null; lastUserId = null; resetUserCaches(); renderBell(); return; }
+    if (!u) {
+      state.me = null; lastUserId = null; resetUserCaches(); renderBell();
+      try { localStorage.removeItem(K_ROLE); } catch (e) {}
+      return;
+    }
     if (lastUserId && lastUserId !== u.id) resetUserCaches();
     lastUserId = u.id;
     state.me = u;
+    try { if (u.role) localStorage.setItem(K_ROLE, u.role); } catch (e) {}
   }
 
   /* فشل الشبكة مش زي «الجلسة انتهت»: النت بيقطع ثانية، فمينفعش نطرد المستشفى
@@ -2740,6 +2746,16 @@
   }
 
   /* ---------------- البداية ---------------- */
+  /* بيبدأ جلب بيانات الشاشة اللي المستخدم بيروح لها على طول، بالتوازي مع
+     التحقق من الجلسة. بيرجع بسرعة ومش بيرمي أخطاء. */
+  function prefetchScreenData() {
+    if (!state.token) return;
+    var role = null;
+    try { role = localStorage.getItem(K_ROLE); } catch (e) { return; }
+    if (role === 'donor') donorHomeData().catch(function () {});
+    else if (role === 'hospital') hospitalData('').catch(function () {});
+  }
+
   function boot() {
     state.token = loadToken();
     window.addEventListener('online', netBack);
@@ -2759,6 +2775,12 @@
        سبب يستنى التحقق من الجلسة — قبل كده كان بيبدأ بعد ما bd_me_json يرجع
        (٧٥٠ مللي زيادة قبل ما جرّس الإشعارات يظهر رقمه). */
     var notifFirst = state.token ? fetchNotifs({}) : null;
+    /* جولة ٢٧٩: شاشة «حسابي» للمتبرع (ولوحة المستشفى) كانت بتستنى التحقق من
+       الجلسة (~٧٠٠ مللي) وبعدها تبدأ تجيب بياناتها (~٧٠٠ كمان) — يعني ثانيتين
+       قبل ما تشوف حاجة. الدور محفوظ على الجهاز من آخر مرة، فبنبدأ جلب بيانات
+       الشاشة على طول بالتوازي مع التحقق. لو الدور اتغيّر، setMe بتفضّي الكاش
+       والطلب بيتبعت تاني عادي؛ ولو الطلب فشل مش بيتخزن. */
+    prefetchScreenData();
     refreshMe().then(function () {
       renderTabs();
       if (!notifFirst) fetchNotifs({});
