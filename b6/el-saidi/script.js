@@ -32,7 +32,7 @@ const io=new IntersectionObserver(es=>{
 const rail=document.getElementById('rail');
 rail.innerHTML=DISHES.map((d,i)=>`
   <article class="dish rv">
-    <div class="dish__img"><img src="img/${d.img}.jpg" alt="${d.n}" loading="lazy"><span>صورة توضيحية</span></div>
+    <div class="dish__img"><img src="img/${d.img}.jpg" alt="${d.n}" loading="lazy" decoding="async"><span>صورة توضيحية</span></div>
     <div class="dish__b">
       <h3>${d.n}</h3><p>${d.d}</p>
       <div class="dish__f"><span>السعر على واتساب</span><button class="addbtn" data-i="${i}">أضف</button></div>
