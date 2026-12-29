@@ -29,6 +29,7 @@
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
       </button>
+      <button class="ctgl" id="cartBtn" aria-label="سلة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span id="cartCount">0</span></button>
       <a class="bbtn" href="https://wa.me/201000417121?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%AF%D8%A7%D8%B1%D9%8A%D9%86" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M4 20l1.4-3.6A8 8 0 0 1 20 12"/></svg>
         اطلب
@@ -237,6 +238,31 @@
   </div>
 </section>
 
+
+<section class="reel" id="reel">
+  <div class="wrap reelw">
+    <div class="reeltxt rv">
+      <span class="eyebrow">جولة في المطبخ</span>
+      <h2>من الفرن<br>للعلبة</h2>
+      <p>الصواني بتطلع من الفرن، بتتقطّع، وبتتوزن. الفيديو ده بيوريك الشكل العام لطريقة التحضير والتغليف قبل ما توصلك.</p>
+      <a class="btn ghost" href="#range">شوف الكتالوج</a>
+    </div>
+    <div class="reelvid rv">
+      <video src="img/reel.mp4" poster="img/s1.jpg" muted loop playsinline preload="metadata" controls></video>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <h2 class="rv">شكل الحلويات</h2>
+    <p class="gnote rv">صور توضيحية للشكل العام — مش صور من المحل.</p>
+    <div class="galgrid rv">
+      <img src="img/s1.jpg" alt="بقلاوة"><img src="img/s2.jpg" alt="حلويات شرقية"><img src="img/s3.jpg" alt="صينية حلويات"><img src="img/s4.jpg" alt="بقلاوة بالفستق"><img src="img/s5.jpg" alt="حلويات مشكلة"><img src="img/s6.jpg" alt="قطع حلويات"><img src="img/s7.jpg" alt="حلويات على صينية"><img src="img/s8.jpg" alt="بقلاوة بالعسل">
+    </div>
+  </div>
+</section>
+
 <section class="why">
   <div class="wrap wgrid">
     <div class="wlead rv">
@@ -313,6 +339,17 @@
 </footer>
 
 <div class="mbar"><a href="tel:01000417121">اتصال</a><a class="pri" href="https://wa.me/201000417121" target="_blank" rel="noopener">اطلب على واتساب</a></div>
+
+<div class="cartov" id="cartOv" aria-hidden="true">
+  <aside class="cartd" role="dialog" aria-label="سلة الطلب">
+    <div class="cartdh"><h3>طلبك</h3><button id="cartClose" aria-label="إغلاق">✕</button></div>
+    <div class="cartdb" id="cartBody"></div>
+    <div class="cartdf">
+      <p class="cnote">الأسعار مش منشورة للمحل — الطلب بيتبعت بالأصناف والكميات والسعر بيتأكد على واتساب.</p>
+      <button class="btn solid wide" id="cartSend">ابعت الطلب على واتساب</button>
+    </div>
+  </aside>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

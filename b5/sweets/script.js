@@ -94,6 +94,7 @@ rtable.innerHTML = CATALOG.map((r, i) => `
     <span class="rn">${String(i + 1).padStart(2, "0")}</span>
     <div class="rmain"><b>${r[0]}</b><span>${r[1]}</span></div>
     <p>${r[2]}</p>
+    <button class="radd" data-i="${i}">أضف</button>
   </div>`).join("");
 
 /* ---------- cake builder ---------- */
@@ -256,3 +257,53 @@ const ribbon = document.getElementById("ribbon");
 ribbon.innerHTML += ribbon.innerHTML;
 go(0);
 paint();
+
+/* ---------- cart ---------- */
+const cart = new Map();
+const cartBtn = document.getElementById("cartBtn");
+const cartOv = document.getElementById("cartOv");
+const cartBody = document.getElementById("cartBody");
+function drawCart() {
+  let n = 0;
+  cartBody.innerHTML = "";
+  if (!cart.size) cartBody.innerHTML = '<p class="cempty">لسه مفيش حاجة في الطلب.<br>اختار من الكتالوج وابدأ.</p>';
+  cart.forEach((it, k) => {
+    n += it.q;
+    const row = document.createElement("div");
+    row.className = "crow";
+    row.innerHTML = `<div><b>${it.n}</b><small>${it.d}</small></div>
+      <div class="cqty"><button data-m="-">−</button><span>${it.q}</span><button data-m="+">+</button></div>`;
+    row.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const q = it.q + (b.dataset.m === "+" ? 1 : -1);
+      if (q <= 0) cart.delete(k); else cart.set(k, { ...it, q });
+      drawCart();
+    });
+    cartBody.appendChild(row);
+  });
+  document.getElementById("cartCount").textContent = n;
+}
+document.querySelectorAll(".radd").forEach(b => {
+  b.onclick = () => {
+    const r = CATALOG[+b.dataset.i];
+    const k = r[0];
+    cart.set(k, { n: r[0], d: r[2], q: (cart.get(k)?.q || 0) + 1 });
+    drawCart();
+    b.classList.add("done"); b.textContent = "اتضاف ✓";
+    setTimeout(() => { b.classList.remove("done"); b.textContent = "أضف"; }, 1400);
+    cartBtn.animate([{ transform: "scale(1)" }, { transform: "scale(1.14)" }, { transform: "scale(1)" }], { duration: 260 });
+  };
+});
+cartBtn.onclick = () => { cartOv.classList.add("open"); cartOv.setAttribute("aria-hidden", "false"); };
+document.getElementById("cartClose").onclick = () => { cartOv.classList.remove("open"); cartOv.setAttribute("aria-hidden", "true"); };
+cartOv.addEventListener("click", e => { if (e.target === cartOv) { cartOv.classList.remove("open"); cartOv.setAttribute("aria-hidden", "true"); } });
+document.getElementById("cartSend").onclick = () => {
+  if (!cart.size) { cartOv.classList.remove("open"); document.getElementById("range").scrollIntoView(); return; }
+  const L = ["مساء الخير، عايز أطلب من حلواني دارين:", ""];
+  cart.forEach(it => L.push(`• ${it.n} × ${it.q}`));
+  L.push("", "ممكن تأكدوا السعر والتوقيت؟", "الاسم: ", "الاستلام: ");
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(L.join("\n"))}`, "_blank");
+};
+drawCart();
+/* reel plays when visible */
+const rv2 = document.querySelector(".reelvid video");
+if (rv2) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rv2.play().catch(() => {}); else rv2.pause(); }), { threshold: .35 }).observe(rv2);
