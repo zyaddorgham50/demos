@@ -108,15 +108,7 @@ setTimeout(() => {
   document.querySelectorAll(".item,.points li,.vcard,.vmap").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; });
 }, 1800);
 
-/* theme toggle */
-const root=document.documentElement;
-const saved=localStorage.getItem('rich-theme');
-if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme:dark)').matches)) root.dataset.theme='dark';
-document.getElementById('themeBtn').onclick=()=>{
-  const dark=root.dataset.theme==='dark';
-  if(dark){delete root.dataset.theme;localStorage.setItem('rich-theme','light');}
-  else{root.dataset.theme='dark';localStorage.setItem('rich-theme','dark');}
-};
+window.b5Theme({key:'rich-theme',buttonId:'themeBtn',light:'#f7efe3',dark:'#14100c'});
 /* reveal new blocks */
 const extra=document.querySelectorAll('.step,.rev,.reel-vid,.reel-txt,.faq-list details,.fcols>div');
 extra.forEach(el=>{el.style.opacity=0;el.style.transform='translateY(16px)';el.style.transition='opacity .6s,transform .6s';io.observe(el);});

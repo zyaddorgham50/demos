@@ -1,19 +1,5 @@
 (function(){
-  var root=document.documentElement;
-  var saved=null;try{saved=localStorage.getItem('aboleefa-theme')}catch(e){}
-  if(saved){root.setAttribute('data-theme',saved)}
-  else if(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches){root.setAttribute('data-theme','dark')}
-  function metaSync(){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',root.getAttribute('data-theme')==='dark'?'#12100e':'#f5f0e7')}
-  metaSync();
-  var tb=document.getElementById('themeBtn');
-  if(tb)tb.addEventListener('click',function(){
-    document.body.classList.add('theming');
-    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('aboleefa-theme',next)}catch(e){}
-    metaSync();
-    setTimeout(function(){document.body.classList.remove('theming')},520);
-  });
+  window.b5Theme({key:'aboleefa-theme',buttonId:'themeBtn',light:'#f5f0e7',dark:'#12100e'});
 
   var prog=document.getElementById('prog');
   function onScroll(){

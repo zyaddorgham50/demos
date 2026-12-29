@@ -1,19 +1,4 @@
-/* ---------- theme ---------- */
-(function () {
-  const root = document.documentElement;
-  const saved = localStorage.getItem("darin-theme");
-  const sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  root.setAttribute("data-theme", saved || sys);
-  const btn = document.getElementById("themeBtn");
-  btn.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.body.classList.add("theming");
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("darin-theme", next);
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#120a0e" : "#33101c");
-    setTimeout(() => document.body.classList.remove("theming"), 520);
-  });
-})();
+window.b5Theme({key:'darin-theme',buttonId:'themeBtn',light:'#33101c',dark:'#120a0e'});
 
 const PHONE = "201000417121";
 

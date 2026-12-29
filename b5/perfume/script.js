@@ -1,18 +1,7 @@
 (function(){
  var root=document.documentElement, WA='201004156554';
  var qcart={},cartBtn=null,cartOv=null,cartBody=null;
- var sv=null;try{sv=localStorage.getItem('mahab-theme')}catch(e){}
- if(sv)root.setAttribute('data-theme',sv);
- else if(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)root.setAttribute('data-theme','dark');
- function ms(){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',root.getAttribute('data-theme')==='dark'?'#1a1018':'#faf4ee')}
- ms();
- var tb=document.getElementById('themeBtn');
- tb&&tb.addEventListener('click',function(){
-   document.body.classList.add('theming');
-   var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
-   root.setAttribute('data-theme',n);try{localStorage.setItem('mahab-theme',n)}catch(e){}ms();
-   setTimeout(function(){document.body.classList.remove('theming')},520);
- });
+ window.b5Theme({key:'mahab-theme',buttonId:'themeBtn',light:'#faf4ee',dark:'#1a1018'});
  var pr=document.getElementById('prog');
  function sc(){
    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;

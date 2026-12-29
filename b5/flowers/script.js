@@ -1,18 +1,4 @@
-/* theme */
-(function () {
-  const root = document.documentElement;
-  const saved = localStorage.getItem("flowers-theme");
-  const sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  root.setAttribute("data-theme", saved || sys);
-  document.getElementById("themeBtn").addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.body.classList.add("theming");
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("flowers-theme", next);
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#150a10" : "#3d1226");
-    setTimeout(() => document.body.classList.remove("theming"), 520);
-  });
-})();
+window.b5Theme({key:'flowers-theme',buttonId:'themeBtn',light:'#3d1226',dark:'#150a10'});
 
 const PHONE = "201060539555";
 
