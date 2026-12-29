@@ -233,3 +233,8 @@ html[data-theme="dark"] .cta{background:#060a07}
   .hero__stats b{font-size:1.2rem}
   .card__p{font-size:.72rem}
 }
+
+/* a11y: 24px tap targets */
+.topbar a{display:inline-block;min-height:24px;padding-block:.25em;line-height:1.3}
+.ft li a{display:inline-block;min-height:24px;padding-block:.3em}
+.ft p a{display:inline-block;min-height:24px;padding-block:.3em;line-height:1.3}
