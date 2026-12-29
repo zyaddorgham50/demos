@@ -1,0 +1,39 @@
+{
+ "font": "Lalezar",
+ "bg": "#2a1410",
+ "fg": "#fbf4ea",
+ "accent": "#c8992e",
+ "dur": 3.4,
+ "scenes": [
+  {
+   "kick": "قصر نابولي",
+   "title": "حلويات بتتعمل كل يوم",
+   "sub": "امتداد شارع يسري راغب — أسيوط",
+   "img": "/workspace/lead5/napoli/img/c1.jpg"
+  },
+  {
+   "kick": "الأكثر طلبًا",
+   "title": "فادج كيك دبي",
+   "sub": "طبقات فادج وكنافة بستاشيو",
+   "img": "/workspace/lead5/napoli/img/c13.jpg"
+  },
+  {
+   "kick": "من الفرن",
+   "title": "كوكيز سخن",
+   "sub": "سكوب كوكيز بشوكولاتة سايحة",
+   "img": "/workspace/lead5/napoli/img/c14.jpg"
+  },
+  {
+   "kick": "للمناسبات",
+   "title": "تورت وبوكسات هدايا",
+   "sub": "تورت على الطلب وبوكسات بتتلف",
+   "img": "/workspace/lead5/napoli/img/c2.jpg"
+  },
+  {
+   "kick": "الطلب",
+   "title": "كلّمنا على واتساب",
+   "sub": "01023335412",
+   "img": "/workspace/lead5/napoli/img/c3.jpg"
+  }
+ ]
+}
