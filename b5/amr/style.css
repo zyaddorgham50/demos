@@ -150,3 +150,17 @@ p{margin:0}
 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .gg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 @media(max-width:900px){.gg{grid-template-columns:1fr 1fr}}
+
+/* --- v2: sections added on review pass --- */
+.why{padding:clamp(38px,5vw,70px) 0;border-block:1px solid var(--line);background:var(--bg2)}
+.method{padding:clamp(38px,5vw,70px) 0}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px);align-items:center}
+.mi{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.mi img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mt p{font-size:13.5px;color:var(--mut);margin:12px 0 14px}
+.mt .btn{margin-top:16px}
+.mistakes{padding:0 0 clamp(38px,5vw,70px)}
+.mistakes .cg2{margin-top:16px}
+.mistakes .cc b{display:block;font-family:var(--disp);font-size:16px;margin-bottom:6px}
+.mistakes .cc span{font-size:12.5px;color:var(--mut);line-height:1.85}
+@media(max-width:900px){.mg{grid-template-columns:1fr}}
