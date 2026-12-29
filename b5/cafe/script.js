@@ -107,3 +107,22 @@ drawCart();
 setTimeout(() => {
   document.querySelectorAll(".item,.points li,.gal-grid img,.vcard,.vmap").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; });
 }, 1800);
+
+/* theme toggle */
+const root=document.documentElement;
+const saved=localStorage.getItem('rich-theme');
+if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme:dark)').matches)) root.dataset.theme='dark';
+document.getElementById('themeBtn').onclick=()=>{
+  const dark=root.dataset.theme==='dark';
+  if(dark){delete root.dataset.theme;localStorage.setItem('rich-theme','light');}
+  else{root.dataset.theme='dark';localStorage.setItem('rich-theme','dark');}
+};
+/* reveal new blocks */
+const extra=document.querySelectorAll('.step,.rev,.reel-vid,.reel-txt,.faq-list details,.fcols>div');
+extra.forEach(el=>{el.style.opacity=0;el.style.transform='translateY(16px)';el.style.transition='opacity .6s,transform .6s';io.observe(el);});
+setTimeout(()=>extra.forEach(el=>{el.style.opacity=1;el.style.transform='none';}),1800);
+/* lazy videos: play the reel only when visible */
+const rv=document.querySelector('.reel-vid video');
+if(rv){
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rv.play().catch(()=>{});}else{rv.pause();}}),{threshold:.35}).observe(rv);
+}
