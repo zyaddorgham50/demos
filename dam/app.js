@@ -573,6 +573,10 @@
   function openNotifs() {
     if (!state.me) { go('#/login'); return; }
     openSheet('<h2>الإشعارات</h2><div id="n-box" class="mt-10"><div class="spinner"></div></div>');
+    /* جولة ٢٩٠: الشيت كان بيعرض لودينج لحد ما نداء الإشعارات يرجع (~نصف ثانية أو
+       أكتر على الموبايل) مع إن معانا آخر نسخة من الجرس (أحدث من ٣٠ ثانية). بنرسمها
+       على طول والتحديث بييجي بعده ويكتب فوقها. */
+    if ((notifState.items || []).length) paintNotifsSheet();
     fetchNotifs({ sheet: true });
   }
 
