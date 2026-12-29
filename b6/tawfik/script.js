@@ -1,89 +1,113 @@
 const WA='201128894929';
-const ITEMS=[
- {n:'تيشيرت قطن أبيض',d:'قطن ١٠٠٪، مقاسات S–XXL.',img:'i1',t:'رجالي'},
- {n:'قميص مطوي كلاسيك',d:'قميص بأكمام طويلة، ألوان متعددة.',img:'i2',t:'رجالي'},
- {n:'قميص كلاسيك معلّق',d:'قماش خفيف للصيف، مقاسات M–XL.',img:'i3',t:'رجالي'},
- {n:'جاكيت خفيف',d:'مناسب للصبح والمسا، مقاسات S–L.',img:'i4',t:'رجالي'},
- {n:'طقم رجالي كامل',d:'قميص وبنطلون بنفس القماش.',img:'i5',t:'رجالي'},
- {n:'بيجامة قطن',d:'طقم بيت قطن، مقاسات من ٢ لـ ١٤ سنة.',img:'i6',t:'أطفال'},
- {n:'تفصيل قميص على المقاس',d:'تختار القماش والمقاس، ٣ أيام عمل.',img:'i7',t:'تفصيل'},
- {n:'تفصيل فستان/جيبة',d:'حريمي على المقاس، قماش من عندك أو من عندنا.',img:'i8',t:'تفصيل'},
+const P=[
+ {n:'جلباب أطفال كحلي',c:'جلباب',s:'٤–٨ سنين',d:'جلباب قطن للأطفال، خفيف ومريح للحر.',i:'img/p1.jpg'},
+ {n:'جلباب رجالي زيتي',c:'جلباب',s:'M–XXL',d:'جلباب قطن بلون زيتي، واسع ومريح.',i:'img/p2.jpg'},
+ {n:'جلباب شتوي',c:'جلباب',s:'L–XXL',d:'جلباب بقماش تقيل شوية، للشتا والجمعة.',i:'img/p3.jpg'},
+ {n:'جلباب صوف',c:'جلباب',s:'M–XL',d:'جلباب صوف بكابوش، دافي جدًا.',i:'img/p4.jpg'},
+ {n:'تيشيرت قطن',c:'قمصان',s:'S–XL',d:'تيشيرت قطن سادة، أساسي في الدولاب.',i:'img/p5.jpg'},
+ {n:'قميص مقلم',c:'قمصان',s:'M–XL',d:'قميص مقلم بقماش ناعم، شغل وخروج.',i:'img/p6.jpg'},
+ {n:'قميص كلاسيك',c:'قمصان',s:'M–XXL',d:'قميص بقصة مستقيمة، ينفع رسمي.',i:'img/p7.jpg'},
+ {n:'بنطلون جينز',c:'قمصان',s:'٣٠–٣٨',d:'جينز مستقيم، قماش يتحمل الاستخدام.',i:'img/p8.jpg'},
+ {n:'قميص كاروهات',c:'قمصان',s:'M–XL',d:'قميص كاروهات دافي، للشتا.',i:'img/p9.jpg'},
+ {n:'قميص أبيض',c:'قمصان',s:'M–XXL',d:'قميص أبيض قطن، للمناسبات والشغل.',i:'img/p10.jpg'},
+ {n:'عباية مطرزة',c:'عبايات',s:'M–XL',d:'عباية سودا بتطريز على الأكمام.',i:'img/p11.jpg'},
+ {n:'عباية سواريه',c:'عبايات',s:'S–L',d:'عباية بقماش ساتان، للمناسبات.',i:'img/p12.jpg'},
+ {n:'عباية كلاسيك',c:'عبايات',s:'M–XXL',d:'عباية سادة بقصة واسعة، تلبس كل يوم.',i:'img/p13.jpg'},
+ {n:'عباية واسعة',c:'عبايات',s:'L–XXL',d:'عباية فضفاضة بقماش خفيف، مريحة للحر.',i:'img/p14.jpg'},
+ {n:'تفصيل قميص',c:'تفصيل',s:'على المقاس',d:'قميص من قماشك أو من أقمشتنا، بقصة تختارها.',i:'img/p15.jpg'},
+ {n:'تفصيل بنطلون',c:'تفصيل',s:'على المقاس',d:'بنطلون قماش أو جينز على مقاسك بالظبط.',i:'img/p16.jpg'},
+ {n:'تفصيل سويتر',c:'تفصيل',s:'على المقاس',d:'سويتر تريكو بقصة تناسبك، شغل شتوي.',i:'img/p17.jpg'},
+ {n:'تفصيل جاكيت',c:'تفصيل',s:'على المقاس',d:'جاكيت خفيف بقماش تختاره، بجيوب على الجناب.',i:'img/p18.jpg'},
+ {n:'تفصيل تريكو',c:'تفصيل',s:'على المقاس',d:'قطعة تريكو بتفصيل يدوي، بتاخد وقت أطول.',i:'img/p19.jpg'},
+ {n:'تفصيل قميص شتوي',c:'تفصيل',s:'على المقاس',d:'قميص بقماش تقيل، للشتا والمناسبات.',i:'img/p20.jpg'}
 ];
 
-/* theme */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const grid=$('#grid'), cartBody=$('#cartBody'), toastEl=$('#toast');
+let cart=[], cat='الكل';
+
 const root=document.documentElement;
 const saved=localStorage.getItem('tw-theme');
-if(saved) root.setAttribute('data-theme',saved);
-document.getElementById('themeBtn').addEventListener('click',()=>{
-  const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-  root.setAttribute('data-theme',next); localStorage.setItem('tw-theme',next);
+if(saved) root.dataset.theme=saved;
+$('#themeBtn').addEventListener('click',()=>{
+  const t=root.dataset.theme==='dark'?'light':'dark';
+  root.dataset.theme=t; localStorage.setItem('tw-theme',t);
 });
 
-/* list */
-const listEl=document.getElementById('list');
-listEl.innerHTML=ITEMS.map((it,i)=>`
- <li class="item rv">
-   <div class="item__img"><img src="img/${it.img}.jpg" alt="${it.n}" loading="lazy"></div>
-   <div><h3>${it.n}</h3><p>${it.d}</p><span class="tag">${it.t}</span></div>
-   <button data-i="${i}">أضف</button>
- </li>`).join('');
+let tT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
 
-/* cart */
-const CART_KEY='tw-cart';
-let cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');
-const cartN=document.getElementById('cartN'), drawer=document.getElementById('cart'),
-      cartList=document.getElementById('cartList'), toast=document.getElementById('toast'),
-      waSend=document.getElementById('waSend');
-
-function save(){localStorage.setItem(CART_KEY,JSON.stringify(cart))}
-function paint(){
-  cartN.textContent=cart.reduce((t,c)=>t+(c.q||1),0);
-  if(!cart.length){cartList.innerHTML='<li class="empty">السلة فاضية — اختار من الجاهز أو ابعت طلب تفصيل.</li>'}
-  else{
-    cartList.innerHTML=cart.map((c,i)=>`<li><div><b>${c.n}</b><small>${c.d}</small></div><span class="qty"><button data-m="${i}" aria-label="تقليل">−</button><b>${c.q||1}</b><button data-p="${i}" aria-label="زيادة">+</button></span><button data-x="${i}" aria-label="حذف">✕</button></li>`).join('');
-  }
-  const msg=cart.length?encodeURIComponent('السلام عليكم، عايز أطلب:\n'+cart.map(c=>'• '+c.n+((c.q||1)>1?' × '+c.q:'')+' — '+c.d).join('\n')):encodeURIComponent('السلام عليكم، عايز أسأل عن الملابس');
-  waSend.href='https://wa.me/'+WA+'?text='+msg;
+function render(){
+  grid.innerHTML=P.filter(p=>cat==='الكل'||p.c===cat).map(p=>`
+    <article class="pc rv">
+      <div class="pc__img"><img src="${p.i}" alt="${p.n}" loading="lazy"><span>${p.c}</span></div>
+      <div class="pc__b">
+        <h3>${p.n}</h3>
+        <small>${p.d}<br>المقاسات: ${p.s}</small>
+        <div class="pc__f"><span>السعر على واتساب</span><button data-n="${p.n}" data-d="${p.c} · ${p.s}" data-i="${p.i}">أضف</button></div>
+      </div>
+    </article>`).join('');
+  observe();
 }
-let tt;
-function ping(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
-function add(item){
-  const ex=cart.find(c=>c.n===item.n&&c.d===item.d);
-  if(ex){ex.q=(ex.q||1)+1}else{cart.push(Object.assign({},item,{q:1}))}
-  save();paint();
-  cartN.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
-  ping('اتضاف للسلة: '+item.n);
+function observe(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.rv:not(.in)').forEach(el=>io.observe(el));
 }
-listEl.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-i]'); if(!b)return;
-  const it=ITEMS[+b.dataset.i]; add({n:it.n,d:it.t+' · '+it.d});
-});
-cartList.addEventListener('click',e=>{
-  const p=e.target.closest('button[data-p]'), m=e.target.closest('button[data-m]');
-  if(p){const c=cart[+p.dataset.p];if(c){c.q=(c.q||1)+1;save();paint()}return}
-  if(m){const i=+m.dataset.m,c=cart[i];if(!c)return;
-    if((c.q||1)>1){c.q--;save();paint()}else{cart.splice(i,1);save();paint()}return}
-});
-cartList.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-x]'); if(!b)return;
-  cart.splice(+b.dataset.x,1);save();paint();
-});
-document.getElementById('cartBtn').addEventListener('click',()=>{drawer.classList.add('on');drawer.setAttribute('aria-hidden','false')});
-document.getElementById('closeCart').addEventListener('click',()=>{drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')});
-drawer.addEventListener('click',e=>{if(e.target===drawer){drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')}});
+observe();
 
-/* fit form */
-document.getElementById('fitAdd').addEventListener('click',()=>{
-  const h=document.getElementById('h').value.trim(), w=document.getElementById('w').value.trim(),
-        sz=document.getElementById('sz').value, pc=document.getElementById('pc').value;
-  add({n:'طلب تفصيل: '+pc, d:`مقاس ${sz}${h?' · طول '+h+' سم':''}${w?' · وزن '+w+' كجم':''}`});
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  $$('#filters button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cat=b.dataset.cat; render();
 });
 
-paint();
+function count(){return cart.reduce((s,c)=>s+(c.q||1),0)}
+function draw(){
+  $('#cartN').textContent=count();
+  if(!cart.length){cartBody.innerHTML='<p class="empty">السلة فاضية. اختار من الجاهز أو ابدأ تفصيل.</p>'}
+  else{cartBody.innerHTML=cart.map((c,i)=>`
+    <div class="ci">
+      <img src="${c.i}" alt="">
+      <div class="ci__t"><b>${c.n}</b><small>${c.d}</small>
+        <div class="qty"><button data-q="-1" data-i="${i}" aria-label="تقليل">−</button><span>${c.q||1}</span><button data-q="1" data-i="${i}" aria-label="زيادة">+</button></div>
+      </div>
+      <button class="ci__x" data-x="${i}" aria-label="حذف">✕</button>
+    </div>`).join('')}
+  const txt='طلب من توفيق للملابس والتفصيل:\n'+cart.map(c=>'• '+c.n+' ('+c.d+')'+(c.q>1?' × '+c.q:'')).join('\n')+'\n\nالسعر والميعاد يتأكدوا معاكم.';
+  $('#waSend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+}
+function add(n,d,i){
+  const f=cart.find(c=>c.n===n&&c.d===d);
+  if(f)f.q=(f.q||1)+1; else cart.push({n,d,i,q:1});
+  draw(); toast('اتضاف للسلة — '+n);
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-n]'); if(!b)return;
+  add(b.dataset.n,b.dataset.d,b.dataset.i);
+});
+cartBody.addEventListener('click',e=>{
+  const q=e.target.closest('button[data-q]'), x=e.target.closest('button[data-x]');
+  if(q){const i=+q.dataset.i, it=cart[i]; it.q=(it.q||1)+ +q.dataset.q; if(it.q<1)cart.splice(i,1); draw();}
+  if(x){cart.splice(+x.dataset.x,1); draw();}
+});
 
-/* reveal */
-const io=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*60+'ms';io.observe(el)});
+const drawer=$('#cart'), ov=$('#ov');
+function openD(){drawer.classList.add('on');ov.classList.add('on')}
+function closeD(){drawer.classList.remove('on');ov.classList.remove('on')}
+$('#cartBtn').addEventListener('click',openD);
+$('#closeDrawer').addEventListener('click',closeD);
+ov.addEventListener('click',closeD);
+
+/* tailor builder */
+const mType=$('#mType'), mSize=$('#mSize'), mFab=$('#mFab'), mNote=$('#mNote');
+function sum(){
+  const t=mType.value+' · مقاس '+mSize.value+' · '+mFab.value+(mNote.value?' · '+mNote.value:'');
+  $('#mSum').textContent=t; return t;
+}
+[mType,mSize,mFab].forEach(s=>s.addEventListener('change',sum));
+mNote.addEventListener('input',sum);
+$('#mAdd').addEventListener('click',()=>{
+  cart.push({n:'تفصيل: '+mType.value,d:sum(),i:'img/p15.jpg',q:1});
+  draw(); toast('التفصيل اتضاف للسلة');
+});
+
+draw(); render();
