@@ -144,6 +144,14 @@ footer a{display:block;margin:.3rem 0}
   .himg img{border-radius:70px 14px 14px 14px}
 }
 </style>
+<style>
+.xband{overflow:hidden;background:var(--plum);color:var(--cream);border-block:1px solid rgba(0,0,0,.12)}
+.xband__r{display:flex;gap:30px;align-items:center;white-space:nowrap;padding:10px 0;width:max-content;animation:xb 34s linear infinite}
+.xband__r span{font-size:.82rem;font-weight:700;letter-spacing:.4px}
+.xband__r i{font-style:normal;color:var(--rose);font-size:.8rem}
+@keyframes xb{to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.xband__r{animation:none}}
+</style>
 </head>
 <body>
 <header>
@@ -157,6 +165,8 @@ footer a{display:block;margin:.3rem 0}
     </div>
   </div>
 </header>
+<div class="xband" aria-hidden="true"><div class="xband__r"><span>حريمي ورجالي وأطفال</span><i>✦</i><span>مقاسات لكل السن</span><i>✦</i><span>أحلي براند</span><i>✦</i><span>حريمي ورجالي وأطفال</span><i>✦</i><span>مقاسات لكل السن</span><i>✦</i><span>أحلي براند</span><i>✦</i></div></div>
+
 
 <div class="hero" id="top">
   <div class="wrap hg">

@@ -145,6 +145,14 @@ footer a{display:block;margin:.3rem 0}
   .logo{font-size:1rem}
 }
 </style>
+<style>
+.xband{overflow:hidden;background:var(--terra);color:var(--paper);border-block:1px solid rgba(0,0,0,.12)}
+.xband__r{display:flex;gap:30px;align-items:center;white-space:nowrap;padding:10px 0;width:max-content;animation:xb 34s linear infinite}
+.xband__r span{font-size:.82rem;font-weight:700;letter-spacing:.4px}
+.xband__r i{font-style:normal;color:var(--mustard);font-size:.8rem}
+@keyframes xb{to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.xband__r{animation:none}}
+</style>
 </head>
 <body>
 <header>
@@ -158,6 +166,8 @@ footer a{display:block;margin:.3rem 0}
     </div>
   </div>
 </header>
+<div class="xband" aria-hidden="true"><div class="xband__r"><span>كشري على الطريقة الدمياطي</span><i>✦</i><span>حجم كبير وصغير</span><i>✦</i><span>إضافات على كيفك</span><i>✦</i><span>كشري على الطريقة الدمياطي</span><i>✦</i><span>حجم كبير وصغير</span><i>✦</i><span>إضافات على كيفك</span><i>✦</i></div></div>
+
 
 <div class="hero" id="top">
   <img src="img/hero.jpg" alt="طبق كشري">
