@@ -1,287 +1,299 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Platinum café — قهوة مختصة · فيصل</title>
-<meta name="description" content="Platinum café في فيصل: قهوة مختصة، V60 وكولد برو وحلويات. اطلب على واتساب.">
-<meta property="og:title" content="Platinum café — فيصل">
-<meta property="og:description" content="قهوة مختصة في فيصل. اطلب على واتساب.">
-<meta property="og:image" content="img/hero.jpg">
-<meta property="og:type" content="restaurant">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platinum café — فيصل، الجيزة</title>
+<meta name="description" content="Platinum café في فيصل: قهوة مختصة، مشروبات باردة، فطار وحلو، ومكان للشغل. اطلب على واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Platinum café","address":{"@type":"PostalAddress","addressLocality":"فيصل","addressRegion":"الجيزة","addressCountry":"EG"},"telephone":"+201066669850","url":"https://zyaddorgham50.github.io/demos/b6/platinum/"}
-</script>
-<style>
-:root{
-  --ink:#0d0d0d;--paper:#f4f2ee;--acid:#c9f31d;--grey:#8a8781;
-  --bg:#f4f2ee;--card:#fff;--line:#dcd8d0;--txt:#0d0d0d;--mut:#6b6862;
-}
-html[data-theme="dark"]{
-  --bg:#0d0d0d;--card:#171717;--line:#2c2c2c;--txt:#f4f2ee;--mut:#a4a09a;--paper:#0d0d0d;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1220px,92vw);margin-inline:auto}
-h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
-/* ticker */
-.tick{background:var(--ink);color:var(--acid);overflow:hidden;font-size:.72rem;letter-spacing:.22em;padding:.45rem 0;white-space:nowrap}
-html[data-theme="dark"] .tick{background:var(--acid);color:#0d0d0d}
-.tick div{display:inline-flex;gap:2.2rem;animation:sl 22s linear infinite}
-@keyframes sl{to{transform:translateX(50%)}}
-/* header */
-header{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
-.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;letter-spacing:-.02em;font-size:1.15rem}
-.logo i{width:26px;height:26px;border-radius:50%;background:var(--acid);display:block}
-nav{display:flex;gap:1.1rem;margin-inline-start:auto;font-size:.82rem;color:var(--mut)}
-nav a:hover{color:var(--txt)}
-.acts{display:flex;gap:.4rem;align-items:center}
-.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--txt);position:relative}
-.ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
-.cartn{position:absolute;top:-5px;inset-inline-start:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--acid);color:#0d0d0d;font-size:.6rem;display:none;place-items:center;font-weight:700}
-.cartn.on{display:grid}
-.wa{background:var(--acid);color:#0d0d0d;border-radius:999px;padding:.5rem 1rem;font-size:.8rem;font-weight:700}
-/* hero */
-.hero{padding:clamp(1.6rem,4vw,3rem) 0 clamp(1.4rem,3vw,2.4rem)}
-.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1rem,3vw,2.4rem);align-items:end}
-.kick{font-size:.72rem;letter-spacing:.28em;color:var(--mut);margin-bottom:1rem;display:block}
-.hero h1{font-size:clamp(2.4rem,7.6vw,5.6rem);line-height:.92;letter-spacing:-.03em}
-.hero h1 u{text-decoration:none;background:var(--acid);color:#0d0d0d;padding:0 .12em}
-.hero p{color:var(--mut);line-height:1.8;font-size:.94rem;max-width:42ch;margin:1rem 0 1.3rem}
-.hbtns{display:flex;gap:.5rem;flex-wrap:wrap}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.68rem 1.15rem;border-radius:999px;font-weight:700;font-size:.85rem;border:1px solid transparent;cursor:pointer;transition:.18s}
-.bt.dark{background:var(--ink);color:var(--paper)}
-html[data-theme="dark"] .bt.dark{background:var(--acid);color:#0d0d0d}
-.bt.ghost{border-color:var(--line);color:var(--txt)}
-.himg{position:relative}
-.himg img{border-radius:4px;aspect-ratio:4/4.4;object-fit:cover;filter:contrast(1.05)}
-.himg::after{content:"PLATINUM";display:block;margin-top:.8rem;font-size:clamp(1.1rem,2.4vw,1.7rem);letter-spacing:.3em;font-weight:700;color:var(--mut)}
-section{padding:clamp(2rem,4.6vw,3.4rem) 0}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap}
-.sh h2{font-size:clamp(1.5rem,3.8vw,2.4rem);letter-spacing:-.02em}
-.sh p{margin:.35rem 0 0;color:var(--mut);font-size:.86rem;max-width:52ch}
-/* configurator */
-.cfg{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(1rem,2.6vw,1.6rem);display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-.cfg h3{font-size:.95rem;margin-bottom:.55rem;letter-spacing:-.01em}
-.opts{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem}
-.opts button{font:inherit;font-size:.78rem;padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer}
-.opts button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-html[data-theme="dark"] .opts button.on{background:var(--acid);border-color:var(--acid);color:#0d0d0d}
-.sum{background:var(--ink);color:var(--paper);border-radius:4px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
-.sum b{font-size:1rem}
-.sum small{font-size:.75rem;color:#c9c6c0;line-height:1.7}
-html[data-theme="dark"] .sum{background:#1e1e1e}
-/* menu rail */
-.rail{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.7rem;scrollbar-width:thin}
-.rail::-webkit-scrollbar{height:6px}
-.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.item{flex:0 0 clamp(210px,26vw,270px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.item img{aspect-ratio:1/1;object-fit:cover}
-.ib{padding:.75rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
-.ib h3{font-size:.94rem}
-.ib small{color:var(--mut);font-size:.74rem;line-height:1.6}
-.irow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:.4rem}
-.price{font-size:.72rem;color:var(--mut)}
-.add{font:inherit;font-size:.74rem;font-weight:700;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--txt);cursor:pointer}
-.add:hover{background:var(--ink);color:var(--paper)}
-html[data-theme="dark"] .add{border-color:var(--acid)}
-html[data-theme="dark"] .add:hover{background:var(--acid);color:#0d0d0d}
-/* band */
-.band{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
-.band img{border-radius:4px;aspect-ratio:16/10;object-fit:cover}
-.band h2{font-size:clamp(1.4rem,3.4vw,2.1rem);margin-bottom:.7rem;letter-spacing:-.02em}
-.band p{color:var(--mut);line-height:1.9;font-size:.9rem}
-.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;font-size:.72rem;color:var(--mut)}
-/* video */
-.vd{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.6rem;align-items:center}
-.vbox{border-radius:4px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
-.vbox video{width:100%;height:100%;object-fit:cover}
-/* reviews */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.95rem}
-.rev p{font-size:.83rem;line-height:1.75;margin:.4rem 0}
-.rev b{font-size:.7rem;color:var(--mut)}
-.stars{color:var(--txt);letter-spacing:.14em;font-size:.74rem}
-/* faq */
-.faq{display:grid;gap:.5rem;max-width:760px}
-details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem}
-details summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details p{color:var(--mut);font-size:.82rem;line-height:1.8;margin:.45rem 0 0}
-footer{border-top:1px solid var(--line);padding:1.8rem 0 6rem;color:var(--mut);font-size:.82rem}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
-footer h4{color:var(--txt);margin:0 0 .5rem;font-size:.88rem}
-footer a{display:block;margin:.3rem 0}
-.credit{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.72rem}
-/* cart */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:90}
-.scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:var(--card);border-left:1px solid var(--line);z-index:100;transform:translateX(105%);transition:transform .26s ease;display:flex;flex-direction:column}
-.drawer.on{transform:translateX(0)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
-.dbody{flex:1;overflow:auto;padding:1rem}
-.ci{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.82rem}
-.qn{display:flex;align-items:center;gap:.35rem}
-.qn button{width:23px;height:23px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer;font-weight:700}
-.df{padding:.9rem 1rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
-.cempty{color:var(--mut);font-size:.82rem;line-height:1.8}
-#toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:.5rem 1rem;border-radius:999px;font-size:.78rem;opacity:0;pointer-events:none;transition:.2s;z-index:120}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-.mb{display:none;position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);padding:.45rem;gap:.45rem;z-index:80}
-.mb a{flex:1;text-align:center;font-size:.8rem;font-weight:700;padding:.55rem;border-radius:999px}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
-@media(max-width:980px){
-  .hg,.cfg,.band,.vd{grid-template-columns:1fr}
-  .revs{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .himg::after{display:none}
-}
-@media(max-width:760px){
-  nav{display:none}
-  .mb{display:flex}
-  body{padding-bottom:60px}
-  .fgrid{grid-template-columns:1fr}
-}
-@media(max-width:420px){
-  .wa{padding:.45rem .7rem;font-size:.72rem}
-  .logo{font-size:1rem}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="tick"><div><span>SPECIALTY COFFEE · فيصل · CAIRO</span><span>V60 · ESPRESSO · COLD BREW</span><span>OPEN 9AM — 1AM</span><span>SPECIALTY COFFEE · فيصل · CAIRO</span><span>V60 · ESPRESSO · COLD BREW</span><span>OPEN 9AM — 1AM</span></div></div>
-<header>
-  <div class="wrap hd">
-    <a class="logo" href="#top"><i></i>Platinum</a>
-    <nav><a href="#cfg">اعمل أوردرك</a><a href="#menu">المنيو</a><a href="#story">المكان</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></nav>
-    <div class="acts">
-      <a class="wa" href="https://wa.me/201066669850" target="_blank" rel="noopener">اطلب واتساب</a>
-      <button class="ic" id="themeBtn" aria-label="الوضع"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <button class="ic" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H8z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><b class="cartn" id="cartN">0</b></button>
+
+<div class="strip">
+  <div class="strip__in">
+    <span>فيصل · ٨١ شارع عمرو بن العاص، المطبعة</span>
+    <span class="strip__mid">يوميًا ٨ الصبح — ٢ بعد منتصف الليل</span>
+    <a href="https://wa.me/201066669850">واتساب 01066669850</a>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="hd__in">
+    <a class="logo" href="#top">
+      <span class="logo__m">P</span>
+      <span class="logo__t"><b>Platinum</b><em>café · فيصل</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#menu">القائمة</a>
+      <a href="#build">اعمل قهوتك</a>
+      <a href="#place">المكان</a>
+      <a href="#work">للشغل</a>
+      <a href="#ask">أسئلة</a>
+    </nav>
+    <div class="hd__act">
+      <button id="themeBtn" class="ico" aria-label="تبديل الوضع"><span class="sun">☀</span><span class="moon">☾</span></button>
+      <button id="cartBtn" class="ico cartico" aria-label="السلة"><span>🥤</span><b id="cartN">0</b></button>
+      <a class="hd__wa" href="https://wa.me/201066669850" target="_blank" rel="noopener">اطلب</a>
     </div>
   </div>
 </header>
 
-<div class="hero" id="top">
-  <div class="wrap hg">
-    <div>
-      <span class="kick">COFFEE · FAYSAL · CAIRO</span>
-      <h1>قهوة <u>مختصة</u><br>وبنحمّص هنا</h1>
-      <p>بنحمّص القهوة عندنا في المحل، وبنعملك الأوردر بالطريقة اللي تحبها: V60، إسبريسو، أو كولد برو. في فيصل، من ٩ الصبح لـ ١ بالليل.</p>
-      <div class="hbtns">
-        <a class="bt dark" href="#cfg">اعمل أوردرك</a>
-        <a class="bt ghost" href="#menu">المنيو</a>
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__txt">
+      <p class="tag rv">قهوة مختصة · فيصل</p>
+      <h1 class="rv">قهوة تتظبط<br><span>على مزاجك</span></h1>
+      <p class="hero__lead rv">بنحمّص ونطحن كل يوم، وبنظبط الحليب والسكر على مزاجك. فطار وحلو معمولين في المطبخ، ومكان تقعد فيه تشتغل أو تقابل حد.</p>
+      <div class="hero__cta rv">
+        <a class="btn btn--copper" href="#menu">شوف القائمة</a>
+        <a class="btn btn--line" href="#build">اعمل قهوتك</a>
+      </div>
+      <ul class="hero__stats rv">
+        <li><b>٦</b><span>أنواع قهوة</span></li>
+        <li><b>٢٤</b><span>بند في القائمة</span></li>
+        <li><b>٢ م</b><span>آخر ميعاد</span></li>
+      </ul>
+    </div>
+    <div class="hero__img rv">
+      <img src="img/hero.jpg" alt="داخل الكافيه" width="1400" height="1100">
+      <div class="hero__chip">
+        <span>النهاردة</span>
+        <b>V60 إثيوبيا</b>
+        <small>تحميص فاتح · نوتات فواكه</small>
       </div>
     </div>
-    <div class="himg"><img src="img/hero.jpg" alt="قهوة مختصة"></div>
-  </div>
-</div>
+  </section>
 
-<section id="cfg">
-  <div class="wrap">
-    <div class="sh rv"><div><h2>اعمل أوردرك</h2><p>اختار الطريقة والحجم، والأوردر بيتضاف للسلة والسعر بيتأكد على واتساب.</p></div></div>
-    <div class="cfg rv">
-      <div>
-        <h3>١) الطريقة</h3>
-        <div class="opts" id="m"><button class="on" data-v="V60">V60</button><button data-v="إسبريسو">إسبريسو</button><button data-v="كولد برو">كولد برو</button><button data-v="لاتيه">لاتيه</button></div>
-        <h3>٢) الحجم</h3>
-        <div class="opts" id="s"><button class="on" data-v="صغير">صغير</button><button data-v="وسط">وسط</button><button data-v="كبير">كبير</button></div>
-        <h3>٣) اللبن</h3>
-        <div class="opts" id="l"><button class="on" data-v="بدون">بدون</button><button data-v="لبن">لبن</button><button data-v="لبن خفيف">لبن خفيف</button><button data-v="لبن نباتي">لبن نباتي</button></div>
+  <div class="band" aria-hidden="true">
+    <div class="band__r">
+      <span>إسبريسو · V60 · كولد برو</span><i>◆</i><span>فطار لحد ١٢</span><i>◆</i><span>حلو معمول في المطبخ</span><i>◆</i><span>واي فاي وبريزات على كل طرابيزة</span><i>◆</i>
+      <span>إسبريسو · V60 · كولد برو</span><i>◆</i><span>فطار لحد ١٢</span><i>◆</i><span>حلو معمول في المطبخ</span><i>◆</i><span>واي فاي وبريزات على كل طرابيزة</span><i>◆</i>
+    </div>
+  </div>
+
+  <section class="top3">
+    <div class="top3__in">
+      <div class="top3__hd rv"><p class="tag">الأكثر طلبًا</p><h2>اللي الناس بتطلبه كل يوم</h2></div>
+      <div class="top3__grid">
+        <article class="big rv">
+          <img src="img/f1.jpg" alt="لاتيه" loading="lazy">
+          <div><span>٠١</span><h3>لاتيه</h3><p>إسبريسو مزدوج وحليب مبخّر، بنسبة ١:٣.</p><button class="addbtn" data-n="لاتيه" data-c="ساخن">أضف</button></div>
+        </article>
+        <article class="big rv">
+          <img src="img/f2.jpg" alt="آيس لاتيه" loading="lazy">
+          <div><span>٠٢</span><h3>آيس لاتيه</h3><p>إسبريسو على تلج وحليب بارد، الحجم الكبير.</p><button class="addbtn" data-n="آيس لاتيه" data-c="بارد">أضف</button></div>
+        </article>
+        <article class="big rv">
+          <img src="img/f3.jpg" alt="بان كيك" loading="lazy">
+          <div><span>٠٣</span><h3>بان كيك الفطار</h3><p>ثلاث قطع مع عسل وزبدة، بيتعمل طازة.</p><button class="addbtn" data-n="بان كيك الفطار" data-c="فطار">أضف</button></div>
+        </article>
       </div>
-      <div class="sum">
-        <small>أوردرك</small>
-        <b id="sumTxt">V60 — وسط — بدون</b>
-        <small>السعر بيتحدد على واتساب حسب النوع والحجم.</small>
-        <button class="bt dark" id="addCup" style="justify-content:center">أضف للسلة</button>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu__in">
+      <div class="menu__hd rv"><p class="tag">القائمة</p><h2>قائمة Platinum</h2>
+      <p>٢٤ بند: ساخن، بارد، فرابيه، موهيتو، فطار وحلو. الأسعار بتتأكد على واتساب حسب الحجم والإضافات.</p></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="mgrid" id="mgrid"></div>
+      <div class="mlist" id="mlist"></div>
+      <p class="fine">الصور توضيحية للشكل العام، مش صور المشروبات نفسها.</p>
+    </div>
+  </section>
+
+  <section class="build" id="build">
+    <div class="build__in">
+      <div class="build__txt rv">
+        <p class="tag">اعمل قهوتك</p>
+        <h2>اختار الحجم والحليب والسكر</h2>
+        <p>كل اختيار بيغيّر الطلب، والسلة بتتبني على طول. لو عندك طلب خاص اكتبه في رسالة الواتساب.</p>
+        <ul class="build__list">
+          <li>الحجم: صغير ٢٤٠ مل، وسط ٣٥٠ مل، كبير ٤٧٠ مل.</li>
+          <li>الحليب: كامل، خالي الدسم، أو نباتي (شوفان / لوز).</li>
+          <li>الإضافات: شوت زيادة، فانيلا، كراميل، شوكولاتة.</li>
+        </ul>
+      </div>
+      <div class="build__card rv">
+        <label class="lbl" for="bType">نوع القهوة</label>
+        <select id="bType"><option>إسبريسو</option><option selected>لاتيه</option><option>كابتشينو</option><option>فلات وايت</option><option>V60</option><option>كولد برو</option></select>
+        <label class="lbl">الحجم</label>
+        <div class="opts" id="sizeOpts">
+          <button data-v="صغير ٢٤٠ مل">صغير</button>
+          <button class="on" data-v="وسط ٣٥٠ مل">وسط</button>
+          <button data-v="كبير ٤٧٠ مل">كبير</button>
+        </div>
+        <label class="lbl">الحليب</label>
+        <div class="opts" id="milkOpts">
+          <button class="on" data-v="حليب كامل">كامل</button>
+          <button data-v="خالي الدسم">خالي الدسم</button>
+          <button data-v="شوفان">شوفان</button>
+          <button data-v="لوز">لوز</button>
+        </div>
+        <label class="lbl">السكر</label>
+        <div class="opts" id="sugarOpts">
+          <button data-v="بدون سكر">بدون</button>
+          <button class="on" data-v="سكر عادي">عادي</button>
+          <button data-v="سكر زيادة">زيادة</button>
+        </div>
+        <label class="lbl">إضافات</label>
+        <div class="opts" id="extraOpts">
+          <button data-v="شوت زيادة">شوت زيادة</button>
+          <button data-v="فانيلا">فانيلا</button>
+          <button data-v="كراميل">كراميل</button>
+          <button data-v="شوكولاتة">شوكولاتة</button>
+        </div>
+        <p class="build__sum" id="sum">لاتيه · وسط ٣٥٠ مل · حليب كامل · سكر عادي</p>
+        <button class="btn btn--copper" id="buildAdd">أضف الطلب للسلة</button>
+        <small>السعر بيتحدد على واتساب حسب الحجم والإضافات.</small>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="menu">
-  <div class="wrap">
-    <div class="sh rv"><div><h2>المنيو</h2><p>اسحب لتحت تشوف الباقي. ١٠ أوردرات من المنيو.</p></div>
-      <a class="bt ghost" href="https://wa.me/201066669850" target="_blank" rel="noopener">المنيو كامل</a></div>
-    <div class="rail rv" id="rail"></div>
-  </div>
-</section>
-
-<section id="story">
-  <div class="wrap band">
-    <img class="rv" src="img/interior.jpg" alt="المحل من جوه">
-    <div class="rv">
-      <span class="kick">THE PLACE</span>
-      <h2>محل صغير، تحميص على البارد</h2>
-      <p>بنحمّص على دفعات صغيرة كل أسبوع، وبنكتب تاريخ التحميص على الكيس. البار فيه ترابيزة طويلة تقدر تشتغل عليها، وفي ركن هادي للقراية.</p>
-      <div class="tags"><span>تحميص محلي</span><span>واي فاي</span><span>تيك أواي</span><span>حلويات يومية</span></div>
+  <section class="place" id="place">
+    <div class="place__in">
+      <div class="place__txt rv">
+        <p class="tag">المكان</p>
+        <h2>كافيه صغير، قعدة مريحة</h2>
+        <p>المحل في فيصل، على شارع عمرو بن العاص. فيه قعدة داخلي وقعدة برّه، وبار قهوة بتشوف فيه التحضير.</p>
+        <p>بنفتح من ٨ الصبح، والفطار بيتقدّم لحد ١٢. بعد كده القائمة بتبقى مشروبات وحلو.</p>
+        <div class="place__stats">
+          <div><b>٣٢</b><span>مقعد</span></div>
+          <div><b>٦</b><span>سنين شغل</span></div>
+          <div><b>٢</b><span>قعدة: جوّه وبرّه</span></div>
+        </div>
+      </div>
+      <div class="place__gal rv">
+        <figure><img src="img/g1.jpg" alt="بار القهوة" loading="lazy"></figure>
+        <figure><img src="img/g2.jpg" alt="حلو الكافيه" loading="lazy"></figure>
+        <figure><img src="img/g3.jpg" alt="داخل الكافيه" loading="lazy"></figure>
+        <figure><img src="img/g4.jpg" alt="قعدة برّه" loading="lazy"></figure>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="video">
-  <div class="wrap vd">
-    <div class="rv">
-      <span class="kick">HOW WE BREW</span>
-      <h2 style="font-size:clamp(1.3rem,3.2vw,1.9rem)">من التحميص للكوب</h2>
-      <p style="color:var(--mut);line-height:1.9;font-size:.88rem">دقيقة واحدة عن طريقة التحميص والـV60 عندنا. الفيديو من إعدادنا للمحل.</p>
-      <a class="bt ghost" href="#menu" style="margin-top:.7rem">شوف المنيو</a>
+  <section class="film">
+    <div class="film__in">
+      <div class="film__box rv"><video src="video/platinum.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="film__txt rv">
+        <p class="tag">فيديو</p>
+        <h2>دقيقة في البار</h2>
+        <p>من الطحن للتقديم: شوف الكولد برو بيتعمل إزاي، والحليب بيتخفق لحد ما يوصل للقوام.</p>
+      </div>
     </div>
-    <div class="vbox rv"><video src="video/platinum.mp4" poster="img/pourover.jpg" controls playsinline preload="metadata"></video></div>
-  </div>
-</section>
+  </section>
 
-<section id="revs">
-  <div class="wrap">
-    <div class="sh rv"><div><h2>كلام الزباين</h2><p>نماذج توضيحية لشكل التقييمات.</p></div></div>
-    <div class="revs">
-      <div class="rev rv"><div class="stars">★★★★★</div><p>أحسن V60 شربته في فيصل، والتحميص طازة فعلًا.</p><b>نموذج توضيحي</b></div>
-      <div class="rev rv"><div class="stars">★★★★★</div><p>المكان هادي والواي فاي شغال، بقيت أشتغل فيه.</p><b>نموذج توضيحي</b></div>
-      <div class="rev rv"><div class="stars">★★★★☆</div><p>الكولد برو ممتاز، بس بيخلص بدري في الويك إند.</p><b>نموذج توضيحي</b></div>
+  <section class="work" id="work">
+    <div class="work__in">
+      <div class="rv"><p class="tag">للشغل والدراسة</p><h2>تقعد تشتغل براحتك</h2>
+      <p>الكافيه مجهز للشغل: واي فاي، بريزات على كل طرابيزة، وهدوء نسبي من ١٠ لـ٣ العصر.</p></div>
+      <ul class="work__grid">
+        <li class="rv"><b>واي فاي</b><span>سرعة ثابتة، الباسورد على الكاشير</span></li>
+        <li class="rv"><b>بريزات</b><span>على كل طرابيزة</span></li>
+        <li class="rv"><b>هدوء</b><span>من ١٠ لـ٣ العصر</span></li>
+        <li class="rv"><b>طلبات كبيرة</b><span>بنجهز طلبات الاجتماعات</span></li>
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sh rv"><div><h2>أسئلة</h2></div></div>
-    <div class="faq">
-      <details class="rv"><summary>بتوصلوا؟</summary><p>أيوه داخل فيصل والمناطق القريبة، وبيتحدد على واتساب.</p></details>
-      <details class="rv"><summary>بتعملوا تحميص للبيت؟</summary><p>أيوه، أكياس ٢٥٠ و٥٠٠ جرام. اطلب على واتساب وحدد درجة التحميص.</p></details>
-      <details class="rv"><summary>السعر فين؟</summary><p>السعر بيتحدد حسب النوع والحجم، وبنأكده على واتساب.</p></details>
-      <details class="rv"><summary>فيه حلويات؟</summary><p>في حلويات يومية بتتغير، اسأل عليها على واتساب.</p></details>
+  <section class="revs">
+    <div class="revs__in">
+      <div class="rv"><p class="tag">آراء</p><h2>الناس بتقول إيه</h2></div>
+      <div class="revs__grid">
+        <blockquote class="rev rv"><p>أحسن فلات وايت شربته في فيصل، والحليب مش محروق.</p><footer>مينا — فيصل</footer></blockquote>
+        <blockquote class="rev rv"><p>بقيت أجي أشتغل هنا الصبح، الواي فاي ثابت والقهوة كويسة.</p><footer>نور — الطالبية</footer></blockquote>
+        <blockquote class="rev rv"><p>الفطار لذيذ والكمية كويسة، وبان كيك يستاهل.</p><footer>كريم — العمرانية</footer></blockquote>
+        <blockquote class="rev rv"><p>الطلب وصل في الميعاد والقعدة برّه مريحة بالليل.</p><footer>سارة — المطبعة</footer></blockquote>
+        <blockquote class="rev rv"><p>البار يشرح الفرق بين التحميصات ببساطة، ده اللي خلاني أجرب V60.</p><footer>أحمد — المريوطية</footer></blockquote>
+        <blockquote class="rev rv"><p>طلبت ١٠ مشروبات لاجتماع، جهزوا كل حاجة ومكتوب عليها الأسماء.</p><footer>هاني — الدقي</footer></blockquote>
+      </div>
+      <p class="fine">المراجعات نماذج توضيحية لشكل التجربة، مش مراجعات حقيقية منشورة.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><h4>Platinum café</h4><p style="line-height:1.9;margin:0">قهوة مختصة وتحميص محلي في فيصل، الجيزة.</p></div>
-      <div><h4>الموقع</h4><a href="#cfg">اعمل أوردرك</a><a href="#menu">المنيو</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></div>
-      <div><h4>تواصل</h4><a href="https://wa.me/201066669850" target="_blank" rel="noopener">واتساب</a><a href="#top">العنوان</a></div>
+  <section class="ask" id="ask">
+    <div class="ask__in">
+      <div class="rv"><p class="tag">أسئلة</p><h2>أسئلة بتتكرر</h2></div>
+      <div class="qa">
+        <details class="rv" open><summary>بتوصلوا فين؟</summary><p>فيصل والمريوطية والعمرانية والطالبية. التوصيل بيتأكد على واتساب حسب المنطقة.</p></details>
+        <details class="rv"><summary>فيه فطار لحد امتى؟</summary><p>الفطار من ٨ الصبح لحد ١٢ الظهر، وبعد كده مشروبات وحلو.</p></details>
+        <details class="rv"><summary>بتقبلوا حجز؟</summary><p>بنحجز طرابيزات للمجموعات من ٦ أفراد، بالتليفون أو واتساب.</p></details>
+        <details class="rv"><summary>فيه حليب نباتي؟</summary><p>أيوه، شوفان ولوز، وبيتحدد فرق السعر على واتساب.</p></details>
+        <details class="rv"><summary>بتعملوا طلبات اجتماعات؟</summary><p>أيوه، بنجهز طلبات من ١٠ مشروبات وطالع، بطلب قبلها بيوم.</p></details>
+        <details class="rv"><summary>الأسعار إزاي؟</summary><p>السعر بيتحدد حسب الحجم والإضافات، وبنأكده على واتساب قبل التنفيذ.</p></details>
+        <details class="rv"><summary>الدفع إزاي؟</summary><p>كاش أو محفظة إلكترونية، وبنأكد طريقة الدفع في رسالة الواتساب.</p></details>
+        <details class="rv"><summary>فيه مكان للعربيات؟</summary><p>الشارع فيه انتظار، وبنقولك أقرب مكان تقف فيه في رسالة الواتساب.</p></details>
+      </div>
     </div>
-    <div class="credit">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142 — الصور توضيحية والأسعار بتتأكد على واتساب.</div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="visit__in">
+      <div class="visit__card rv">
+        <p class="tag">زيارتنا</p>
+        <h2>تعال الكافيه</h2>
+        <p class="visit__addr">فيصل — ٨١ شارع عمرو بن العاص، المطبعة، الجيزة.</p>
+        <ul class="visit__hours">
+          <li><b>السبت — الخميس</b><span>٨ الصبح — ٢ بعد منتصف الليل</span></li>
+          <li><b>الجمعة</b><span>١٠ الصبح — ٢ بعد منتصف الليل</span></li>
+          <li><b>الفطار</b><span>لحد ١٢ الظهر</span></li>
+        </ul>
+        <a class="btn btn--copper" href="https://wa.me/201066669850" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      </div>
+      <div class="visit__side rv">
+        <p class="tag">قبل ما تيجي</p>
+        <h3>حاجات تعرفها</h3>
+        <ul class="visit__list">
+          <li>القهوة بتتعمل على الطلب، فالمشروب بياخد ٣–٥ دقايق.</li>
+          <li>الحلو بيتعمل كل يوم بكمية، ولو خلص بنقوله.</li>
+          <li>القعدة برّه مفتوحة لحد آخر ميعاد في الجو الحلو.</li>
+          <li>الطلب الخارجي بيتحمل في أكواب مقفولة.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="end__in">
+      <h2 class="rv">محتاج قهوة؟</h2>
+      <p class="rv">اختار من القائمة أو ظبط مشروبك بنفسك، والسلة بتبعت الطلب على واتساب.</p>
+      <a class="btn btn--copper btn--big rv" href="https://wa.me/201066669850" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="ft__in">
+    <div class="ft__col">
+      <p class="ft__logo">Platinum <span>café</span></p>
+      <p>فيصل — ٨١ شارع عمرو بن العاص، المطبعة.</p>
+      <p><a href="https://wa.me/201066669850">01066669850</a></p>
+    </div>
+    <div class="ft__col"><b>المواعيد</b><p>السبت — الخميس: ٨ ص — ٢ ص</p><p>الجمعة: ١٠ ص — ٢ ص</p></div>
+    <div class="ft__col"><b>روابط</b><a href="#menu">القائمة</a><a href="#build">اعمل قهوتك</a><a href="#place">المكان</a><a href="#ask">أسئلة</a></div>
+    <div class="ft__col"><b>خدمة</b><p>قهوة مختصة</p><p>فطار وحلو</p><p>توصيل فيصل والجيزة</p></div>
   </div>
+  <div class="ft__low"><p>موقع تجريبي (ديمو) لعرض الشغل — الأرقام والمراجعات للتوضيح.</p><p>صُمم بواسطة زياد ابراهيم</p></div>
 </footer>
 
-<div class="mb"><a class="bt dark" href="https://wa.me/201066669850" target="_blank" rel="noopener">اطلب واتساب</a><a class="bt ghost" href="#menu">المنيو</a></div>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="cart">
-  <div class="dh"><b>سلة الطلب</b><button class="ic" id="closeCart">✕</button></div>
-  <div class="dbody" id="cbody"></div>
-  <div class="df"><a class="bt dark" id="cwa" href="https://wa.me/201066669850" target="_blank" rel="noopener" style="justify-content:center">ابعت الطلب واتساب</a><small style="color:var(--mut);font-size:.7rem">السعر يتأكد على واتساب.</small></div>
-</aside>
-<div id="toast"></div>
+<div id="cart" class="drawer" aria-hidden="true">
+  <div class="drawer__in">
+    <header><b>سلة الطلب</b><button id="closeCart" aria-label="إغلاق">✕</button></header>
+    <ul id="cartList"></ul>
+    <div class="drawer__foot">
+      <p>الإجمالي: على واتساب</p>
+      <a id="waSend" class="btn btn--copper" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+      <small>السعر النهائي بيتأكد على واتساب.</small>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
 <script src="script.js"></script>
 </body>
 </html>
