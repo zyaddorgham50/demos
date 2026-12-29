@@ -362,6 +362,7 @@ CASE urgency
 END), GREATEST(created_at, COALESCE(reopened_at, created_at)) DESC, id DESC) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_open_gov_idx ON public.bd_requests USING btree (hospital_id, governorate) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_open_idx ON public.bd_requests USING btree (status, created_at DESC);
+CREATE INDEX IF NOT EXISTS bd_requests_open_type_hosp_idx ON public.bd_requests USING btree (blood_type, hospital_id) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_type_idx ON public.bd_requests USING btree (blood_type, status);
 CREATE INDEX IF NOT EXISTS bd_sessions_expires_idx ON public.bd_sessions USING btree (expires_at);
 CREATE INDEX IF NOT EXISTS bd_throttle_reset_idx ON public.bd_throttle USING btree (reset_at);
@@ -1151,21 +1152,46 @@ begin
   u := public.bd_auth(p_token);
   if u.id is null or u.role <> 'donor' then return jsonb_build_object('ok', false, 'error', 'لازم تدخل بحساب متبرع'); end if;
   select * into d from public.bd_donors where user_id = u.id;
-  select coalesce(jsonb_agg(x.j order by x.same_gov desc, x.rank, x.sort_at desc), '[]'::jsonb),
-         coalesce(max(x.total), 0) into out, v_total
-    from (
-    select public.bd_request_json(r, (select count(*) from public.bd_pledges pl where pl.request_id = r.id), false) as j,
-           (r.governorate = d.governorate) as same_gov,
+  /* العدد الحقيقي للمتوافق (مش عدد الصفوف اللي رجعت، اللي محدود بـ٦٠) */
+  select count(*) into v_total
+    from public.bd_requests r
+   where r.status = 'open'
+     and r.hospital_id in (select h.user_id from public.bd_hospitals h
+                             join public.bd_users hu on hu.id = h.user_id
+                            where h.verified and hu.is_active)
+     and public.bd_can_give_to(d.blood_type, r.blood_type);
+  /* الترتيب: نفس محافظة المتبرع الأول، وبعدها الاستعجال، وبعدها الأحدث.
+     عشان منفرزش كل الصفوف عشان ناخد ٦٠: أعلى ٦٠ بالترتيب العام من الفهرس +
+     أعلى ٦٠ من نفس المحافظة، وندمجهم ونرتب ١٢٠ صف بس. أي صف داخل أعلى ٦٠
+     عالميًا لازم يكون داخل أعلى ٦٠ في واحد من الفرعين. */
+  with a as (
+    select r.id, (r.governorate = d.governorate) as same_gov,
            case r.urgency when 'critical' then 0 when 'urgent' then 1 else 2 end as rank,
-           greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) as sort_at,
-           count(*) over () as total
-      from public.bd_requests r join public.bd_hospitals h on h.user_id = r.hospital_id
+           greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) as sort_at
+      from public.bd_requests r
+      join public.bd_hospitals h on h.user_id = r.hospital_id
       join public.bd_users hu on hu.id = r.hospital_id
      where r.status = 'open' and h.verified and hu.is_active
        and public.bd_can_give_to(d.blood_type, r.blood_type)
-     order by same_gov desc, rank, greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) desc limit 60
-  ) x;
-  /* العدد الحقيقي للمتوافق (مش عدد الصفوف اللي رجعت، اللي محدود بـ٦٠) */
+     order by rank, greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) desc, r.id desc
+     limit 60),
+  b as (
+    select r.id, true as same_gov,
+           case r.urgency when 'critical' then 0 when 'urgent' then 1 else 2 end as rank,
+           greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) as sort_at
+      from public.bd_requests r
+      join public.bd_hospitals h on h.user_id = r.hospital_id
+      join public.bd_users hu on hu.id = r.hospital_id
+     where r.status = 'open' and h.verified and hu.is_active
+       and public.bd_can_give_to(d.blood_type, r.blood_type)
+       and r.governorate = d.governorate
+     order by rank, greatest(r.created_at, coalesce(r.reopened_at, r.created_at)) desc, r.id desc
+     limit 60),
+  m as (select * from a union select * from b),
+  top as (select * from m order by same_gov desc, rank, sort_at desc limit 60)
+  select coalesce(jsonb_agg(public.bd_request_json(rr, (select count(*) from public.bd_pledges pl where pl.request_id = rr.id), false)
+                            order by t.same_gov desc, t.rank, t.sort_at desc), '[]'::jsonb) into out
+    from top t join public.bd_requests rr on rr.id = t.id;
   /* مصدر واحد للحقيقة: نفس اللي بيرجع في bd_me_json */
   v_me := public.bd_donor_json(u);
   return jsonb_build_object('ok', true, 'requests', out, 'total', v_total,
