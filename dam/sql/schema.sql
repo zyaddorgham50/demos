@@ -1788,7 +1788,7 @@ AS $function$
     'id', r.id, 'blood_type', r.blood_type, 'units', r.units,
     'hospital_name', r.hospital_name, 'governorate', r.governorate, 'area', r.area,
     'urgency', r.urgency, 'status', r.status, 'created_at', r.created_at,
-    'closed_at', r.closed_at, 'reopened_at', r.reopened_at, 'pledges', p_pledges
+    'reopened_at', r.reopened_at, 'pledges', p_pledges
   ) || case when p_full then jsonb_build_object(
     'patient_name', r.patient_name, 'address', r.address,
     'contact_phone', r.contact_phone, 'note', r.note
