@@ -1118,6 +1118,10 @@
   var listPrefetched = false;
   function prefetchListPage() {
     if (listPrefetched) return;
+    /* جولة ٢٩٤: التحميل المسبق بيتنادى بعد ما بيانات الرئيسية توصل — ووقتها الجلسة
+       ممكن تكون لسه بتتحقق (state.me فاضي)، فالفلتر الصحيح مش معروف. بنستنى
+       refreshMe (اللي بينادي الدالة دي تاني) بدل ما نبعت نداء مش هيتستخدم. */
+    if (state.token && !state.me) return;
     listPrefetched = true;
     var run = function () {
       if (location.hash && location.hash !== '#/' && location.hash !== '#' && location.hash !== '') return;
@@ -2913,6 +2917,8 @@
          فمتبرع بيفتح التطبيق على القايمة على طول كان بيشوف نسخة الزائر
          (من غير شارة «تقدر تساعد») لحد ما يتنقل لصفحة تانية. */
       if (dependsOnMe(location.hash || '#/')) { softNav = true; route(); }
+      /* التحميل المسبق للقايمة محتاج يعرف الدور والمحافظة (فوق) */
+      prefetchListPage();
     });
   }
 
