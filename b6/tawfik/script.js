@@ -40,7 +40,7 @@ function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout
 function render(){
   grid.innerHTML=P.filter(p=>cat==='الكل'||p.c===cat).map(p=>`
     <article class="pc rv">
-      <div class="pc__img"><img src="${p.i}" alt="${p.n}" loading="lazy"><span>${p.c}</span></div>
+      <div class="pc__img"><img src="${p.i}" alt="${p.n}" loading="lazy" decoding="async"><span>${p.c}</span></div>
       <div class="pc__b">
         <h3>${p.n}</h3>
         <small>${p.d}<br>المقاسات: ${p.s}</small>
@@ -66,7 +66,7 @@ function draw(){
   if(!cart.length){cartBody.innerHTML='<p class="empty">السلة فاضية. اختار من الجاهز أو ابدأ تفصيل.</p>'}
   else{cartBody.innerHTML=cart.map((c,i)=>`
     <div class="ci">
-      <img src="${c.i}" alt="">
+      <img src="${c.i}" alt="" decoding="async">
       <div class="ci__t"><b>${c.n}</b><small>${c.d}</small>
         <div class="qty"><button data-q="-1" data-i="${i}" aria-label="تقليل">−</button><span>${c.q||1}</span><button data-q="1" data-i="${i}" aria-label="زيادة">+</button></div>
       </div>
