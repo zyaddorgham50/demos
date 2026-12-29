@@ -1339,6 +1339,40 @@
   /* ---------------- صفحة الطلب ---------------- */
   var pledgedNow = {};   /* طلبات سجلت فيها استعدادي في الجلسة دي */
   var pendingPledge = null;   /* إشعار استعداد دوسنا عليه: نفتح الطلب ونوسّع متبرعيه */
+  /* جولة ٢٩٢: صفحة الطلب بتستنى نداء واحد (~٦٥٠ مللي) من لحظة الدوس، مع إن النداء
+     ممكن يبدأ قبل كده: أول ما الإصبع تنزل على الكارت (pointerdown/touchstart) أو
+     الماوس يعدّي عليه (mouseover). الرد بيتاخد مرة واحدة وبعدها بيتشال، فمفيش أي
+     بيانات قديمة بتتعرض — اللي بيحصل إن الطلب بيسبق الدوس بشوية. */
+  var detailPF = {};
+  var DETAIL_PF_TTL = 8000;
+  function prefetchDetail(id) {
+    if (!id) return;
+    var hit = detailPF[id];
+    if (hit && (Date.now() - hit.at) < DETAIL_PF_TTL) return;
+    var p = rpc('bd_public_request', { p_id: id, p_token: state.token || '' });
+    detailPF[id] = { at: Date.now(), p: p };
+    p.catch(function () { delete detailPF[id]; });
+  }
+  function takePrefetchedDetail(id) {
+    var hit = detailPF[id];
+    if (!hit) return null;
+    delete detailPF[id];
+    if ((Date.now() - hit.at) > DETAIL_PF_TTL) return null;
+    return hit.p;
+  }
+  function detailIntent(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href*="#/q/"]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var id = (href.split('#/q/')[1] || '').split('?')[0].split('&')[0];
+    if (id) prefetchDetail(id);
+  }
+  document.addEventListener('pointerdown', detailIntent, { passive: true, capture: true });
+  document.addEventListener('touchstart', detailIntent, { passive: true, capture: true });
+  document.addEventListener('mouseover', detailIntent, { passive: true, capture: true });
+
   function renderRequestDetail(id) {
     var g = paintGen;
     loadingBox();
@@ -1350,7 +1384,8 @@
     /* نداء واحد: السيرفر بيقول «هل أنا سجلت في الطلب ده؟» (mine).
        قبل كده كنا بنجيب كل استعدادات المتبرع (حتى ١٠٠ صف ببيانات الطلب كاملة)
        عشان boolean واحد — عشرات الكيلوبايتات على نت موبايل (جولة ٢٣٦). */
-    rpc('bd_public_request', { p_id: id, p_token: state.token || '' }).then(function (res) {
+    var pending = takePrefetchedDetail(id) || rpc('bd_public_request', { p_id: id, p_token: state.token || '' });
+    pending.then(function (res) {
       if (!alive(g)) return;
       paintRequestDetail(id, res);
     }, function (e) {
