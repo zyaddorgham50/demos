@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#faf4ee">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/perfume1.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,7 +36,7 @@
       <div class="chips"><span>عود</span><span>مسك</span><span>عنبر</span><span>فانيليا</span><span>حمضيات</span></div>
     </div>
     <div class="hi" id="hi">
-      <img src="img/perfume1.jpg" alt="عطر من مهاب">
+      <img src="img/perfume1.jpg" alt="عطر من مهاب" fetchpriority="high" decoding="async">
       <div class="hib"><b>دهن عود</b><span>مركّز · ثبات طويل</span></div>
     </div>
   </div>
@@ -56,7 +57,7 @@
       <p>والطلب سهل: تختار الريحة، تحدد الحجم، وتبعتلنا على واتساب. بنجهز الطلب ونشحنه لأي محافظة.</p>
       <div class="sf"><div><b>تركيز</b><span>EDP وبارفان</span></div><div><b>ثبات</b><span>٦ — ١٢ ساعة</span></div><div><b>تغليف</b><span>علب هدايا</span></div></div>
     </div>
-    <div class="si rv" data-rv="clip"><img src="img/perfume3.jpg" alt="عطور مهاب"></div>
+    <div class="si rv" data-rv="clip"><img src="img/perfume3.jpg" alt="عطور مهاب" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -109,7 +110,7 @@
     <h2 class="rv">شكل العلب</h2>
     <p class="gnote rv">صور توضيحية للشكل العام — مش صور من المحل.</p>
     <div class="galgrid rv">
-      <img src="img/p1.jpg" alt="زجازة عطر"><img src="img/p2.jpg" alt="عطر وعود"><img src="img/p3.jpg" alt="عطر شرقي"><img src="img/p4.jpg" alt="عطر على مرايا"><img src="img/p5.jpg" alt="زجازة عطر أنيقة"><img src="img/p6.jpg" alt="عطر"><img src="img/p7.jpg" alt="عطر وخشب"><img src="img/p8.jpg" alt="عطر قريب">
+      <img src="img/p1.jpg" alt="زجازة عطر" loading="lazy" decoding="async"><img src="img/p2.jpg" alt="عطر وعود" loading="lazy" decoding="async"><img src="img/p3.jpg" alt="عطر شرقي" loading="lazy" decoding="async"><img src="img/p4.jpg" alt="عطر على مرايا" loading="lazy" decoding="async"><img src="img/p5.jpg" alt="زجازة عطر أنيقة" loading="lazy" decoding="async"><img src="img/p6.jpg" alt="عطر" loading="lazy" decoding="async"><img src="img/p7.jpg" alt="عطر وخشب" loading="lazy" decoding="async"><img src="img/p8.jpg" alt="عطر قريب" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -173,6 +174,8 @@
     </div>
   </aside>
 </div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
