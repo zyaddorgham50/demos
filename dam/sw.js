@@ -8,7 +8,7 @@
    - أي حاجة تانية: من الشبكة الأول مع كاش احتياطي.
    - لو الطلب مش من نوع «صفحة» ومفيش نسخة مخزّنة، بنرجّع خطأ حقيقي بدل ما نرجّع
      index.html مكان ملف جافاسكريبت (كان المتصفح بياخد HTML بدل السكربت). */
-var CACHE = 'dam-v3-184';
+var CACHE = 'dam-v3-185';
 var SLOW_MS = 3000;   /* قد إيه نستنى الشبكة قبل ما نعرض النسخة المخزّنة */
 /* جولة ٢٨٤: ملفات التطبيق (app.js/lib.js/styles.css/boot.js) مش في القايمة دي.
    كانت بتتحمّل مرتين في أول زيارة: مرة من الصفحة بـ?v= ومرة للكاش بالاسم من غير
@@ -16,8 +16,27 @@ var SLOW_MS = 3000;   /* قد إيه نستنى الشبكة قبل ما نعر�
    على طول. الملفات دي بتتخزّن لوحدها من معالج الطلبات (immutable). */
 var SHELL = ['./', './index.html', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png'];
 
+/* جولة ٢٨٥: بعد ما بنخزّن الصفحة، بنقرا منها أسماء ملفات التطبيق بإصدارها
+   (?v=) وبنخزّنها بنفس الروابط اللي الصفحة هتطلبها. الطلب هنا بيجي من كاش
+   المتصفح (الملفات لسه اتحمّلت دلوقتي) فمفيش تحميل زيادة — بس الزيارة الجاية
+   بتلاقي كل حاجة في كاش الـSW بدل ما تنزّل الـ١٧٠ كيلو تاني. */
+function cacheVersioned() {
+  return caches.open(CACHE).then(function (c) {
+    return c.match('./index.html').then(function (r) { return r ? r.text() : ''; })
+      .then(function (html) {
+        var seen = {}, urls = [], m;
+        var re = /(?:src|href)="([^"?#]+\?v=\d+)"/g;
+        while ((m = re.exec(html))) { if (!seen[m[1]]) { seen[m[1]] = 1; urls.push(m[1]); } }
+        if (!urls.length) return;
+        return c.addAll(urls).catch(function () {});
+      });
+  }).catch(function () {});
+}
+
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); })
+    .then(function () { return cacheVersioned(); })
+    .then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
