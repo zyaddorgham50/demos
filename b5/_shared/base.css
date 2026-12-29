@@ -1,0 +1,19 @@
+/* ============================================================
+   b5 shared foundation — loaded by every b5 site before its own
+   style.css. Anything here applies to all nine sites at once.
+   ============================================================ */
+:root{--sh-focus:#b8862a}
+html{scroll-padding-top:78px}
+:where(a,button,summary,select,input,label):focus-visible{outline:2px solid var(--accent,var(--gold,var(--teal,var(--berry,var(--rose,var(--sh-focus))))));outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent,var(--gold,var(--teal,var(--berry,var(--rose,#b8862a)))));color:#fff}
+img{max-width:100%}
+.totop{position:fixed;inset-block-end:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line,rgba(0,0,0,.18));background:var(--card,var(--bg2,#fff));color:var(--ink,var(--text,#111));
+  display:grid;place-items:center;cursor:pointer;z-index:80;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;transform:translateY(8px);
+  box-shadow:0 10px 26px -16px rgba(0,0,0,.6);font-size:18px;line-height:1;font-family:system-ui,sans-serif}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--accent,var(--gold,var(--teal,var(--berry,var(--rose,#b8862a)))));color:#fff;border-color:transparent}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

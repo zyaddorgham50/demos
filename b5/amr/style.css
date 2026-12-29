@@ -150,14 +150,3 @@ p{margin:0}
 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .gg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 @media(max-width:900px){.gg{grid-template-columns:1fr 1fr}}
-
-/* polish: reduced motion + back to top */
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.totop{position:fixed;inset-block-end:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,rgba(0,0,0,.18));background:var(--card,#fff);color:var(--ink,#111);display:grid;place-items:center;cursor:pointer;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(8px);box-shadow:0 10px 26px -16px rgba(0,0,0,.6);font-size:18px;line-height:1}
-.totop.on{opacity:1;pointer-events:auto;transform:none}
-.totop:hover{background:var(--gold,var(--accent,var(--teal,#b8862a)));color:#fff;border-color:transparent}
-
-/* polish 2: anchor offset under sticky header, focus rings, selection */
-html{scroll-padding-top:78px}
-:where(a,button,summary,select,input):focus-visible{outline:2px solid var(--accent,var(--gold,var(--teal,var(--berry,#b8862a))));outline-offset:3px;border-radius:6px}
-::selection{background:var(--accent,var(--gold,var(--teal,var(--berry,#b8862a))));color:#fff}
