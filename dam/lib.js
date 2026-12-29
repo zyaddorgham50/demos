@@ -286,8 +286,11 @@
      كمان في زرار المشاركة على كارت الطلب في لوحة المستشفى. */
   function requestShareText(r, url) {
     if (!r) return '';
+    /* جولة ٣٠٠: الرسالة المتفورورد على واتساب مكانت بتقول الطلب مستعجل ولا حالة حرجة —
+       اللي بيقرا الرسالة برة التطبيق مش شايف درجة الاستعجال، وده أهم سطر فيها. */
+    var urg = r.urgency === 'critical' ? ' — حالة حرجة' : (r.urgency === 'urgent' ? ' — مستعجل' : '');
     return 'طلب دم ' + (r.blood_type || '') + ' — ' + (r.hospital_name || '') + '، ' + (r.governorate || '') +
-      (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + unitsText(r.units) +
+      (r.area ? ' (' + r.area + ')' : '') + '\nمحتاجين ' + unitsText(r.units) + urg +
       (r.note ? '\n' + r.note : '') + '\n' + (url || '');
   }
 

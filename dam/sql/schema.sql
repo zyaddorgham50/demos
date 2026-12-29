@@ -187,6 +187,24 @@ create table if not exists public.requests (
   status text default 'open'::text not null,
   created_at timestamptz default now() not null
 );
+create table if not exists public.rest_orders (
+  id bigint default nextval('rest_orders_id_seq'::regclass) not null,
+  order_ref text not null,
+  created_at timestamptz default now() not null,
+  shop text default 'abu-hanafi'::text not null,
+  customer_name text,
+  customer_phone text,
+  address text,
+  notes text,
+  items jsonb default '[]'::jsonb not null,
+  items_count integer default 0 not null,
+  total numeric default 0 not null,
+  channel text default 'site'::text not null,
+  is_demo boolean default false not null,
+  status text default 'new'::text not null,
+  branch text,
+  chain text
+);
 
 -- ===================== القيود =====================
 do $$ begin
@@ -275,6 +293,11 @@ do $$ begin
   end if;
 end $$;
 do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'rest_orders_pkey' and conrelid = 'public.rest_orders'::regclass) then
+    alter table public.rest_orders add constraint rest_orders_pkey PRIMARY KEY (id);
+  end if;
+end $$;
+do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'bd_users_phone_key' and conrelid = 'public.bd_users'::regclass) then
     alter table public.bd_users add constraint bd_users_phone_key UNIQUE (phone);
   end if;
@@ -282,6 +305,11 @@ end $$;
 do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'pm_users_phone_key' and conrelid = 'public.pm_users'::regclass) then
     alter table public.pm_users add constraint pm_users_phone_key UNIQUE (phone);
+  end if;
+end $$;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'rest_orders_order_ref_key' and conrelid = 'public.rest_orders'::regclass) then
+    alter table public.rest_orders add constraint rest_orders_order_ref_key UNIQUE (order_ref);
   end if;
 end $$;
 do $$ begin
@@ -384,6 +412,7 @@ CREATE INDEX IF NOT EXISTS pm_listings_city_idx ON public.pm_listings USING btre
 CREATE INDEX IF NOT EXISTS pm_listings_created_idx ON public.pm_listings USING btree (created_at DESC);
 CREATE INDEX IF NOT EXISTS pm_listings_material_idx ON public.pm_listings USING btree (material);
 CREATE INDEX IF NOT EXISTS pm_listings_status_idx ON public.pm_listings USING btree (status);
+CREATE INDEX IF NOT EXISTS rest_orders_created_idx ON public.rest_orders USING btree (created_at DESC);
 
 -- ===================== RLS =====================
 -- كل الجداول مقفولة: مفيش سياسات، والوصول كله عن طريق الدوال (SECURITY DEFINER).
@@ -404,6 +433,7 @@ alter table public.pm_listings enable row level security;
 alter table public.pm_sessions enable row level security;
 alter table public.pm_users enable row level security;
 alter table public.requests enable row level security;
+alter table public.rest_orders enable row level security;
 
 -- ===================== الدوال =====================
 CREATE OR REPLACE FUNCTION public.bd_admin_delete_request(p_code text, p_id text)
@@ -1552,7 +1582,7 @@ begin
   if public.bd_throttle_hit('pledge:phone:' || v_phone, 3600) > 5 then
     return jsonb_build_object('ok', false, 'throttled', true, 'error', 'محاولات كتير من الرقم ده. استنى شوية وجرب تاني');
   end if;
-  if public.bd_throttle_hit('pledge:ip:' || v_ip, 3600) > 60 then
+  if public.bd_throttle_hit('pledge:ip:' || v_ip, 3600) > 300 then
     return jsonb_build_object('ok', false, 'throttled', true, 'error', 'محاولات كتير من الشبكة دي. استنى شوية وجرب تاني');
   end if;
   if exists (select 1 from public.bd_pledges where request_id = v_rid and donor_phone = v_phone) then
@@ -1710,7 +1740,7 @@ declare v_phone text; u public.bd_users; v_token text; v_age int; v_ip text;
 begin
   v_ip := public.bd_client_ip();
   /* ذرّي: تزويد ومقارنة في خطوة واحدة (جولة ٢٥٤) */
-  if public.bd_throttle_hit('reg:ip:' || v_ip, 3600) > 20 then
+  if public.bd_throttle_hit('reg:ip:' || v_ip, 3600) > 60 then
     return jsonb_build_object('ok', false, 'throttled', true,
       'error', 'محاولات تسجيل كتير من الشبكة دي. استنى شوية وجرب تاني');
   end if;
@@ -1789,7 +1819,7 @@ declare v_phone text; v_contact text; u public.bd_users; v_token text; v_ip text
 begin
   v_ip := public.bd_client_ip();
   /* ذرّي: تزويد ومقارنة في خطوة واحدة (جولة ٢٥٤) */
-  if public.bd_throttle_hit('reg:ip:' || v_ip, 3600) > 20 then
+  if public.bd_throttle_hit('reg:ip:' || v_ip, 3600) > 60 then
     return jsonb_build_object('ok', false, 'throttled', true,
       'error', 'محاولات تسجيل كتير من الشبكة دي. استنى شوية وجرب تاني');
   end if;

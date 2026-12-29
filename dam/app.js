@@ -607,7 +607,7 @@
       if (document.visibilityState !== 'visible') return;
       if (!state.token) return;
       fetchNotifs({ bg: true });
-    }, 30000);
+    }, 60000);   /* جولة ٣٠٠: ٣٠ ثانية كانت بتعمل ١٢٠ نداء في الساعة على تاب مفتوح؛ التنبيه الفوري لسه بيحصل عند الرجوع للتاب (visibilitychange) */
   }
 
   /* ---------------- شيت ---------------- */
