@@ -103,7 +103,7 @@ function renderMenu(cat){
   const items=MENU[cat];
   mgridEl.innerHTML=items.map(it=>`
     <article class="mcard">
-      <img src="img/${it.img}.jpg" alt="${it.n}" loading="lazy">
+      <img src="img/${it.img}.jpg" alt="${it.n}" loading="lazy" decoding="async">
       <div class="mcard__b"><h3>${it.n}</h3><p>${it.d}</p>
         <div class="mcard__f"><span>السعر على واتساب</span><button class="addbtn" data-n="${it.n}" data-c="${cat}">أضف</button></div>
       </div>
