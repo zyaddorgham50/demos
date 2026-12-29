@@ -41,10 +41,20 @@ function draw() {
   BOUQETS.filter(b => cat === "الكل" || b.c === cat).forEach(b => {
     const el = document.createElement("article");
     el.className = "bc rv";
-    el.innerHTML = `<img src="${b.img}" alt="${b.n}" loading="lazy">
+    el.innerHTML = `<button class="badd" data-n="${b.n}">أضف للسلة</button><img src="${b.img}" alt="${b.n}" loading="lazy">
       <div class="ov"><b>${b.n}</b><span>${b.d}</span>
       <a href="https://wa.me/${PHONE}?text=${encodeURIComponent("مساء الخير، عايز أستفسر عن " + b.n + " من قصر الورد")}" target="_blank" rel="noopener">اسأل عن السعر ›</a></div>`;
     bgrid.appendChild(el);
+    el.querySelector(".badd").onclick = ev => {
+      ev.preventDefault();
+      const k = b.n;
+      cart.set(k, { n: b.n, d: b.d, q: (cart.get(k)?.q || 0) + 1 });
+      drawCart();
+      const btn = ev.currentTarget;
+      btn.classList.add("done"); btn.textContent = "اتضاف ✓";
+      setTimeout(() => { btn.classList.remove("done"); btn.textContent = "أضف للسلة"; }, 1400);
+      document.getElementById("cartBtn").animate([{ transform: "scale(1)" }, { transform: "scale(1.14)" }, { transform: "scale(1)" }], { duration: 260 });
+    };
     io.observe(el);
   });
 }
@@ -165,3 +175,41 @@ const ribbon = document.getElementById("ribbon");
 ribbon.innerHTML += ribbon.innerHTML;
 
 draw(); paint();
+
+/* cart drawer */
+const cart = new Map();
+const cartBtn = document.getElementById("cartBtn");
+const cartOv = document.getElementById("cartOv");
+const cartBody = document.getElementById("cartBody");
+function drawCart() {
+  let n = 0;
+  cartBody.innerHTML = "";
+  if (!cart.size) cartBody.innerHTML = '<p class="cempty">لسه مفيش حاجة في الطلب.<br>اختار بوكيه من فوق وابدأ.</p>';
+  cart.forEach((it, k) => {
+    n += it.q;
+    const row = document.createElement("div");
+    row.className = "drow";
+    row.innerHTML = '<div><b>' + it.n + '</b><small>' + it.d + '</small></div>' +
+      '<div class="cqty"><button data-m="-">−</button><span>' + it.q + '</span><button data-m="+">+</button></div>';
+    row.querySelectorAll("button").forEach(bt => bt.onclick = () => {
+      const q = it.q + (bt.dataset.m === "+" ? 1 : -1);
+      if (q <= 0) cart.delete(k); else cart.set(k, { ...it, q });
+      drawCart();
+    });
+    cartBody.appendChild(row);
+  });
+  document.getElementById("cartCount").textContent = n;
+}
+cartBtn.onclick = () => { cartOv.classList.add("open"); cartOv.setAttribute("aria-hidden", "false"); };
+document.getElementById("cartClose").onclick = () => { cartOv.classList.remove("open"); cartOv.setAttribute("aria-hidden", "true"); };
+cartOv.addEventListener("click", e => { if (e.target === cartOv) { cartOv.classList.remove("open"); cartOv.setAttribute("aria-hidden", "true"); } });
+document.getElementById("cartSend").onclick = () => {
+  if (!cart.size) { cartOv.classList.remove("open"); document.getElementById("bouquets").scrollIntoView(); return; }
+  const L = ["مساء الخير، عايز أطلب من قصر الورد:", ""];
+  cart.forEach(it => L.push("• " + it.n + " × " + it.q));
+  L.push("", "المناسبة: ", "يوم الاستلام: ", "ممكن تأكدوا السعر والتوصيل؟", "الاسم: ");
+  window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(L.join("\n")), "_blank");
+};
+drawCart();
+const rv3 = document.querySelector(".reelvid video");
+if (rv3) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rv3.play().catch(() => {}); else rv3.pause(); }), { threshold: .35 }).observe(rv3);
