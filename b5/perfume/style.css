@@ -227,3 +227,19 @@ p{margin:0 0 1rem}
   .cartd{height:auto;max-height:88vh;border-radius:22px 22px 0 0;transform:translateY(100%)}
   .cartov.open .cartd{transform:none}
 }
+
+/* --- v2: sections added on review pass --- */
+.gift{padding:clamp(40px,5vw,70px) 0;border-block:1px solid var(--line);background:var(--bg2)}
+.giftg{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(20px,4vw,48px);align-items:center}
+.gifti{border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.gifti img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.giftt h2{margin-bottom:10px}
+.giftt p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.giftt .drow{border-bottom:1px solid var(--line)}
+.giftt .wa{display:inline-block;margin-top:18px}
+.carewrap{padding:clamp(40px,5vw,70px) 0}
+.careg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.care{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.care b{display:block;font-size:15px;margin-bottom:6px}
+.care span{font-size:12.5px;color:var(--mut);line-height:1.9}
+@media(max-width:900px){.giftg,.careg{grid-template-columns:1fr}}
