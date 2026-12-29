@@ -219,3 +219,8 @@ h2{font-size:clamp(26px,4.2vw,42px)}
   .dr{width:100%;height:min(88vh,700px);border-radius:20px 20px 0 0;transform:translateY(100%)}
 }
 @media (prefers-reduced-motion: reduce){.hbg{animation:none}}
+
+/* --- v2: sections added on review pass --- */
+.choose{padding-top:0}
+.choose .vt p{color:var(--mut);font-size:15px}
+.who{padding-top:0}
