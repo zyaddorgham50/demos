@@ -78,7 +78,11 @@ create table if not exists public.bd_requests (
   created_at timestamptz default now() not null,
   closed_at timestamptz,
   idem_key uuid,
-  reopened_at timestamptz
+  reopened_at timestamptz,
+  search_norm text,
+  name_norm text,
+  gov_norm text,
+  area_norm text
 );
 create table if not exists public.bd_sessions (
   token text not null,
@@ -352,6 +356,7 @@ CREATE INDEX IF NOT EXISTS bd_notifications_user_idx ON public.bd_notifications 
 CREATE INDEX IF NOT EXISTS bd_pledges_donor_idx ON public.bd_pledges USING btree (donor_id);
 CREATE INDEX IF NOT EXISTS bd_pledges_req_idx ON public.bd_pledges USING btree (request_id);
 CREATE UNIQUE INDEX IF NOT EXISTS bd_pledges_uniq ON public.bd_pledges USING btree (request_id, donor_phone);
+CREATE INDEX IF NOT EXISTS bd_requests_created_idx ON public.bd_requests USING btree (created_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS bd_requests_hospital_idx ON public.bd_requests USING btree (hospital_id, created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS bd_requests_idem_uniq ON public.bd_requests USING btree (hospital_id, idem_key) WHERE (idem_key IS NOT NULL);
 CREATE INDEX IF NOT EXISTS bd_requests_open_feed_idx ON public.bd_requests USING btree ((
@@ -363,6 +368,7 @@ END), GREATEST(created_at, COALESCE(reopened_at, created_at)) DESC, id DESC) WHE
 CREATE INDEX IF NOT EXISTS bd_requests_open_gov_idx ON public.bd_requests USING btree (hospital_id, governorate) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_open_idx ON public.bd_requests USING btree (status, created_at DESC);
 CREATE INDEX IF NOT EXISTS bd_requests_open_type_hosp_idx ON public.bd_requests USING btree (blood_type, hospital_id) WHERE (status = 'open'::text);
+CREATE INDEX IF NOT EXISTS bd_requests_search_trgm_idx ON public.bd_requests USING gin (search_norm gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS bd_requests_type_idx ON public.bd_requests USING btree (blood_type, status);
 CREATE INDEX IF NOT EXISTS bd_sessions_expires_idx ON public.bd_sessions USING btree (expires_at);
 CREATE INDEX IF NOT EXISTS bd_throttle_reset_idx ON public.bd_throttle USING btree (reset_at);
@@ -580,39 +586,39 @@ CREATE OR REPLACE FUNCTION public.bd_admin_requests(p_code text, p_q text DEFAUL
  SET search_path TO 'public', 'extensions'
 AS $function$
 declare out jsonb; v_total bigint; v_lim int; v_off int; v_tokens text[];
+        v_blob text := ''; v_exact text := ''; t text; i int;
 begin
   if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
   v_lim := greatest(1, least(coalesce(p_limit, 200), 500));
   v_off := greatest(0, coalesce(p_offset, 0));
   v_tokens := public.bd_q_tokens(p_q);
-  select count(*) into v_total
-    from public.bd_requests r
-   where cardinality(v_tokens) = 0 or not exists (
-           select 1 from unnest(v_tokens) t
-            where not (public.bd_norm_ar(coalesce(r.hospital_name,'')) ilike '%'||t||'%'
-                    or public.bd_norm_ar(coalesce(r.governorate,'')) ilike '%'||t||'%'
-                    or public.bd_norm_ar(coalesce(r.area,'')) ilike '%'||t||'%'
-                    or public.bd_norm_ar(coalesce(r.blood_type,'')) ilike t||'%'
-                    or (t ~ '^[0-9]+$' and coalesce(r.contact_phone,'') like '%'||t||'%')));
-  select coalesce(jsonb_agg(x.j order by x.created_at desc, x.id desc), '[]'::jsonb) into out from (
-    select r.created_at, r.id, jsonb_build_object(
-        'id', r.id, 'blood_type', r.blood_type, 'units', r.units, 'hospital_name', r.hospital_name,
-        'governorate', r.governorate, 'area', r.area, 'address', r.address,
-        'contact_phone', r.contact_phone, 'note', r.note, 'urgency', r.urgency, 'status', r.status,
-        'created_at', r.created_at,
-        'pledges', (select count(*) from public.bd_pledges pl where pl.request_id = r.id),
-        'hospital_verified', (select h.verified from public.bd_hospitals h where h.user_id = r.hospital_id)) as j
-      from public.bd_requests r
-     where cardinality(v_tokens) = 0 or not exists (
-             select 1 from unnest(v_tokens) t
-              where not (public.bd_norm_ar(coalesce(r.hospital_name,'')) ilike '%'||t||'%'
-                      or public.bd_norm_ar(coalesce(r.governorate,'')) ilike '%'||t||'%'
-                      or public.bd_norm_ar(coalesce(r.area,'')) ilike '%'||t||'%'
-                      or public.bd_norm_ar(coalesce(r.blood_type,'')) ilike t||'%'
-                      or (t ~ '^[0-9]+$' and coalesce(r.contact_phone,'') like '%'||t||'%')))
-     order by r.created_at desc, r.id desc
-     limit v_lim offset v_off
-  ) x;
+  for i in 1 .. coalesce(cardinality(v_tokens), 0) loop
+    t := v_tokens[i];
+    /* شرط «لازم» على العمود المجمّع: بيتنفّذ بفهرس trigram */
+    v_blob := v_blob || format(' and r.search_norm like %L', '%' || t || '%');
+    /* ونفس شروط البحث القديمة بالحرف (كل كلمة تلاقي مكان في أي عمود).
+       شرط «أرقام» بيتقرر مرة واحدة للكلمة، مش لكل صف. */
+    v_exact := v_exact || format(' and (r.name_norm like %L or r.gov_norm like %L'
+                                 || ' or r.area_norm like %L or r.blood_type ilike %L',
+                                 '%' || t || '%', '%' || t || '%', '%' || t || '%', t || '%');
+    if t ~ '^[0-9]+$' then
+      v_exact := v_exact || format(' or r.contact_phone like %L', '%' || t || '%');
+    end if;
+    v_exact := v_exact || ')';
+  end loop;
+  execute 'select count(*) from public.bd_requests r where true' || v_blob || v_exact
+    into v_total;
+  execute 'select coalesce(jsonb_agg(x.j order by x.created_at desc, x.id desc), ''[]''::jsonb) from ('
+       || 'select r.created_at, r.id, jsonb_build_object('
+       || '''id'', r.id, ''blood_type'', r.blood_type, ''units'', r.units, ''hospital_name'', r.hospital_name,'
+       || '''governorate'', r.governorate, ''area'', r.area, ''address'', r.address,'
+       || '''contact_phone'', r.contact_phone, ''note'', r.note, ''urgency'', r.urgency, ''status'', r.status,'
+       || '''created_at'', r.created_at,'
+       || '''pledges'', (select count(*) from public.bd_pledges pl where pl.request_id = r.id),'
+       || '''hospital_verified'', (select h.verified from public.bd_hospitals h where h.user_id = r.hospital_id)) as j'
+       || ' from public.bd_requests r where true' || v_blob || v_exact
+       || ' order by r.created_at desc, r.id desc limit ' || v_lim || ' offset ' || v_off || ') x'
+    into out;
   return jsonb_build_object('ok', true, 'requests', out, 'total', v_total,
     'shown', (select count(*) from jsonb_array_elements(out)), 'offset', v_off);
 end $function$;
