@@ -53,7 +53,7 @@ button{font-family:inherit}
 .hi{position:relative}
 .hi img{width:100%;height:clamp(320px,44vw,520px);object-fit:cover;border-radius:180px 180px 22px 22px;box-shadow:var(--shadow)}
 .hbadge{position:absolute;bottom:1rem;left:1rem;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);padding:.5rem 1rem;border-radius:999px;font-size:.78rem;font-weight:700}
-.hdot{position:absolute;top:-10px;left:-10px;width:96px;height:96px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--copper) 55%,transparent);animation:spin 26s linear infinite}
+.hdot{position:absolute;top:-10px;left:2px;width:96px;height:96px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--copper) 55%,transparent);animation:spin 26s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* strip */
 .strip{background:var(--teal);color:#f6f1e8;overflow:hidden;padding:.6rem 0}
