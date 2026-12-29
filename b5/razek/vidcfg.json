@@ -1,0 +1,33 @@
+{
+ "font": "Rakkas",
+ "bg": "#2b1030",
+ "fg": "#fdf3e7",
+ "accent": "#d98f4a",
+ "dur": 3.2,
+ "scenes": [
+  {
+   "kick": "رياضيات — ثانوية عامة",
+   "title": "مستر عبدالرازق نبيل",
+   "sub": "المنيا",
+   "img": "/workspace/lead5/razek/img/m1.jpg"
+  },
+  {
+   "kick": "بحتة وتطبيقية",
+   "title": "قوانين وأفكار",
+   "sub": "شرح خطوة بخطوة",
+   "img": "/workspace/lead5/razek/img/m2.jpg"
+  },
+  {
+   "kick": "معسكرات",
+   "title": "مراجعة قبل الامتحان",
+   "sub": "حل أسئلة وقطاعات",
+   "img": "/workspace/lead5/razek/img/m3.jpg"
+  },
+  {
+   "kick": "المتابعة",
+   "title": "درجاتك أول بأول",
+   "sub": "امتحان بعد كل جزء",
+   "img": "/workspace/lead5/razek/img/m4.jpg"
+  }
+ ]
+}
