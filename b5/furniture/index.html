@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/furniture2.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,7 +47,7 @@
       </div>
     </div>
     <figure class="himg" id="himg">
-      <img src="img/furniture2.jpg" alt="مطبخ HPL من ابوليفة">
+      <img src="img/furniture2.jpg" alt="مطبخ HPL من ابوليفة" fetchpriority="high" decoding="async">
       <figcaption><b>مطبخ حرف U</b><span>HPL · وحدات معلقة</span></figcaption>
     </figure>
   </div>
@@ -71,7 +72,7 @@
       <p>الشغل بيبدأ بقياس المكان، ورسم توزيع الوحدات، وتحديد الألوان. بعد كده التصنيع، وفي الآخر التركيب في المكان وتسليمه نظيف.</p>
       <div class="sfacts"><div><b>قص وتجميع</b><span>جوه الورشة</span></div><div><b>تشطيب</b><span>مطفي أو ملمس خشب</span></div><div><b>تركيب</b><span>بعد التصنيع</span></div></div>
     </div>
-    <div class="simg rv" data-rv="clip"><img src="img/furniture2.jpg" alt="مطبخ حرف U من ابوليفة"></div>
+    <div class="simg rv" data-rv="clip"><img src="img/furniture2.jpg" alt="مطبخ حرف U من ابوليفة" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -85,7 +86,7 @@
       <a class="btn solid" id="ask" href="#" target="_blank" rel="noopener">اسأل عن التصميم</a>
       <button class="addlist" id="addList" type="button">أضف للقائمة</button>
     </div>
-    <div class="gmain"><img id="gimg" src="img/furniture1.jpg" alt="معرض ابوليفة"><div class="gcap" id="gcap">مطبخ HPL أبيض مطفي</div></div>
+    <div class="gmain"><img id="gimg" src="img/furniture1.jpg" alt="معرض ابوليفة" loading="lazy" decoding="async"><div class="gcap" id="gcap">مطبخ HPL أبيض مطفي</div></div>
   </div>
 </section>
 
@@ -119,7 +120,7 @@
     <h2 class="rv">أشكال من الشغل</h2>
     <p class="gnote rv">صور توضيحية للشكل العام — مش صور من الورشة.</p>
     <div class="galgrid rv">
-      <img src="img/k1.jpg" alt="مطبخ حديث"><img src="img/k2.jpg" alt="مطبخ خشبي"><img src="img/k3.jpg" alt="مطبخ أبيض"><img src="img/k4.jpg" alt="مطبخ بجزيرة"><img src="img/k5.jpg" alt="مطبخ فاتح"><img src="img/k6.jpg" alt="مطبخ بوحدات"><img src="img/k7.jpg" alt="مطبخ بجزيرة خشب"><img src="img/k8.jpg" alt="مطبخ وتجهيزات">
+      <img src="img/k1.jpg" alt="مطبخ حديث" loading="lazy" decoding="async"><img src="img/k2.jpg" alt="مطبخ خشبي" loading="lazy" decoding="async"><img src="img/k3.jpg" alt="مطبخ أبيض" loading="lazy" decoding="async"><img src="img/k4.jpg" alt="مطبخ بجزيرة" loading="lazy" decoding="async"><img src="img/k5.jpg" alt="مطبخ فاتح" loading="lazy" decoding="async"><img src="img/k6.jpg" alt="مطبخ بوحدات" loading="lazy" decoding="async"><img src="img/k7.jpg" alt="مطبخ بجزيرة خشب" loading="lazy" decoding="async"><img src="img/k8.jpg" alt="مطبخ وتجهيزات" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -210,6 +211,8 @@
     </div>
   </aside>
 </div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
