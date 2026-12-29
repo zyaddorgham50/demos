@@ -71,7 +71,7 @@ function render(){
 }
 $('#filters').addEventListener('click',e=>{
   const b=e.target.closest('.chip'); if(!b) return;
-  $$('.chip').forEach(c=>c.classList.toggle('is-on',c===b));
+  $$('.chip').forEach(c=>c.classList.toggle('on',c===b));
   curCat=b.dataset.cat; render();
 });
 $$('.cat').forEach(a=>a.addEventListener('click',()=>{
@@ -103,8 +103,8 @@ $('#cartBody').addEventListener('click',e=>{
   if(d){cart.splice(+d.dataset.d,1);save();}
 });
 function toast(msg){
-  const t=$('#toast'); t.textContent=msg; t.classList.add('is-on');
-  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('is-on'),1900);
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1900);
 }
 $('#grid').addEventListener('click',e=>{
   const b=e.target.closest('.add'); if(!b) return;
@@ -113,8 +113,8 @@ $('#grid').addEventListener('click',e=>{
   if(ex) ex.q++; else cart.push({n:p.n,s:p.s,i:p.i,q:1});
   save(); toast('اتضافت للسلة');
 });
-function openCart(){ $('#cart').classList.add('is-on'); $('#ov').classList.add('is-on'); }
-function closeCart(){ $('#cart').classList.remove('is-on'); $('#ov').classList.remove('is-on'); }
+function openCart(){ $('#cart').classList.add('on'); $('#ov').classList.add('on'); }
+function closeCart(){ $('#cart').classList.remove('on'); $('#ov').classList.remove('on'); }
 $('#cartBtn').addEventListener('click',openCart);
 $('#closeDrawer').addEventListener('click',closeCart);
 $('#ov').addEventListener('click',closeCart);
