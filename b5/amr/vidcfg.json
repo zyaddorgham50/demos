@@ -1,0 +1,33 @@
+{
+ "font": "Baloo+Bhaijaan+2",
+ "bg": "#0a1628",
+ "fg": "#eef4ff",
+ "accent": "#38d6c4",
+ "dur": 3.2,
+ "scenes": [
+  {
+   "kick": "فيزياء — ثانوية عامة",
+   "title": "مستر عمرو أبو العطا",
+   "sub": "طنطا",
+   "img": "/workspace/lead5/amr/img/p1.jpg"
+  },
+  {
+   "kick": "الشرح",
+   "title": "من الفكرة للمسألة",
+   "sub": "قوانين وتطبيق خطوة بخطوة",
+   "img": "/workspace/lead5/amr/img/p2.jpg"
+  },
+  {
+   "kick": "الامتحانات",
+   "title": "تدريب على أسئلة السنوات",
+   "sub": "امتحان بعد كل جزء",
+   "img": "/workspace/lead5/amr/img/p3.jpg"
+  },
+  {
+   "kick": "المتابعة",
+   "title": "درجاتك قدامك",
+   "sub": "متابعة بعد كل امتحان",
+   "img": "/workspace/lead5/amr/img/p4.jpg"
+  }
+ ]
+}
