@@ -63,7 +63,7 @@
     ITEMS.forEach(function(it,i){
       var el=document.createElement('article');el.className='dish rv';
       var chips=it.w.map(function(w,j){return '<button class="'+(j===0?'on':'')+'" data-i="'+i+'" data-w="'+w+'">'+w+'</button>'}).join('');
-      el.innerHTML='<div class="ph"><img src="img/'+it.img+'.jpg" alt="'+it.n+'" loading="lazy"><span class="tag">صورة توضيحية</span></div>'+
+      el.innerHTML='<div class="ph"><img src="img/'+it.img+'.jpg" alt="'+it.n+'" loading="lazy" decoding="async"><span class="tag">صورة توضيحية</span></div>'+
         '<div class="db"><h3>'+it.n+'</h3><small>'+it.d+'</small>'+
         '<div class="wch" data-i="'+i+'">'+chips+'</div>'+
         '<div class="drow"><span class="price">السعر على واتساب</span><button class="add" data-i="'+i+'">أضف</button></div></div>';
