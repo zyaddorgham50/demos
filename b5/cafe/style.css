@@ -188,3 +188,19 @@ p{margin:0}
   .fcols{grid-template-columns:1fr 1fr}
   .fcols>div:first-child{grid-column:1/-1}
 }
+
+/* --- v2: sections added on review pass --- */
+.build{padding:clamp(40px,5vw,72px) 0;border-block:1px solid var(--line);background:var(--paper)}
+.bgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(20px,4vw,50px);align-items:center}
+.bimg{border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.bimg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.btxt h2{margin-bottom:10px}
+.btxt>p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.btxt .vrow{border-bottom:1px solid var(--line)}
+.btxt .btn-solid{margin-top:18px;display:inline-flex}
+.office{padding:clamp(40px,5vw,72px) 0}
+.ogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.ocard b{display:block;font-family:var(--sans);font-size:15px;margin-bottom:6px}
+.ocard span{font-size:12.5px;color:var(--muted);line-height:1.9}
+@media(max-width:900px){.bgrid,.ogrid{grid-template-columns:1fr}}
