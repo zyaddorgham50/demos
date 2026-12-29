@@ -238,3 +238,6 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
   .pc__f span{text-align:center}
   .pc__f button{width:100%;padding:.4em 0}
 }
+
+/* a11y: 24px tap targets */
+.strip a{display:inline-block;min-height:24px;padding-block:.25em;line-height:1.3}
