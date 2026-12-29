@@ -1059,11 +1059,21 @@
     /* جولة لسه شغالة: الرسمة التانية تستناها بدل ما تفتح جولة جديدة */
     if (homePromise) return homePromise;
     var failed = false;
+    /* جولة ٢٨٦: prefetch.js (بيتحمّل قبل app.js) بيرمي النداءين دول بدري ويسيب
+       وعودهم على window. لو موجودين وحديثين بنستخدمهم — النتيجة نفس النداء بالظبط.
+       لو أي واحد فشل، بنعمل النداء بنفسنا زي الأول. */
+    var pf = window.__damPF;
+    var usePf = !!(pf && (Date.now() - pf.at) < 6000 && pf.stats && pf.list);
+    var statsP = usePf
+      ? pf.stats.catch(function () { failed = true; return rpc('bd_stats', {}).catch(function () { return { ok: false }; }); })
+      : rpc('bd_stats', {}).catch(function () { failed = true; return { ok: false }; });
     var listP = needList
-      ? rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; })
+      ? (usePf
+        ? pf.list.catch(function () { failed = true; return rpc('bd_public_requests', { p_limit: 8 }).catch(function () { return { requests: [] }; }); })
+        : rpc('bd_public_requests', { p_limit: 8 }).catch(function () { failed = true; return { requests: [] }; }))
       : Promise.resolve({ requests: [] });
     homePromise = Promise.all([
-      rpc('bd_stats', {}).catch(function () { failed = true; return { ok: false }; }),
+      statsP,
       listP
     ]).then(function (res) {
       homePromise = null;
