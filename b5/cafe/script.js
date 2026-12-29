@@ -97,7 +97,7 @@ const strip = document.getElementById("strip");
 strip.innerHTML += strip.innerHTML;
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = "none"; } }), { threshold: .12 });
-document.querySelectorAll(".item,.points li,.gal-grid img,.vcard,.vmap").forEach(el => {
+document.querySelectorAll(".item,.points li,.vcard,.vmap").forEach(el => {
   el.style.opacity = 0; el.style.transform = "translateY(18px)"; el.style.transition = "opacity .6s, transform .6s";
   io.observe(el);
 });
@@ -105,7 +105,7 @@ document.querySelectorAll(".item,.points li,.gal-grid img,.vcard,.vmap").forEach
 render();
 drawCart();
 setTimeout(() => {
-  document.querySelectorAll(".item,.points li,.gal-grid img,.vcard,.vmap").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; });
+  document.querySelectorAll(".item,.points li,.vcard,.vmap").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; });
 }, 1800);
 
 /* theme toggle */
