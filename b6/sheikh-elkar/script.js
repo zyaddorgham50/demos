@@ -64,7 +64,7 @@
   if(grid){
     ITEMS.forEach(function(it){
       var el=document.createElement('article');el.className='card rv';
-      el.innerHTML='<img src="img/'+it.img+'.jpg" alt="'+it.n+'" loading="lazy">'+
+      el.innerHTML='<img src="img/'+it.img+'.jpg" alt="'+it.n+'" loading="lazy" decoding="async">'+
         '<div class="cb"><h3>'+it.n+'</h3><small>'+it.d+'</small>'+
         '<div class="crow"><span class="price">السعر على واتساب</span><button class="add" data-n="'+it.n+'">أضف</button></div></div>';
       grid.appendChild(el);
