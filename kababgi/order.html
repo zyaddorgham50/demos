@@ -244,8 +244,9 @@ footer a{font-weight:800;color:var(--ember)}
   var HOTLINE='15959';
   var BRANCHES=[["mnt", "مدينتي — الفرع الرئيسي"], ["nwc", "التجمع الخامس — التسعين"], ["shz", "الشيخ زايد"], ["marina", "مارينا ٥ — الساحل الشمالي"], ["marassi", "مراسي — الساحل الشمالي"]];
   var PHONES={"mnt": "201210029083", "nwc": "201210029083", "shz": "201210029083", "marina": "201210029083", "marassi": "201210029083"};
+  MENU.forEach(function(sec){ sec.items.forEach(function(it){ it.cat=sec.name; }); });
   var BRANCH_OPTS=BRANCHES.map(function(b){return '<option value="'+b[0]+'">'+b[1]+'</option>'}).join('');
-  var KEY='neama-online-cart-v1';
+  var KEY='kababgi-cart-v1';
 
   var MENU=[
     {
@@ -1602,7 +1603,7 @@ footer a{font-weight:800;color:var(--ember)}
     var it=find(id); if(!it) return;
     var line=cart.filter(function(l){return l.id===id})[0];
     if(line) line.qty++;
-    else cart.push({id:it.id,name:it.name,size:it.size||'',price:it.price,qty:1});
+    else cart.push({id:it.id,name:it.name,size:it.size||'',price:it.price,qty:1,cat:it.cat||''});
     save(); renderMenu(); renderDrawer(); paintCounts();
   }
   function changeQty(id,d){
@@ -1637,7 +1638,7 @@ footer a{font-weight:800;color:var(--ember)}
       customer_phone:phone,
       address:addr,
       notes:notes,
-      items:cart.map(function(l){return {id:l.id,name:l.name+(l.size?' ('+l.size+')':''),qty:l.qty,price:l.price}}),
+      items:cart.map(function(l){return {id:l.id,name:l.name+(l.size?' ('+l.size+')':''),qty:l.qty,price:l.price,cat:l.cat||''}}),
       items_count:count(),
       total:total(),
       channel:'site',
