@@ -56,7 +56,7 @@ function render(){
   const g=$('#grid');
   g.innerHTML=P.filter(p=>curCat==='الكل'||p.c===curCat).map((p,i)=>`
     <article class="card rv">
-      <div class="card__i"><img src="${p.i}" alt="${p.n}" loading="lazy"><span class="card__tag">${p.c}</span></div>
+      <div class="card__i"><img src="${p.i}" alt="${p.n}" loading="lazy" decoding="async"><span class="card__tag">${p.c}</span></div>
       <div class="card__b">
         <h3>${p.n}</h3>
         <span class="card__s">${p.s}</span>
@@ -90,7 +90,7 @@ function paint(){
   if(!cart.length){body.innerHTML='<p class="empty">السلة فاضية. اختار قطعة من الكتالوج أو فصّل دولابك.</p>';return;}
   body.innerHTML=cart.map((c,i)=>`
     <div class="ci">
-      <img src="${c.i}" alt="">
+      <img src="${c.i}" alt="" decoding="async">
       <div class="ci__t">${c.n}<small>${c.s||''}</small></div>
       <div class="qty"><button data-m="${i}">−</button><span>${c.q}</span><button data-p="${i}">+</button></div>
       <button class="ci__del" data-d="${i}">حذف</button>
