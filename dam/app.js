@@ -1078,10 +1078,29 @@
     ]).then(function (res) {
       homePromise = null;
       /* الفشل مش بيتخزن: زرار «جرب تاني» لازم يجرّب فعلًا */
-      if (!failed) homeCache = { at: Date.now(), data: res, failed: false, withList: needList };
+      if (!failed) {
+        homeCache = { at: Date.now(), data: res, failed: false, withList: needList };
+        prefetchListPage();
+      }
       return { res: res, failed: failed };
     }, function (e) { homePromise = null; throw e; });
     return homePromise;
+  }
+
+  /* جولة ٢٨٩: تاب «الطلبات» كان بيفتح على شاشة تحميل ~١ ثانية كل مرة، لأن القايمة
+     الكاملة بتتجاب أول ما المستخدم يدوس. بعد ما الرئيسية تستقر بنجيب أول صفحة في
+     وقت الفراغ — فالتاب بيفتح على طول. طلب واحد صغير (~٣ كيلو مضغوط) في الزيارة،
+     ولو المستخدم مش فتح التاب مفيش أي حاجة بتتعطل. */
+  var listPrefetched = false;
+  function prefetchListPage() {
+    if (listPrefetched) return;
+    listPrefetched = true;
+    var run = function () {
+      if (location.hash && location.hash !== '#/' && location.hash !== '#' && location.hash !== '') return;
+      listData(null, null).catch(function () {});
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1200);
   }
 
   function renderHome() {
