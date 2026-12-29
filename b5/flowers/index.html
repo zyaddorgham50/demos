@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/flowers1.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,9 +43,9 @@
     </div>
     <div class="hart">
       <div class="ring"><svg viewBox="0 0 200 200"><defs><path id="cir" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#cir" startOffset="0%">Flowers Palace · Assiut · ورد طبيعي · </textPath></text></svg></div>
-      <figure class="pframe f1"><img src="img/flowers1.jpg" alt="بوكيه ورد بنفسجي"></figure>
-      <figure class="pframe f2"><img src="img/flowers5.jpg" alt="بوكيه ورد وردي"></figure>
-      <figure class="pframe f3"><img src="img/flowers8.jpg" alt="بوكيه مشكل"></figure>
+      <figure class="pframe f1"><img src="img/flowers1.jpg" alt="بوكيه ورد بنفسجي" fetchpriority="high" decoding="async"></figure>
+      <figure class="pframe f2"><img src="img/flowers5.jpg" alt="بوكيه ورد وردي" loading="lazy" decoding="async"></figure>
+      <figure class="pframe f3"><img src="img/flowers8.jpg" alt="بوكيه مشكل" loading="lazy" decoding="async"></figure>
       <div class="fcard"><b>بيتلف قدامك</b><span>وتوصيل في نفس اليوم</span></div>
     </div>
   </div>
@@ -62,7 +63,7 @@
 
 <section class="story" id="story">
   <div class="wrap sgrid">
-    <div class="simg rv" data-rv="clip"><img src="img/flowers2.jpg" alt="بوكيه من قصر الورد"><span class="sstamp">شارع المكتبات</span></div>
+    <div class="simg rv" data-rv="clip"><img src="img/flowers2.jpg" alt="بوكيه من قصر الورد" loading="lazy" decoding="async"><span class="sstamp">شارع المكتبات</span></div>
     <div class="stxt rv">
       <span class="eyebrow dark">حكايتنا</span>
       <h2>محل ورد على باب الجامعة</h2>
@@ -116,10 +117,10 @@
   <div class="wrap">
     <div class="ohead"><span class="eyebrow dark">المناسبات</span><h2>لكل مناسبة بوكيه</h2></div>
     <div class="ogrid">
-      <a class="ocard big rv" href="#order" data-occ="زواج أو خطوبة"><img src="img/flowers4.jpg" alt="قلب ورد"><div><span>زواج وخطوبة</span><b>قلوب الورد</b></div></a>
-      <a class="ocard rv" href="#order" data-occ="مولود جديد"><img src="img/flowers6.jpg" alt="ورد وردي"><div><span>مولود جديد</span><b>توزيعات صغيرة</b></div></a>
-      <a class="ocard rv" href="#order" data-occ="تخرج"><img src="img/flowers3.jpg" alt="بوكيه تهنئة"><div><span>تخرج</span><b>بوكيه بكارت</b></div></a>
-      <a class="ocard rv" href="#order" data-occ="عيد ميلاد"><img src="img/flowers5.jpg" alt="بوكيه وردي"><div><span>عيد ميلاد</span><b>جوري وردي</b></div></a>
+      <a class="ocard big rv" href="#order" data-occ="زواج أو خطوبة"><img src="img/flowers4.jpg" alt="قلب ورد" loading="lazy" decoding="async"><div><span>زواج وخطوبة</span><b>قلوب الورد</b></div></a>
+      <a class="ocard rv" href="#order" data-occ="مولود جديد"><img src="img/flowers6.jpg" alt="ورد وردي" loading="lazy" decoding="async"><div><span>مولود جديد</span><b>توزيعات صغيرة</b></div></a>
+      <a class="ocard rv" href="#order" data-occ="تخرج"><img src="img/flowers3.jpg" alt="بوكيه تهنئة" loading="lazy" decoding="async"><div><span>تخرج</span><b>بوكيه بكارت</b></div></a>
+      <a class="ocard rv" href="#order" data-occ="عيد ميلاد"><img src="img/flowers5.jpg" alt="بوكيه وردي" loading="lazy" decoding="async"><div><span>عيد ميلاد</span><b>جوري وردي</b></div></a>
     </div>
   </div>
 </section>
@@ -144,7 +145,7 @@
     <h2 class="rv">أشكال الورد</h2>
     <p class="gnote rv">صور توضيحية للشكل العام — مش صور من المحل.</p>
     <div class="galgrid rv">
-      <img src="img/f1.jpg" alt="بوكيه ورد"><img src="img/f2.jpg" alt="ورد في مزهرية"><img src="img/f3.jpg" alt="بوكيه جوري"><img src="img/f4.jpg" alt="ورد أحمر"><img src="img/f5.jpg" alt="بوكيه وردي"><img src="img/f6.jpg" alt="ورد أبيض"><img src="img/f7.jpg" alt="بوكيه مشكل"><img src="img/f8.jpg" alt="ورد طازة">
+      <img src="img/f1.jpg" alt="بوكيه ورد" loading="lazy" decoding="async"><img src="img/f2.jpg" alt="ورد في مزهرية" loading="lazy" decoding="async"><img src="img/f3.jpg" alt="بوكيه جوري" loading="lazy" decoding="async"><img src="img/f4.jpg" alt="ورد أحمر" loading="lazy" decoding="async"><img src="img/f5.jpg" alt="بوكيه وردي" loading="lazy" decoding="async"><img src="img/f6.jpg" alt="ورد أبيض" loading="lazy" decoding="async"><img src="img/f7.jpg" alt="بوكيه مشكل" loading="lazy" decoding="async"><img src="img/f8.jpg" alt="ورد طازة" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -215,7 +216,7 @@
       <div class="vrow"><span>التوصيل</span><b>داخل أسيوط · واستلام من المحل</b></div>
       <div class="vacts"><a class="btn solid" href="https://wa.me/201060539555" target="_blank" rel="noopener">كلّم قصر الورد</a><a class="btn ghost" href="tel:01060539555">اتصال</a></div>
     </div>
-    <div class="vimg rv" data-rv="clip"><img src="img/flowers7.jpg" alt="بوكيه من قصر الورد"></div>
+    <div class="vimg rv" data-rv="clip"><img src="img/flowers7.jpg" alt="بوكيه من قصر الورد" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -248,6 +249,8 @@
     </div>
   </aside>
 </div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
