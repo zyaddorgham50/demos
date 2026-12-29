@@ -222,9 +222,13 @@ cur.execute("insert into bd_pledges(request_id, donor_name, donor_phone, blood_t
 p0 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 2, 'p_offset': 0})
 p1 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 2, 'p_offset': 2})
 p2 = rpc('bd_request_pledges', {'p_token': htok, 'p_id': rid, 'p_limit': 2, 'p_offset': 4})
-ids0 = [x['id'] for x in (p0.get('pledges') or [])]
-ids1 = [x['id'] for x in (p1.get('pledges') or [])]
-ids2 = [x['id'] for x in (p2.get('pledges') or [])]
+# من جولة ٢٧٣ (sql ٠٨٤) صف الاستعداد مش بيرجّع id (مش مستخدم في الواجهة)،
+# فالمفتاح الفريد هنا بقى (الاسم، الرقم، وقت التسجيل).
+def _key(x):
+    return (x.get('name'), x.get('phone'), str(x.get('created_at')))
+ids0 = [_key(x) for x in (p0.get('pledges') or [])]
+ids1 = [_key(x) for x in (p1.get('pledges') or [])]
+ids2 = [_key(x) for x in (p2.get('pledges') or [])]
 check('الصفحة الأولى سطرين من ٤', len(ids0) == 2 and p0.get('total') == 4, str(p0.get('total')))
 check('الصفحة التانية ملهاش تكرار مع الأولى', not (set(ids0) & set(ids1)), str((ids0, ids1)))
 check('الصفحة اللي بعد الآخر فاضية (مفيش سطور مكررة أو زيادة)', len(ids2) == 0, str(len(ids2)))
