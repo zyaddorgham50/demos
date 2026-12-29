@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحلي براند — ملابس جاهزة · سوهاج</title>
+<meta name="description" content="أحلي براند للملابس الجاهزة في سوهاج: حريمي ورجالي وأطفال. اختار القطعة واطلب على واتساب.">
+<meta property="og:title" content="أحلي براند — سوهاج">
+<meta property="og:description" content="ملابس حريمي ورجالي وأطفال في سوهاج. اطلب على واتساب.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"أحلي براند للملابس الجاهزة","address":{"@type":"PostalAddress","addressLocality":"سوهاج","addressCountry":"EG"},"telephone":"+201551883148","url":"https://zyaddorgham50.github.io/demos/b6/ahla-brand/"}
+</script>
+<style>
+:root{
+  --cream:#f7efe2;--plum:#6d2440;--rose:#c8547a;--sand:#e8d9c3;--ink:#2a1c22;
+  --bg:#f7efe2;--card:#fffaf2;--line:#e6d5bd;--txt:#2a1c22;--mut:#7d6a63;
+}
+html[data-theme="dark"]{
+  --bg:#1a1116;--card:#241820;--line:#3d2a33;--txt:#f8ecdf;--mut:#b9a29a;--cream:#1a1116;--plum:#b4426a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Rubik',system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:.9rem;padding:.65rem 0}
+.logo{font-weight:700;font-size:1.15rem;color:var(--plum);display:flex;align-items:center;gap:.45rem}
+.logo i{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--rose);display:block;transform:rotate(-45deg)}
+nav{display:flex;gap:1rem;margin-inline-start:auto;font-size:.82rem;color:var(--mut)}
+nav a:hover{color:var(--plum)}
+.acts{display:flex;gap:.4rem;align-items:center}
+.ic{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--txt);position:relative}
+.ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cartn{position:absolute;top:-6px;inset-inline-start:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#fff;font-size:.6rem;display:none;place-items:center;font-weight:700}
+.cartn.on{display:grid}
+.wa{background:var(--plum);color:#fff;border-radius:12px;padding:.55rem 1rem;font-size:.8rem;font-weight:700}
+/* hero */
+.hero{padding:clamp(1.4rem,3.4vw,2.6rem) 0}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1rem,3vw,2rem);align-items:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em}
+.hero h1 span{color:var(--rose)}
+.hero p{color:var(--mut);line-height:1.85;font-size:.92rem;max-width:44ch;margin:.9rem 0 1.2rem}
+.hbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.68rem 1.2rem;border-radius:12px;font-weight:700;font-size:.85rem;border:1px solid transparent;cursor:pointer;transition:.18s}
+.bt.fill{background:var(--plum);color:#fff}
+.bt.fill:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(109,36,64,.25)}
+.bt.line{border-color:var(--line);color:var(--txt);background:var(--card)}
+.himg{position:relative}
+.himg img{border-radius:120px 18px 18px 18px;aspect-ratio:4/4.6;object-fit:cover}
+.badge{position:absolute;bottom:1rem;inset-inline-end:-.6rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;font-size:.72rem;font-weight:700;color:var(--plum)}
+section{padding:clamp(1.8rem,4.4vw,3.2rem) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.sh h2{font-size:clamp(1.4rem,3.6vw,2.2rem)}
+.sh p{margin:.3rem 0 0;color:var(--mut);font-size:.85rem;max-width:50ch}
+/* tabs */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{font:inherit;font-size:.8rem;padding:.45rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+.tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,28,34,.1)}
+.pc img{aspect-ratio:3/3.6;object-fit:cover}
+.pb{padding:.7rem .85rem .9rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.pb h3{font-size:.92rem}
+.pb small{color:var(--mut);font-size:.73rem;line-height:1.6}
+.prow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:.4rem}
+.price{font-size:.72rem;color:var(--mut)}
+.add{font:inherit;font-size:.74rem;font-weight:700;padding:.35rem .8rem;border-radius:10px;border:0;background:var(--plum);color:#fff;cursor:pointer}
+/* size guide */
+.guide{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.guide table{width:100%;border-collapse:collapse;font-size:.82rem}
+.guide th,.guide td{padding:.65rem .8rem;border-bottom:1px solid var(--line);text-align:center}
+.guide th{background:color-mix(in srgb,var(--rose) 12%,var(--card));font-weight:700;color:var(--plum)}
+.guide tr:last-child td{border-bottom:0}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
+.story img{border-radius:18px;aspect-ratio:16/10;object-fit:cover}
+.story h2{font-size:clamp(1.3rem,3.2vw,2rem);margin-bottom:.6rem}
+.story p{color:var(--mut);line-height:1.9;font-size:.9rem}
+/* video */
+.vd{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
+.vbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.vbox video{width:100%;height:100%;object-fit:cover}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem}
+.rev p{font-size:.83rem;line-height:1.75;margin:.4rem 0}
+.rev b{font-size:.7rem;color:var(--mut)}
+.stars{color:var(--rose);font-size:.74rem;letter-spacing:.14em}
+/* faq */
+.faq{display:grid;gap:.5rem;max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+details summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p{color:var(--mut);font-size:.82rem;line-height:1.8;margin:.45rem 0 0}
+footer{border-top:1px solid var(--line);padding:1.8rem 0 6rem;color:var(--mut);font-size:.82rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
+footer h4{color:var(--txt);margin:0 0 .5rem;font-size:.88rem}
+footer a{display:block;margin:.3rem 0}
+.credit{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.72rem}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(42,28,34,.5);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:var(--card);border-left:1px solid var(--line);z-index:100;transform:translateX(105%);transition:transform .26s ease;display:flex;flex-direction:column}
+.drawer.on{transform:translateX(0)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.dbody{flex:1;overflow:auto;padding:1rem}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.82rem}
+.qn{display:flex;align-items:center;gap:.35rem}
+.qn button{width:23px;height:23px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer;font-weight:700}
+.df{padding:.9rem 1rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
+.cempty{color:var(--mut);font-size:.82rem;line-height:1.8}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,16px);background:var(--plum);color:#fff;padding:.5rem 1rem;border-radius:10px;font-size:.78rem;opacity:0;pointer-events:none;transition:.2s;z-index:120}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.mb{display:none;position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);padding:.45rem;gap:.45rem;z-index:80}
+.mb a{flex:1;text-align:center;font-size:.8rem;font-weight:700;padding:.55rem;border-radius:10px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:980px){
+  .hg,.story,.vd{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav{display:none}
+  .mb{display:flex}
+  body{padding-bottom:60px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .wa{padding:.45rem .7rem;font-size:.72rem}
+  .logo{font-size:1rem}
+  .himg img{border-radius:70px 14px 14px 14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top"><i></i>أحلي براند</a>
+    <nav><a href="#shop">القطع</a><a href="#guide">المقاسات</a><a href="#story">المحل</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></nav>
+    <div class="acts">
+      <a class="wa" href="https://wa.me/201551883148" target="_blank" rel="noopener">اطلب واتساب</a>
+      <button class="ic" id="themeBtn" aria-label="الوضع"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="ic" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H8z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><b class="cartn" id="cartN">0</b></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hg">
+    <div>
+      <h1>ملابس <span>البيت كله</span><br>حريمي ورجالي وأطفال</h1>
+      <p>في سوهاج، بنجمع لك ملابس البيت كله في محل واحد: قطع يومية وأطقم وخروج، بمقاسات وأسعار تناسب كل واحد.</p>
+      <div class="hbtns">
+        <a class="bt fill" href="#shop">شوف القطع</a>
+        <a class="bt line" href="#guide">جدول المقاسات</a>
+      </div>
+    </div>
+    <div class="himg"><img src="img/hero.jpg" alt="ملابس المحل"><span class="badge">قطع جديدة كل أسبوع</span></div>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>القطع</h2><p>اختار القسم، وبعدين ضيف القطعة للسلة. السعر بيتأكد على واتساب.</p></div>
+      <a class="bt line" href="https://wa.me/201551883148" target="_blank" rel="noopener">الجديد على واتساب</a></div>
+    <div class="tabs" id="tabs">
+      <button class="on" data-c="all">الكل</button>
+      <button data-c="نسائي">نسائي</button>
+      <button data-c="رجالي">رجالي</button>
+      <button data-c="أطفال">أطفال</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>جدول المقاسات</h2><p>دليل سريع قبل الطلب. لو مش متأكد، ابعته على واتساب ونساعدك.</p></div></div>
+    <div class="guide rv">
+      <table>
+        <tr><th>المقاس</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr>
+        <tr><td>الصدر (سم)</td><td>84–88</td><td>88–94</td><td>94–100</td><td>100–108</td></tr>
+        <tr><td>الوسط (سم)</td><td>64–68</td><td>68–74</td><td>74–80</td><td>80–88</td></tr>
+        <tr><td>الأطفال (سن)</td><td>2–4</td><td>4–6</td><td>6–8</td><td>8–10</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <img class="rv" src="img/rack2.jpg" alt="ستاند المحل">
+    <div class="rv">
+      <h2>محل في سوهاج يجهز البيت كله</h2>
+      <p>بدأنا بمحل صغير، ودلوقتي عندنا أقسام حريمي ورجالي وأطفال. بنختار القطع بنفسنا، وبنحرص إن المقاسات تكون موجودة مش قطعة واحدة بس.</p>
+      <div class="hbtns" style="margin-top:1rem"><a class="bt line" href="#shop">شوف الأقسام</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap vd">
+    <div class="rv">
+      <h2 style="font-size:clamp(1.3rem,3.2vw,1.9rem)">جولة سريعة في المحل</h2>
+      <p style="color:var(--mut);line-height:1.9;font-size:.88rem">فيديو قصير عن الأقسام وطريقة الطلب على واتساب. من إعدادنا للمحل.</p>
+      <a class="bt line" href="#shop" style="margin-top:.7rem">اختار قطعتك</a>
+    </div>
+    <div class="vbox rv"><video src="video/ahla-brand.mp4" poster="img/rack1.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section id="revs">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>كلام الزباين</h2><p>نماذج توضيحية لشكل التقييمات.</p></div></div>
+    <div class="revs">
+      <div class="rev rv"><div class="stars">★★★★★</div><p>جبت لبس العيد للولاد كله من هنا، المقاسات كانت موجودة والسعر معقول.</p><b>نموذج توضيحي</b></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><p>بعتلهم على واتساب وحددوا المقاس المتاح بسرعة.</p><b>نموذج توضيحي</b></div>
+      <div class="rev rv"><div class="stars">★★★★☆</div><p>القطع بتتغير، فبترجع كل شوية تلاقي حاجة جديدة.</p><b>نموذج توضيحي</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>أسئلة</h2></div></div>
+    <div class="faq">
+      <details class="rv"><summary>بتوصلوا؟</summary><p>أيوه داخل سوهاج، وبيتحدد على واتساب حسب المنطقة.</p></details>
+      <details class="rv"><summary>المقاسات متاحة؟</summary><p>كل قطعة بكمية محدودة، فابعتلنا المقاس على واتساب ونأكدلك المتاح.</p></details>
+      <details class="rv"><summary>فيه تبديل؟</summary><p>التبديل بيتحدد على واتساب حسب حالة القطعة، وبنوضح الشروط قبل الطلب.</p></details>
+      <details class="rv"><summary>الأسعار فين؟</summary><p>السعر بيتأكد على واتساب، وبيتغير حسب المقاس والقطعة.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>أحلي براند للملابس الجاهزة</h4><p style="line-height:1.9;margin:0">حريمي ورجالي وأطفال في سوهاج.</p></div>
+      <div><h4>الموقع</h4><a href="#shop">القطع</a><a href="#guide">المقاسات</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></div>
+      <div><h4>تواصل</h4><a href="https://wa.me/201551883148" target="_blank" rel="noopener">واتساب</a><a href="#top">العنوان</a></div>
+    </div>
+    <div class="credit">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142 — الصور توضيحية والأسعار بتتأكد على واتساب.</div>
+  </div>
+</footer>
+
+<div class="mb"><a class="bt fill" href="https://wa.me/201551883148" target="_blank" rel="noopener">اطلب واتساب</a><a class="bt line" href="#shop">القطع</a></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart">
+  <div class="dh"><b>سلة الطلب</b><button class="ic" id="closeCart">✕</button></div>
+  <div class="dbody" id="cbody"></div>
+  <div class="df"><a class="bt fill" id="cwa" href="https://wa.me/201551883148" target="_blank" rel="noopener" style="justify-content:center">ابعت الطلب واتساب</a><small style="color:var(--mut);font-size:.7rem">السعر والمقاس يتأكدوا على واتساب.</small></div>
+</aside>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
