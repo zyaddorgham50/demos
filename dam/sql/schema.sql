@@ -354,6 +354,7 @@ CREATE INDEX IF NOT EXISTS bd_pledges_req_idx ON public.bd_pledges USING btree (
 CREATE UNIQUE INDEX IF NOT EXISTS bd_pledges_uniq ON public.bd_pledges USING btree (request_id, donor_phone);
 CREATE INDEX IF NOT EXISTS bd_requests_hospital_idx ON public.bd_requests USING btree (hospital_id, created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS bd_requests_idem_uniq ON public.bd_requests USING btree (hospital_id, idem_key) WHERE (idem_key IS NOT NULL);
+CREATE INDEX IF NOT EXISTS bd_requests_open_gov_idx ON public.bd_requests USING btree (hospital_id, governorate) WHERE (status = 'open'::text);
 CREATE INDEX IF NOT EXISTS bd_requests_open_idx ON public.bd_requests USING btree (status, created_at DESC);
 CREATE INDEX IF NOT EXISTS bd_requests_type_idx ON public.bd_requests USING btree (blood_type, status);
 CREATE INDEX IF NOT EXISTS bd_sessions_expires_idx ON public.bd_sessions USING btree (expires_at);
@@ -1910,21 +1911,26 @@ CREATE OR REPLACE FUNCTION public.bd_stats()
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
+declare v_open bigint; v_govs bigint; v_ful bigint;
 begin
+  /* عدد الطلبات المفتوحة المحسوبة + عدد المحافظات اللي فيها طلبات — مسحة واحدة */
+  with ok as materialized (
+    select h.user_id from public.bd_hospitals h join public.bd_users u on u.id = h.user_id
+     where h.verified and u.is_active),
+  g as (
+    select r.governorate, count(*) c
+      from public.bd_requests r
+     where r.status = 'open' and r.hospital_id in (select user_id from ok)
+     group by 1)
+  select coalesce(sum(c), 0), count(*) into v_open, v_govs from g;
+  select count(*) into v_ful from public.bd_requests where status = 'fulfilled';
   return jsonb_build_object('ok', true,
     'donors', (select count(*) from public.bd_users u join public.bd_donors d on d.user_id = u.id where u.is_active),
     'hospitals', (select count(*) from public.bd_hospitals h join public.bd_users u on u.id = h.user_id
                    where h.verified and u.is_active),
-    'open_requests', (select count(*) from public.bd_requests r
-                        join public.bd_hospitals h on h.user_id = r.hospital_id
-                        join public.bd_users hu on hu.id = r.hospital_id
-                       where r.status = 'open' and h.verified and hu.is_active),
-    'fulfilled', (select count(*) from public.bd_requests where status = 'fulfilled'),
-    'governorates', (select count(distinct r.governorate) from public.bd_requests r
-                        join public.bd_hospitals h on h.user_id = r.hospital_id
-                        join public.bd_users hu on hu.id = r.hospital_id
-                       where r.status = 'open' and h.verified and hu.is_active)
-  );
+    'open_requests', v_open,
+    'fulfilled', v_ful,
+    'governorates', v_govs);
 end $function$;
 CREATE OR REPLACE FUNCTION public.bd_throttle_cleanup()
  RETURNS jsonb
