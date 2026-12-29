@@ -54,14 +54,7 @@ document.getElementById('send').onclick=()=>{
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')),'_blank');
 };
 /* theme */
-const root=document.documentElement;
-try{const s=localStorage.getItem('napoli-theme');if(s)root.dataset.theme=s;else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.theme='dark';}catch(e){}
-document.getElementById('themeBtn').onclick=()=>{
-  const d=root.dataset.theme==='dark';
-  if(d){delete root.dataset.theme;localStorage.setItem('napoli-theme','light');}
-  else{root.dataset.theme='dark';localStorage.setItem('napoli-theme','dark');}
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#fbf4ea':'#17100c');
-};
+window.b5Theme({key:'napoli-theme',buttonId:'themeBtn',light:'#fbf4ea',dark:'#17100c'});
 /* marquee */
 const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 /* scroll + reveal + counters */

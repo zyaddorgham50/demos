@@ -31,14 +31,7 @@ document.getElementById('send').onclick=()=>{
   L.push('','ممكن تفاصيل المواعيد والاشتراك؟','الاسم: ','الصف: ');
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')),'_blank');
 };
-const root=document.documentElement;
-try{const s=localStorage.getItem('razek-theme');if(s)root.dataset.theme=s;else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.theme='dark';}catch(e){}
-document.getElementById('themeBtn').onclick=()=>{
-  const d=root.dataset.theme==='dark';
-  if(d){delete root.dataset.theme;localStorage.setItem('razek-theme','light');}
-  else{root.dataset.theme='dark';localStorage.setItem('razek-theme','dark');}
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#fdf6ec':'#2b1030');
-};
+window.b5Theme({key:'razek-theme',buttonId:'themeBtn',light:'#fdf6ec',dark:'#2b1030'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.pg3 article,.cc,.rg2 figure,.ctc,.ctm,.rt,.rv,.fl details,.fg>div,.form,.table').forEach(el=>{el.classList.add('rvl');io.observe(el);});
 const prog=document.getElementById('prog');
