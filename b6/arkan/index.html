@@ -3,195 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أركان جاليري — أثاث المنصورة</title>
-<meta name="description" content="أركان جاليري للأثاث، المنصورة. قطع مختارة للصالون والسفرة وغرف النوم، وتفصيل على المقاس. اطلب على واتساب.">
+<title>أركان جاليري — أثاث ودواليب في المنصورة</title>
+<meta name="description" content="أركان جاليري، المنصورة — صالونات وغرف نوم ودواليب ووحدات تخزين، بتفصيل على مقاس أوضتك. اتصل أو ابعت على واتساب 01000031208.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span>المنصورة — شارع مجمع المحاكم الرئيسي</span>
+    <a href="https://wa.me/201000031208" target="_blank" rel="noopener">واتساب 01000031208</a>
+  </div>
+</div>
 
-<header class="hd">
-  <div class="hd__in">
-    <a class="mark" href="#top">أركان<span>جاليري</span></a>
-    <nav class="nav">
-      <a href="#index">الفهرس</a>
-      <a href="#pieces">القطع</a>
-      <a href="#look">لوك بوك</a>
-      <a href="#space">مساحة أوضتك</a>
-      <a href="#q">أسئلة</a>
+<header class="hd" id="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="#top">
+      <span class="brand__mk" aria-hidden="true">◧</span>
+      <span class="brand__t"><b>أركان جاليري</b><small>أثاث ودواليب · المنصورة</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#cats">الأقسام</a>
+      <a href="#shop">الكتالوج</a>
+      <a href="#make">فصّل دولابك</a>
+      <a href="#qual">الخامات</a>
+      <a href="#gal">المعرض</a>
+      <a href="#ask">أسئلة</a>
     </nav>
     <div class="hd__act">
-      <button id="themeBtn" class="tb" aria-label="الوضع الليلي"><span class="s">☀</span><span class="m">☾</span></button>
-      <button id="cartBtn" class="tb cart" aria-label="السلة"><span>▤</span><b id="cartN">0</b></button>
-      <a class="pill" href="https://wa.me/201000031208?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">واتساب</a>
+      <button class="ic" id="themeBtn" aria-label="تبديل الوضع"><span class="ic__sun">☀</span><span class="ic__moon">☾</span></button>
+      <button class="ic cart-btn" id="cartBtn" aria-label="السلة"><span aria-hidden="true">🛍</span><b class="cart-n" id="cartN">0</b></button>
+      <a class="btn btn--lime hd__cta" href="https://wa.me/201000031208" target="_blank" rel="noopener">كلّمنا</a>
+      <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
-
   <section class="hero">
-    <div class="hero__grid">
-      <div class="hero__type rv">
-        <p class="num">٠١ / المنصورة</p>
-        <h1>أثاث<br>مختار<br><em>بهدوء</em></h1>
-        <p class="hero__p">أركان جاليري معرض أثاث في المنصورة. بنختار قطع قليلة، نوضّح خامتها، ونساعدك تختار اللي يستحمل بيت فيه عيال وحياة.</p>
-        <div class="hero__btns">
-          <a class="btn btn--ink" href="#pieces">شوف القطع</a>
-          <a class="btn btn--out" href="#space">احسب مساحة أوضتك</a>
-        </div>
+    <div class="hero__img"><img src="img/hero.jpg" alt="صالون في معرض أركان جاليري"></div>
+    <div class="wrap hero__in">
+      <p class="kick">من ١٩٩٨ · المنصورة</p>
+      <h1>أثاث البيت<br><span>على مقاس أوضتك</span></h1>
+      <p class="hero__p">صالونات وغرف نوم ودواليب ووحدات تخزين. بنقيس الأوضة، بنفصّل على المقاس، وبنركّب في المنصورة والقرى اللي حواليها.</p>
+      <div class="hero__act">
+        <a class="btn btn--lime" href="#shop">شوف الكتالوج</a>
+        <a class="btn btn--ghost" href="#make">فصّل دولابك</a>
       </div>
-      <figure class="hero__fig rv">
-        <img src="img/hero.jpg" alt="صالون أثاث" width="1200" height="1500">
-        <figcaption><span>صالون — تشطيب طبيعي</span><span>٢٠٢٦</span></figcaption>
-      </figure>
-      <aside class="hero__side rv">
-        <p class="label">ساعات المعرض</p>
-        <p>السبت — الخميس<br><b>١٠ ص — ١٠ م</b></p>
-        <p>الجمعة<br><b>٣ م — ١٠ م</b></p>
-        <hr>
-        <p class="label">العنوان</p>
-        <p>المنصورة — شارع مجمع المحاكم الرئيسي، الدور الأرضي.</p>
-      </aside>
+      <div class="hero__stats">
+        <div><b>٢٨</b><span>قطعة في الكتالوج</span></div>
+        <div><b>٤</b><span>أقسام</span></div>
+        <div><b>٢٧</b><span>سنة في الشغل</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="toc" id="index">
-    <div class="toc__in">
-      <p class="label rv">الفهرس</p>
-      <ol class="toc__list">
-        <li class="rv"><span class="n">٠١</span><a href="#pieces">الصالون والمجالس</a><span class="dots"></span><span class="p">١٢ قطعة</span></li>
-        <li class="rv"><span class="n">٠٢</span><a href="#pieces">السفرة والطاولات</a><span class="dots"></span><span class="p">٨ قطع</span></li>
-        <li class="rv"><span class="n">٠٣</span><a href="#pieces">غرف النوم والدواليب</a><span class="dots"></span><span class="p">٩ قطع</span></li>
-        <li class="rv"><span class="n">٠٤</span><a href="#look">لوك بوك ٢٠٢٦</a><span class="dots"></span><span class="p">٦ صور</span></li>
-        <li class="rv"><span class="n">٠٥</span><a href="#space">احسب مساحة أوضتك</a><span class="dots"></span><span class="p">أداة</span></li>
-      </ol>
+  <div class="band" aria-hidden="true">
+    <div class="band__r">
+      <span>تفصيل على المقاس</span><i>◆</i><span>دواليب سحاب وقلاب</span><i>◆</i><span>تركيب داخل المنصورة</span><i>◆</i><span>خامات تتشاف قبل الحجز</span><i>◆</i>
+      <span>تفصيل على المقاس</span><i>◆</i><span>دواليب سحاب وقلاب</span><i>◆</i><span>تركيب داخل المنصورة</span><i>◆</i><span>خامات تتشاف قبل الحجز</span><i>◆</i>
     </div>
-  </section>
+  </div>
 
-  <section class="pieces" id="pieces">
+  <section class="sec" id="cats">
     <div class="wrap">
-      <header class="sh rv">
-        <p class="label">القطع</p>
-        <h2>المعروض دلوقتي</h2>
-        <p class="sh__p">الأسعار بتتأكد على واتساب حسب الخامة والمقاس. كل قطعة ليها وصف قصير للخامة والتشطيب.</p>
-      </header>
-      <div class="filters" id="filters"></div>
-      <div class="mag" id="mag"></div>
-      <p class="fine rv">الصور توضيحية للشكل العام، مش صور القطع نفسها.</p>
+      <div class="sec__hd">
+        <p class="kick">الأقسام</p>
+        <h2>أربع أقسام تغطي البيت</h2>
+        <p class="lead">كل قسم فيه قطع جاهزة، ولو عايز مقاس تاني بنفصّله. الأسعار بتتحدد على المقاس والخامة.</p>
+      </div>
+      <div class="cats">
+        <a class="cat rv" href="#shop" data-cat="صالون"><img src="img/p1.jpg" alt="صالونات" loading="lazy"><div class="cat__b"><b>صالونات</b><small>ركنات وفوتيهات</small></div></a>
+        <a class="cat rv" href="#shop" data-cat="غرفة نوم"><img src="img/p11.jpg" alt="غرف نوم" loading="lazy"><div class="cat__b"><b>غرف نوم</b><small>سرير ودولاب</small></div></a>
+        <a class="cat rv" href="#shop" data-cat="دواليب"><img src="img/p23.jpg" alt="دواليب" loading="lazy"><div class="cat__b"><b>دواليب</b><small>سحاب وقلاب</small></div></a>
+        <a class="cat rv" href="#shop" data-cat="تخزين"><img src="img/p26.jpg" alt="تخزين" loading="lazy"><div class="cat__b"><b>تخزين</b><small>وحدات وأرفف</small></div></a>
+      </div>
     </div>
   </section>
 
-  <section class="look" id="look">
+  <section class="sec sec--alt" id="shop">
     <div class="wrap">
-      <header class="sh rv"><p class="label">لوك بوك</p><h2>أوض كاملة، مش قطع سايبة</h2></header>
-      <div class="looks">
-        <article class="look__row rv"><figure><img src="img/lead.jpg" alt="أوضة معيشة" loading="lazy"></figure><div><p class="num">٠١</p><h3>أوضة معيشة دافية</h3><p>خشب بني، جلد كريمي، وطاولة رخام صغيرة. الأوضة دي بتستحمل استخدام يومي.</p><p class="meta">القطع: كنب ٣ + ٢ · طاولة · سجادة</p></div></article>
-        <article class="look__row look__row--rev rv"><figure><img src="img/l1.jpg" alt="صالة معيشة" loading="lazy"></figure><div><p class="num">٠٢</p><h3>صالة بحسّ مكتبي</h3><p>ألوان غامقة وخطوط مستقيمة. مناسبة لشقة صغيرة عايزة شكل جاد.</p><p class="meta">القطع: كنبة · كرسي · وحدة تخزين</p></div></article>
-        <article class="look__row rv"><figure><img src="img/l3.jpg" alt="سفرة خشب" loading="lazy"></figure><div><p class="num">٠٣</p><h3>سفرة للعيلة</h3><p>طاولة ١٨٠ سم و٦ كراسي، والكرسي بيتشال بسهولة لو المساحة ضاقت.</p><p class="meta">القطع: طاولة · ٦ كراسي · بوفيه</p></div></article>
+      <div class="sec__hd">
+        <p class="kick">الكتالوج</p>
+        <h2>٢٨ قطعة معروضة</h2>
+        <p class="lead">اختار القسم، شوف القطع، وضيف اللي يعجبك في السلة. السلة بتجهّز رسالة واحدة على واتساب فيها الطلب كله.</p>
       </div>
+      <div class="filters" id="filters">
+        <button class="chip is-on" data-cat="الكل">الكل</button>
+        <button class="chip" data-cat="صالون">صالونات</button>
+        <button class="chip" data-cat="غرفة نوم">غرف نوم</button>
+        <button class="chip" data-cat="دواليب">دواليب</button>
+        <button class="chip" data-cat="تخزين">تخزين</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">الصور توضيحية، والقطع بتتغير في المعرض. السعر النهائي بيتأكد على واتساب حسب المقاس والخامة.</p>
     </div>
   </section>
 
-  <section class="space" id="space">
-    <div class="wrap space__in">
-      <div class="space__form rv">
-        <p class="label">أداة</p>
-        <h2>مساحة أوضتك</h2>
-        <p>اكتب الطول والعرض بالمتر، وإحنا نقولك حجم القطع المناسب ونضيفه للسلة.</p>
-        <div class="in2">
-          <label>الطول (م)<input id="len" type="number" min="2" max="12" step="0.1" value="4"></label>
-          <label>العرض (م)<input id="wid" type="number" min="2" max="12" step="0.1" value="5"></label>
-        </div>
-        <button class="btn btn--ink" id="calc">احسب المقاس المناسب</button>
+  <section class="sec" id="make">
+    <div class="wrap make">
+      <div class="make__form rv">
+        <h3>فصّل دولابك</h3>
+        <p class="make__p">اختار النوع والمقاس واللون، والسلة هتجهز الطلب. لو عندك مقاس الأوضة بالظبط اكتبه في الملاحظة.</p>
+        <label class="lbl" for="mType">نوع الدولاب</label>
+        <select id="mType">
+          <option value="دولاب سحاب">دولاب سحاب</option>
+          <option value="دولاب قلاب">دولاب قلاب</option>
+          <option value="دولاب زجاج">دولاب زجاج</option>
+          <option value="دولاب ركنة">دولاب ركنة</option>
+        </select>
+        <label class="lbl" for="mSize">المقاس</label>
+        <select id="mSize">
+          <option value="١٨٠ × ٦٠">١٨٠ × ٦٠</option>
+          <option value="٢٠٠ × ٦٠">٢٠٠ × ٦٠</option>
+          <option value="٢٤٠ × ٦٠">٢٤٠ × ٦٠</option>
+          <option value="٢٤٠ × ٦٥">٢٤٠ × ٦٥</option>
+        </select>
+        <label class="lbl" for="mColor">اللون</label>
+        <select id="mColor">
+          <option value="أبيض مطفي">أبيض مطفي</option>
+          <option value="بيج">بيج</option>
+          <option value="خشب طبيعي">خشب طبيعي</option>
+          <option value="رمادي">رمادي</option>
+        </select>
+        <label class="lbl" for="mNote">ملاحظة</label>
+        <input id="mNote" type="text" placeholder="مثال: عايز درج سري + مراية جوه">
+        <p class="make__sum" id="mSum">دولاب سحاب · ٢٤٠ × ٦٠ · أبيض مطفي</p>
+        <button class="btn btn--lime btn--full" id="mAdd">أضف للسلة</button>
       </div>
-      <div class="space__out rv">
-        <p class="label">النتيجة</p>
-        <p id="res" class="res">اكتب المقاسات، وهنحسب لك.</p>
-        <ul class="space__tips">
-          <li>سيب ٧٠ سم ممر على الأقل حوالين الكنب.</li>
-          <li>الطاولة تكون بعرض تلت الأوضة تقريبًا.</li>
-          <li>الدولاب محتاج ٦٠ سم قدامه للفتح.</li>
+      <div class="make__side">
+        <figure class="make__f rv"><img src="img/p19.jpg" alt="دولاب مفتوح" loading="lazy"></figure>
+        <figure class="make__f rv"><img src="img/p15.jpg" alt="غرفة نوم بدولاب" loading="lazy"></figure>
+        <ul class="ticks">
+          <li>المقاس بيتاخد من الأوضة نفسها لو حابب.</li>
+          <li>التركيب داخل المنصورة، والقرى بتتحدد على واتساب.</li>
+          <li>الخامة واللون بيتشافوا في المعرض قبل الحجز.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="film">
-    <div class="wrap film__in">
-      <div class="film__txt rv"><p class="label">فيديو</p><h2>جولة في المعرض</h2><p>دقيقة واحدة تشوف فيها الخامات والتشطيبات من قريب، قبل ما تيجي المعرض.</p></div>
-      <div class="film__box rv"><video src="video/arkan.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video></div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <div class="wrap quote__in rv">
-      <p class="label">آراء</p>
-      <blockquote id="qbox">
-        <p id="qtxt">«القعدة عندهم مريحة، والراجل شرح لي الفرق بين الخشب والـMDF من غير ما يبيعني حاجة.»</p>
-        <footer id="qwho">محمد — المنصورة</footer>
-      </blockquote>
-      <div class="quote__nav">
-        <button id="qprev" aria-label="السابق">‹</button>
-        <span id="qidx">١ / ٣</span>
-        <button id="qnext" aria-label="التالي">›</button>
-      </div>
-      <p class="fine">المراجعات نماذج توضيحية لشكل التجربة، مش مراجعات حقيقية منشورة.</p>
-    </div>
-  </section>
-
-  <section class="q" id="q">
+  <section class="sec sec--dark" id="qual">
     <div class="wrap">
-      <header class="sh rv"><p class="label">أسئلة</p><h2>اللي بيتسأل كتير</h2></header>
-      <div class="qa">
-        <article class="rv"><h3>بتفصلوا على مقاس الأوضة؟</h3><p>أيوه، وبنقيس في البيت قبل التنفيذ عشان القطعة تدخل من الباب وتقعد صح.</p></article>
-        <article class="rv"><h3>الخامات إيه؟</h3><p>خشب زان وموسكي وMDF ميلامين. بنشرح الفرق في المعرض قبل ما تختار.</p></article>
-        <article class="rv"><h3>التوصيل بكام؟</h3><p>داخل المنصورة بنوصل ونركّب، والتكلفة بتتحدد حسب القطعة والمسافة.</p></article>
-        <article class="rv"><h3>بتستلموا من برّه المنصورة؟</h3><p>أيوه، للدقهلية والمحافظات المجاورة بموعد مسبق ورسوم شحن.</p></article>
+      <div class="sec__hd">
+        <p class="kick">الخامات</p>
+        <h2>الخامة قبل الشكل</h2>
+        <p class="lead">القطعة اللي مش هتعيش سنين مش صفقة. بنوريك الخامة والمفصلة قبل ما تدفع.</p>
+      </div>
+      <div class="qual">
+        <article class="qc rv"><img src="img/q1.jpg" alt="خشب وأرفف" loading="lazy"><div class="qc__b"><h3>خشب وأسفنج</h3><p>هيكل خشب متين وأسفنج بكثافة مناسبة للاستخدام اليومي.</p></div></article>
+        <article class="qc rv"><img src="img/q2.jpg" alt="دواليب مفصلة" loading="lazy"><div class="qc__b"><h3>مفصلات ومجارى</h3><p>مفصلات هيدروليك ومجارى سحاب بتتقفل هادي ومش بتزيق.</p></div></article>
+        <article class="qc rv"><img src="img/q3.jpg" alt="تشطيبات" loading="lazy"><div class="qc__b"><h3>تشطيب وتفاصيل</h3><p>دهانات وقشرة خشب وحواف متساوية، مش بس شكل من بره.</p></div></article>
+      </div>
+      <div class="qual__note"><span>بنشرح كل خامة في المعرض قبل الحجز، وبنكتب المقاس في عرض السعر.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="gal">
+    <div class="wrap">
+      <div class="sec__hd">
+        <p class="kick">المعرض</p>
+        <h2>من جوه المعرض</h2>
+        <p class="lead">الصور من المعرض في المنصورة، وتقدر تيجي تشوف القطع على الطبيعة.</p>
+      </div>
+      <div class="gal rv">
+        <figure class="gal__a"><img src="img/g1.jpg" alt="معرض الأثاث" loading="lazy"></figure>
+        <figure><img src="img/g2.jpg" alt="أرفف خشب" loading="lazy"></figure>
+        <figure><img src="img/g3.jpg" alt="وحدة تخزين" loading="lazy"></figure>
+        <figure><img src="img/g4.jpg" alt="دولاب غرفة كامل" loading="lazy"></figure>
+        <figure><img src="img/g5.jpg" alt="صالون معروض" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
-  <section class="close">
-    <div class="wrap close__in">
-      <h2 class="rv">تعال شوف بنفسك</h2>
-      <p class="rv">المعرض في المنصورة، شارع مجمع المحاكم الرئيسي. لو مش قريب، ابعت مقاس الأوضة على واتساب.</p>
-      <div class="close__btns rv">
-        <a class="btn btn--ink" href="https://wa.me/201000031208" target="_blank" rel="noopener">واتساب 01000031208</a>
-        <a class="btn btn--out" href="#pieces">رجع للقطع</a>
+  <section class="sec sec--alt" id="film">
+    <div class="wrap film">
+      <div class="film__txt">
+        <p class="kick">فيديو</p>
+        <h2>جولة في المعرض</h2>
+        <p class="lead">دقيقة واحدة تشوف فيها الصالونات والدواليب والسعر المعروض.</p>
+        <ul class="ticks">
+          <li>القطع المعروضة بتتغير كل شهر.</li>
+          <li>تقدر تحجز معاينة قبل ما تقرر.</li>
+        </ul>
+      </div>
+      <div class="film__v">
+        <video id="vid" poster="img/poster.jpg" controls preload="metadata" playsinline src="video/arkan.mp4"></video>
       </div>
     </div>
   </section>
 
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec__hd">
+        <p class="kick">الطلب</p>
+        <h2>الطلب في أربع خطوات</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><b>1</b><h3>اختار القطعة</h3><p>من الكتالوج أو جوز قطع، ولو مش لاقي حاجة ضيف طلب مفصّل.</p></div>
+        <div class="step rv"><b>2</b><h3>ضيف للسلة</h3><p>السلة بتجمع القطع، وتقدر تظبط الكمية.</p></div>
+        <div class="step rv"><b>3</b><h3>ابعت على واتساب</h3><p>الرسالة بتوصل جاهزة بالقطع والمقاسات.</p></div>
+        <div class="step rv"><b>4</b><h3>التركيب</h3><p>بنأكد المقاس والخامة، وبعدها التوصيل والتركيب.</p></div>
+      </div>
+      <div class="areas">
+        <span>المنصورة</span><span>طلخا</span><span>ميت غمر</span><span>دكرنس</span><span>شربين</span><span>بلقاس</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="rev">
+    <div class="wrap">
+      <div class="sec__hd">
+        <p class="kick">آراء</p>
+        <h2>كلام الزباين</h2>
+        <p class="lead">نماذج توضيحية للشكل، مش تقييمات حقيقية.</p>
+      </div>
+      <div class="revs">
+        <blockquote class="rev rv"><p>الدولاب جه مركب على المقاس بالظبط، والدرج الداخلي كان فكرة منهم.</p><footer>مصطفى — المنصورة</footer></blockquote>
+        <blockquote class="rev rv"><p>الصالون وصل في الميعاد، والخامة زي اللي شفتها في المعرض.</p><footer>هند — طلخا</footer></blockquote>
+        <blockquote class="rev rv"><p>طلبت غرفة نوم كاملة وطلعت أرخص من محلات تانية بنفس الخشب.</p><footer>أميرة — دكرنس</footer></blockquote>
+        <blockquote class="rev rv"><p>التركيب أخد يوم، ونضّفوا بعدهم. حاجة محترمة.</p><footer>كريم — شربين</footer></blockquote>
+        <blockquote class="rev rv"><p>السحاب بيمشي هادي جدًا ومفيش صوت، وده اللي كان مضايقني قبل كده.</p><footer>نادية — بلقاس</footer></blockquote>
+        <blockquote class="rev rv"><p>رحت المعرض شفت الخامة قبل الحجز، وده اللي خلاني أشتري.</p><footer>إسلام — ميت غمر</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ask">
+    <div class="wrap">
+      <div class="sec__hd">
+        <p class="kick">أسئلة</p>
+        <h2>أسئلة بتتكرر</h2>
+      </div>
+      <div class="faq" id="faq">
+        <details><summary>بتوصلوا بره المنصورة؟</summary><p>بنوصل للمنصورة والقرى اللي حواليها، وبنتفق على التوصيل في رسالة واتساب واحدة قبل الحجز.</p></details>
+        <details><summary>التركيب عليكم؟</summary><p>التركيب داخل المنصورة بيتم مع التوصيل. بره المنصورة بنتفق عليه حسب المسافة.</p></details>
+        <details><summary>أقدر أشوف الخامة قبل ما أدفع؟</summary><p>أيوه، تقدر تيجي المعرض وتشوف الخشب والقشرة والمفصلات قبل الحجز.</p></details>
+        <details><summary>المقاسات بتتظبط على الأوضة؟</summary><p>بنقيس الأوضة لو حابب، وبنفصّل الدولاب على المقاس اللي يريحك.</p></details>
+        <details><summary>فيه ألوان تانية؟</summary><p>أبيض وبيج ورمادي وخشب طبيعي، وألوان تانية بتتحدد على واتساب.</p></details>
+        <details><summary>الأقمشة بتتحمل الاستخدام اليومي؟</summary><p>بنقولك لكل قماش بيتحمل إيه، وفي أنواع مخصصة للبيوت اللي فيها أطفال.</p></details>
+        <details><summary>مدة التجهيز قد إيه؟</summary><p>القطع الجاهزة بتتسلم على طول، والمفصّل بياخد من أسبوع لأسبوعين حسب المقاس.</p></details>
+        <details><summary>الدفع إزاي؟</summary><p>مقدم عند الحجز والباقي عند التسليم، وكل ده بيتفق عليه في رسالة واحدة.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__in">
+      <p class="kick">جاهز تجهز البيت؟</p>
+      <h2>ابعتلنا مقاس الأوضة<br>واحنا نقولك السعر</h2>
+      <p>صوّر الأوضة أو ابعت المقاس، ورد علينا في نفس اليوم بمواعيد المعاينة.</p>
+      <a class="btn btn--lime btn--big" href="https://wa.me/201000031208" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+    </div>
+  </section>
 </main>
 
 <footer class="ft">
-  <div class="wrap ft__in">
-    <p class="ft__mark">أركان جاليري</p>
-    <div class="ft__cols">
-      <div><b>المعرض</b><p>المنصورة — شارع مجمع المحاكم الرئيسي.</p><p>السبت — الخميس: ١٠ ص — ١٠ م</p></div>
-      <div><b>تواصل</b><p><a href="https://wa.me/201000031208">01000031208</a></p><p>رسائل واتساب فقط</p></div>
-      <div><b>روابط</b><a href="#pieces">القطع</a><a href="#look">لوك بوك</a><a href="#space">مساحة أوضتك</a></div>
+  <div class="wrap">
+    <div class="ft__in">
+      <div><h3>أركان جاليري</h3><p>أثاث ودواليب ووحدات تخزين في المنصورة، تفصيل على المقاس من ١٩٩٨.</p></div>
+      <div><h3>روابط</h3><ul><li><a href="#shop">الكتالوج</a></li><li><a href="#make">فصّل دولابك</a></li><li><a href="#qual">الخامات</a></li><li><a href="#ask">أسئلة</a></li></ul></div>
+      <div><h3>المواعيد</h3><p>يوميًا ١٠ ص — ١٠ م<br>الجمعة من ٢ م</p></div>
+      <div><h3>تواصل</h3><p>المنصورة — شارع مجمع المحاكم الرئيسي<br><a href="https://wa.me/201000031208" target="_blank" rel="noopener">01000031208</a></p></div>
     </div>
-    <div class="ft__low"><p>موقع تجريبي (ديمو) لعرض الشغل — الأرقام والمراجعات للتوضيح.</p><p>صُمم بواسطة زياد ابراهيم</p></div>
+    <div class="ft__end">
+      <span>صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</span>
+      <span>الصور توضيحية والأسعار بتتأكد على واتساب.</span>
+    </div>
   </div>
 </footer>
 
-<div id="cart" class="drawer" aria-hidden="true">
-  <div class="drawer__in">
-    <header><b>السلة</b><button id="closeCart" aria-label="إغلاق">✕</button></header>
-    <ul id="cartList"></ul>
-    <div class="drawer__foot">
-      <p>الإجمالي: على واتساب</p>
-      <a id="waSend" class="btn btn--ink" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
-      <small>الأسعار بتتأكد حسب الخامة والمقاس.</small>
-    </div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="cart" aria-label="السلة">
+  <div class="drawer__hd"><h3>السلة</h3><button class="ic" id="closeDrawer" aria-label="إغلاق">✕</button></div>
+  <div class="drawer__body" id="cartBody"></div>
+  <div class="drawer__ft">
+    <p>السعر النهائي بيتأكد على واتساب حسب الخامة والمقاس.</p>
+    <a class="btn btn--lime" id="waSend" href="https://wa.me/201000031208" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
   </div>
-</div>
-<div id="toast" class="toast" role="status"></div>
-
+</aside>
+<div class="toast" id="toast"></div>
 <script src="script.js"></script>
 </body>
 </html>

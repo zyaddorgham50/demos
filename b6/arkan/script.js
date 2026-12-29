@@ -1,134 +1,153 @@
-const WA='201000031208';
 const P=[
- {n:'كنبة ثلاثية قماش',d:'قماش كتان، أرجل خشب، مقاس ٢٢٠ سم.',c:'صالون',img:'l2',w:1},
- {n:'كنبة ركنة جلد',d:'جلد صناعي، ٧ مقاعد، تشطيب بني.',c:'صالون',img:'l1'},
- {n:'طقم صالون كامل',d:'كنبة + كرسيين + طاولة.',c:'صالون',img:'hero',w:1},
- {n:'طاولة سفرة ١٨٠',d:'خشب زان، ٦ كراسي منجّدة.',c:'سفرة',img:'l3'},
- {n:'طاولة سفرة مستديرة',d:'قطر ١٢٠ سم، ٤ كراسي.',c:'سفرة',img:'l4'},
- {n:'دولاب ٦ ضلفة',d:'مقاس ٢٤٠×٢٢٠، مرايا على الضلفة.',c:'نوم',img:'d1'},
- {n:'كومودينو خشب',d:'درجين، تشطيب طبيعي.',c:'نوم',img:'d2'},
- {n:'كرسي جانبي',d:'كرسي خشب وظهر قماش.',c:'صالون',img:'d3'},
- {n:'وحدة تلفزيون',d:'طول ١٨٠ سم، تخزين مخفي.',c:'صالون',img:'l5'},
- {n:'سرير ١٨٠ وتخزين',d:'سرير بتخزين أسفل، وشيزلونج.',c:'نوم',img:'l6'},
+ {n:'صالون رمادي كبير',c:'صالون',s:'٣ + ٢ + ترابيزة',d:'ركنة رمادية كبيرة على الشبابيك، يناسب الصالات الواسعة.',i:'img/p1.jpg'},
+ {n:'صالون كحلي ومراية',c:'صالون',s:'٣ + ٢',d:'كحلي غامق مع مراية دائرية وترابيزة خشب.',i:'img/p2.jpg'},
+ {n:'فوتيه وترابيزة',c:'صالون',s:'قطعة واحدة',d:'فوتيه كريمي جانب الشباك، يكمل ركنة صغيرة.',i:'img/p3.jpg'},
+ {n:'كنبة كحلي وأرفف',c:'صالون',s:'٣ مقاعد',d:'كنبة كحلي مع أرفف خشب ونباتات على الحيطة.',i:'img/p4.jpg'},
+ {n:'صالون بيج ركنة',c:'صالون',s:'ركنة زاوية',d:'ركنة بيج بترابيزة خشب، شكل هادي ومرتب.',i:'img/p5.jpg'},
+ {n:'كنبة وردي وخشب',c:'صالون',s:'٣ مقاعد',d:'كنبة بلون وردي على حيطة خشب فاتح.',i:'img/p6.jpg'},
+ {n:'صالون مع تلفزيون',c:'صالون',s:'٣ + ٢ + وحدة',d:'تشكيلة كاملة مع وحدة تلفزيون على نفس اللون.',i:'img/p7.jpg'},
+ {n:'صالون رمادي مفتوح',c:'صالون',s:'٣ + ٢',d:'رمادي فاتح على أرضية خشب مع نجفات.',i:'img/p8.jpg'},
+ {n:'غرفة نوم كاملة',c:'غرفة نوم',s:'١٨٠ سم',d:'سرير ودولاب وكومودينو بنفس التشطيب.',i:'img/p9.jpg'},
+ {n:'سرير وحيطة ملوّنة',c:'غرفة نوم',s:'١٦٠ سم',d:'سرير بلون ملوّن جانب الشباك، ينفع أوضة ضيوف.',i:'img/p10.jpg'},
+ {n:'سرير أبيض',c:'غرفة نوم',s:'١٦٠ سم',d:'سرير أبيض بسيط مع براويز على الحيطة.',i:'img/p11.jpg'},
+ {n:'غرفة نوم أبيض وأسود',c:'غرفة نوم',s:'١٨٠ سم',d:'تباين أبيض وأسود مع مراية طويلة.',i:'img/p12.jpg'},
+ {n:'سرير بحيطة هندسية',c:'غرفة نوم',s:'١٨٠ سم',d:'حيطة هندسية غامقة مع سرير منجد.',i:'img/p13.jpg'},
+ {n:'غرفة نوم خضرا',c:'غرفة نوم',s:'١٨٠ سم',d:'حيطة أخضر فاتح مع سرير ودولاب سحاب.',i:'img/p14.jpg'},
+ {n:'غرفة نوم أزرق',c:'غرفة نوم',s:'١٦٠ سم',d:'أزرق فاتح مع سرير منجد وكومودينو.',i:'img/p15.jpg'},
+ {n:'سرير بظهر مودرن',c:'غرفة نوم',s:'١٨٠ سم',d:'سرير بظهر عالي وحيطة برسمة كبيرة.',i:'img/p16.jpg'},
+ {n:'دولاب غرفة كامل',c:'دواليب',s:'٢٤٠ × ٢٤٠',d:'ووك إن خشب بأرفف وأدراج، لغرفة كاملة.',i:'img/p17.jpg'},
+ {n:'دولاب داكن',c:'دواليب',s:'٢٠٠ × ٦٠',d:'دولاب خشب غامق بمقاس متوسط.',i:'img/p18.jpg'},
+ {n:'دولاب مفتوح',c:'دواليب',s:'٢٤٠ × ٦٠',d:'دولاب بنظام أرفف مفتوحة وتعليق.',i:'img/p19.jpg'},
+ {n:'دولاب أطفال',c:'دواليب',s:'١٨٠ × ٦٠',d:'دولاب بلون فاتح لأوضة أطفال.',i:'img/p20.jpg'},
+ {n:'دولاب خشب بأرفف',c:'دواليب',s:'٢٢٠ × ٦٠',d:'خشب طبيعي بأرفف داخلية وتقسيم مرن.',i:'img/p21.jpg'},
+ {n:'دولاب سحاب داكن',c:'دواليب',s:'٢٤٠ × ٦٥',d:'سحاب بلون داكن مع إضاءة داخلية.',i:'img/p22.jpg'},
+ {n:'دولاب أبيض سحاب',c:'دواليب',s:'٢٠٠ × ٦٠',d:'أبيض مطفي بأبواب سحاب هادية.',i:'img/p23.jpg'},
+ {n:'دولاب ركنة أبيض',c:'دواليب',s:'ركنة',d:'دولاب ركنة يستغل زاوية الأوضة كلها.',i:'img/p24.jpg'},
+ {n:'أوضة أطفال بتخزين',c:'تخزين',s:'١٦٠ × ٦٠',d:'دولاب وأدراج وأرفف في أوضة أطفال.',i:'img/p25.jpg'},
+ {n:'وحدة تخزين وتسريحة',c:'تخزين',s:'١٨٠ سم',d:'وحدة تخزين مع تسريحة ومراية.',i:'img/p26.jpg'},
+ {n:'ركنة تخزين',c:'تخزين',s:'ركنة',d:'تخزين للركنة الضيقة بأرفف متعددة.',i:'img/p27.jpg'},
+ {n:'وحدة أرفف',c:'تخزين',s:'١٤٠ سم',d:'وحدة أرفف مفتوحة للفوط والأحذية.',i:'img/p28.jpg'}
 ];
-const F=[['الكل','*'],['صالون','صالون'],['سفرة','سفرة'],['نوم','نوم']];
+
+const WA='201000031208';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 /* theme */
 const root=document.documentElement;
-const saved=localStorage.getItem('ak-theme');
-if(saved) root.setAttribute('data-theme',saved);
-document.getElementById('themeBtn').addEventListener('click',()=>{
-  const n=root.getAttribute('data-theme')==='dark'?'light':'dark';
-  root.setAttribute('data-theme',n);localStorage.setItem('ak-theme',n);
+const saved=localStorage.getItem('arkan-theme');
+if(saved) root.dataset.theme=saved;
+$('#themeBtn').addEventListener('click',()=>{
+  const t=root.dataset.theme==='dark'?'light':'dark';
+  root.dataset.theme=t; localStorage.setItem('arkan-theme',t);
 });
 
-/* reveal observer (declared first, used by render) */
-const io=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+/* nav */
+$('#burger').addEventListener('click',()=>{
+  const n=$('#nav');
+  const open=n.style.display==='flex';
+  n.style.display=open?'none':'flex';
+  if(!open){n.style.position='absolute';n.style.top='100%';n.style.insetInlineStart='0';n.style.background='var(--bg)';n.style.flexDirection='column';n.style.padding='1em';n.style.width='100%';n.style.borderBottom='1px solid var(--line)';}
+});
 
-/* filters + magazine grid */
-const fEl=document.getElementById('filters'), mEl=document.getElementById('mag');
-fEl.innerHTML=F.map((f,i)=>`<button class="${i===0?'on':''}" data-f="${f[1]}">${f[0]}</button>`).join('');
-function render(cat){
-  const list=cat==='*'?P:P.filter(p=>p.c===cat);
-  mEl.innerHTML=list.map(p=>`
-    <article class="card${p.w?' card--wide':''} rv">
-      <div class="card__img"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"></div>
+/* catalogue */
+let curCat='الكل';
+function render(){
+  const g=$('#grid');
+  g.innerHTML=P.filter(p=>curCat==='الكل'||p.c===curCat).map((p,i)=>`
+    <article class="card rv">
+      <div class="card__i"><img src="${p.i}" alt="${p.n}" loading="lazy"><span class="card__tag">${p.c}</span></div>
       <div class="card__b">
-        <h3>${p.n}</h3><p>${p.d}</p>
-        <div class="card__f"><span>السعر على واتساب</span>
-          <button class="addb" data-n="${p.n}" data-d="${p.c}">أضف</button></div>
+        <h3>${p.n}</h3>
+        <span class="card__s">${p.s}</span>
+        <p class="card__d">${p.d}</p>
+        <div class="card__f">
+          <span class="card__p">السعر على واتساب</span>
+          <button class="add" data-i="${P.indexOf(p)}">أضف</button>
+        </div>
       </div>
     </article>`).join('');
-  mEl.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*50+'ms';io.observe(el)});
+  $$('.rv',g).forEach(el=>io.observe(el));
 }
-fEl.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-f]'); if(!b)return;
-  fEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  render(b.dataset.f);
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  $$('.chip').forEach(c=>c.classList.toggle('is-on',c===b));
+  curCat=b.dataset.cat; render();
 });
+$$('.cat').forEach(a=>a.addEventListener('click',()=>{
+  const c=a.dataset.cat;
+  const chip=$$('.chip').find(x=>x.dataset.cat===c);
+  if(chip) chip.click();
+}));
 
 /* cart */
-const K='ak-cart';
-let cart=JSON.parse(localStorage.getItem(K)||'[]');
-const cartN=document.getElementById('cartN'),drawer=document.getElementById('cart'),
-      cartList=document.getElementById('cartList'),toast=document.getElementById('toast'),
-      waSend=document.getElementById('waSend');
-const save=()=>localStorage.setItem(K,JSON.stringify(cart));
+let cart=JSON.parse(localStorage.getItem('arkan-cart')||'[]');
+function save(){localStorage.setItem('arkan-cart',JSON.stringify(cart));paint();}
+function count(){return cart.reduce((a,b)=>a+b.q,0);}
 function paint(){
-  cartN.textContent=cart.reduce((t,c)=>t+(c.q||1),0);
-  cartList.innerHTML=cart.length
-    ? cart.map((c,i)=>`<li><div><b>${c.n}</b><small>${c.d}</small></div><span class="qty"><button data-m="${i}" aria-label="تقليل">−</button><b>${c.q||1}</b><button data-p="${i}" aria-label="زيادة">+</button></span><button data-x="${i}" aria-label="حذف">✕</button></li>`).join('')
-    : '<li class="empty">السلة فاضية — اختار قطعة من المعروض.</li>';
-  const msg=cart.length
-    ? encodeURIComponent('السلام عليكم، عايز أستفسر عن:\n'+cart.map(c=>'• '+c.n+((c.q||1)>1?' × '+c.q:'')+' — '+c.d).join('\n'))
-    : encodeURIComponent('السلام عليكم، عايز أسأل عن الأثاث');
-  waSend.href='https://wa.me/'+WA+'?text='+msg;
+  $('#cartN').textContent=count();
+  const body=$('#cartBody');
+  if(!cart.length){body.innerHTML='<p class="empty">السلة فاضية. اختار قطعة من الكتالوج أو فصّل دولابك.</p>';return;}
+  body.innerHTML=cart.map((c,i)=>`
+    <div class="ci">
+      <img src="${c.i}" alt="">
+      <div class="ci__t">${c.n}<small>${c.s||''}</small></div>
+      <div class="qty"><button data-m="${i}">−</button><span>${c.q}</span><button data-p="${i}">+</button></div>
+      <button class="ci__del" data-d="${i}">حذف</button>
+    </div>`).join('');
 }
-let tt;
-function ping(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
-function add(item){
-  const ex=cart.find(c=>c.n===item.n&&c.d===item.d);
-  if(ex){ex.q=(ex.q||1)+1}else{cart.push(Object.assign({},item,{q:1}))}
-  save();paint();
-  cartN.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
-  ping('اتضاف للسلة: '+item.n);
+$('#cartBody').addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'), m=e.target.closest('[data-m]'), d=e.target.closest('[data-d]');
+  if(p){cart[+p.dataset.p].q++;save();}
+  if(m){const i=+m.dataset.m;cart[i].q--;if(cart[i].q<1)cart.splice(i,1);save();}
+  if(d){cart.splice(+d.dataset.d,1);save();}
+});
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('is-on');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('is-on'),1900);
 }
-mEl.addEventListener('click',e=>{
-  const b=e.target.closest('.addb'); if(!b)return;
-  add({n:b.dataset.n,d:'قسم '+b.dataset.d});
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('.add'); if(!b) return;
+  const p=P[+b.dataset.i];
+  const ex=cart.find(c=>c.n===p.n);
+  if(ex) ex.q++; else cart.push({n:p.n,s:p.s,i:p.i,q:1});
+  save(); toast('اتضافت للسلة');
 });
-cartList.addEventListener('click',e=>{
-  const p=e.target.closest('button[data-p]'), m=e.target.closest('button[data-m]');
-  if(p){const c=cart[+p.dataset.p];if(c){c.q=(c.q||1)+1;save();paint()}return}
-  if(m){const i=+m.dataset.m,c=cart[i];if(!c)return;
-    if((c.q||1)>1){c.q--;save();paint()}else{cart.splice(i,1);save();paint()}return}
-});
-cartList.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-x]'); if(!b)return;
-  cart.splice(+b.dataset.x,1);save();paint();
-});
-document.getElementById('cartBtn').addEventListener('click',()=>{drawer.classList.add('on');drawer.setAttribute('aria-hidden','false')});
-const close=()=>{drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')};
-document.getElementById('closeCart').addEventListener('click',close);
-drawer.addEventListener('click',e=>{if(e.target===drawer)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function openCart(){ $('#cart').classList.add('is-on'); $('#ov').classList.add('is-on'); }
+function closeCart(){ $('#cart').classList.remove('is-on'); $('#ov').classList.remove('is-on'); }
+$('#cartBtn').addEventListener('click',openCart);
+$('#closeDrawer').addEventListener('click',closeCart);
+$('#ov').addEventListener('click',closeCart);
 
-/* space calculator */
-document.getElementById('calc').addEventListener('click',()=>{
-  const L=parseFloat(document.getElementById('len').value)||0;
-  const W=parseFloat(document.getElementById('wid').value)||0;
-  const area=Math.round(L*W*10)/10;
-  const res=document.getElementById('res');
-  if(!L||!W){res.textContent='اكتب الطول والعرض الأول.';return}
-  let txt,item;
-  if(area<12){txt=`أوضة <b>${area} م²</b>: كنبة مقعدين + كرسي + طاولة صغيرة. سيب ممر ٧٠ سم.`;item={n:'طقم أوضة صغيرة',d:`مساحة ${area} م² · كنبة مقعدين + كرسي`}}
-  else if(area<22){txt=`أوضة <b>${area} م²</b>: كنبة ٣ مقاعد + كرسيين + طاولة وسط.`;item={n:'طقم أوضة متوسطة',d:`مساحة ${area} م² · كنبة ٣ + كرسيين`}}
-  else{txt=`أوضة <b>${area} م²</b>: ركنة ٧ مقاعد أو كنبة ٣ + كرسيين + طاولة كبيرة.`;item={n:'طقم أوضة كبيرة',d:`مساحة ${area} م² · ركنة ٧ مقاعد`}}
-  res.innerHTML=txt;
-  add(item);
+$('#waSend').addEventListener('click',e=>{
+  if(!cart.length){e.preventDefault();toast('السلة فاضية');return;}
+  const lines=cart.map(c=>`• ${c.n} (${c.s||''}) × ${c.q}`).join('\n');
+  const txt=`السلام عليكم، عايز أستفسر عن:\n${lines}\n\nالاسم: \nالمنطقة: `;
+  e.currentTarget.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 });
 
-/* quote carousel */
-const Q=[
- ['«القعدة عندهم مريحة، والراجل شرح لي الفرق بين الخشب والـMDF من غير ما يبيعني حاجة.»','محمد — المنصورة'],
- ['«استلمت الدولاب على المقاس بالظبط، والتركيب كان في نفس اليوم.»','سارة — طلخا'],
- ['«اخترنا الصالون من اللوك بوك على النت، ولما روحنا لقيناه زي الصور.»','أحمد — ميت غمر'],
-];
-let qi=0;
-const qbox=document.getElementById('qbox'),qtxt=document.getElementById('qtxt'),
-      qwho=document.getElementById('qwho'),qidx=document.getElementById('qidx');
-function showQ(i){
-  qi=(i+Q.length)%Q.length;
-  qbox.style.opacity=0;
-  setTimeout(()=>{qtxt.textContent=Q[qi][0];qwho.textContent=Q[qi][1];
-    qidx.textContent=(qi+1)+' / '+Q.length;qbox.style.opacity=1},200);
+/* builder */
+const mF=['mType','mSize','mColor'];
+function mSum(){
+  const v=mF.map(id=>$('#'+id).value);
+  $('#mSum').textContent=`${v[0]} · ${v[1]} · ${v[2]}`;
 }
-document.getElementById('qnext').addEventListener('click',()=>showQ(qi+1));
-document.getElementById('qprev').addEventListener('click',()=>showQ(qi-1));
-setInterval(()=>showQ(qi+1),9000);
+mF.forEach(id=>$('#'+id).addEventListener('change',mSum));
+mSum();
+$('#mAdd').addEventListener('click',()=>{
+  const note=$('#mNote').value.trim();
+  const t=`${$('#mType').value} ${$('#mSize').value} ${$('#mColor').value}`;
+  cart.push({n:'دولاب مفصّل',s:t+(note?' · '+note:''),i:'img/p19.jpg',q:1});
+  $('#mNote').value=''; save(); toast('الطلب اتضاف للسلة');
+});
 
-paint();
-render('*');
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*50+'ms';io.observe(el)});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* sticky header shadow */
+addEventListener('scroll',()=>{
+  $('#hd').style.boxShadow=scrollY>12?'0 8px 24px rgba(18,22,14,.08)':'none';
+},{passive:true});
+
+render(); paint();
