@@ -80,7 +80,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const newRail=document.getElementById('newRail');
 newRail.innerHTML=P.filter(p=>p.isNew).map(p=>`
   <article class="ncard">
-    <img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy">
+    <img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" decoding="async">
     <div class="ncard__b"><h3>${p.n}</h3><small>${p.d}</small>
       <div class="ncard__f"><span>السعر على واتساب</span><button data-n="${p.n}" data-d="${p.d}">أضيفي</button></div>
     </div>
@@ -100,7 +100,7 @@ function renderGrid(){
   const list=P.filter(p=>(cat==='الكل'||p.c===cat)&&(size==='الكل'||p.s.includes(size)));
   gridEl.innerHTML=list.length?list.map(p=>`
     <article class="pcard">
-      <div class="pcard__img"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"><span>${p.c}</span></div>
+      <div class="pcard__img"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" decoding="async"><span>${p.c}</span></div>
       <div class="pcard__b"><h3>${p.n}</h3><small>${p.d}</small>
         <div class="pcard__f"><span>السعر على واتساب</span><button data-n="${p.n}" data-d="${p.c} · ${p.d}">أضيفي</button></div>
       </div>
