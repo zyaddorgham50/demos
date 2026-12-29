@@ -341,3 +341,8 @@ p{margin:0 0 1em}
   .tabs button{padding:7px 13px;font-size:.78rem}
   .mrow .pr{display:none}
 }
+
+/* a11y: standalone footer links and the cart close button get >=24px targets */
+.ft__col a{display:inline-block;min-height:24px;padding-block:.3em}
+#closeCart{min-width:32px;min-height:32px;display:inline-grid;place-items:center}
+.strip a{display:inline-block;min-height:24px;padding-block:.25em;line-height:1.3}
