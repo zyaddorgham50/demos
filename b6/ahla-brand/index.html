@@ -1,279 +1,326 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أحلي براند — ملابس جاهزة · سوهاج</title>
-<meta name="description" content="أحلي براند للملابس الجاهزة في سوهاج: حريمي ورجالي وأطفال. اختار القطعة واطلب على واتساب.">
+<title>أحلي براند — ملابس جاهزة حريمي ورجالي وأطفال · سوهاج</title>
+<meta name="description" content="أحلي براند للملابس الجاهزة في سوهاج: حريمي ورجالي وأطفال، كتالوج كامل بالمقاسات، تجهيز طقم العيلة، وطلب على واتساب.">
 <meta property="og:title" content="أحلي براند — سوهاج">
-<meta property="og:description" content="ملابس حريمي ورجالي وأطفال في سوهاج. اطلب على واتساب.">
+<meta property="og:description" content="ملابس حريمي ورجالي وأطفال في سوهاج. كتالوج كامل وطلب على واتساب.">
 <meta property="og:image" content="img/hero.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"أحلي براند للملابس الجاهزة","address":{"@type":"PostalAddress","addressLocality":"سوهاج","addressCountry":"EG"},"telephone":"+201551883148","url":"https://zyaddorgham50.github.io/demos/b6/ahla-brand/"}
 </script>
-<style>
-:root{
-  --cream:#f7efe2;--plum:#6d2440;--rose:#c8547a;--sand:#e8d9c3;--ink:#2a1c22;
-  --bg:#f7efe2;--card:#fffaf2;--line:#e6d5bd;--txt:#2a1c22;--mut:#7d6a63;
-}
-html[data-theme="dark"]{
-  --bg:#1a1116;--card:#241820;--line:#3d2a33;--txt:#f8ecdf;--mut:#b9a29a;--cream:#1a1116;--plum:#b4426a;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:'Rubik',system-ui,sans-serif;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,92vw);margin-inline:auto}
-h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:.9rem;padding:.65rem 0}
-.logo{font-weight:700;font-size:1.15rem;color:var(--plum);display:flex;align-items:center;gap:.45rem}
-.logo i{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--rose);display:block;transform:rotate(-45deg)}
-nav{display:flex;gap:1rem;margin-inline-start:auto;font-size:.82rem;color:var(--mut)}
-nav a:hover{color:var(--plum)}
-.acts{display:flex;gap:.4rem;align-items:center}
-.ic{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--txt);position:relative}
-.ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
-.cartn{position:absolute;top:-6px;inset-inline-start:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#fff;font-size:.6rem;display:none;place-items:center;font-weight:700}
-.cartn.on{display:grid}
-.wa{background:var(--plum);color:#fff;border-radius:12px;padding:.55rem 1rem;font-size:.8rem;font-weight:700}
-/* hero */
-.hero{padding:clamp(1.4rem,3.4vw,2.6rem) 0}
-.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1rem,3vw,2rem);align-items:center}
-.hero h1{font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em}
-.hero h1 span{color:var(--rose)}
-.hero p{color:var(--mut);line-height:1.85;font-size:.92rem;max-width:44ch;margin:.9rem 0 1.2rem}
-.hbtns{display:flex;gap:.5rem;flex-wrap:wrap}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.68rem 1.2rem;border-radius:12px;font-weight:700;font-size:.85rem;border:1px solid transparent;cursor:pointer;transition:.18s}
-.bt.fill{background:var(--plum);color:#fff}
-.bt.fill:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(109,36,64,.25)}
-.bt.line{border-color:var(--line);color:var(--txt);background:var(--card)}
-.himg{position:relative}
-.himg img{border-radius:120px 18px 18px 18px;aspect-ratio:4/4.6;object-fit:cover}
-.badge{position:absolute;bottom:1rem;inset-inline-end:-.6rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;font-size:.72rem;font-weight:700;color:var(--plum)}
-section{padding:clamp(1.8rem,4.4vw,3.2rem) 0}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
-.sh h2{font-size:clamp(1.4rem,3.6vw,2.2rem)}
-.sh p{margin:.3rem 0 0;color:var(--mut);font-size:.85rem;max-width:50ch}
-/* tabs */
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
-.tabs button{font:inherit;font-size:.8rem;padding:.45rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
-.tabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,28,34,.1)}
-.pc img{aspect-ratio:3/3.6;object-fit:cover}
-.pb{padding:.7rem .85rem .9rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
-.pb h3{font-size:.92rem}
-.pb small{color:var(--mut);font-size:.73rem;line-height:1.6}
-.prow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:.4rem}
-.price{font-size:.72rem;color:var(--mut)}
-.add{font:inherit;font-size:.74rem;font-weight:700;padding:.35rem .8rem;border-radius:10px;border:0;background:var(--plum);color:#fff;cursor:pointer}
-/* size guide */
-.guide{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.guide table{width:100%;border-collapse:collapse;font-size:.82rem}
-.guide th,.guide td{padding:.65rem .8rem;border-bottom:1px solid var(--line);text-align:center}
-.guide th{background:color-mix(in srgb,var(--rose) 12%,var(--card));font-weight:700;color:var(--plum)}
-.guide tr:last-child td{border-bottom:0}
-/* story */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
-.story img{border-radius:18px;aspect-ratio:16/10;object-fit:cover}
-.story h2{font-size:clamp(1.3rem,3.2vw,2rem);margin-bottom:.6rem}
-.story p{color:var(--mut);line-height:1.9;font-size:.9rem}
-/* video */
-.vd{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
-.vbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
-.vbox video{width:100%;height:100%;object-fit:cover}
-/* reviews */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem}
-.rev p{font-size:.83rem;line-height:1.75;margin:.4rem 0}
-.rev b{font-size:.7rem;color:var(--mut)}
-.stars{color:var(--rose);font-size:.74rem;letter-spacing:.14em}
-/* faq */
-.faq{display:grid;gap:.5rem;max-width:760px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
-details summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details p{color:var(--mut);font-size:.82rem;line-height:1.8;margin:.45rem 0 0}
-footer{border-top:1px solid var(--line);padding:1.8rem 0 6rem;color:var(--mut);font-size:.82rem}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
-footer h4{color:var(--txt);margin:0 0 .5rem;font-size:.88rem}
-footer a{display:block;margin:.3rem 0}
-.credit{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.72rem}
-/* cart */
-.scrim{position:fixed;inset:0;background:rgba(42,28,34,.5);opacity:0;pointer-events:none;transition:.2s;z-index:90}
-.scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:var(--card);border-left:1px solid var(--line);z-index:100;transform:translateX(105%);transition:transform .26s ease;display:flex;flex-direction:column}
-.drawer.on{transform:translateX(0)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
-.dbody{flex:1;overflow:auto;padding:1rem}
-.ci{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.82rem}
-.qn{display:flex;align-items:center;gap:.35rem}
-.qn button{width:23px;height:23px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer;font-weight:700}
-.df{padding:.9rem 1rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
-.cempty{color:var(--mut);font-size:.82rem;line-height:1.8}
-#toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,16px);background:var(--plum);color:#fff;padding:.5rem 1rem;border-radius:10px;font-size:.78rem;opacity:0;pointer-events:none;transition:.2s;z-index:120}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-.mb{display:none;position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);padding:.45rem;gap:.45rem;z-index:80}
-.mb a{flex:1;text-align:center;font-size:.8rem;font-weight:700;padding:.55rem;border-radius:10px}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:980px){
-  .hg,.story,.vd{grid-template-columns:1fr}
-  .revs{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:760px){
-  nav{display:none}
-  .mb{display:flex}
-  body{padding-bottom:60px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .fgrid{grid-template-columns:1fr}
-}
-@media(max-width:420px){
-  .wa{padding:.45rem .7rem;font-size:.72rem}
-  .logo{font-size:1rem}
-  .himg img{border-radius:70px 14px 14px 14px}
-}
-</style>
-<style>
-.xband{overflow:hidden;background:var(--plum);color:var(--cream);border-block:1px solid rgba(0,0,0,.12)}
-.xband__r{display:flex;gap:30px;align-items:center;white-space:nowrap;padding:10px 0;width:max-content;animation:xb 34s linear infinite}
-.xband__r span{font-size:.82rem;font-weight:700;letter-spacing:.4px}
-.xband__r i{font-style:normal;color:var(--rose);font-size:.8rem}
-@keyframes xb{to{transform:translateX(50%)}}
-@media(prefers-reduced-motion:reduce){.xband__r{animation:none}}
-</style>
 </head>
-<body>
-<header>
-  <div class="wrap hd">
-    <a class="logo" href="#top"><i></i>أحلي براند</a>
-    <nav><a href="#shop">القطع</a><a href="#guide">المقاسات</a><a href="#story">المحل</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></nav>
-    <div class="acts">
-      <a class="wa" href="https://wa.me/201551883148" target="_blank" rel="noopener">اطلب واتساب</a>
-      <button class="ic" id="themeBtn" aria-label="الوضع"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <button class="ic" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H8z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><b class="cartn" id="cartN">0</b></button>
-    </div>
-  </div>
-</header>
-<div class="xband" aria-hidden="true"><div class="xband__r"><span>حريمي ورجالي وأطفال</span><i>✦</i><span>مقاسات لكل السن</span><i>✦</i><span>أحلي براند</span><i>✦</i><span>حريمي ورجالي وأطفال</span><i>✦</i><span>مقاسات لكل السن</span><i>✦</i><span>أحلي براند</span><i>✦</i></div></div>
+<body id="top">
 
-
-<div class="hero" id="top">
-  <div class="wrap hg">
-    <div>
-      <h1>ملابس <span>البيت كله</span><br>حريمي ورجالي وأطفال</h1>
-      <p>في سوهاج، بنجمع لك ملابس البيت كله في محل واحد: قطع يومية وأطقم وخروج، بمقاسات وأسعار تناسب كل واحد.</p>
-      <div class="hbtns">
-        <a class="bt fill" href="#shop">شوف القطع</a>
-        <a class="bt line" href="#guide">جدول المقاسات</a>
-      </div>
-    </div>
-    <div class="himg"><img src="img/hero.jpg" alt="ملابس المحل"><span class="badge">قطع جديدة كل أسبوع</span></div>
+<div class="strip">
+  <div class="wrap strip__in">
+    <span>سوهاج · توصيل داخل المدينة</span>
+    <span class="strip__mid">مقاسات حريمي ورجالي وأطفال في محل واحد</span>
+    <a href="https://wa.me/201551883148" target="_blank" rel="noopener">واتساب 01551883148</a>
   </div>
 </div>
 
-<section id="shop">
-  <div class="wrap">
-    <div class="sh rv"><div><h2>القطع</h2><p>اختار القسم، وبعدين ضيف القطعة للسلة. السعر بيتأكد على واتساب.</p></div>
-      <a class="bt line" href="https://wa.me/201551883148" target="_blank" rel="noopener">الجديد على واتساب</a></div>
-    <div class="tabs" id="tabs">
-      <button class="on" data-c="all">الكل</button>
-      <button data-c="نسائي">نسائي</button>
-      <button data-c="رجالي">رجالي</button>
-      <button data-c="أطفال">أطفال</button>
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="logo" href="#top"><i></i><b>أحلي براند</b><em>ملابس جاهزة</em></a>
+    <nav class="nav">
+      <a href="#cats">الأقسام</a>
+      <a href="#looks">لوكات</a>
+      <a href="#shop">الكتالوج</a>
+      <a href="#sizes">المقاسات</a>
+      <a href="#build">طقم العيلة</a>
+      <a href="#store">المحل</a>
+      <a href="#ask">أسئلة</a>
+    </nav>
+    <div class="acts">
+      <button class="ic" id="themeBtn" aria-label="تبديل الوضع الليلي"><span class="sun">☀</span><span class="moon">☾</span></button>
+      <button class="ic cartb" id="cartBtn" aria-label="السلة">🧺<b id="cartN">0</b></button>
+      <a class="hd__wa" href="https://wa.me/201551883148?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3" target="_blank" rel="noopener">اطلب</a>
     </div>
-    <div class="grid" id="grid"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__txt rv">
+      <p class="eyebrow">سوهاج · حريمي ورجالي وأطفال</p>
+      <h1>لبس البيت كله<br>من محل واحد</h1>
+      <p class="hero__lead">قطع يومية وخروج للكبار والصغير، بمقاسات من S لـ XXL ومقاسات أطفال. تشكيلة بتتغير كل أسبوعين، والطلب بيتم على واتساب في دقايق.</p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#shop">شوف الكتالوج</a>
+        <a class="btn btn--ghost" href="https://wa.me/201551883148" target="_blank" rel="noopener">كلّمنا واتساب</a>
+      </div>
+      <ul class="hero__stats">
+        <li><b>٢٤</b><span>قطعة في الكتالوج</span></li>
+        <li><b>S–XXL</b><span>مقاسات الكبار</span></li>
+        <li><b>٣</b><span>أقسام في محل واحد</span></li>
+      </ul>
+    </div>
+    <div class="hero__pic rv">
+      <img src="img/hero.jpg" alt="تشكيلة ملابس على هانجرات في المحل">
+      <span class="hero__tag">تشكيلة الشهر وصلت</span>
+    </div>
   </div>
 </section>
 
-<section id="guide">
+<div class="band" aria-hidden="true">
+  <div class="band__r">
+    <span>حريمي · رجالي · أطفال</span><i>✦</i><span>مقاسات من S لـ XXL</span><i>✦</i><span>تشكيلة جديدة كل أسبوعين</span><i>✦</i><span>سوهاج — طلب على واتساب</span><i>✦</i>
+    <span>حريمي · رجالي · أطفال</span><i>✦</i><span>مقاسات من S لـ XXL</span><i>✦</i><span>تشكيلة جديدة كل أسبوعين</span><i>✦</i><span>سوهاج — طلب على واتساب</span><i>✦</i>
+  </div>
+</div>
+
+<section id="cats">
   <div class="wrap">
-    <div class="sh rv"><div><h2>جدول المقاسات</h2><p>دليل سريع قبل الطلب. لو مش متأكد، ابعته على واتساب ونساعدك.</p></div></div>
-    <div class="guide rv">
+    <div class="sec__hd rv">
+      <p class="eyebrow">الأقسام</p>
+      <h2>أربع رفوف بتغطي البيت</h2>
+      <p>كل قسم فيه قطع جاهزة بمقاساتها، وممكن تبدأ من القسم وتكمّل باقي الطقم من قسم تاني.</p>
+    </div>
+    <div class="cats__grid">
+      <a class="cat rv" href="#shop" data-jump="حريمي"><img src="img/p1.jpg" alt="قسم حريمي"><div class="cat__b"><b>حريمي</b><small>فساتين وبلوزات وأطقم</small></div></a>
+      <a class="cat rv" href="#shop" data-jump="رجالي"><img src="img/p10.jpg" alt="قسم رجالي"><div class="cat__b"><b>رجالي</b><small>قمصان وبولو وبدل</small></div></a>
+      <a class="cat rv" href="#shop" data-jump="أطفال"><img src="img/p20.jpg" alt="قسم أطفال"><div class="cat__b"><b>أطفال</b><small>أطقم ولادي وبناتي</small></div></a>
+      <a class="cat rv" href="#shop" data-jump="الكل"><img src="img/g4.jpg" alt="رفوف المحل"><div class="cat__b"><b>الكتالوج كله</b><small>٢٤ قطعة بمقاساتها</small></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="looks" id="looks">
+  <div class="wrap">
+    <div class="sec__hd rv">
+      <p class="eyebrow">لوكات الشهر</p>
+      <h2>تنسيقات جاهزة بدل الحيرة</h2>
+      <p>أربع لوكات بنرشحها للخروج والمناسبات، وكل لوك بنقولك على قطعه ومقاساته.</p>
+    </div>
+    <div class="looks__rail">
+      <article class="lcard rv"><img src="img/l1.jpg" alt="لوك مناسبات"><div class="lcard__b"><h3>لوك مناسبات</h3><small>فستان + جاكيت · S–L</small><a href="#shop">شوف القطع</a></div></article>
+      <article class="lcard rv"><img src="img/l2.jpg" alt="لوك رجالي داكن"><div class="lcard__b"><h3>لوك رجالي داكن</h3><small>قميص + بنطلون قماش · M–XXL</small><a href="#shop">شوف القطع</a></div></article>
+      <article class="lcard rv"><img src="img/l3.jpg" alt="لوك أبيض رجالي"><div class="lcard__b"><h3>لوك أبيض للصيف</h3><small>قميص قطن + جينز فاتح · M–XL</small><a href="#shop">شوف القطع</a></div></article>
+      <article class="lcard rv"><img src="img/l4.jpg" alt="لوك أطفال"><div class="lcard__b"><h3>لوك أطفال للخروج</h3><small>طقم قطعتين · ٤–١٢ سنة</small><a href="#shop">شوف القطع</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec__hd rv">
+      <p class="eyebrow">الكتالوج</p>
+      <h2>٢٤ قطعة بالمقاسات</h2>
+      <p>اختار القسم والمقاس، والقطعة اللي تعجبك ضيفها للسلة. السعر والمقاس المتاح بيتأكدوا معاك على واتساب.</p>
+    </div>
+    <div class="filters rv">
+      <div class="fgrp" id="catFilters">
+        <button class="on" data-cat="الكل">الكل</button>
+        <button data-cat="حريمي">حريمي</button>
+        <button data-cat="رجالي">رجالي</button>
+        <button data-cat="أطفال">أطفال</button>
+      </div>
+      <div class="fgrp" id="sizeFilters">
+        <button class="on" data-size="الكل">كل المقاسات</button>
+        <button data-size="صغير">S–M</button>
+        <button data-size="وسط">L–XL</button>
+        <button data-size="كبير">XXL</button>
+        <button data-size="أطفال">أطفال</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="fine">الصور توضيحية للشكل العام، مش صور القطع نفسها. الأسعار والمقاسات المتاحة بتتأكد على واتساب.</p>
+  </div>
+</section>
+
+<section class="sizes" id="sizes">
+  <div class="wrap sizes__in">
+    <div class="rv">
+      <p class="eyebrow">المقاسات</p>
+      <h2>جدول المقاسات</h2>
+      <p class="lead">المقاسات بالسنتيمتر وبتتأكد على الجسم مش على هدوم مفرودة. لو بين مقاسين، خد الأكبر للقطن وخد الأصغر للاسترتش.</p>
+      <ul class="sizes__notes">
+        <li>حريمي: المقاس بيمشي على الصدر والوسط.</li>
+        <li>رجالي: القميص على الصدر والطول، والبنطلون على الوسط.</li>
+        <li>أطفال: المقاس بالسنّة تقريبي، والأفضل تبعت الطول.</li>
+        <li>مش متأكد؟ ابعت طولك ووزنك على واتساب وإحنا نرشح.</li>
+      </ul>
+      <div class="sizes__pic"><img src="img/d1.jpg" alt="تفاصيل أقمشة وقطع مطوية" loading="lazy"></div>
+    </div>
+    <div class="sizes__tbl rv">
       <table>
-        <tr><th>المقاس</th><th>S</th><th>M</th><th>L</th><th>XL</th></tr>
-        <tr><td>الصدر (سم)</td><td>84–88</td><td>88–94</td><td>94–100</td><td>100–108</td></tr>
-        <tr><td>الوسط (سم)</td><td>64–68</td><td>68–74</td><td>74–80</td><td>80–88</td></tr>
-        <tr><td>الأطفال (سن)</td><td>2–4</td><td>4–6</td><td>6–8</td><td>8–10</td></tr>
+        <thead><tr><th>المقاس</th><th>الصدر</th><th>الوسط</th><th>الأرداف</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>٨٤–٨٨</td><td>٦٦–٧٠</td><td>٩٠–٩٤</td></tr>
+          <tr><td>M</td><td>٨٨–٩٤</td><td>٧٠–٧٦</td><td>٩٤–١٠٠</td></tr>
+          <tr><td>L</td><td>٩٤–١٠٠</td><td>٧٦–٨٢</td><td>١٠٠–١٠٦</td></tr>
+          <tr><td>XL</td><td>١٠٠–١٠٦</td><td>٨٢–٨٨</td><td>١٠٦–١١٢</td></tr>
+          <tr><td>XXL</td><td>١٠٦–١١٢</td><td>٨٨–٩٦</td><td>١١٢–١٢٠</td></tr>
+          <tr><td>أطفال ٤–٦</td><td>٥٨–٦٢</td><td>٥٤–٥٨</td><td>٦٢–٦٦</td></tr>
+          <tr><td>أطفال ٨–١٠</td><td>٦٦–٧٢</td><td>٦٠–٦٦</td><td>٦٨–٧٤</td></tr>
+          <tr><td>أطفال ١٢</td><td>٧٤–٨٠</td><td>٦٦–٧٢</td><td>٧٦–٨٢</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section id="story">
-  <div class="wrap story">
-    <img class="rv" src="img/rack2.jpg" alt="ستاند المحل">
+<section id="build">
+  <div class="wrap build__in">
     <div class="rv">
-      <h2>محل في سوهاج يجهز البيت كله</h2>
-      <p>بدأنا بمحل صغير، ودلوقتي عندنا أقسام حريمي ورجالي وأطفال. بنختار القطع بنفسنا، وبنحرص إن المقاسات تكون موجودة مش قطعة واحدة بس.</p>
-      <div class="hbtns" style="margin-top:1rem"><a class="bt line" href="#shop">شوف الأقسام</a></div>
+      <p class="eyebrow">طقم العيلة</p>
+      <h2>جهّز طقم العيلة في خطوة</h2>
+      <p class="lead">بدل ما تفتح الكتالوج أربع مرات، اختار قطعة لكل واحد في البيت هنا، والسلة هتجهز الطلب كله في رسالة واحدة على واتساب.</p>
+      <ul class="sizes__notes">
+        <li>اختار القطعة والمقاس لكل فرد.</li>
+        <li>سيب اللي مش محتاجه فاضي، مش لازم تكمل الأربعة.</li>
+        <li>الطلب بيتحسب كله مرة واحدة مع بعض.</li>
+      </ul>
+    </div>
+    <div class="build__card rv">
+      <div class="build__row"><div><label class="lbl" for="bH">حريمي</label><select id="bH"></select></div><div><label class="lbl" for="bHq">عدد</label><input id="bHq" type="number" min="0" max="5" value="1"></div></div>
+      <div class="build__row"><div><label class="lbl" for="bR">رجالي</label><select id="bR"></select></div><div><label class="lbl" for="bRq">عدد</label><input id="bRq" type="number" min="0" max="5" value="1"></div></div>
+      <div class="build__row"><div><label class="lbl" for="bK">أطفال</label><select id="bK"></select></div><div><label class="lbl" for="bKq">عدد</label><input id="bKq" type="number" min="0" max="5" value="1"></div></div>
+      <p class="build__sum" id="bSum">اختار القطع.</p>
+      <button class="btn btn--solid" id="bAdd">ضيف الطقم للسلة</button>
+      <small>السعر بيتأكد على واتساب حسب المقاس المتاح.</small>
     </div>
   </div>
 </section>
 
-<section id="video">
-  <div class="wrap vd">
+<section class="store" id="store">
+  <div class="wrap store__in">
+    <div class="store__gal rv">
+      <figure><img src="img/g1.jpg" alt="داخل المحل" loading="lazy"></figure>
+      <figure><img src="img/g2.jpg" alt="رفوف القطع" loading="lazy"></figure>
+      <figure><img src="img/g3.jpg" alt="تفاصيل الملابس" loading="lazy"></figure>
+    </div>
     <div class="rv">
-      <h2 style="font-size:clamp(1.3rem,3.2vw,1.9rem)">جولة سريعة في المحل</h2>
-      <p style="color:var(--mut);line-height:1.9;font-size:.88rem">فيديو قصير عن الأقسام وطريقة الطلب على واتساب. من إعدادنا للمحل.</p>
-      <a class="bt line" href="#shop" style="margin-top:.7rem">اختار قطعتك</a>
-    </div>
-    <div class="vbox rv"><video src="video/ahla-brand.mp4" poster="img/rack1.jpg" controls playsinline preload="metadata"></video></div>
-  </div>
-</section>
-
-<section id="revs">
-  <div class="wrap">
-    <div class="sh rv"><div><h2>كلام الزباين</h2><p>نماذج توضيحية لشكل التقييمات.</p></div></div>
-    <div class="revs">
-      <div class="rev rv"><div class="stars">★★★★★</div><p>جبت لبس العيد للولاد كله من هنا، المقاسات كانت موجودة والسعر معقول.</p><b>نموذج توضيحي</b></div>
-      <div class="rev rv"><div class="stars">★★★★★</div><p>بعتلهم على واتساب وحددوا المقاس المتاح بسرعة.</p><b>نموذج توضيحي</b></div>
-      <div class="rev rv"><div class="stars">★★★★☆</div><p>القطع بتتغير، فبترجع كل شوية تلاقي حاجة جديدة.</p><b>نموذج توضيحي</b></div>
+      <p class="eyebrow">المحل</p>
+      <h2>تعالى شوف القطعة قبل ما تطلب</h2>
+      <p class="lead">المحل في سوهاج، والتشكيلة بتتغير كل أسبوعين، فبيتلاقى كل مرة حاجة جديدة. لو مش قادر تيجي، بنبعتلك صور المقاس المتاح على واتساب.</p>
+      <ul class="store__list">
+        <li><b>المدينة</b><span>سوهاج — العنوان بالتفصيل على واتساب.</span></li>
+        <li><b>المواعيد</b><span>يوميًا من ١١ ص لـ ١١ م، والجمعة من ٢ م.</span></li>
+        <li><b>الاستبدال</b><span>خلال ٣ أيام بشرط وجود التاج.</span></li>
+        <li><b>التوصيل</b><span>داخل سوهاج، والمناطق البعيدة بتتحدد على واتساب.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="faq">
+<section class="film">
+  <div class="wrap film__in">
+    <div class="rv">
+      <p class="eyebrow">فيديو</p>
+      <h2>جولة قصيرة في المحل</h2>
+      <p class="lead">دقيقة واحدة تشوف فيها الرفوف والتشكيلة اللي نزلت الأسبوع ده.</p>
+    </div>
+    <video class="rv" controls preload="metadata" poster="img/poster.jpg" playsinline>
+      <source src="video/ahla-brand.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section id="steps">
   <div class="wrap">
-    <div class="sh rv"><div><h2>أسئلة</h2></div></div>
+    <div class="sec__hd rv">
+      <p class="eyebrow">الطلب</p>
+      <h2>الطلب في أربع خطوات</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>اختار القطعة</h3><p>من الكتالوج أو من طقم العيلة، وحدد المقاس.</p></div>
+      <div class="step rv"><h3>ضيفها للسلة</h3><p>السلة بتجمع القطع، وتقدر تزوّد أو تشيل أي حاجة.</p></div>
+      <div class="step rv"><h3>ابعت على واتساب</h3><p>الرسالة بتوصل جاهزة فيها القطع والمقاسات.</p></div>
+      <div class="step rv"><h3>استلم</h3><p>تأكيد المتاح والسعر، وبعدها الاستلام من المحل أو التوصيل.</p></div>
+    </div>
+    <div style="margin-top:1.6em">
+      <p class="eyebrow rv">بنوصل لـ</p>
+      <div class="areas rv">
+        <span>وسط سوهاج</span><span>المراغة</span><span>طهطا</span><span>جرجا</span><span>البلينا</span><span>أخميم</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="revs">
+  <div class="wrap">
+    <div class="sec__hd rv">
+      <p class="eyebrow">آراء</p>
+      <h2>كلام الزباين</h2>
+      <p>نماذج توضيحية لشكل التقييمات، مش تقييمات حقيقية.</p>
+    </div>
+    <div class="revs__grid">
+      <blockquote class="rev rv"><p>جبت لبس العيد للولاد كله من هنا، المقاسات كانت موجودة والسعر معقول.</p><footer>أم يوسف — سوهاج</footer></blockquote>
+      <blockquote class="rev rv"><p>بعتلهم على واتساب وحددوا المقاس المتاح بسرعة قبل ما أروح.</p><footer>محمود — طهطا</footer></blockquote>
+      <blockquote class="rev rv"><p>القطع بتتغير، فبترجع كل شوية تلاقي حاجة جديدة.</p><footer>سارة — سوهاج</footer></blockquote>
+      <blockquote class="rev rv"><p>الراجلي صعب يلاقي مقاسه، وهنا لقيت XXL بسهولة.</p><footer>أحمد — جرجا</footer></blockquote>
+      <blockquote class="rev rv"><p>طقم العيلة وفّر عليا مشوار، طلبت أربع قطع مرة واحدة.</p><footer>هدى — أخميم</footer></blockquote>
+      <blockquote class="rev rv"><p>الاستبدال كان سهل، غيّرت مقاس في يومين.</p><footer>كريم — البلينا</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <div class="sec__hd rv">
+      <p class="eyebrow">أسئلة</p>
+      <h2>أسئلة بتتكرر</h2>
+    </div>
     <div class="faq">
-      <details class="rv"><summary>بتوصلوا؟</summary><p>أيوه داخل سوهاج، وبيتحدد على واتساب حسب المنطقة.</p></details>
-      <details class="rv"><summary>المقاسات متاحة؟</summary><p>كل قطعة بكمية محدودة، فابعتلنا المقاس على واتساب ونأكدلك المتاح.</p></details>
-      <details class="rv"><summary>فيه تبديل؟</summary><p>التبديل بيتحدد على واتساب حسب حالة القطعة، وبنوضح الشروط قبل الطلب.</p></details>
-      <details class="rv"><summary>الأسعار فين؟</summary><p>السعر بيتأكد على واتساب، وبيتغير حسب المقاس والقطعة.</p></details>
+      <details class="rv"><summary>بتوصلوا برّه سوهاج؟</summary><p>داخل سوهاج أيوه. المناطق البعيدة بتتحدد على واتساب حسب المسافة.</p></details>
+      <details class="rv"><summary>المقاسات مضبوطة؟</summary><p>المقاسات في الجدول تقريبية وبتتأكد على الجسم. لو بين مقاسين ابعت طولك ووزنك.</p></details>
+      <details class="rv"><summary>فيه استبدال؟</summary><p>خلال ٣ أيام بشرط وجود التاج وعدم الاستخدام.</p></details>
+      <details class="rv"><summary>الأسعار ظاهرة ليه؟</summary><p>لأن التشكيلة بتتغير والأسعار بتتحدث، فالسعر النهائي بيتأكد على واتساب وقت الطلب.</p></details>
+      <details class="rv"><summary>بتوفروا مقاسات كبيرة؟</summary><p>أيوه، لحد XXL في معظم الموديلات، والمتاح بيتأكد على واتساب.</p></details>
+      <details class="rv"><summary>ممكن أشوف القطعة قبل ما أطلب؟</summary><p>أيوه، المحل مفتوح يوميًا وبنبعت صور كمان لو مش قادر تيجي.</p></details>
+      <details class="rv"><summary>بتجيبوا مقاسات أطفال لحد كام؟</summary><p>من ٤ سنين لحد ١٢، وبعض الأطقم بتبدأ أصغر.</p></details>
+      <details class="rv"><summary>الدفع إزاي؟</summary><p>كاش عند الاستلام أو التوصيل، والتفاصيل بتتظبط على واتساب.</p></details>
     </div>
   </div>
 </section>
 
-<footer>
+<section>
   <div class="wrap">
-    <div class="fgrid">
-      <div><h4>أحلي براند للملابس الجاهزة</h4><p style="line-height:1.9;margin:0">حريمي ورجالي وأطفال في سوهاج.</p></div>
-      <div><h4>الموقع</h4><a href="#shop">القطع</a><a href="#guide">المقاسات</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></div>
-      <div><h4>تواصل</h4><a href="https://wa.me/201551883148" target="_blank" rel="noopener">واتساب</a><a href="#top">العنوان</a></div>
+    <div class="cta rv">
+      <p class="eyebrow" style="color:#f0dcc9">جاهز تطلب؟</p>
+      <h2>ابعتلنا القطع والمقاسات على واتساب</h2>
+      <p>هنجهزلك المتاح والسعر، ونأكد معاك الاستلام أو التوصيل.</p>
+      <a class="btn btn--solid" href="https://wa.me/201551883148?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3" target="_blank" rel="noopener">كلّمنا على واتساب</a>
     </div>
-    <div class="credit">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142 — الصور توضيحية والأسعار بتتأكد على واتساب.</div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div><h3>أحلي براند</h3><p>ملابس جاهزة حريمي ورجالي وأطفال في سوهاج.</p></div>
+      <div><h3>روابط</h3><ul><li><a href="#shop">الكتالوج</a></li><li><a href="#sizes">المقاسات</a></li><li><a href="#build">طقم العيلة</a></li><li><a href="#ask">أسئلة</a></li></ul></div>
+      <div><h3>المواعيد</h3><p>يوميًا ١١ ص — ١١ م<br>الجمعة من ٢ م</p></div>
+      <div><h3>تواصل</h3><p>سوهاج<br><a href="https://wa.me/201551883148" target="_blank" rel="noopener">01551883148</a></p></div>
+    </div>
+    <div class="ft__end">
+      <span>صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</span>
+      <span>الصور توضيحية والأسعار بتتأكد على واتساب.</span>
+    </div>
   </div>
 </footer>
 
-<div class="mb"><a class="bt fill" href="https://wa.me/201551883148" target="_blank" rel="noopener">اطلب واتساب</a><a class="bt line" href="#shop">القطع</a></div>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="cart">
-  <div class="dh"><b>سلة الطلب</b><button class="ic" id="closeCart">✕</button></div>
-  <div class="dbody" id="cbody"></div>
-  <div class="df"><a class="bt fill" id="cwa" href="https://wa.me/201551883148" target="_blank" rel="noopener" style="justify-content:center">ابعت الطلب واتساب</a><small style="color:var(--mut);font-size:.7rem">السعر والمقاس يتأكدوا على واتساب.</small></div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="cart" aria-label="السلة">
+  <div class="drawer__hd"><h3>السلة</h3><button class="ic" id="closeDrawer" aria-label="إغلاق">✕</button></div>
+  <div class="drawer__body" id="cartBody"></div>
+  <div class="drawer__ft">
+    <p>السعر النهائي والمقاس المتاح بيتأكدوا على واتساب.</p>
+    <a class="btn btn--solid" id="waSend" href="https://wa.me/201551883148" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+    <small style="display:block;margin-top:.6em;font-size:.72rem;color:var(--ink2)">الطلب بيتبعت كرسالة جاهزة على رقم المحل.</small>
+  </div>
 </aside>
-<div id="toast"></div>
+<div class="toast" id="toast"></div>
+
 <script src="script.js"></script>
 </body>
 </html>
