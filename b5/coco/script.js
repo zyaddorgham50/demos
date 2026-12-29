@@ -14,11 +14,11 @@
 
   /* progress */
   var prog=document.getElementById('prog');
-  addEventListener('scroll',function(){
+  addEventListener('scroll',window.rq(function(){
     if(!prog)return;
     var h=document.body.scrollHeight-innerHeight;
-    prog.style.width=(h>0?(scrollY/h)*100:0)+'%';
-  },{passive:true});
+    prog.style.width='100%';var pp2=h>0?Math.min(1,Math.max(0,scrollY/h)):0;prog.style.transformOrigin='right center';prog.style.transform='scaleX('+pp2+')'
+  }),{passive:true});
 
   /* reveal */
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
@@ -50,7 +50,7 @@
       var s=(r.top+r.height/2-innerHeight/2)/innerHeight*(parseFloat(el.dataset.px)||10);
       el.style.transform='translateY('+(-s).toFixed(1)+'px)';
     })}
-    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+    addEventListener('scroll',window.rq(function(){if(!tick){tick=true;requestAnimationFrame(run)}}),{passive:true});
     run();
   }
 
@@ -173,7 +173,7 @@
   /* scroll spy + back to top */
   var btt=document.getElementById('btt');
   if(btt){
-    addEventListener('scroll',function(){btt.classList.toggle('on',scrollY>720)},{passive:true});
+    addEventListener('scroll',window.rq(function(){btt.classList.toggle('on',scrollY>720)}),{passive:true});
     btt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
   }
   var links=[].slice.call(document.querySelectorAll('.nv a[href^="#"]'));
@@ -181,9 +181,9 @@
     var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
     var t2=false;
     function spy(){t2=false;var y=scrollY+150,idx=-1;
-      secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+      if(!secs._o||!secs._t||Date.now()-secs._t>1500){secs._o=secs.map(function(s){return s?s.offsetTop:0});secs._t=Date.now()}secs._o.forEach(function(v,i){if(v<=y)idx=i});
       links.forEach(function(a,i){a.classList.toggle('on',i===idx)});}
-    addEventListener('scroll',function(){if(!t2){t2=true;requestAnimationFrame(spy)}},{passive:true});
+    addEventListener('scroll',window.rq(function(){if(!t2){t2=true;requestAnimationFrame(spy)}}),{passive:true});
     spy();
   }
 })();

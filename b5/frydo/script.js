@@ -12,11 +12,11 @@
 
   /* progress + back to top */
   var prog=document.getElementById('prog'),btt=document.getElementById('btt');
-  addEventListener('scroll',function(){
+  addEventListener('scroll',window.rq(function(){
     var h=document.body.scrollHeight-innerHeight;
-    if(prog)prog.style.width=(h>0?(scrollY/h)*100:0)+'%';
+    if(prog)prog.style.width='100%';var pp2=h>0?Math.min(1,Math.max(0,scrollY/h)):0;prog.style.transformOrigin='right center';prog.style.transform='scaleX('+pp2+')'
     if(btt)btt.classList.toggle('on',scrollY>700);
-  },{passive:true});
+  }),{passive:true});
   if(btt)btt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
 
   /* reveal */
