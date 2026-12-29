@@ -474,22 +474,32 @@ footer a{font-weight:800;color:var(--green2)}
     $('#realCount').textContent=state.orders.filter(function(o){return !o.is_demo}).length;
   }
 
-  function load(){
+  function page(offset){
     var since=new Date(); since.setDate(since.getDate()-62); since.setHours(0,0,0,0);
+    var url=SUPABASE_URL+'/rest/v1/rest_orders?select=order_ref,created_at,branch,customer_name,items,items_count,total,is_demo'+
+      '&chain=eq.tahrir&created_at=gte.'+since.toISOString()+'&order=created_at.desc&limit=1000&offset='+offset;
+    return fetch(url,{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json() });
+  }
+  function load(){
     $('#live').classList.add('off'); $('#liveTxt').textContent='بيحدّث…';
-    var url=SUPABASE_URL+'/rest/v1/rest_orders?select=order_ref,created_at,branch,customer_name,items,items_count,total,is_demo&chain=eq.tahrir&created_at=gte.'+since.toISOString()+'&order=created_at.desc&limit=6000';
-    fetch(url,{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}})
-      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json() })
-      .then(function(rows){
-        state.orders=rows||[];
-        $('#live').classList.remove('off');
-        $('#liveTxt').textContent='متصل · '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-        render();
-      })
-      .catch(function(e){
-        $('#live').classList.add('off'); $('#liveTxt').textContent='مش قادر يقرأ الداتا';
-        $('#kpis').innerHTML='<div class="card" style="grid-column:1/-1"><p class="empty">مش عارفين نقرأ الطلبات دلوقتي ('+e.message+'). جرّب زرار التحديث.</p></div>';
+    var all=[];
+    function next(offset){
+      return page(offset).then(function(rows){
+        all=all.concat(rows||[]);
+        if(rows && rows.length===1000) return next(offset+1000);
+        return all;
       });
+    }
+    next(0).then(function(rows){
+      state.orders=rows;
+      $('#live').classList.remove('off');
+      $('#liveTxt').textContent='متصل · '+rows.length.toLocaleString('ar-EG')+' طلب · '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      render();
+    }).catch(function(e){
+      $('#live').classList.add('off'); $('#liveTxt').textContent='مش قادر يقرأ الداتا';
+      $('#kpis').innerHTML='<div class="card" style="grid-column:1/-1"><p class="empty">مش عارفين نقرأ الطلبات دلوقتي ('+e.message+'). جرّب زرار التحديث.</p></div>';
+    });
   }
 
   document.addEventListener('click',function(e){
