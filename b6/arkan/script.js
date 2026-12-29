@@ -57,25 +57,33 @@ const cartN=document.getElementById('cartN'),drawer=document.getElementById('car
       waSend=document.getElementById('waSend');
 const save=()=>localStorage.setItem(K,JSON.stringify(cart));
 function paint(){
-  cartN.textContent=cart.length;
+  cartN.textContent=cart.reduce((t,c)=>t+(c.q||1),0);
   cartList.innerHTML=cart.length
-    ? cart.map((c,i)=>`<li><div><b>${c.n}</b><small>${c.d}</small></div><button data-x="${i}" aria-label="حذف">✕</button></li>`).join('')
+    ? cart.map((c,i)=>`<li><div><b>${c.n}</b><small>${c.d}</small></div><span class="qty"><button data-m="${i}" aria-label="تقليل">−</button><b>${c.q||1}</b><button data-p="${i}" aria-label="زيادة">+</button></span><button data-x="${i}" aria-label="حذف">✕</button></li>`).join('')
     : '<li class="empty">السلة فاضية — اختار قطعة من المعروض.</li>';
   const msg=cart.length
-    ? encodeURIComponent('السلام عليكم، عايز أستفسر عن:\n'+cart.map(c=>'• '+c.n+' — '+c.d).join('\n'))
+    ? encodeURIComponent('السلام عليكم، عايز أستفسر عن:\n'+cart.map(c=>'• '+c.n+((c.q||1)>1?' × '+c.q:'')+' — '+c.d).join('\n'))
     : encodeURIComponent('السلام عليكم، عايز أسأل عن الأثاث');
   waSend.href='https://wa.me/'+WA+'?text='+msg;
 }
 let tt;
 function ping(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
 function add(item){
-  cart.push(item);save();paint();
+  const ex=cart.find(c=>c.n===item.n&&c.d===item.d);
+  if(ex){ex.q=(ex.q||1)+1}else{cart.push(Object.assign({},item,{q:1}))}
+  save();paint();
   cartN.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
   ping('اتضاف للسلة: '+item.n);
 }
 mEl.addEventListener('click',e=>{
   const b=e.target.closest('.addb'); if(!b)return;
   add({n:b.dataset.n,d:'قسم '+b.dataset.d});
+});
+cartList.addEventListener('click',e=>{
+  const p=e.target.closest('button[data-p]'), m=e.target.closest('button[data-m]');
+  if(p){const c=cart[+p.dataset.p];if(c){c.q=(c.q||1)+1;save();paint()}return}
+  if(m){const i=+m.dataset.m,c=cart[i];if(!c)return;
+    if((c.q||1)>1){c.q--;save();paint()}else{cart.splice(i,1);save();paint()}return}
 });
 cartList.addEventListener('click',e=>{
   const b=e.target.closest('button[data-x]'); if(!b)return;
