@@ -17,6 +17,8 @@
     <a class="lg" href="#top">مهاب<em>عطور · عود · هدايا</em></a>
     <nav class="nv"><a href="#notes">الهرم العطري</a><a href="#shop">العطور</a><a href="#samples">طقم عينات</a><a href="#catalog">الكتالوج</a><a href="#faq">أسئلة</a></nav>
     <div class="tools">
+      <button class="ctgl" id="cartBtn" aria-label="سلة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span id="cartCount">0</span></button>
+      
       <button class="tg" id="themeBtn" aria-label="تبديل الوضع"><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
       <a class="wa" href="https://wa.me/201004156554" target="_blank" rel="noopener">اطلب على واتساب</a>
     </div>
@@ -88,6 +90,30 @@
   </div>
 </section>
 
+<section class="reel" id="reel">
+  <div class="wrap reelw">
+    <div class="reeltxt rv">
+      <span class="kp">جولة في المحل</span>
+      <h2>الريحة<br>بتتختار بالأنف</h2>
+      <p>الهرم العطري بيتفتح على البشرة واحدة واحدة. الفيديو ده بيوريك الشكل العام للعرض والتجربة قبل ما تختار.</p>
+      <a class="btn2" href="#shop">شوف العطور</a>
+    </div>
+    <div class="reelvid rv">
+      <video src="img/reel.mp4" poster="img/p1.jpg" muted loop playsinline preload="metadata" controls></video>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <h2 class="rv">شكل العلب</h2>
+    <p class="gnote rv">صور توضيحية للشكل العام — مش صور من المحل.</p>
+    <div class="galgrid rv">
+      <img src="img/p1.jpg" alt="زجازة عطر"><img src="img/p2.jpg" alt="عطر وعود"><img src="img/p3.jpg" alt="عطر شرقي"><img src="img/p4.jpg" alt="عطر على مرايا"><img src="img/p5.jpg" alt="زجازة عطر أنيقة"><img src="img/p6.jpg" alt="عطر"><img src="img/p7.jpg" alt="عطر وخشب"><img src="img/p8.jpg" alt="عطر قريب">
+    </div>
+  </div>
+</section>
+
 <section class="catalog" id="catalog">
   <div class="wrap">
     <div class="ch2"><div><span class="kp">الكتالوج</span><h2>كل اللي عندنا</h2></div><p>الأسعار تقديرية — الحجم والتركيز بيأثروا على السعر.</p></div>
@@ -137,6 +163,16 @@
 
 <footer class="ft"><div class="wrap ftw"><div><b>مهاب للعطور</b><em>أسيوط · 01004156554 · شحن لجميع المحافظات</em></div><div class="fn">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</div></div></footer>
 <div class="mb"><a href="tel:01004156554">اتصال</a><a class="pri" href="https://wa.me/201004156554" target="_blank" rel="noopener">واتساب</a></div>
+<div class="cartov" id="cartOv" aria-hidden="true">
+  <aside class="cartd" role="dialog" aria-label="سلة الطلب">
+    <div class="cartdh"><h3>طلبك</h3><button id="cartClose" aria-label="إغلاق">✕</button></div>
+    <div class="cartdb" id="cartBody"></div>
+    <div class="cartdf">
+      <p class="cnote">الأسعار مش منشورة للمحل — الطلب بيتبعت بالأصناف والسعر بيتأكد على واتساب.</p>
+      <button class="btn2 wide" id="cartSend">ابعت الطلب على واتساب</button>
+    </div>
+  </aside>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

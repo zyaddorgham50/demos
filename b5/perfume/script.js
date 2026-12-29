@@ -1,5 +1,6 @@
 (function(){
  var root=document.documentElement, WA='201004156554';
+ var qcart={},cartBtn=null,cartOv=null,cartBody=null;
  var sv=null;try{sv=localStorage.getItem('mahab-theme')}catch(e){}
  if(sv)root.setAttribute('data-theme',sv);
  else if(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)root.setAttribute('data-theme','dark');
@@ -62,8 +63,16 @@
   pg.innerHTML='';
   prods.filter(function(p){return g==='الكل'||p.g===g}).forEach(function(p){
    var a=document.createElement('article');a.className='pc';
-   a.innerHTML=(p.img?'<img src="img/'+p.img+'" alt="'+p.n+'">':'<div class="ph"><span>'+p.n+'</span><i>'+p.c+'</i></div>')+'<div class="pcb"><em>'+p.c+'</em><b>'+p.n+'</b><p>'+p.d+'</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أعرف سعر '+p.n)+'" target="_blank" rel="noopener">السعر على واتساب ←</a></div>';
+   a.innerHTML=(p.img?'<img src="img/'+p.img+'" alt="'+p.n+'">':'<div class="ph"><span>'+p.n+'</span><i>'+p.c+'</i></div>')+'<div class="pcb"><em>'+p.c+'</em><b>'+p.n+'</b><p>'+p.d+'</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، عايز أعرف سعر '+p.n)+'" target="_blank" rel="noopener">السعر على واتساب ←</a><button class="padd" type="button">أضف للطلب</button></div>';
    pg.appendChild(a);
+   var ab=a.querySelector('.padd');
+   ab.onclick=function(){
+     if(!qcart[p.n])qcart[p.n]={q:0,c:p.c};
+     qcart[p.n].q++;drawList();
+     ab.classList.add('done');ab.textContent='اتضاف ✓';
+     setTimeout(function(){ab.classList.remove('done');ab.textContent='أضف للطلب'},1400);
+     if(cartBtn&&cartBtn.animate)cartBtn.animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:260});
+   };
   });
  }
  if(pg){
@@ -125,4 +134,45 @@
      if(!open){q.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
    });
  });
+
+ /* ---- cart ---- */
+ cartBtn=document.getElementById('cartBtn');
+ cartOv=document.getElementById('cartOv');
+ cartBody=document.getElementById('cartBody');
+ function drawList(){
+   var n=0,keys=Object.keys(qcart);
+   cartBody.innerHTML='';
+   if(!keys.length)cartBody.innerHTML='<p class="cempty">لسه مفيش حاجة في الطلب.<br>اختار عطر من فوق وابدأ.</p>';
+   keys.forEach(function(k){
+     var it=qcart[k];n+=it.q;
+     var row=document.createElement('div');row.className='drow';
+     row.innerHTML='<div><b>'+k+'</b><small>'+it.c+'</small></div><div class="cqty"><button data-m="-">−</button><span>'+it.q+'</span><button data-m="+">+</button></div>';
+     Array.prototype.forEach.call(row.querySelectorAll('button'),function(b){
+       b.onclick=function(){
+         var q=it.q+(b.getAttribute('data-m')==='+'?1:-1);
+         if(q<=0)delete qcart[k];else qcart[k].q=q;
+         drawList();
+       };
+     });
+     cartBody.appendChild(row);
+   });
+   document.getElementById('cartCount').textContent=n;
+ }
+ window.__drawList=drawList;
+ if(cartBtn)cartBtn.onclick=function(){cartOv.classList.add('open');cartOv.setAttribute('aria-hidden','false')};
+ var cc2=document.getElementById('cartClose');
+ if(cc2)cc2.onclick=function(){cartOv.classList.remove('open');cartOv.setAttribute('aria-hidden','true')};
+ if(cartOv)cartOv.addEventListener('click',function(e){if(e.target===cartOv){cartOv.classList.remove('open');cartOv.setAttribute('aria-hidden','true')}});
+ var cs2=document.getElementById('cartSend');
+ if(cs2)cs2.onclick=function(){
+   var keys=Object.keys(qcart);
+   if(!keys.length){cartOv.classList.remove('open');document.getElementById('shop').scrollIntoView();return}
+   var L=['مساء الخير، عايز أطلب من مهاب للعطور:',''];
+   keys.forEach(function(k){L.push('• '+k+' × '+qcart[k].q)});
+   L.push('','ممكن تأكدوا السعر والتوصيل؟','الاسم: ','العنوان: ');
+   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')),'_blank');
+ };
+ drawList();
+ var rv5=document.querySelector('.reelvid video');
+ if(rv5&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)rv5.play().catch(function(){});else rv5.pause()})},{threshold:.35}).observe(rv5)}
 })();
