@@ -105,3 +105,15 @@
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
   paint();draw();
 })();
+
+/* reveal fallback: observe every .rv element (static + dynamic) */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!els.length)return;
+  function show(e){e.classList.add('in')}
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);o.unobserve(e.target)}})},{threshold:.08});
+    els.forEach(function(e){o.observe(e)});
+  } else { els.forEach(show) }
+  setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)show(e)})},900);
+})();
