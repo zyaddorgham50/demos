@@ -155,3 +155,42 @@ p{margin:0}
   .wa{display:none}
   .hero h1{font-size:clamp(46px,15vw,72px)}
 }
+
+/* --- v2: sections added on review pass --- */
+.cg2{margin-top:22px}
+.cc2{background:var(--card);border:1.5px solid var(--ink);display:flex;flex-direction:column;transition:.25s}
+.cc2:hover{border-color:var(--acid)}
+.cc2 .cim{aspect-ratio:4/3;overflow:hidden;border-bottom:1.5px solid var(--ink);background:var(--bg2)}
+.cc2 .cim img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cc2:hover .cim img{transform:scale(1.05)}
+.cc2 .cbd{padding:18px 16px 20px}
+.cc2 b{display:block;font-family:var(--disp);font-size:22px;font-weight:800}
+.cc2 .cbd span{display:block;font-size:11.5px;color:var(--mut);margin-bottom:10px}
+.cc2 p{font-size:12.5px;line-height:1.85;color:var(--mut)}
+.why{padding:0 0 clamp(40px,5vw,74px)}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.wc{background:var(--card);border:1.5px solid var(--ink);padding:22px 18px;transition:.25s}
+.wc:hover{background:var(--acid);border-color:var(--acid);color:#0d0d0d}
+.wc .ic{display:inline-grid;place-items:center;width:38px;height:38px;border:1.5px solid var(--ink);margin-bottom:12px}
+.wc .ic svg{width:20px;height:20px}
+.wc h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.wc p{font-size:12.5px;line-height:1.85;color:var(--mut)}
+.wc:hover p{color:#0d0d0d}
+.pick{padding:0 0 clamp(40px,5vw,74px)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px);align-items:center}
+.pi{border:1.5px solid var(--ink);overflow:hidden}
+.pi img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pt p{font-size:13.5px;color:var(--mut);margin:12px 0 14px}
+.pt .btn{margin-top:16px}
+.strip{padding:0 0 clamp(40px,5vw,74px)}
+.sg{display:grid;grid-template-columns:.8fr 1.2fr .8fr;gap:12px;align-items:center}
+.sg figure{margin:0;border:1.5px solid var(--ink);overflow:hidden}
+.sg img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s}
+.sg figure:hover img{transform:scale(1.04)}
+.sg h2{margin-bottom:10px}
+.sg p{font-size:13px;color:var(--mut);margin-bottom:16px}
+@media(max-width:900px){
+  .wg,.pg,.sg{grid-template-columns:1fr}
+  .sg figure:last-child{display:none}
+  .pi img{aspect-ratio:4/3}
+}
