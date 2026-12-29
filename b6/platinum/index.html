@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platinum café — قهوة مختصة · فيصل</title>
+<meta name="description" content="Platinum café في فيصل: قهوة مختصة، V60 وكولد برو وحلويات. اطلب على واتساب.">
+<meta property="og:title" content="Platinum café — فيصل">
+<meta property="og:description" content="قهوة مختصة في فيصل. اطلب على واتساب.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Platinum café","address":{"@type":"PostalAddress","addressLocality":"فيصل","addressRegion":"الجيزة","addressCountry":"EG"},"telephone":"+201066669850","url":"https://zyaddorgham50.github.io/demos/b6/platinum/"}
+</script>
+<style>
+:root{
+  --ink:#0d0d0d;--paper:#f4f2ee;--acid:#c9f31d;--grey:#8a8781;
+  --bg:#f4f2ee;--card:#fff;--line:#dcd8d0;--txt:#0d0d0d;--mut:#6b6862;
+}
+html[data-theme="dark"]{
+  --bg:#0d0d0d;--card:#171717;--line:#2c2c2c;--txt:#f4f2ee;--mut:#a4a09a;--paper:#0d0d0d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,92vw);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
+/* ticker */
+.tick{background:var(--ink);color:var(--acid);overflow:hidden;font-size:.72rem;letter-spacing:.22em;padding:.45rem 0;white-space:nowrap}
+html[data-theme="dark"] .tick{background:var(--acid);color:#0d0d0d}
+.tick div{display:inline-flex;gap:2.2rem;animation:sl 22s linear infinite}
+@keyframes sl{to{transform:translateX(50%)}}
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;letter-spacing:-.02em;font-size:1.15rem}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--acid);display:block}
+nav{display:flex;gap:1.1rem;margin-inline-start:auto;font-size:.82rem;color:var(--mut)}
+nav a:hover{color:var(--txt)}
+.acts{display:flex;gap:.4rem;align-items:center}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--txt);position:relative}
+.ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cartn{position:absolute;top:-5px;inset-inline-start:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--acid);color:#0d0d0d;font-size:.6rem;display:none;place-items:center;font-weight:700}
+.cartn.on{display:grid}
+.wa{background:var(--acid);color:#0d0d0d;border-radius:999px;padding:.5rem 1rem;font-size:.8rem;font-weight:700}
+/* hero */
+.hero{padding:clamp(1.6rem,4vw,3rem) 0 clamp(1.4rem,3vw,2.4rem)}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1rem,3vw,2.4rem);align-items:end}
+.kick{font-size:.72rem;letter-spacing:.28em;color:var(--mut);margin-bottom:1rem;display:block}
+.hero h1{font-size:clamp(2.4rem,7.6vw,5.6rem);line-height:.92;letter-spacing:-.03em}
+.hero h1 u{text-decoration:none;background:var(--acid);color:#0d0d0d;padding:0 .12em}
+.hero p{color:var(--mut);line-height:1.8;font-size:.94rem;max-width:42ch;margin:1rem 0 1.3rem}
+.hbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.68rem 1.15rem;border-radius:999px;font-weight:700;font-size:.85rem;border:1px solid transparent;cursor:pointer;transition:.18s}
+.bt.dark{background:var(--ink);color:var(--paper)}
+html[data-theme="dark"] .bt.dark{background:var(--acid);color:#0d0d0d}
+.bt.ghost{border-color:var(--line);color:var(--txt)}
+.himg{position:relative}
+.himg img{border-radius:4px;aspect-ratio:4/4.4;object-fit:cover;filter:contrast(1.05)}
+.himg::after{content:"PLATINUM";display:block;margin-top:.8rem;font-size:clamp(1.1rem,2.4vw,1.7rem);letter-spacing:.3em;font-weight:700;color:var(--mut)}
+section{padding:clamp(2rem,4.6vw,3.4rem) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap}
+.sh h2{font-size:clamp(1.5rem,3.8vw,2.4rem);letter-spacing:-.02em}
+.sh p{margin:.35rem 0 0;color:var(--mut);font-size:.86rem;max-width:52ch}
+/* configurator */
+.cfg{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(1rem,2.6vw,1.6rem);display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.cfg h3{font-size:.95rem;margin-bottom:.55rem;letter-spacing:-.01em}
+.opts{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem}
+.opts button{font:inherit;font-size:.78rem;padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer}
+.opts button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html[data-theme="dark"] .opts button.on{background:var(--acid);border-color:var(--acid);color:#0d0d0d}
+.sum{background:var(--ink);color:var(--paper);border-radius:4px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.sum b{font-size:1rem}
+.sum small{font-size:.75rem;color:#c9c6c0;line-height:1.7}
+html[data-theme="dark"] .sum{background:#1e1e1e}
+/* menu rail */
+.rail{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.7rem;scrollbar-width:thin}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.item{flex:0 0 clamp(210px,26vw,270px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.item img{aspect-ratio:1/1;object-fit:cover}
+.ib{padding:.75rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.ib h3{font-size:.94rem}
+.ib small{color:var(--mut);font-size:.74rem;line-height:1.6}
+.irow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:.4rem}
+.price{font-size:.72rem;color:var(--mut)}
+.add{font:inherit;font-size:.74rem;font-weight:700;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--txt);cursor:pointer}
+.add:hover{background:var(--ink);color:var(--paper)}
+html[data-theme="dark"] .add{border-color:var(--acid)}
+html[data-theme="dark"] .add:hover{background:var(--acid);color:#0d0d0d}
+/* band */
+.band{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+.band img{border-radius:4px;aspect-ratio:16/10;object-fit:cover}
+.band h2{font-size:clamp(1.4rem,3.4vw,2.1rem);margin-bottom:.7rem;letter-spacing:-.02em}
+.band p{color:var(--mut);line-height:1.9;font-size:.9rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;font-size:.72rem;color:var(--mut)}
+/* video */
+.vd{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.6rem;align-items:center}
+.vbox{border-radius:4px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.vbox video{width:100%;height:100%;object-fit:cover}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.95rem}
+.rev p{font-size:.83rem;line-height:1.75;margin:.4rem 0}
+.rev b{font-size:.7rem;color:var(--mut)}
+.stars{color:var(--txt);letter-spacing:.14em;font-size:.74rem}
+/* faq */
+.faq{display:grid;gap:.5rem;max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem}
+details summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p{color:var(--mut);font-size:.82rem;line-height:1.8;margin:.45rem 0 0}
+footer{border-top:1px solid var(--line);padding:1.8rem 0 6rem;color:var(--mut);font-size:.82rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
+footer h4{color:var(--txt);margin:0 0 .5rem;font-size:.88rem}
+footer a{display:block;margin:.3rem 0}
+.credit{margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.72rem}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:var(--card);border-left:1px solid var(--line);z-index:100;transform:translateX(105%);transition:transform .26s ease;display:flex;flex-direction:column}
+.drawer.on{transform:translateX(0)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.dbody{flex:1;overflow:auto;padding:1rem}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.82rem}
+.qn{display:flex;align-items:center;gap:.35rem}
+.qn button{width:23px;height:23px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer;font-weight:700}
+.df{padding:.9rem 1rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
+.cempty{color:var(--mut);font-size:.82rem;line-height:1.8}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:.5rem 1rem;border-radius:999px;font-size:.78rem;opacity:0;pointer-events:none;transition:.2s;z-index:120}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.mb{display:none;position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);padding:.45rem;gap:.45rem;z-index:80}
+.mb a{flex:1;text-align:center;font-size:.8rem;font-weight:700;padding:.55rem;border-radius:999px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media(max-width:980px){
+  .hg,.cfg,.band,.vd{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .himg::after{display:none}
+}
+@media(max-width:760px){
+  nav{display:none}
+  .mb{display:flex}
+  body{padding-bottom:60px}
+  .fgrid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .wa{padding:.45rem .7rem;font-size:.72rem}
+  .logo{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<div class="tick"><div><span>SPECIALTY COFFEE · فيصل · CAIRO</span><span>V60 · ESPRESSO · COLD BREW</span><span>OPEN 9AM — 1AM</span><span>SPECIALTY COFFEE · فيصل · CAIRO</span><span>V60 · ESPRESSO · COLD BREW</span><span>OPEN 9AM — 1AM</span></div></div>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top"><i></i>Platinum</a>
+    <nav><a href="#cfg">اعمل أوردرك</a><a href="#menu">المنيو</a><a href="#story">المكان</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></nav>
+    <div class="acts">
+      <a class="wa" href="https://wa.me/201066669850" target="_blank" rel="noopener">اطلب واتساب</a>
+      <button class="ic" id="themeBtn" aria-label="الوضع"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="ic" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.6 9H8z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><b class="cartn" id="cartN">0</b></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hg">
+    <div>
+      <span class="kick">COFFEE · FAYSAL · CAIRO</span>
+      <h1>قهوة <u>مختصة</u><br>وبنحمّص هنا</h1>
+      <p>بنحمّص القهوة عندنا في المحل، وبنعملك الأوردر بالطريقة اللي تحبها: V60، إسبريسو، أو كولد برو. في فيصل، من ٩ الصبح لـ ١ بالليل.</p>
+      <div class="hbtns">
+        <a class="bt dark" href="#cfg">اعمل أوردرك</a>
+        <a class="bt ghost" href="#menu">المنيو</a>
+      </div>
+    </div>
+    <div class="himg"><img src="img/hero.jpg" alt="قهوة مختصة"></div>
+  </div>
+</div>
+
+<section id="cfg">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>اعمل أوردرك</h2><p>اختار الطريقة والحجم، والأوردر بيتضاف للسلة والسعر بيتأكد على واتساب.</p></div></div>
+    <div class="cfg rv">
+      <div>
+        <h3>١) الطريقة</h3>
+        <div class="opts" id="m"><button class="on" data-v="V60">V60</button><button data-v="إسبريسو">إسبريسو</button><button data-v="كولد برو">كولد برو</button><button data-v="لاتيه">لاتيه</button></div>
+        <h3>٢) الحجم</h3>
+        <div class="opts" id="s"><button class="on" data-v="صغير">صغير</button><button data-v="وسط">وسط</button><button data-v="كبير">كبير</button></div>
+        <h3>٣) اللبن</h3>
+        <div class="opts" id="l"><button class="on" data-v="بدون">بدون</button><button data-v="لبن">لبن</button><button data-v="لبن خفيف">لبن خفيف</button><button data-v="لبن نباتي">لبن نباتي</button></div>
+      </div>
+      <div class="sum">
+        <small>أوردرك</small>
+        <b id="sumTxt">V60 — وسط — بدون</b>
+        <small>السعر بيتحدد على واتساب حسب النوع والحجم.</small>
+        <button class="bt dark" id="addCup" style="justify-content:center">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>المنيو</h2><p>اسحب لتحت تشوف الباقي. ١٠ أوردرات من المنيو.</p></div>
+      <a class="bt ghost" href="https://wa.me/201066669850" target="_blank" rel="noopener">المنيو كامل</a></div>
+    <div class="rail rv" id="rail"></div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap band">
+    <img class="rv" src="img/interior.jpg" alt="المحل من جوه">
+    <div class="rv">
+      <span class="kick">THE PLACE</span>
+      <h2>محل صغير، تحميص على البارد</h2>
+      <p>بنحمّص على دفعات صغيرة كل أسبوع، وبنكتب تاريخ التحميص على الكيس. البار فيه ترابيزة طويلة تقدر تشتغل عليها، وفي ركن هادي للقراية.</p>
+      <div class="tags"><span>تحميص محلي</span><span>واي فاي</span><span>تيك أواي</span><span>حلويات يومية</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap vd">
+    <div class="rv">
+      <span class="kick">HOW WE BREW</span>
+      <h2 style="font-size:clamp(1.3rem,3.2vw,1.9rem)">من التحميص للكوب</h2>
+      <p style="color:var(--mut);line-height:1.9;font-size:.88rem">دقيقة واحدة عن طريقة التحميص والـV60 عندنا. الفيديو من إعدادنا للمحل.</p>
+      <a class="bt ghost" href="#menu" style="margin-top:.7rem">شوف المنيو</a>
+    </div>
+    <div class="vbox rv"><video src="video/platinum.mp4" poster="img/pourover.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section id="revs">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>كلام الزباين</h2><p>نماذج توضيحية لشكل التقييمات.</p></div></div>
+    <div class="revs">
+      <div class="rev rv"><div class="stars">★★★★★</div><p>أحسن V60 شربته في فيصل، والتحميص طازة فعلًا.</p><b>نموذج توضيحي</b></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><p>المكان هادي والواي فاي شغال، بقيت أشتغل فيه.</p><b>نموذج توضيحي</b></div>
+      <div class="rev rv"><div class="stars">★★★★☆</div><p>الكولد برو ممتاز، بس بيخلص بدري في الويك إند.</p><b>نموذج توضيحي</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh rv"><div><h2>أسئلة</h2></div></div>
+    <div class="faq">
+      <details class="rv"><summary>بتوصلوا؟</summary><p>أيوه داخل فيصل والمناطق القريبة، وبيتحدد على واتساب.</p></details>
+      <details class="rv"><summary>بتعملوا تحميص للبيت؟</summary><p>أيوه، أكياس ٢٥٠ و٥٠٠ جرام. اطلب على واتساب وحدد درجة التحميص.</p></details>
+      <details class="rv"><summary>السعر فين؟</summary><p>السعر بيتحدد حسب النوع والحجم، وبنأكده على واتساب.</p></details>
+      <details class="rv"><summary>فيه حلويات؟</summary><p>في حلويات يومية بتتغير، اسأل عليها على واتساب.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Platinum café</h4><p style="line-height:1.9;margin:0">قهوة مختصة وتحميص محلي في فيصل، الجيزة.</p></div>
+      <div><h4>الموقع</h4><a href="#cfg">اعمل أوردرك</a><a href="#menu">المنيو</a><a href="#video">فيديو</a><a href="#faq">أسئلة</a></div>
+      <div><h4>تواصل</h4><a href="https://wa.me/201066669850" target="_blank" rel="noopener">واتساب</a><a href="#top">العنوان</a></div>
+    </div>
+    <div class="credit">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142 — الصور توضيحية والأسعار بتتأكد على واتساب.</div>
+  </div>
+</footer>
+
+<div class="mb"><a class="bt dark" href="https://wa.me/201066669850" target="_blank" rel="noopener">اطلب واتساب</a><a class="bt ghost" href="#menu">المنيو</a></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart">
+  <div class="dh"><b>سلة الطلب</b><button class="ic" id="closeCart">✕</button></div>
+  <div class="dbody" id="cbody"></div>
+  <div class="df"><a class="bt dark" id="cwa" href="https://wa.me/201066669850" target="_blank" rel="noopener" style="justify-content:center">ابعت الطلب واتساب</a><small style="color:var(--mut);font-size:.7rem">السعر يتأكد على واتساب.</small></div>
+</aside>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
