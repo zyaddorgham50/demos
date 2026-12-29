@@ -278,3 +278,9 @@ html[data-theme="dark"] .toast{background:var(--rose);color:#241820}
   .pcard__f button{width:100%;padding:.45em 0}
   .build__row{grid-template-columns:1fr 70px}
 }
+
+/* a11y: 24px tap targets */
+.strip a{display:inline-block;min-height:24px;padding-block:.25em;line-height:1.3}
+.lcard__b a{display:inline-block;min-height:24px;padding-block:.25em;line-height:1.3}
+.ft li a{display:inline-block;min-height:24px;padding-block:.3em}
+.ft p a{display:inline-block;min-height:24px;padding-block:.3em;line-height:1.3}
