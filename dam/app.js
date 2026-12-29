@@ -1369,6 +1369,37 @@
     var id = (href.split('#/q/')[1] || '').split('?')[0].split('&')[0];
     if (id) prefetchDetail(id);
   }
+  /* جولة ٢٩٣: نفس فكرة صفحة الطلب، لشيت «المتبرعين» في لوحة المستشفى: النداء
+     بيبدأ أول ما الإصبع تنزل على الزرار، والرد بيتاخد مرة واحدة وبعدها بيتشال. */
+  var pledgesPF = {};
+  var PLEDGES_PAGE = 200;
+  var PLEDGES_PF_TTL = 8000;
+  function prefetchPledges(id) {
+    if (!id) return;
+    var hit = pledgesPF[id];
+    if (hit && (Date.now() - hit.at) < PLEDGES_PF_TTL) return;
+    var p = rpc('bd_request_pledges', { p_token: state.token, p_id: id, p_limit: PLEDGES_PAGE, p_offset: 0 });
+    pledgesPF[id] = { at: Date.now(), p: p };
+    p.catch(function () { delete pledgesPF[id]; });
+  }
+  function takePrefetchedPledges(id) {
+    var hit = pledgesPF[id];
+    if (!hit) return null;
+    delete pledgesPF[id];
+    if ((Date.now() - hit.at) > PLEDGES_PF_TTL) return null;
+    return hit.p;
+  }
+  function pledgesIntent(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-pledges]');
+    if (!b) return;
+    prefetchPledges(b.getAttribute('data-pledges'));
+  }
+  document.addEventListener('pointerdown', pledgesIntent, { passive: true, capture: true });
+  document.addEventListener('touchstart', pledgesIntent, { passive: true, capture: true });
+  document.addEventListener('mouseover', pledgesIntent, { passive: true, capture: true });
+
   document.addEventListener('pointerdown', detailIntent, { passive: true, capture: true });
   document.addEventListener('touchstart', detailIntent, { passive: true, capture: true });
   document.addEventListener('mouseover', detailIntent, { passive: true, capture: true });
@@ -2423,7 +2454,7 @@
     openSheet('<h2>المتبرعين اللي سجلوا</h2><div id="pl-box" class="mt-12"><div class="spinner"></div></div>');
     /* القايمة بتتقسم صفحات: الطلب الحرج ممكن ياخد أكتر من ٢٠٠ استعداد، وكان
        الأقدمين (أول ناس سجلت) بيغيبوا خالص من غير طريقة توصلهم. */
-    var PL_PAGE = 200;
+    var PL_PAGE = PLEDGES_PAGE;
     var shown = [];
     var total = 0;
     var reqType = '';   /* فصيلة الطلب نفسه — بنقارن بيها فصيلة كل متبرع */
@@ -2511,7 +2542,9 @@
         }, function () { done(); toast(MSG_MORE_FAIL); });
       });
     }
-    rpc('bd_request_pledges', { p_token: state.token, p_id: id, p_limit: PL_PAGE, p_offset: 0 }).then(function (res) {
+    var firstP = takePrefetchedPledges(id) ||
+      rpc('bd_request_pledges', { p_token: state.token, p_id: id, p_limit: PL_PAGE, p_offset: 0 });
+    firstP.then(function (res) {
       if (!$('#pl-box')) return;
       if (!res || !res.ok) { plFail(res && res.error ? res.error : 'مش قادر أجيب البيانات'); return; }
       shown = res.pledges || [];
