@@ -63,6 +63,8 @@
     if(gimg){gimg.style.opacity=0;setTimeout(function(){gimg.src='img/'+it.img;gimg.style.opacity=1},180)}
     if(gcap)gcap.textContent=it.n;
     if(ask)ask.href='https://wa.me/201090133015?text='+encodeURIComponent('السلام عليكم، عايز أسأل عن '+it.n);
+    var al=document.getElementById('addList');
+    if(al){al.textContent='أضف «'+it.n+'» للقائمة';al.onclick=function(){addToList(it.n,'خامة: '+(it.s[0]?it.s[0][1]:''));}}
     Array.prototype.forEach.call(tabs.children,function(b,idx){b.classList.toggle('on',idx===i)});
   }
   if(tabs){
@@ -117,4 +119,50 @@
     var msg='السلام عليكم، أنا '+n+' — عايز أحجز زيارة للمعرض.\nاليوم: '+d+'\nالميعاد: '+t+'\nمحتاج: '+need;
     window.open('https://wa.me/201090133015?text='+encodeURIComponent(msg),'_blank');
   });
+
+  /* ---- quote list (cart) ---- */
+  var qcart={};
+  var cartBtn=document.getElementById('cartBtn'),cartOv=document.getElementById('cartOv'),cartBody=document.getElementById('cartBody');
+  function drawList(){
+    var n=0,keys=Object.keys(qcart);
+    cartBody.innerHTML='';
+    if(!keys.length){cartBody.innerHTML='<p class="cempty">لسه مفيش حاجة.<br>اختار وحدة من «المطابخ» وضيفها للقائمة.</p>';}
+    keys.forEach(function(k){
+      var it=qcart[k];n+=it.q;
+      var row=document.createElement('div');row.className='drow';
+      row.innerHTML='<div><b>'+k+'</b><small>'+it.note+'</small></div><div class="cqty"><button data-m="-">−</button><span>'+it.q+'</span><button data-m="+">+</button></div>';
+      Array.prototype.forEach.call(row.querySelectorAll('button'),function(b){
+        b.onclick=function(){
+          var q=it.q+(b.getAttribute('data-m')==='+'?1:-1);
+          if(q<=0)delete qcart[k];else qcart[k].q=q;
+          drawList();
+        };
+      });
+      cartBody.appendChild(row);
+    });
+    if(document.getElementById('cartCount'))document.getElementById('cartCount').textContent=n;
+  }
+  function addToList(name,note){
+    if(!qcart[name])qcart[name]={q:0,note:note||''};
+    qcart[name].q++;
+    drawList();
+    if(cartBtn&&cartBtn.animate)cartBtn.animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:260});
+  }
+  window.addToList=addToList;
+  if(cartBtn)cartBtn.onclick=function(){cartOv.classList.add('open');cartOv.setAttribute('aria-hidden','false')};
+  var cc=document.getElementById('cartClose');
+  if(cc)cc.onclick=function(){cartOv.classList.remove('open');cartOv.setAttribute('aria-hidden','true')};
+  if(cartOv)cartOv.addEventListener('click',function(e){if(e.target===cartOv){cartOv.classList.remove('open');cartOv.setAttribute('aria-hidden','true')}});
+  var cs=document.getElementById('cartSend');
+  if(cs)cs.onclick=function(){
+    var keys=Object.keys(qcart);
+    if(!keys.length){cartOv.classList.remove('open');document.getElementById('kitchens').scrollIntoView();return}
+    var L=['السلام عليكم، عايز عرض سعر من ابوليفة:',''];
+    keys.forEach(function(k){L.push('• '+k+' × '+qcart[k].q)});
+    L.push('','المقاسات/المساحة: ','الخامة المفضلة: ','الاسم: ');
+    window.open('https://wa.me/201090133015?text='+encodeURIComponent(L.join('\n')),'_blank');
+  };
+  drawList();
+  var rv4=document.querySelector('.reelvid video');
+  if(rv4&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)rv4.play().catch(function(){});else rv4.pause()})},{threshold:.35}).observe(rv4)}
 })();

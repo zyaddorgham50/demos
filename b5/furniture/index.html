@@ -21,6 +21,8 @@
     <a class="logo" href="#top">ابوليفة<em>للأثاث والمطابخ</em></a>
     <nav class="bnav"><a href="#story">الورشة</a><a href="#gallery">المعرض</a><a href="#kitchens">المطابخ</a><a href="#materials">الخامات</a><a href="#book">زيارة</a></nav>
     <div class="btools">
+      <button class="ctgl" id="cartBtn" aria-label="قائمة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span id="cartCount">0</span></button>
+      
       <button class="tgl" id="themeBtn" aria-label="تبديل الوضع الليلي">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -81,6 +83,7 @@
       <div class="tabs" id="tabs"></div>
       <div class="spec" id="spec"></div>
       <a class="btn solid" id="ask" href="#" target="_blank" rel="noopener">اسأل عن التصميم</a>
+      <button class="addlist" id="addList" type="button">أضف للقائمة</button>
     </div>
     <div class="gmain"><img id="gimg" src="img/furniture1.jpg" alt="معرض ابوليفة"><div class="gcap" id="gcap">مطبخ HPL أبيض مطفي</div></div>
   </div>
@@ -93,6 +96,30 @@
       <article class="rv"><h3>HPL</h3><p>ألواح مضغوطة بطبقة HPL، مقاومة للرطوبة والبقع. أشهر اختيار للمطابخ.</p><ul><li>ألوان وملمس خشب أو مطفي</li><li>أدراج وجرارات بمقاساتك</li><li>مناسب للمساحات الصغيرة</li></ul></article>
       <article class="hot rv"><h3>خشب طبيعي</h3><p>وحدات خشب طبيعي للدواليب وغرف النوم، بتتنفذ حسب الطلب.</p><ul><li>تشطيب دهان أو لامينيشن</li><li>دواليب جرار أو مفصلي</li><li>مقاسات على الحائط</li></ul></article>
       <article class="rv"><h3>حسب الطلب</h3><p>أنتريه، مكتب، أو وحدة تخزين بتتفصل على مقاس المكان.</p><ul><li>رسم تصميم قبل التنفيذ</li><li>معاينة في المعرض</li><li>تسليم وتركيب</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="reel" id="reel">
+  <div class="wrap reelw">
+    <div class="reeltxt rv">
+      <span class="kick">من الورشة</span>
+      <h2>المطبخ بيتولد<br>في الورشة</h2>
+      <p>قياس، تفصيل، وتجميع قبل ما يوصل بيتك. الفيديو ده بيوريك الشكل العام لخط الشغل من الأول للآخر.</p>
+      <a class="btn ghost" href="#kitchens">شوف المطابخ</a>
+    </div>
+    <div class="reelvid rv">
+      <video src="img/reel.mp4" poster="img/k1.jpg" muted loop playsinline preload="metadata" controls></video>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="photos">
+  <div class="wrap">
+    <h2 class="rv">أشكال من الشغل</h2>
+    <p class="gnote rv">صور توضيحية للشكل العام — مش صور من الورشة.</p>
+    <div class="galgrid rv">
+      <img src="img/k1.jpg" alt="مطبخ حديث"><img src="img/k2.jpg" alt="مطبخ خشبي"><img src="img/k3.jpg" alt="مطبخ أبيض"><img src="img/k4.jpg" alt="مطبخ بجزيرة"><img src="img/k5.jpg" alt="مطبخ فاتح"><img src="img/k6.jpg" alt="مطبخ بوحدات"><img src="img/k7.jpg" alt="مطبخ بجزيرة خشب"><img src="img/k8.jpg" alt="مطبخ وتجهيزات">
     </div>
   </div>
 </section>
@@ -173,6 +200,16 @@
 
 <footer class="ft"><div class="wrap ftw"><div class="fbrand">ابوليفة للأثاث والمطابخ<em>أسيوط · 01090133015</em></div><div class="fnote">صفحة تجريبية من إعداد زياد ابراهيم · 01031733142</div></div></footer>
 <div class="mbar"><a href="tel:01090133015">اتصال</a><a class="pri" href="https://wa.me/201090133015" target="_blank" rel="noopener">واتساب</a></div>
+<div class="cartov" id="cartOv" aria-hidden="true">
+  <aside class="cartd" role="dialog" aria-label="قائمة الطلب">
+    <div class="cartdh"><h3>اللي مختاره</h3><button id="cartClose" aria-label="إغلاق">✕</button></div>
+    <div class="cartdb" id="cartBody"></div>
+    <div class="cartdf">
+      <p class="cnote">الأسعار بتتحسب حسب المقاس والخامة — القائمة بتروح واتساب وترجعلك بعرض سعر.</p>
+      <button class="btn solid wide" id="cartSend">اطلب عرض سعر على واتساب</button>
+    </div>
+  </aside>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
