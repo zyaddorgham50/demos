@@ -1121,7 +1121,11 @@
     listPrefetched = true;
     var run = function () {
       if (location.hash && location.hash !== '#/' && location.hash !== '#' && location.hash !== '') return;
-      listData(null, null).catch(function () {});
+      /* جولة ٢٩٤: تاب «الطلبات» بيفتح مفلتر على محافظة المتبرع المسجّل، فالتحميل
+         المسبق من غير فلتر كان بيتبعت ومش بيتستخدم أبدًا (نداء كامل + ~٣ كيلو
+         زيادة على كل فتحة). بنجيب نفس اللي التاب هطلبه بالظبط — نفس مفتاح الكاش. */
+      var pfGov = (isDonor() && state.me && state.me.governorate) ? state.me.governorate : null;
+      listData(null, pfGov).catch(function () {});
     };
     if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
     else setTimeout(run, 1200);
