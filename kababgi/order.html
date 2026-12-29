@@ -1,0 +1,1703 @@
+<!doctype html>
+<html dir="rtl" lang="ar-EG" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اطلب أونلاين | قصر الكبابجي</title>
+<meta name="description" content="اطلب قصر الكبابجي أونلاين: اختار من المنيو، ابعت الطلب، ويوصلك على العنوان. الدفع كاش عند الاستلام.">
+<meta name="theme-color" content="#8a1c26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171310; --coal:#221b13; --coal2:#2e2417;
+  --cream:#faf6ec; --paper:#ffffff; --sand:#f4ead4;
+  --text:#191410; --muted:#6b6053;
+  --ember:#171310; --ember2:#2b2317; --amber:#c9a227;
+  --line:#eadfc6; --ok:#1f7a4d; --okbg:#e7f6ee;
+  --radius:20px; --pad:clamp(16px,4.4vw,56px);
+  --type:"Cairo",system-ui,Tahoma,Arial,sans-serif;
+  color-scheme:light;
+}
+html[data-theme=dark]{
+  --cream:#15100d; --paper:#1b1511; --sand:#241b15;
+  --text:#f7ece0; --muted:#b6a390; --line:#33261d;
+  --okbg:#12291f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.7 var(--type);color:var(--text);background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.muted{color:var(--muted)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-block:11px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
+.brand i{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--ember),var(--amber));display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:.95rem}
+.brand small{display:block;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.4px}
+.spacer{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper);transition:.18s}
+.iconbtn:hover{border-color:var(--ember);color:var(--ember)}
+.iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:.9rem}
+.cartbtn .n{min-width:22px;height:22px;border-radius:999px;background:var(--amber);color:#2b1a06;display:grid;place-items:center;font-size:.78rem;font-weight:900;padding:0 6px}
+.backlink{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.backlink:hover{color:var(--ember)}
+
+/* hero */
+.hero{padding-block:clamp(28px,4.2vw,56px) 12px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,42px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--sand);border:1px solid var(--line);color:var(--ember);font-weight:800;font-size:.8rem;padding:6px 13px;border-radius:999px}
+.hero h1{font-size:clamp(27px,4.6vw,46px);line-height:1.2;letter-spacing:-.6px;margin:14px 0 10px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.hero p{color:var(--muted);font-size:clamp(14px,1.6vw,17px);max-width:44ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fact{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700}
+.fact b{color:var(--ember);font-weight:900}
+.shot{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 26px 60px -28px rgba(30,23,18,.55)}
+.shot img{width:100%;height:clamp(220px,34vw,390px);object-fit:cover}
+.shot .tag{position:absolute;inset-inline-start:14px;bottom:14px;background:rgba(20,15,12,.82);color:#fff;backdrop-filter:blur(6px);border-radius:14px;padding:9px 14px;font-size:.82rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.shot .tag i{width:8px;height:8px;border-radius:50%;background:#43d17c;box-shadow:0 0 0 4px rgba(67,209,124,.22);font-style:normal}
+
+/* sticky menu bar */
+.menubar{position:sticky;top:62px;z-index:35;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(12px);border-block:1px solid var(--line);margin-top:clamp(16px,3vw,30px)}
+.menubar .wrap{display:flex;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding-block:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.86rem;font-weight:800;transition:.16s}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:190px}
+.search svg{width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.search input{border:0;background:none;outline:none;font:inherit;font-size:.88rem;width:100%;color:var(--text)}
+
+/* menu */
+main{padding-block:clamp(24px,3.2vw,44px) 120px}
+.cat{margin-bottom:clamp(28px,3.8vw,48px)}
+.cat-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.cat-head img{width:58px;height:58px;border-radius:16px;object-fit:cover;border:1px solid var(--line)}
+.cat-head h2{font-size:clamp(19px,2.4vw,25px);font-weight:900;letter-spacing:-.3px}
+.cat-head span{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px 20px 18px;display:flex;flex-direction:column;gap:8px;transition:.18s;position:relative}
+.item:hover{border-color:color-mix(in srgb,var(--ember) 45%,var(--line));transform:translateY(-2px);box-shadow:0 16px 34px -26px rgba(30,23,18,.6)}
+.item h3{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.item .size{font-size:.72rem;font-weight:800;color:var(--ember);background:var(--sand);border-radius:6px;padding:1px 7px}
+.item p{font-size:.84rem;color:var(--muted);line-height:1.8;min-height:3em}
+.item .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.price{font-weight:900;font-size:1.05rem}
+.price small{font-size:.72rem;font-weight:700;color:var(--muted)}
+.add{background:linear-gradient(135deg,#c9a227,#e3bf5a);color:#171310;border-radius:11px;padding:8px 15px;font-size:.85rem;font-weight:800;transition:.16s;white-space:nowrap}
+.add:hover{background:var(--ember)}
+.add.in{background:var(--okbg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.empty{text-align:center;padding:50px 10px;color:var(--muted)}
+
+/* drawer / cart */
+.scrim{position:fixed;inset:0;background:rgba(16,11,8,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.22s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;inset-block:0;right:0;left:auto;width:min(430px,100%);background:var(--cream);z-index:70;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .28s cubic-bezier(.3,.9,.3,1);box-shadow:0 0 60px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.drawer-head h2{font-size:1.05rem;font-weight:900;flex:1}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.citem{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.citem .t{flex:1;min-width:0}
+.citem b{font-size:.92rem;display:block}
+.citem small{color:var(--muted);font-size:.78rem}
+.qty{display:flex;align-items:center;gap:2px;background:var(--sand);border-radius:10px;padding:3px}
+.qty button{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:900;color:var(--ember);font-size:1rem;line-height:1}
+.qty button:hover{background:color-mix(in srgb,var(--ember) 14%,transparent)}
+.qty span{min-width:22px;text-align:center;font-weight:900;font-size:.9rem}
+.ctotal{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:12px;font-weight:900}
+.ctotal b{font-size:1.25rem;color:var(--ember)}
+.note{font-size:.78rem;color:var(--muted);background:var(--sand);border-radius:10px;padding:9px 11px;line-height:1.6}
+form{display:flex;flex-direction:column;gap:9px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.8rem;font-weight:800;color:var(--muted)}
+.field input,.field textarea{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 12px;font:inherit;font-size:.9rem;color:var(--text);outline:none;transition:.16s}
+.field input:focus,.field textarea:focus{border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 15%,transparent)}
+.field textarea{resize:vertical;min-height:58px}
+.field.bad input,.field.bad textarea{border-color:#d33}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.submit{margin-top:2px;background:linear-gradient(135deg,#c9a227,#e3bf5a);color:#171310;border-radius:13px;padding:13px;font-weight:900;font-size:1rem;box-shadow:0 14px 30px -16px rgba(239,78,18,.9);transition:.16s}
+.submit:disabled{opacity:.6;cursor:progress}
+.submit:hover:not(:disabled){transform:translateY(-1px)}
+.err{background:#fdeaea;color:#a11;border-radius:10px;padding:9px 11px;font-size:.83rem;font-weight:700;display:none}
+.err.on{display:block}
+.done{text-align:center;padding:22px 8px}
+.done .tick{width:66px;height:66px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:2rem}
+.done h3{font-size:1.2rem;font-weight:900;margin-bottom:6px}
+.done .ref{display:inline-block;background:var(--sand);border-radius:10px;padding:7px 14px;font-weight:900;letter-spacing:.5px;margin:10px 0 4px}
+.done p{color:var(--muted);font-size:.88rem}
+.wa{display:flex;align-items:center;justify-content:center;gap:9px;background:#25d366;color:#08301a;border-radius:12px;padding:12px;font-weight:900;margin-top:16px}
+.again{display:block;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:800;background:var(--paper)}
+.cart-fab{position:fixed;inset-inline:16px;bottom:16px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;border-radius:16px;padding:13px 18px;font-weight:900;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.cart-fab b{color:var(--amber)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+footer a{font-weight:800;color:var(--ember)}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .shot img{height:230px}
+  .drawer{inset:auto 0 0 0;width:100%;max-height:92vh;border-radius:22px 22px 0 0;transform:translateY(102%)}
+  .drawer.on{transform:none}
+  .cart-fab{display:flex}
+  main{padding-bottom:96px}
+  .menubar{top:58px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .brand small{display:none}
+  .topbar .wrap{gap:8px}
+  .cartbtn span:first-of-type{display:none}
+  .brand span{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="backlink" href="./index.html" aria-label="رجوع للموقع">→ الموقع</a>
+    <a class="brand" href="./index.html">
+      <i>قصر</i>
+      <span>قصر الكبابجي<small>مشويات · ٥ فروع</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="تبديل الوضع" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="cartbtn" id="openCart" type="button" aria-label="السلة">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>السلة</span><span class="n" id="cartN">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">● طلب أونلاين — بيوصل المطعم في نفس اللحظة</span>
+      <h1>قصر الكبابجي<br><em>على أصوله</em></h1>
+      <p>اختار من المنيو، ابعت الطلب، ويوصلك على العنوان. الطلب بيتسجل في المطعم أول ما تدوس «ابعت الطلب»، وبيوصلهم كمان رسالة واتساب فيها كل التفاصيل.</p>
+      <div class="facts">
+        <span class="fact">توصيل من <b>أقرب فرع</b></span>
+        <span class="fact">الدفع <b>كاش عند الاستلام</b></span>
+        <span class="fact">واتساب <b>01210029083</b> · الخط الساخن <b>15959</b></span>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="./media/hero.webp" alt="قصر الكبابجي" loading="eager">
+      <span class="tag"><i></i> المنيو والأسعار زي ما هي في المحل</span>
+    </div>
+  </div>
+</section>
+
+<div class="menubar">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="دوّر على صنف…" aria-label="بحث في المنيو">
+    </label>
+  </div>
+</div>
+
+<main class="wrap" id="menuRoot"></main>
+
+<button class="cart-fab" id="fab" type="button">
+  <span>السلة · <b id="fabN">0</b> صنف</span>
+  <span id="fabT">0 ج.م</span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="سلة الطلب">
+  <div class="drawer-head">
+    <h2>سلة الطلب</h2>
+    <button class="iconbtn" id="closeCart" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <span>قصر الكبابجي — قصر الكبابجي — الخط الساخن 15959</span>
+    <a href="./index.html">الموقع الكامل</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var SUPABASE_URL='https://kibpwrwjhmvtuyecuwur.supabase.co';
+  var SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtpYnB3cndqaG12dHV5ZWN1d3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNjA4OTIsImV4cCI6MjExMzYzNjg5Mn0.v3EjW-LMwzhG03Da_a3IvA7Y1Q84_USlO7x2vU3gP78';
+  var HOTLINE='15959';
+  var BRANCHES=[["mnt", "مدينتي — الفرع الرئيسي"], ["nwc", "التجمع الخامس — التسعين"], ["shz", "الشيخ زايد"], ["marina", "مارينا ٥ — الساحل الشمالي"], ["marassi", "مراسي — الساحل الشمالي"]];
+  var PHONES={"mnt": "201210029083", "nwc": "201210029083", "shz": "201210029083", "marina": "201210029083", "marassi": "201210029083"};
+  var BRANCH_OPTS=BRANCHES.map(function(b){return '<option value="'+b[0]+'">'+b[1]+'</option>'}).join('');
+  var KEY='neama-online-cart-v1';
+
+  var MENU=[
+    {
+        "id": "المشويات",
+        "name": "المشويات",
+        "img": "",
+        "items": [
+            {
+                "id": "k0",
+                "name": "كفتة",
+                "size": "كيلو",
+                "price": 750.0,
+                "desc": ""
+            },
+            {
+                "id": "k1",
+                "name": "كفتة",
+                "size": "سيخ 150 جم",
+                "price": 112.5,
+                "desc": ""
+            },
+            {
+                "id": "k2",
+                "name": "طرب",
+                "size": "كيلو",
+                "price": 750.0,
+                "desc": ""
+            },
+            {
+                "id": "k3",
+                "name": "طرب",
+                "size": "سيخ 200 جم",
+                "price": 150.0,
+                "desc": ""
+            },
+            {
+                "id": "k4",
+                "name": "دونتس طرب",
+                "size": "كيلو",
+                "price": 725.0,
+                "desc": ""
+            },
+            {
+                "id": "k5",
+                "name": "سجق ضاني",
+                "size": "كيلو",
+                "price": 750.0,
+                "desc": ""
+            },
+            {
+                "id": "k6",
+                "name": "حواوشي",
+                "size": "كيلو",
+                "price": 750.0,
+                "desc": ""
+            },
+            {
+                "id": "k7",
+                "name": "كباب ضاني",
+                "size": "كيلو",
+                "price": 1100.0,
+                "desc": ""
+            },
+            {
+                "id": "k8",
+                "name": "كباب ضاني",
+                "size": "سيخ 150 جم",
+                "price": 165.0,
+                "desc": ""
+            },
+            {
+                "id": "k9",
+                "name": "كباب بتلو",
+                "size": "كيلو",
+                "price": 1100.0,
+                "desc": ""
+            },
+            {
+                "id": "k10",
+                "name": "كباب بتلو",
+                "size": "سيخ 150 جم",
+                "price": 165.0,
+                "desc": ""
+            },
+            {
+                "id": "k11",
+                "name": "بقلاوة كباب",
+                "size": "كيلو",
+                "price": 900.0,
+                "desc": ""
+            },
+            {
+                "id": "k12",
+                "name": "بقلاوة كباب",
+                "size": "سيخ 190 جم",
+                "price": 171.0,
+                "desc": ""
+            },
+            {
+                "id": "k13",
+                "name": "بيت كلاوي ضاني",
+                "size": "كيلو",
+                "price": 1220.0,
+                "desc": ""
+            },
+            {
+                "id": "k14",
+                "name": "بيت كلاوي ضاني",
+                "size": "سيخ 150 جم",
+                "price": 183.0,
+                "desc": ""
+            },
+            {
+                "id": "k15",
+                "name": "بيت كلاوي بتلو",
+                "size": "كيلو",
+                "price": 1220.0,
+                "desc": ""
+            },
+            {
+                "id": "k16",
+                "name": "بيت كلاوي بتلو",
+                "size": "سيخ 150 جم",
+                "price": 183.0,
+                "desc": ""
+            },
+            {
+                "id": "k17",
+                "name": "ريش ضاني",
+                "size": "كيلو",
+                "price": 1295.0,
+                "desc": ""
+            },
+            {
+                "id": "k18",
+                "name": "ريش ضاني",
+                "size": "سيخ 220 جم",
+                "price": 285.0,
+                "desc": ""
+            },
+            {
+                "id": "k19",
+                "name": "ريش ضاني عصافيري",
+                "size": "كيلو",
+                "price": 1600.0,
+                "desc": ""
+            },
+            {
+                "id": "k20",
+                "name": "ريش ضاني عصافيري",
+                "size": "سيخ 160 جم",
+                "price": 256.0,
+                "desc": ""
+            },
+            {
+                "id": "k21",
+                "name": "ريش بتلو",
+                "size": "كيلو",
+                "price": 1295.0,
+                "desc": ""
+            },
+            {
+                "id": "k22",
+                "name": "ريش بتلو",
+                "size": "سيخ 230 جم",
+                "price": 298.0,
+                "desc": ""
+            },
+            {
+                "id": "k23",
+                "name": "استيك مشوي",
+                "size": "كيلو",
+                "price": 1035.0,
+                "desc": ""
+            },
+            {
+                "id": "k24",
+                "name": "فيليه ضاني",
+                "size": "كيلو",
+                "price": 1500.0,
+                "desc": ""
+            },
+            {
+                "id": "k25",
+                "name": "فيليه ضاني",
+                "size": "سيخ 150 جم",
+                "price": 225.0,
+                "desc": ""
+            },
+            {
+                "id": "k26",
+                "name": "مخاصي",
+                "size": "كيلو",
+                "price": 700.0,
+                "desc": ""
+            },
+            {
+                "id": "k27",
+                "name": "مخاصي",
+                "size": "سيخ 150 جم",
+                "price": 105.0,
+                "desc": ""
+            },
+            {
+                "id": "k28",
+                "name": "كلاوي",
+                "size": "كيلو",
+                "price": 750.0,
+                "desc": ""
+            },
+            {
+                "id": "k29",
+                "name": "كلاوي",
+                "size": "سيخ 150 جم",
+                "price": 112.5,
+                "desc": ""
+            },
+            {
+                "id": "k30",
+                "name": "كبدة ضاني",
+                "size": "كيلو",
+                "price": 800.0,
+                "desc": ""
+            },
+            {
+                "id": "k31",
+                "name": "شيش طاووقتتبيلة القصر / زعفران / تندوري / زبادي / ريحان",
+                "size": "كيلو",
+                "price": 650.0,
+                "desc": ""
+            },
+            {
+                "id": "k32",
+                "name": "شيش طاووقتتبيلة القصر / زعفران / تندوري / زبادي / ريحان",
+                "size": "سيخ 135 جم",
+                "price": 88.0,
+                "desc": ""
+            },
+            {
+                "id": "k33",
+                "name": "صدور مشوية",
+                "size": "كيلو",
+                "price": 650.0,
+                "desc": ""
+            },
+            {
+                "id": "k34",
+                "name": "أجنحة مشوية",
+                "size": "كيلو",
+                "price": 160.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الأكل الإيراني",
+        "name": "الأكل الإيراني",
+        "img": "",
+        "items": [
+            {
+                "id": "k35",
+                "name": "كوبيدة لحم",
+                "size": "كيلو",
+                "price": 700.0,
+                "desc": ""
+            },
+            {
+                "id": "k36",
+                "name": "كوبيدة لحم",
+                "size": "سيخ 200 جم",
+                "price": 140.0,
+                "desc": ""
+            },
+            {
+                "id": "k37",
+                "name": "جوجة تتبيلة أذاري / شيراز / تند / كردي / گيلاني",
+                "size": "كيلو",
+                "price": 650.0,
+                "desc": ""
+            },
+            {
+                "id": "k38",
+                "name": "جوجة تتبيلة أذاري / شيراز / تند / كردي / گيلاني",
+                "size": "سيخ 135 جم",
+                "price": 88.0,
+                "desc": ""
+            },
+            {
+                "id": "k39",
+                "name": "شوربة دال عدس تبريزي",
+                "size": "كيلو",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k40",
+                "name": "خورش بامية",
+                "size": "كيلو",
+                "price": 80.0,
+                "desc": ""
+            },
+            {
+                "id": "k41",
+                "name": "بادمجون قاجري",
+                "size": "كيلو",
+                "price": 60.0,
+                "desc": ""
+            },
+            {
+                "id": "k42",
+                "name": "دقوس",
+                "size": "كيلو",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k43",
+                "name": "عيش التفتون",
+                "size": "كيلو",
+                "price": 10.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الطواجن",
+        "name": "الطواجن",
+        "img": "",
+        "items": [
+            {
+                "id": "k44",
+                "name": "ورق عنب بالكوارع",
+                "size": "مخصوص",
+                "price": 325.0,
+                "desc": ""
+            },
+            {
+                "id": "k45",
+                "name": "ورق عنب بالكوارع",
+                "size": "عائلي",
+                "price": 580.0,
+                "desc": ""
+            },
+            {
+                "id": "k46",
+                "name": "كوارع",
+                "size": "مخصوص",
+                "price": 350.0,
+                "desc": ""
+            },
+            {
+                "id": "k47",
+                "name": "كوارع بالبصل والفلفل",
+                "size": "مخصوص",
+                "price": 350.0,
+                "desc": ""
+            },
+            {
+                "id": "k48",
+                "name": "فتة كوارع",
+                "size": "مخصوص",
+                "price": 365.0,
+                "desc": ""
+            },
+            {
+                "id": "k49",
+                "name": "عكاوي بتلو أو بقري",
+                "size": "مخصوص",
+                "price": 300.0,
+                "desc": ""
+            },
+            {
+                "id": "k50",
+                "name": "عكاوي بتلو أو بقري",
+                "size": "عائلي",
+                "price": 500.0,
+                "desc": ""
+            },
+            {
+                "id": "k51",
+                "name": "لحمة بالبصل والطماطم",
+                "size": "مخصوص",
+                "price": 275.0,
+                "desc": ""
+            },
+            {
+                "id": "k52",
+                "name": "ملوخية سادة",
+                "size": "مخصوص",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k53",
+                "name": "بامية سادة",
+                "size": "مخصوص",
+                "price": 80.0,
+                "desc": ""
+            },
+            {
+                "id": "k54",
+                "name": "بامية باللحمة",
+                "size": "مخصوص",
+                "price": 280.0,
+                "desc": ""
+            },
+            {
+                "id": "k55",
+                "name": "لسان عصفور باللحمة",
+                "size": "مخصوص",
+                "price": 280.0,
+                "desc": ""
+            },
+            {
+                "id": "k56",
+                "name": "مسقعة باللحمة",
+                "size": "مخصوص",
+                "price": 255.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الطاسة",
+        "name": "الطاسة",
+        "img": "",
+        "items": [
+            {
+                "id": "k57",
+                "name": "كباب حلة",
+                "size": "",
+                "price": 280.0,
+                "desc": ""
+            },
+            {
+                "id": "k58",
+                "name": "فاهيتا لحمة",
+                "size": "",
+                "price": 280.0,
+                "desc": ""
+            },
+            {
+                "id": "k59",
+                "name": "فاهيتا فراخ",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k60",
+                "name": "مشكل",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k61",
+                "name": "لحمة",
+                "size": "",
+                "price": 280.0,
+                "desc": ""
+            },
+            {
+                "id": "k62",
+                "name": "كبدة بقري إسكندراني",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k63",
+                "name": "كبدة مشوي جريل",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k64",
+                "name": "كبدة بقري وسجق",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k65",
+                "name": "سجق",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k66",
+                "name": "سجق جريل",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "بالطلب",
+        "name": "بالطلب",
+        "img": "",
+        "items": [
+            {
+                "id": "k67",
+                "name": "موزة ضاني لوحة",
+                "size": "",
+                "price": 395.0,
+                "desc": ""
+            },
+            {
+                "id": "k68",
+                "name": "نص فرخة شيش أو شبكة تتبيلة القصر أو زعفران",
+                "size": "",
+                "price": 215.0,
+                "desc": ""
+            },
+            {
+                "id": "k69",
+                "name": "موزة ضاني ماسورة",
+                "size": "",
+                "price": 425.0,
+                "desc": ""
+            },
+            {
+                "id": "k70",
+                "name": "حمام مشوي",
+                "size": "",
+                "price": 180.0,
+                "desc": ""
+            },
+            {
+                "id": "k71",
+                "name": "نيفا",
+                "size": "",
+                "price": 395.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "المقبلات الساخنة",
+        "name": "المقبلات الساخنة",
+        "img": "",
+        "items": [
+            {
+                "id": "k72",
+                "name": "سمبوسك لحمة",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k73",
+                "name": "سمبوسك جبنة",
+                "size": "",
+                "price": 70.0,
+                "desc": ""
+            },
+            {
+                "id": "k74",
+                "name": "جلاش باللحمة المفرومة",
+                "size": "",
+                "price": 140.0,
+                "desc": ""
+            },
+            {
+                "id": "k75",
+                "name": "رقاق باللحمة",
+                "size": "",
+                "price": 140.0,
+                "desc": ""
+            },
+            {
+                "id": "k76",
+                "name": "محشي فلفل وباذنجان وكوسة",
+                "size": "",
+                "price": 80.0,
+                "desc": ""
+            },
+            {
+                "id": "k77",
+                "name": "محشي ورق عنب",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k78",
+                "name": "محشي كرنب",
+                "size": "",
+                "price": 55.0,
+                "desc": ""
+            },
+            {
+                "id": "k79",
+                "name": "ممبار",
+                "size": "",
+                "price": 95.0,
+                "desc": ""
+            },
+            {
+                "id": "k80",
+                "name": "بطاطس بلدي",
+                "size": "",
+                "price": 55.0,
+                "desc": ""
+            },
+            {
+                "id": "k81",
+                "name": "نخاع العظم",
+                "size": "",
+                "price": 125.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الأطباق الرئيسية",
+        "name": "الأطباق الرئيسية",
+        "img": "",
+        "items": [
+            {
+                "id": "k82",
+                "name": "نص فرخة مخلية محشي أرز",
+                "size": "",
+                "price": 290.0,
+                "desc": ""
+            },
+            {
+                "id": "k83",
+                "name": "نص فرخة بلدي",
+                "size": "",
+                "price": 300.0,
+                "desc": ""
+            },
+            {
+                "id": "k84",
+                "name": "بيكاتا مشروم فراخ",
+                "size": "",
+                "price": 270.0,
+                "desc": ""
+            },
+            {
+                "id": "k85",
+                "name": "بيكاتا مشروم لحمة",
+                "size": "",
+                "price": 350.0,
+                "desc": ""
+            },
+            {
+                "id": "k86",
+                "name": "سكالوب بانيه",
+                "size": "",
+                "price": 300.0,
+                "desc": ""
+            },
+            {
+                "id": "k87",
+                "name": "فراخ بانيه",
+                "size": "",
+                "price": 160.0,
+                "desc": ""
+            },
+            {
+                "id": "k88",
+                "name": "كوردن بلو",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k89",
+                "name": "زنجر",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            },
+            {
+                "id": "k90",
+                "name": "لحمة فرن",
+                "size": "",
+                "price": 300.0,
+                "desc": ""
+            },
+            {
+                "id": "k91",
+                "name": "ورقة لحمة",
+                "size": "",
+                "price": 300.0,
+                "desc": ""
+            },
+            {
+                "id": "k92",
+                "name": "لحمة محمرة",
+                "size": "",
+                "price": 275.0,
+                "desc": ""
+            },
+            {
+                "id": "k93",
+                "name": "فتة باللحمة الضاني",
+                "size": "",
+                "price": 325.0,
+                "desc": ""
+            },
+            {
+                "id": "k94",
+                "name": "فتة باللحمة البقري",
+                "size": "",
+                "price": 315.0,
+                "desc": ""
+            },
+            {
+                "id": "k95",
+                "name": "نصف بطة",
+                "size": "",
+                "price": 350.0,
+                "desc": ""
+            },
+            {
+                "id": "k96",
+                "name": "فرد حمام محشي",
+                "size": "",
+                "price": 240.0,
+                "desc": ""
+            },
+            {
+                "id": "k97",
+                "name": "موزة بتلو",
+                "size": "",
+                "price": 350.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الأكل العربي",
+        "name": "الأكل العربي",
+        "img": "",
+        "items": [
+            {
+                "id": "k98",
+                "name": "مكرونة مبكبكة سادة",
+                "size": "",
+                "price": 100.0,
+                "desc": ""
+            },
+            {
+                "id": "k99",
+                "name": "مكرونة مبكبكة باللحم البقري",
+                "size": "",
+                "price": 290.0,
+                "desc": ""
+            },
+            {
+                "id": "k100",
+                "name": "مكرونة مبكبكة بالسجق",
+                "size": "",
+                "price": 250.0,
+                "desc": ""
+            },
+            {
+                "id": "k101",
+                "name": "جدي ⅛",
+                "size": "",
+                "price": 1600.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الأطباق الجانبية",
+        "name": "الأطباق الجانبية",
+        "img": "",
+        "items": [
+            {
+                "id": "k102",
+                "name": "برام رز معمر",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            },
+            {
+                "id": "k103",
+                "name": "طاجن معمر حمام",
+                "size": "",
+                "price": 300.0,
+                "desc": ""
+            },
+            {
+                "id": "k104",
+                "name": "رز أبيض بالشعرية",
+                "size": "",
+                "price": 55.0,
+                "desc": ""
+            },
+            {
+                "id": "k105",
+                "name": "رز خلطة",
+                "size": "",
+                "price": 60.0,
+                "desc": ""
+            },
+            {
+                "id": "k106",
+                "name": "رز بخاري",
+                "size": "",
+                "price": 70.0,
+                "desc": ""
+            },
+            {
+                "id": "k107",
+                "name": "فتة سادة",
+                "size": "",
+                "price": 60.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الشوربة",
+        "name": "الشوربة",
+        "img": "",
+        "items": [
+            {
+                "id": "k108",
+                "name": "شوربة كوارع",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            },
+            {
+                "id": "k109",
+                "name": "شوربة لسان عصفور",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k110",
+                "name": "شوربة عدس",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k111",
+                "name": "كريمة بالفراخ",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            },
+            {
+                "id": "k112",
+                "name": "كريمة بالمشروم",
+                "size": "",
+                "price": 140.0,
+                "desc": ""
+            },
+            {
+                "id": "k113",
+                "name": "كريمة بالفراخ والمشروم",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "السلطات",
+        "name": "السلطات",
+        "img": "",
+        "items": [
+            {
+                "id": "k114",
+                "name": "سلطة خضراء",
+                "size": "",
+                "price": 40.0,
+                "desc": ""
+            },
+            {
+                "id": "k115",
+                "name": "حمص",
+                "size": "",
+                "price": 40.0,
+                "desc": ""
+            },
+            {
+                "id": "k116",
+                "name": "كول سلو",
+                "size": "",
+                "price": 40.0,
+                "desc": ""
+            },
+            {
+                "id": "k117",
+                "name": "تبولة",
+                "size": "",
+                "price": 80.0,
+                "desc": ""
+            },
+            {
+                "id": "k118",
+                "name": "فتوش",
+                "size": "",
+                "price": 80.0,
+                "desc": ""
+            },
+            {
+                "id": "k119",
+                "name": "سلطة طرنشات",
+                "size": "",
+                "price": 35.0,
+                "desc": ""
+            },
+            {
+                "id": "k120",
+                "name": "بنجر",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k121",
+                "name": "طحينة",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k122",
+                "name": "طماطم متبلة",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k123",
+                "name": "باذنجان",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k124",
+                "name": "بابا غنوج",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k125",
+                "name": "جبنة قديمة بالطماطم",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k126",
+                "name": "مياه سلطة",
+                "size": "",
+                "price": 20.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "المقبلات الباردة",
+        "name": "المقبلات الباردة",
+        "img": "",
+        "items": [
+            {
+                "id": "k127",
+                "name": "خيار مخلل",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k128",
+                "name": "طرشي مشكل",
+                "size": "",
+                "price": 25.0,
+                "desc": ""
+            },
+            {
+                "id": "k129",
+                "name": "زبادي",
+                "size": "",
+                "price": 35.0,
+                "desc": ""
+            },
+            {
+                "id": "k130",
+                "name": "ثومية",
+                "size": "",
+                "price": 35.0,
+                "desc": ""
+            },
+            {
+                "id": "k131",
+                "name": "مش تركي",
+                "size": "",
+                "price": 35.0,
+                "desc": ""
+            },
+            {
+                "id": "k132",
+                "name": "مسقعة",
+                "size": "",
+                "price": 60.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "المكرونات",
+        "name": "المكرونات",
+        "img": "",
+        "items": [
+            {
+                "id": "k133",
+                "name": "مكرونة بشاميل",
+                "size": "",
+                "price": 105.0,
+                "desc": ""
+            },
+            {
+                "id": "k134",
+                "name": "مكرونة بولونيز",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            },
+            {
+                "id": "k135",
+                "name": "مكرونة إسباجيتي",
+                "size": "",
+                "price": 80.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "العيش",
+        "name": "العيش",
+        "img": "",
+        "items": [
+            {
+                "id": "k136",
+                "name": "سلة عيش (٢ رغيف)",
+                "size": "",
+                "price": 10.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "المشروبات الباردة",
+        "name": "المشروبات الباردة",
+        "img": "",
+        "items": [
+            {
+                "id": "k137",
+                "name": "عصير برتقال",
+                "size": "",
+                "price": 65.0,
+                "desc": ""
+            },
+            {
+                "id": "k138",
+                "name": "عصير ليمون بالنعناع",
+                "size": "",
+                "price": 65.0,
+                "desc": ""
+            },
+            {
+                "id": "k139",
+                "name": "عصير مانجو",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k140",
+                "name": "لبن عيران سادة",
+                "size": "",
+                "price": 45.0,
+                "desc": ""
+            },
+            {
+                "id": "k141",
+                "name": "كولا - سبرايت - فانتا",
+                "size": "",
+                "price": 40.0,
+                "desc": ""
+            },
+            {
+                "id": "k142",
+                "name": "كولا ماشين",
+                "size": "",
+                "price": 30.0,
+                "desc": ""
+            },
+            {
+                "id": "k143",
+                "name": "شويبس جولد",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k144",
+                "name": "موسى",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k145",
+                "name": "بيريل",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k146",
+                "name": "ريد بول",
+                "size": "",
+                "price": 100.0,
+                "desc": ""
+            },
+            {
+                "id": "k147",
+                "name": "مياه معدنية",
+                "size": "",
+                "price": 20.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "المشروبات الساخنة",
+        "name": "المشروبات الساخنة",
+        "img": "",
+        "items": [
+            {
+                "id": "k148",
+                "name": "شاي",
+                "size": "",
+                "price": 40.0,
+                "desc": ""
+            },
+            {
+                "id": "k149",
+                "name": "براد شاي",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k150",
+                "name": "براد شاي أصفهاني بالزعفران",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k151",
+                "name": "براد شاي أخضر",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k152",
+                "name": "قهوة تركي",
+                "size": "",
+                "price": 55.0,
+                "desc": ""
+            },
+            {
+                "id": "k153",
+                "name": "قهوة بندق",
+                "size": "",
+                "price": 70.0,
+                "desc": ""
+            },
+            {
+                "id": "k154",
+                "name": "قهوة فرنساوي",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k155",
+                "name": "إسبريسو",
+                "size": "",
+                "price": 75.0,
+                "desc": ""
+            },
+            {
+                "id": "k156",
+                "name": "كابتشينو",
+                "size": "",
+                "price": 110.0,
+                "desc": ""
+            }
+        ]
+    },
+    {
+        "id": "الحلو",
+        "name": "الحلو",
+        "img": "",
+        "items": [
+            {
+                "id": "k157",
+                "name": "كنافة",
+                "size": "",
+                "price": 90.0,
+                "desc": ""
+            },
+            {
+                "id": "k158",
+                "name": "طاجن أرز باللبن",
+                "size": "",
+                "price": 85.0,
+                "desc": ""
+            },
+            {
+                "id": "k159",
+                "name": "طاجن أم علي",
+                "size": "",
+                "price": 85.0,
+                "desc": ""
+            },
+            {
+                "id": "k160",
+                "name": "كريم كراميل",
+                "size": "",
+                "price": 45.0,
+                "desc": ""
+            },
+            {
+                "id": "k161",
+                "name": "آيس كريم فانيليا(إضافة توبينج كراميل أو شوكولاتة ١٠ جنيه)",
+                "size": "",
+                "price": 50.0,
+                "desc": ""
+            },
+            {
+                "id": "k162",
+                "name": "طبق بقلاوة أو دولما تركي",
+                "size": "",
+                "price": 150.0,
+                "desc": ""
+            }
+        ]
+    }
+];
+
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var money=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n)};
+  var root=document.documentElement;
+
+  /* theme */
+  var theme=localStorage.getItem('neama-theme')||'light';
+  root.setAttribute('data-theme',theme);
+  $('#theme').setAttribute('aria-pressed', theme==='dark');
+  $('#theme').addEventListener('click',function(){
+    theme = theme==='dark'?'light':'dark';
+    root.setAttribute('data-theme',theme);
+    localStorage.setItem('neama-theme',theme);
+    $('#theme').setAttribute('aria-pressed', theme==='dark');
+  });
+
+  /* cart state */
+  var cart=[];
+  try{ cart=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ cart=[]; }
+  if(!Array.isArray(cart)) cart=[];
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cart)); }catch(e){} }
+  function find(id){ return MENU.reduce(function(a,c){ return a || c.items.filter(function(i){return i.id===id})[0] }, null) }
+  function count(){ return cart.reduce(function(a,l){return a+l.qty},0) }
+  function total(){ return cart.reduce(function(a,l){return a+l.qty*l.price},0) }
+
+  /* menu render */
+  var active='all', query='';
+  function renderChips(){
+    var html='<button class="chip" data-cat="all" aria-pressed="'+(active==='all')+'">كل المنيو</button>';
+    MENU.forEach(function(c){
+      html+='<button class="chip" data-cat="'+c.id+'" aria-pressed="'+(active===c.id)+'">'+c.name+'</button>';
+    });
+    $('#chips').innerHTML=html;
+  }
+  function renderMenu(){
+    var q=query.trim();
+    var html='';
+    MENU.forEach(function(c){
+      if(active!=='all' && active!==c.id) return;
+      var items=c.items.filter(function(i){ return !q || i.name.indexOf(q)>-1 || i.desc.indexOf(q)>-1 });
+      if(!items.length) return;
+      html+='<section class="cat"><div class="cat-head">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':'')+'<div><h2>'+c.name+'</h2><span>'+items.length+' صنف</span></div></div><div class="grid">';
+      items.forEach(function(i){
+        var line=cart.filter(function(l){return l.id===i.id})[0];
+        html+='<article class="item"><h3>'+i.name+(i.size?' <span class="size">'+i.size+'</span>':'')+'</h3><p>'+i.desc+'</p><div class="foot"><span class="price">'+money(i.price)+' <small>ج.م</small></span><button class="add'+(line?' in':'')+'" data-add="'+i.id+'" type="button">'+(line?'في السلة · '+line.qty:'ضيف للسلة')+'</button></div></article>';
+      });
+      html+='</div></section>';
+    });
+    var note='<p style="background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:.82rem;color:var(--muted);line-height:1.8;margin-bottom:22px">الأسعار من المنيو الرسمي لقصر الكبابجي على موقعهم (elkbabgi.com/menu — آخر تحديث ديسمبر ٢٠٢٦). المشويات بالكيلو أو بالسيخ، والأسعار شاملة الضريبة.</p>';
+    $('#menuRoot').innerHTML = note + (html || '<p class="empty">مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>');
+  }
+
+  function paintCounts(){
+    var n=count();
+    $('#cartN').textContent=n;
+    $('#fabN').textContent=n;
+    $('#fabT').textContent=money(total())+' ج.م';
+    $('#fab').style.display = n? 'flex':'none';
+  }
+
+  function renderDrawer(){
+    var body=$('#drawerBody');
+    if(!cart.length){
+      body.innerHTML='<p class="empty">السلة فاضية.<br>اختار من المنيو وابدأ طلبك.</p>';
+      paintCounts(); return;
+    }
+    var html='';
+    cart.forEach(function(l){
+      html+='<div class="citem"><div class="t"><b>'+l.name+(l.size?' <span style="font-weight:700;font-size:.8em;color:var(--muted)">('+l.size+')</span>':'')+'</b><small>'+money(l.price)+' ج.م × '+l.qty+' = '+money(l.price*l.qty)+' ج.م</small></div><div class="qty"><button type="button" data-dec="'+l.id+'" aria-label="أقل">−</button><span>'+l.qty+'</span><button type="button" data-inc="'+l.id+'" aria-label="أكتر">+</button></div></div>';
+    });
+    html+='<div class="ctotal"><span>إجمالي الطلب</span><b>'+money(total())+' ج.م</b></div>';
+    html+='<p class="note">التوصيل بيتحدد على الواتساب حسب المنطقة. الدفع كاش عند الاستلام.</p>';
+    html+='<form id="orderForm" novalidate>'+
+      '<div class="field"><label for="f-branch">الفرع</label><select id="f-branch" name="branch" style="border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 12px;font:inherit;font-size:.9rem;color:var(--text);outline:none">'+BRANCH_OPTS+'</select></div>'+
+      '<div class="two"><div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" placeholder="اسمك"></div>'+
+      '<div class="field"><label for="f-phone">الموبايل</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div></div>'+
+      '<div class="field"><label for="f-addr">العنوان بالتفصيل</label><input id="f-addr" name="addr" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></div>'+
+      '<div class="field"><label for="f-notes">ملاحظات (اختياري)</label><textarea id="f-notes" name="notes" placeholder="مثلاً: من غير شطة، أو فول زيادة"></textarea></div>'+
+      '<div class="err" id="err"></div>'+
+      '<button class="submit" id="send" type="submit">ابعت الطلب · '+money(total())+' ج.م</button>'+
+    '</form>';
+    body.innerHTML=html;
+    paintCounts();
+  }
+
+  function openCart(){ $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); }
+  function closeCart(){ $('#scrim').classList.remove('on'); $('#drawer').classList.remove('on'); }
+
+  function addToCart(id){
+    var it=find(id); if(!it) return;
+    var line=cart.filter(function(l){return l.id===id})[0];
+    if(line) line.qty++;
+    else cart.push({id:it.id,name:it.name,size:it.size||'',price:it.price,qty:1});
+    save(); renderMenu(); renderDrawer(); paintCounts();
+  }
+  function changeQty(id,d){
+    cart=cart.map(function(l){ if(l.id===id) l.qty+=d; return l }).filter(function(l){return l.qty>0});
+    save(); renderMenu(); renderDrawer(); paintCounts();
+  }
+
+  function ref(){
+    var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r='';
+    for(var i=0;i<5;i++) r+=s[Math.floor(Math.random()*s.length)];
+    return 'AH-'+r;
+  }
+
+  function submit(e){
+    e.preventDefault();
+    var name=$('#f-name').value.trim(), phone=$('#f-phone').value.trim().replace(/\s/g,''), addr=$('#f-addr').value.trim(), notes=$('#f-notes').value.trim();
+    var errs=[];
+    [['f-name',name.length>=3],['f-phone',/^01[0125][0-9]{8}$/.test(phone)],['f-addr',addr.length>=8]].forEach(function(p){
+      var el=$('#'+p[0]); el.parentElement.classList.toggle('bad',!p[1]); if(!p[1]) errs.push(p[0]);
+    });
+    var errBox=$('#err');
+    if(errs.length){
+      errBox.textContent = errs.indexOf('f-phone')>-1 ? 'راجع رقم الموبايل — لازم يكون رقم مصري صحيح (01…).' : 'كمّل الاسم والعنوان الأول.';
+      errBox.classList.add('on'); return;
+    }
+    errBox.classList.remove('on');
+    var btn=$('#send'); btn.disabled=true; btn.textContent='جاري إرسال الطلب…';
+    var payload={
+      order_ref: ref(),
+      shop:'kababgi-palace',chain:'kababgi',branch:($('#f-branch')?$('#f-branch').value:'nsr'),
+      customer_name:name,
+      customer_phone:phone,
+      address:addr,
+      notes:notes,
+      items:cart.map(function(l){return {id:l.id,name:l.name+(l.size?' ('+l.size+')':''),qty:l.qty,price:l.price}}),
+      items_count:count(),
+      total:total(),
+      channel:'site',
+      is_demo:false
+    };
+    fetch(SUPABASE_URL+'/rest/v1/rest_orders',{
+      method:'POST',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify(payload)
+    }).then(function(r){ if(!r.ok) return r.text().then(function(t){throw new Error(t)}); return r.json() })
+    .then(function(){
+      cart=[]; save(); renderMenu(); renderDrawer(); paintCounts();
+      showDone(payload);
+    })
+    .catch(function(err){
+      btn.disabled=false; btn.textContent='ابعت الطلب · '+money(total())+' ج.م';
+      errBox.textContent='مش عارفين نسجل الطلب دلوقتي. جرّب تاني، أو اتصل بالفرع من الزرار اللي تحت.';
+      errBox.classList.add('on');
+      var wa=document.createElement('a');
+      wa.className='wa'; wa.href='tel:'+HOTLINE;
+      wa.textContent='اتصل بالفرع · '+HOTLINE;
+      errBox.after(wa);
+    });
+  }
+
+  function waLink(p){
+    var br=($('#f-branch')?$('#f-branch').value:'mnt');
+    var phone=PHONES[br]||PHONES.mnt;
+    var lines=['طلب أونلاين — قصر الكبابجي','رقم الطلب: '+p.order_ref,''];
+    p.items.forEach(function(i){ lines.push('• '+i.name+' × '+i.qty+' = '+money(i.price*i.qty)+' ج.م') });
+    lines.push('','الإجمالي: '+money(p.total)+' ج.م','الاسم: '+p.customer_name,'الموبايل: '+p.customer_phone,'العنوان: '+p.address);
+    if(p.notes) lines.push('ملاحظات: '+p.notes);
+    return 'https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n'));
+  }
+
+  function showDone(p){
+    $('#drawerBody').innerHTML='<div class="done"><div class="tick">✓</div><h3>وصل طلبك للمطعم</h3><p>سجلناه باسمك وهيجهز على طول.</p><div class="ref">'+p.order_ref+'</div><p>'+money(p.total)+' ج.م · الدفع كاش عند الاستلام</p><a class="wa" href="'+waLink(p)+'" target="_blank" rel="noopener">ابعت نسخة على واتساب الفرع</a><button class="again" id="again" type="button">اطلب تاني</button></div>';
+    $('#again').addEventListener('click',function(){ closeCart(); renderDrawer(); });
+    openCart();
+  }
+
+  /* events */
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-add],[data-inc],[data-dec],[data-cat]');
+    if(!t) return;
+    if(t.hasAttribute('data-add')){ addToCart(t.getAttribute('data-add')); }
+    else if(t.hasAttribute('data-inc')){ changeQty(t.getAttribute('data-inc'),1); }
+    else if(t.hasAttribute('data-dec')){ changeQty(t.getAttribute('data-dec'),-1); }
+    else if(t.hasAttribute('data-cat')){ active=t.getAttribute('data-cat'); renderChips(); renderMenu(); window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+  document.addEventListener('submit',function(e){ if(e.target.id==='orderForm') submit(e); });
+  $('#q').addEventListener('input',function(e){ query=e.target.value; renderMenu(); });
+  $('#openCart').addEventListener('click',openCart);
+  $('#fab').addEventListener('click',openCart);
+  $('#closeCart').addEventListener('click',closeCart);
+  $('#scrim').addEventListener('click',closeCart);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCart(); });
+
+  renderChips(); renderMenu(); renderDrawer(); paintCounts();
+})();
+</script>
+</body>
+</html>
