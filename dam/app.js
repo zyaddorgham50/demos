@@ -506,10 +506,30 @@
     var ra = document.getElementById('n-read-all');
     if (ra) ra.addEventListener('click', function () {
       ra.disabled = true;
+      /* جولة ٢٩١: الزرار كان بيسيب الشيت زي ما هو لحد ما نداء السيرفر يرجع
+         (~٦٥٠ مللي)، مع إن الحالة الجديدة معروفة من غير سؤال: كله مقروء.
+         بنعلّم محليًا ونرسم على طول، والنداء بيأكد في الخلفية؛ ولو فشل
+         بنرجّع الحالة زي ما كانت بالظبط. */
+      var beforeFlags = (notifState.items || []).map(function (it) { return it.is_read; });
+      var beforeUnread = notifState.unread;
+      notifState.items = (notifState.items || []).map(function (it) {
+        var c = {}; for (var k in it) { c[k] = it[k]; } c.is_read = true; return c;
+      });
+      notifState.unread = 0;
+      renderBell();
+      paintNotifsSheet();
       rpc('bd_notifications_read', { p_token: state.token, p_id: null }).then(function (res) {
         if (res && res.ok) { notifState.unread = res.unread || 0; }
         fetchNotifs({ sheet: true });
-      }, function () { ra.disabled = false; });
+      }, function () {
+        (notifState.items || []).forEach(function (it, i) {
+          if (i < beforeFlags.length) it.is_read = beforeFlags[i];
+        });
+        notifState.unread = beforeUnread;
+        renderBell();
+        paintNotifsSheet();
+        toast('مش قادر أحدّث الإشعارات — جرب تاني');
+      });
     });
 
     Array.prototype.forEach.call(box.querySelectorAll('.notif-item'), function (a) {
