@@ -1,107 +1,124 @@
 const WA='201008292684';
 const P=[
- {n:'صالون ركنة جلد',d:'ركنة ٧ مقاعد جلد طبيعي، خشب زان.',c:'صالون',img:'p1'},
- {n:'صالون أنتيك كلاسيك',d:'طقم أنتيك ٨ مقاعد بتشطيب دهبي.',c:'صالون',img:'p3'},
- {n:'مجلس عربي مودرن',d:'مجلس أرضي بمقاسات الأوضة.',c:'صالون',img:'p4'},
- {n:'سفرة خشب ٨ كراسي',d:'طاولة زان ١٨٠ سم مع ٨ كراسي منجّدة.',c:'سفرة',img:'p7'},
- {n:'سفرة كلاسيك ٦ كراسي',d:'طاولة مستديرة بتشطيب بني.',c:'سفرة',img:'p9'},
- {n:'غرفة نوم كاملة',d:'دولاب ٦ ضلفة وتسريحة وكومودينو.',c:'نوم',img:'p5'},
- {n:'غرفة نوم مودرن',d:'سرير ١٨٠ ودولاب منزلق.',c:'نوم',img:'p6'},
- {n:'دولاب تفصيل على الحايط',d:'دولاب من الأرض للسقف بمقاس الأوضة.',c:'نوم',img:'p10'},
- {n:'أوضة أطفال كاملة',d:'سرير ودولاب ومكتب بمقاس الغرفة.',c:'أطفال',img:'p2'},
+ {n:'صالون أبيض كامل',c:'صالون',s:'٣ + ٢ + طاولة',d:'ركنة وقطعتين وطاولة بلون فاتح، يناسب الأوض الواسعة.',i:'img/p1.jpg'},
+ {n:'صالون كريمي',c:'صالون',s:'ركنة + ٢',d:'ألوان كريمي هادية مع وحدة تلفزيون على نفس اللون.',i:'img/p2.jpg'},
+ {n:'وحدة تلفزيون وحيطة',c:'صالون',s:'٣ + ٢ + وحدة',d:'وحدة تلفزيون مدمجة في الحيطة مع ركنة جلد.',i:'img/p3.jpg'},
+ {n:'كنبة خضرا على خشب',c:'صالون',s:'٣ مقاعد',d:'كنبة قماش أخضر على حيطة خشب، شكل مختلف.',i:'img/p4.jpg'},
+ {n:'صالون رمادي ببراويز',c:'صالون',s:'٣ + ٢',d:'رمادي فاتح مع براويز ونباتات، ينفع أي أوضة.',i:'img/p5.jpg'},
+ {n:'صالون بيج مع تلفزيون',c:'صالون',s:'٣ + ٢ + وحدة',d:'تشكيلة بيج كاملة مع وحدة تلفزيون خشب.',i:'img/p6.jpg'},
+ {n:'كنبة كحلي',c:'صالون',s:'٣ مقاعد',d:'كنبة كحلي قطيفة، لون غامق وشكل مرتب.',i:'img/p7.jpg'},
+ {n:'فوتيه وترابيزة',c:'صالون',s:'قطعة واحدة',d:'فوتيه مريح مع ترابيزة صغيرة، يكمل ركنة.',i:'img/p8.jpg'},
+ {n:'صالون واسع',c:'صالون',s:'٣ + ٢ + ٢',d:'تشكيلة كبيرة للأوض الواسعة والصالات.',i:'img/p9.jpg'},
+ {n:'صالون وردي وخشب',c:'صالون',s:'ركنة زاوية',d:'ركنة بلون وردي على حيطة خشب فاتح.',i:'img/p10.jpg'},
+ {n:'صالون مفتوح',c:'صالون',s:'٣ + ٢',d:'تشكيلة رمادي فاتح على أرضية خشب.',i:'img/p12.jpg'},
+ {n:'ركنة معروضة',c:'صالون',s:'زاوية',d:'ركنة معروضة في المعرض، بتتشاف على الطبيعة.',i:'img/p14.jpg'},
+ {n:'صالون معروض',c:'صالون',s:'٣ + ٢',d:'تشكيلة معروضة دلوقتي في المعرض.',i:'img/p17.jpg'},
+ {n:'سفرة خشب ٦ كراسي',c:'سفرة',s:'١٦٠ سم',d:'طاولة خشب غامق و٦ كراسي، للعزايم والمناسبات.',i:'img/p11.jpg'},
+ {n:'طقم كافيه',c:'سفرة',s:'طاولة + ٢',d:'طقم صغير لركنة القهوة أو البلكونة.',i:'img/p15.jpg'},
+ {n:'سفرة على حيطة خضرا',c:'سفرة',s:'١٤٠ سم',d:'طاولة وكراسي خشب فاتح مع نباتات.',i:'img/p18.jpg'},
+ {n:'سفرة بيضاء',c:'سفرة',s:'١٢٠ سم',d:'طاولة بيضاء وكراسي، شكل هادي للمطبخ المفتوح.',i:'img/p23.jpg'},
+ {n:'سفرة ٤ كراسي',c:'سفرة',s:'١٤٠ سم',d:'طاولة و٤ كراسي بلون فاتح، مع نجفة.',i:'img/p25.jpg'},
+ {n:'غرفة نوم كاملة',c:'غرفة نوم',s:'١٨٠ سم',d:'سرير ودولاب وكومودينو بنفس التشطيب.',i:'img/p13.jpg'},
+ {n:'سرير خشب',c:'غرفة نوم',s:'١٦٠ سم',d:'سرير خشب بظهر عالي وشبكة تحت المرتبة.',i:'img/p16.jpg'},
+ {n:'سرير مودرن',c:'غرفة نوم',s:'١٨٠ سم',d:'سرير بسيط بظهر داكن، ينفع أوضة واسعة.',i:'img/p19.jpg'},
+ {n:'كومودينو وأباجورة',c:'غرفة نوم',s:'٥٠ × ٤٠',d:'كومودينو خشب مع أباجورة، يكمل غرفة النوم.',i:'img/p24.jpg'},
+ {n:'دولاب سحاب',c:'تخزين',s:'٢٤٠ × ٦٠',d:'دولاب أبواب سحاب خشب، بيوفر مساحة في الأوضة.',i:'img/p20.jpg'},
+ {n:'دولاب وتسريحة',c:'تخزين',s:'٢٢٠ × ٦٠',d:'دولاب مع تسريحة ومراية على نفس التشطيب.',i:'img/p21.jpg'},
+ {n:'بنش ووحدة حيطة',c:'تخزين',s:'١٢٠ سم',d:'بنش خشب مع وحدة أرفف على الحيطة.',i:'img/p22.jpg'}
 ];
-const CHIPS=[['الكل','*'],['صالون','صالون'],['سفرة','سفرة'],['غرف نوم','نوم'],['أطفال','أطفال']];
 
-/* theme */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const grid=$('#grid'), cartBody=$('#cartBody'), toastEl=$('#toast');
+let cart=[], cat='الكل';
+
 const root=document.documentElement;
-const saved=localStorage.getItem('rm-theme');
-if(saved) root.setAttribute('data-theme',saved);
-document.getElementById('themeBtn').addEventListener('click',()=>{
-  const n=root.getAttribute('data-theme')==='dark'?'light':'dark';
-  root.setAttribute('data-theme',n);localStorage.setItem('rm-theme',n);
+const saved=localStorage.getItem('er-theme');
+if(saved) root.dataset.theme=saved;
+$('#themeBtn').addEventListener('click',()=>{
+  const t=root.dataset.theme==='dark'?'light':'dark';
+  root.dataset.theme=t; localStorage.setItem('er-theme',t);
 });
 
-/* chips + grid */
-const chipsEl=document.getElementById('chips'), gridEl=document.getElementById('grid');
-chipsEl.innerHTML=CHIPS.map((c,i)=>`<button class="chip${i===0?' on':''}" data-c="${c[1]}">${c[0]}</button>`).join('');
-function render(cat){
-  const list=cat==='*'?P:P.filter(p=>p.c===cat);
-  gridEl.innerHTML=list.map(p=>`
+let tT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+
+function render(){
+  grid.innerHTML=P.filter(p=>cat==='الكل'||p.c===cat).map(p=>`
     <article class="pc rv">
-      <div class="pc__img"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"></div>
-      <div class="pc__body">
-        <h3>${p.n}</h3><p>${p.d}</p>
-        <div class="pc__row"><span class="pc__price">السعر على واتساب</span>
-        <button class="add" data-n="${p.n}" data-d="${p.c}" aria-label="أضف ${p.n}">+</button></div>
+      <div class="pc__img"><img src="${p.i}" alt="${p.n}" loading="lazy"><span>${p.c}</span></div>
+      <div class="pc__b">
+        <h3>${p.n}</h3>
+        <small>${p.d}<br>المقاس: ${p.s}</small>
+        <div class="pc__f"><span>السعر على واتساب</span><button data-n="${p.n}" data-d="${p.c} · ${p.s}" data-i="${p.i}">أضف</button></div>
       </div>
     </article>`).join('');
-  gridEl.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*50+'ms';io.observe(el)});
+  observe();
 }
-chipsEl.addEventListener('click',e=>{
-  const b=e.target.closest('.chip'); if(!b)return;
-  chipsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
-  render(b.dataset.c);
-});
-
-/* cart */
-const K='rm-cart';
-let cart=JSON.parse(localStorage.getItem(K)||'[]');
-const cartN=document.getElementById('cartN'),drawer=document.getElementById('cart'),
-      cartList=document.getElementById('cartList'),toast=document.getElementById('toast'),
-      waSend=document.getElementById('waSend');
-const save=()=>localStorage.setItem(K,JSON.stringify(cart));
-function paint(){
-  cartN.textContent=cart.reduce((t,c)=>t+(c.q||1),0);
-  cartList.innerHTML=cart.length
-    ? cart.map((c,i)=>`<li><div><b>${c.n}</b><small>${c.d}</small></div><span class="qty"><button data-m="${i}" aria-label="تقليل">−</button><b>${c.q||1}</b><button data-p="${i}" aria-label="زيادة">+</button></span><button data-x="${i}" aria-label="حذف">✕</button></li>`).join('')
-    : '<li class="empty">السلة فاضية — اختار قطعة أو جهّز باقة.</li>';
-  const msg=cart.length
-    ? encodeURIComponent('السلام عليكم، عايز أستفسر عن:\n'+cart.map(c=>'• '+c.n+((c.q||1)>1?' × '+c.q:'')+' — '+c.d).join('\n'))
-    : encodeURIComponent('السلام عليكم، عايز أسأل عن الأثاث');
-  waSend.href='https://wa.me/'+WA+'?text='+msg;
+function observe(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.rv:not(.in)').forEach(el=>io.observe(el));
 }
-let tt;
-function ping(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
-function add(item){
-  const ex=cart.find(c=>c.n===item.n&&c.d===item.d);
-  if(ex){ex.q=(ex.q||1)+1}else{cart.push(Object.assign({},item,{q:1}))}
-  save();paint();
-  cartN.animate([{transform:'scale(1)'},{transform:'scale(1.55)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
-  ping('اتضاف للسلة: '+item.n);
+observe();
+
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  $$('#filters button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cat=b.dataset.cat; render();
+});
+$$('.coll[data-cat]').forEach(a=>a.addEventListener('click',()=>{
+  const b=$$('#filters button').find(x=>x.dataset.cat===a.dataset.cat); if(b)b.click();
+}));
+
+function count(){return cart.reduce((s,c)=>s+(c.q||1),0)}
+function draw(){
+  $('#cartN').textContent=count();
+  if(!cart.length){cartBody.innerHTML='<p class="empty">السلة فاضية. اختار قطعة من الكتالوج.</p>'}
+  else{cartBody.innerHTML=cart.map((c,i)=>`
+    <div class="ci">
+      <img src="${c.i}" alt="">
+      <div class="ci__t"><b>${c.n}</b><small>${c.d}</small>
+        <div class="qty"><button data-q="-1" data-i="${i}" aria-label="تقليل">−</button><span>${c.q||1}</span><button data-q="1" data-i="${i}" aria-label="زيادة">+</button></div>
+      </div>
+      <button class="ci__x" data-x="${i}" aria-label="حذف">✕</button>
+    </div>`).join('')}
+  const txt='طلب من الروماني للأثاث:\n'+cart.map(c=>'• '+c.n+' ('+c.d+')'+(c.q>1?' × '+c.q:'')).join('\n')+'\n\nالسعر والمقاس يتأكدوا معاكم.';
+  $('#waSend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
 }
-gridEl.addEventListener('click',e=>{
-  const b=e.target.closest('.add'); if(!b)return;
-  add({n:b.dataset.n,d:'قسم '+b.dataset.d});
+function add(n,d,i){
+  const f=cart.find(c=>c.n===n&&c.d===d);
+  if(f)f.q=(f.q||1)+1; else cart.push({n,d,i,q:1});
+  draw(); toast('اتضاف للسلة — '+n);
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-n]'); if(!b)return;
+  add(b.dataset.n,b.dataset.d,b.dataset.i);
 });
-cartList.addEventListener('click',e=>{
-  const p=e.target.closest('button[data-p]'), m=e.target.closest('button[data-m]');
-  if(p){const c=cart[+p.dataset.p];if(c){c.q=(c.q||1)+1;save();paint()}return}
-  if(m){const i=+m.dataset.m,c=cart[i];if(!c)return;
-    if((c.q||1)>1){c.q--;save();paint()}else{cart.splice(i,1);save();paint()}return}
-});
-cartList.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-x]'); if(!b)return;
-  cart.splice(+b.dataset.x,1);save();paint();
-});
-document.getElementById('cartBtn').addEventListener('click',()=>{drawer.classList.add('on');drawer.setAttribute('aria-hidden','false')});
-const close=()=>{drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')};
-document.getElementById('closeCart').addEventListener('click',close);
-drawer.addEventListener('click',e=>{if(e.target===drawer)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-
-/* bundle */
-document.getElementById('bundleAdd').addEventListener('click',()=>{
-  const t=document.getElementById('roomType').value,
-        s=document.getElementById('roomSize').value.split(' ')[0],
-        m=document.getElementById('roomMat').value;
-  add({n:'باقة '+t,d:`أوضة ${s} · ${m}`});
+cartBody.addEventListener('click',e=>{
+  const q=e.target.closest('button[data-q]'), x=e.target.closest('button[data-x]');
+  if(q){const i=+q.dataset.i, it=cart[i]; it.q=(it.q||1)+ +q.dataset.q; if(it.q<1)cart.splice(i,1); draw();}
+  if(x){cart.splice(+x.dataset.x,1); draw();}
 });
 
-paint();
-render('*');
+const drawer=$('#cart'), ov=$('#ov');
+function openD(){drawer.classList.add('on');ov.classList.add('on')}
+function closeD(){drawer.classList.remove('on');ov.classList.remove('on')}
+$('#cartBtn').addEventListener('click',openD);
+$('#closeDrawer').addEventListener('click',closeD);
+ov.addEventListener('click',closeD);
 
-/* reveal */
-const io=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*50+'ms';io.observe(el)});
+/* room builder */
+const rSofa=$('#rSofa'), rTable=$('#rTable'), rChair=$('#rChair'), rNote=$('#rNote');
+function rsum(){
+  const parts=[rSofa.value,rTable.value];
+  if(rChair.value!=='مش محتاج')parts.push(rChair.value);
+  if(rNote.value)parts.push(rNote.value);
+  const t=parts.join(' · ');
+  $('#rSum').textContent=t; return t;
+}
+[rSofa,rTable,rChair].forEach(s=>s.addEventListener('change',rsum));
+rNote.addEventListener('input',rsum);
+$('#rAdd').addEventListener('click',()=>{
+  cart.push({n:'صالون كامل',d:rsum(),i:'img/p1.jpg',q:1});
+  draw(); toast('الصالون اتضاف للسلة');
+});
+
+draw(); render();
