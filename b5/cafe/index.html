@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cafe1.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,7 +41,7 @@
       <div class="trust"><span>ضمان ريتش</span> مش عاجبك المشروب؟ نعملهولك تاني أو نرجّع فلوسك.</div>
     </div>
     <div class="hero-img">
-      <img src="img/cafe1.jpg" alt="لاتيه من ريتش">
+      <img src="img/cafe1.jpg" alt="لاتيه من ريتش" fetchpriority="high" decoding="async">
       <div class="badge"><b>95</b><span>جنيه · آيس لاتيه سولتد كراميل</span></div>
     </div>
   </div>
@@ -106,7 +107,7 @@
     <h2>من الكوباية</h2>
     <p class="gnote">صور توضيحية للشكل العام — مش صور من المحل.</p>
     <div class="gal-grid">
-      <img src="img/k1.jpg" alt="لاتيه"><img src="img/k2.jpg" alt="كوباية على ترابيزة"><img src="img/k3.jpg" alt="لاتيه آرت"><img src="img/k4.jpg" alt="كوباية مع حبوب بن"><img src="img/k5.jpg" alt="كوباية على خشب"><img src="img/k6.jpg" alt="كوباية في إضاءة هادية"><img src="img/k7.jpg" alt="كوباية على ترابيزة خشب"><img src="img/k8.jpg" alt="كوباية لاتيه"><img src="img/k9.jpg" alt="كوباية على صندوق خشب">
+      <img src="img/k1.jpg" alt="لاتيه" loading="lazy" decoding="async"><img src="img/k2.jpg" alt="كوباية على ترابيزة" loading="lazy" decoding="async"><img src="img/k3.jpg" alt="لاتيه آرت" loading="lazy" decoding="async"><img src="img/k4.jpg" alt="كوباية مع حبوب بن" loading="lazy" decoding="async"><img src="img/k5.jpg" alt="كوباية على خشب" loading="lazy" decoding="async"><img src="img/k6.jpg" alt="كوباية في إضاءة هادية" loading="lazy" decoding="async"><img src="img/k7.jpg" alt="كوباية على ترابيزة خشب" loading="lazy" decoding="async"><img src="img/k8.jpg" alt="كوباية لاتيه" loading="lazy" decoding="async"><img src="img/k9.jpg" alt="كوباية على صندوق خشب" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -149,7 +150,7 @@
     </div>
     <div class="vmap">
       <div class="pin"><b>ريتش كوفي</b><span>شارع أحمد علي علوبة</span></div>
-      <img src="img/cafe8.jpg" alt="">
+      <img src="img/cafe8.jpg" alt="" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -188,6 +189,8 @@
     </div>
   </div>
 </div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+<script>(function(){var b=document.getElementById('toTop');if(!b)return;addEventListener('scroll',function(){b.classList.toggle('on',window.scrollY>900)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 <script src="script.js"></script>
 </body>
 </html>
