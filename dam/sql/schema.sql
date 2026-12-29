@@ -1821,7 +1821,7 @@ begin
      and public.bd_can_give_to(pl.blood_type, r.blood_type)
      and public.bd_donor_blocked_reason(pl.donor_id) is null;
   select coalesce(jsonb_agg(jsonb_build_object(
-           'id', t.id, 'name', t.donor_name,
+           'name', t.donor_name,
            'phone', case when t.scrubbed_at is null then t.donor_phone end,
            'scrubbed', t.scrubbed_at is not null,
            'blood_type', t.blood_type, 'note', t.note, 'created_at', t.created_at,
