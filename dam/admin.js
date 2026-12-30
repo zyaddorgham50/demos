@@ -143,7 +143,10 @@
         askConfirm('حذف الحساب نهائيًا؟ هيتمسح الحساب، ورقم المستخدم يتشال من سجلات الاستعداد عند المستشفيات.', 'احذف')
           .then(function (yes) {
             if (!yes) return;
-            var done = L.busy(b, 'بيتحذف...');
+            var oldText = b.textContent;
+            b.disabled = true;
+            b.textContent = 'بيتحذف...';
+            var done = function () { b.disabled = false; b.textContent = oldText; };
             rpc('bd_admin_delete_user', { p_code: code, p_id: b.getAttribute('data-deluser') })
               .then(function (r) {
                 done();
