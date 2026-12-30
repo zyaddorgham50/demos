@@ -190,9 +190,8 @@ h1,h2,h3{font-family:var(--font-h);font-weight:700;line-height:1.28}
 /* ---------- drawer ---------- */
 .backdrop{position:fixed;inset:0;background:rgba(42,26,34,.45);opacity:0;pointer-events:none;transition:opacity .28s;z-index:80}
 .backdrop.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;inset-inline-end:0;width:min(390px,92vw);height:100%;background:var(--cream);z-index:90;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 40px rgba(42,26,34,.2)}
-html[dir="rtl"] .drawer{transform:translateX(-100%)}
-.drawer.on{transform:translateX(0)}
+.drawer{position:fixed;top:0;inset-inline-end:0;width:min(390px,92vw);height:100%;background:var(--cream);z-index:90;display:none;flex-direction:column;box-shadow:-10px 0 40px rgba(42,26,34,.2)}
+.drawer.on{display:flex}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font-size:18px;color:var(--plum)}
 .drawer-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;color:var(--ink-soft);cursor:pointer}

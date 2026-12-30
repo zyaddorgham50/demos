@@ -288,10 +288,10 @@ footer a:hover{color:var(--gold-l)}
 .ovl.on{opacity:1;pointer-events:auto}
 .cart{
   position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(400px,92vw);background:var(--paper);
-  z-index:90;display:flex;flex-direction:column;transform:translateX(-102%);
-  transition:transform .42s cubic-bezier(.4,.9,.3,1);box-shadow:-24px 0 60px -30px rgba(0,0,0,.5);
+  z-index:90;display:none;flex-direction:column;
+  box-shadow:-24px 0 60px -30px rgba(0,0,0,.5);
 }
-.cart.on{transform:translateX(0)}
+.cart.on{display:flex}
 .chead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
 .chead h3{font-size:17px}
 #cartClose{width:32px;height:32px;border-radius:50%;background:rgba(12,26,39,.05);font-size:14px;color:#41505c;transition:.25s}
