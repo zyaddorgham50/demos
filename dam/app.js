@@ -1893,6 +1893,46 @@
   }
 
   /* ---------------- حسابي ---------------- */
+  /* جولة ٣٠٧: طلب حذف الحساب من داخل التطبيق — سياسة الخصوصية كانت بتوعد بيه
+     ومكانش ليه أي طريق. الطلب بيتسجل للإدارة، والأدمن هو اللي ينفّذ الحذف. */
+  function deletionSheet() {
+    if (!state.token) { go('#/login'); return; }
+    openSheet('<h2>طلب حذف حسابك</h2>' +
+      '<div class="small muted" style="margin:6px 0 12px">الحذف بيشيل حسابك وبياناتك نهائيًا، ورقمك بيتشال من سجلات الاستعداد اللي سجلتها عند المستشفيات. ' +
+      'الطلب بيوصل لإدارة المنصة، وهي بتنفّذ الحذف وترد عليك.</div>' +
+      '<div class="field" style="margin-bottom:12px"><label class="label" for="del-why">سبب الطلب (اختياري)</label>' +
+      '<input class="input" id="del-why" maxlength="200" placeholder="مثلاً: مش محتاج الحساب"></div>' +
+      '<div id="del-err"></div>' +
+      '<div class="sheet-actions"><button class="btn btn-lg btn-block" id="del-go">ابعت طلب الحذف</button>' +
+      '<button class="btn btn-ghost btn-block mt-6" id="del-cancel">رجوع</button></div>');
+    $('#del-cancel').addEventListener('click', closeSheet);
+    $('#del-go').addEventListener('click', function () {
+      var btn = this;
+      var why = ($('#del-why') && $('#del-why').value.trim()) || '';
+      var done = busy(btn, 'بيبعت...');
+      rpc('bd_request_deletion', { p_token: state.token, p_reason: why }).then(function (res) {
+        done();
+        if (!res || !res.ok) { $('#del-err').innerHTML = errBox((res && res.error) || 'مش قادر أسجل الطلب', '', 'margin-top:10px'); return; }
+        closeSheet();
+        toast(res.message || 'طلبك اتسجل');
+        if (state.me) { state.me.deletion_pending = true; }
+        if (location.hash === '#/me') renderMe(); else if (location.hash === '#/hospital') renderHospital();
+      }, function (e) {
+        done();
+        $('#del-err').innerHTML = errBox(errText(e), '', 'margin-top:10px');
+      });
+    });
+  }
+
+  function deletionRowHTML() {
+    if (state.me && state.me.deletion_pending) {
+      return '<div class="card banner banner-warn small" style="margin-top:12px">' +
+        '<b>طلب حذف حسابك مسجل.</b> الإدارة هتحذف حسابك وترد عليك. لو غيرت رأيك، كلم الإدارة قبل الحذف.</div>';
+    }
+    return '<div class="center" style="margin-top:14px">' +
+      '<button class="btn btn-ghost btn-sm" id="del-ask" style="font-size:12.5px">طلب حذف حسابي</button></div>';
+  }
+
   function renderMe() {
     if (!state.me && state.token && !state.booted) { loadingBox(); return; }
     if (!state.me && state.token && meFailed) { offlineCard(renderMe); return; }
@@ -1990,6 +2030,7 @@
           '<button class="btn btn-outline" id="d-pass">تغيير كلمة السر</button>' +
           '<button class="btn btn-ghost" id="d-out">خروج</button>' +
         '</div>' +
+        deletionRowHTML() +
       '</div>');
 
       var sm = $('#see-matches');
@@ -1997,6 +2038,8 @@
       $('#d-edit').addEventListener('click', function () { donorEditSheet(); });
       $('#d-pass').addEventListener('click', changePassSheet);
       $('#d-out').addEventListener('click', logout);
+      var dAsk = $('#del-ask');
+      if (dAsk) dAsk.addEventListener('click', deletionSheet);
       var mr = $('#me-retry');
       if (mr) mr.addEventListener('click', function () { renderDonorHome(); });
     });
@@ -2282,11 +2325,14 @@
           '<button class="btn btn-outline" id="h-passbtn">تغيير كلمة السر</button>' +
           '<button class="btn btn-ghost" id="h-out">خروج</button>' +
         '</div>' +
+        deletionRowHTML() +
       '</div>');
 
       $('#h-edit').addEventListener('click', function () { hospitalEditSheet(); });
       $('#h-passbtn').addEventListener('click', changePassSheet);
       $('#h-out').addEventListener('click', logout);
+      var hAsk = $('#del-ask');
+      if (hAsk) hAsk.addEventListener('click', deletionSheet);
       Array.prototype.forEach.call(document.querySelectorAll('[data-hf]'), function (b) {
         b.addEventListener('click', function () {
           var v = b.getAttribute('data-hf');
@@ -2749,7 +2795,7 @@
         '<div class="divider"></div>' +
         '<div><b>٥. مدة الحفظ والحذف</b>' +
         '<div class="small muted mt-4">' +
-        '<b>حسابك:</b> بياناتك بتتحفظ طول ما حسابك شغال. تقدر تطلب حذف حسابك في أي وقت من إدارة المنصة، والحذف بيشيل حسابك وبياناتك، وكمان بيشيل رقمك من سجلات الاستعداد اللي سجلتها عند المستشفيات.<br>' +
+        '<b>حسابك:</b> بياناتك بتتحفظ طول ما حسابك شغال. تقدر تطلب حذف حسابك في أي وقت من «حسابي» ← «طلب حذف حسابي»، والطلب بيوصل لإدارة المنصة وهي بتنفّذ الحذف. الحذف بيشيل حسابك وبياناتك، وكمان بيشيل رقمك من سجلات الاستعداد اللي سجلتها عند المستشفيات.<br>' +
         '<b>رقمك عند المستشفى:</b> لما تسجل استعدادك في طلب، اسمك ورقمك بيوصلوا للمستشفى صاحب الطلب عشان يكلموك. بعد ما الطلب يتقفل بـ٣٠ يوم، رقمك بيتشال تلقائيًا من سجل الطلب، وبيفضل الاسم بس للتوثيق عند المستشفى.<br>' +
         '<b>الطلبات:</b> بتتقفل لما تتغطى أو تتلغي، وبتفضل للتوثيق بدون أرقام متبرعين بعد المدة اللي فوق.</div></div>' +
 
@@ -2759,7 +2805,7 @@
 
         '<div class="divider"></div>' +
         '<div><b>٧. التواصل</b>' +
-        '<div class="small muted mt-4">لأي سؤال عن بياناتك أو لطلب حذف الحساب، كلم إدارة المنصة من داخل التطبيق.</div></div>' +
+        '<div class="small muted mt-4">لأي سؤال عن بياناتك أو لطلب حذف الحساب: من «حسابي» ← «طلب حذف حسابي». الطلب بيتسجل عند إدارة المنصة، وهي بتراجعه وتنفّذ الحذف وترد عليك.</div></div>' +
       '</div>' +
 
       '<div class="card banner banner-info"><b>باختصار:</b> <span class="small">رقمك مش بيظهر لحد. بيتبعت بس للمستشفى اللي تختار تساعدها، وانت اللي بتقرر.</span></div>' +

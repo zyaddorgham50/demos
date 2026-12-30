@@ -13,6 +13,17 @@ create table if not exists public.bd_config (
   key text not null,
   value text not null
 );
+create table if not exists public.bd_deletion_requests (
+  id uuid default gen_random_uuid() not null,
+  user_id uuid not null,
+  phone text not null,
+  name text,
+  role text,
+  reason text,
+  requested_at timestamptz default now() not null,
+  resolved_at timestamptz,
+  resolved_by text
+);
 create table if not exists public.bd_donors (
   user_id uuid not null,
   blood_type text not null,
@@ -120,6 +131,11 @@ do $$ begin
   end if;
 end $$;
 do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'bd_deletion_requests_pkey' and conrelid = 'public.bd_deletion_requests'::regclass) then
+    alter table public.bd_deletion_requests add constraint bd_deletion_requests_pkey PRIMARY KEY (id);
+  end if;
+end $$;
+do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'bd_donors_pkey' and conrelid = 'public.bd_donors'::regclass) then
     alter table public.bd_donors add constraint bd_donors_pkey PRIMARY KEY (user_id);
   end if;
@@ -162,6 +178,11 @@ end $$;
 do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'bd_users_phone_key' and conrelid = 'public.bd_users'::regclass) then
     alter table public.bd_users add constraint bd_users_phone_key UNIQUE (phone);
+  end if;
+end $$;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'bd_deletion_requests_user_id_fkey' and conrelid = 'public.bd_deletion_requests'::regclass) then
+    alter table public.bd_deletion_requests add constraint bd_deletion_requests_user_id_fkey FOREIGN KEY (user_id) REFERENCES bd_users(id) ON DELETE CASCADE;
   end if;
 end $$;
 do $$ begin
@@ -226,6 +247,8 @@ do $$ begin
 end $$;
 
 -- ===================== الفهارس =====================
+CREATE INDEX IF NOT EXISTS bd_deletion_requests_pending_idx ON public.bd_deletion_requests USING btree (requested_at DESC) WHERE (resolved_at IS NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS bd_deletion_requests_pending_key ON public.bd_deletion_requests USING btree (user_id) WHERE (resolved_at IS NULL);
 CREATE INDEX IF NOT EXISTS bd_notifications_created_idx ON public.bd_notifications USING btree (created_at);
 CREATE INDEX IF NOT EXISTS bd_notifications_subject_idx ON public.bd_notifications USING btree (subject_id) WHERE ((subject_id IS NOT NULL) AND (paired_at IS NULL));
 CREATE INDEX IF NOT EXISTS bd_notifications_unread_idx ON public.bd_notifications USING btree (user_id) WHERE (read_at IS NULL);
@@ -253,6 +276,7 @@ CREATE INDEX IF NOT EXISTS bd_throttle_reset_idx ON public.bd_throttle USING btr
 -- ===================== RLS =====================
 -- كل الجداول مقفولة: مفيش سياسات، والوصول كله عن طريق الدوال (SECURITY DEFINER).
 alter table public.bd_config enable row level security;
+alter table public.bd_deletion_requests enable row level security;
 alter table public.bd_donors enable row level security;
 alter table public.bd_hospitals enable row level security;
 alter table public.bd_notifications enable row level security;
@@ -317,6 +341,24 @@ begin
   delete from public.bd_users where id = v_id;
   if not found then return jsonb_build_object('ok', false, 'error', 'الحساب مش موجود'); end if;
   return jsonb_build_object('ok', true, 'role', v_role, 'pledges_scrubbed', v_pledges, 'notified', v_notified);
+end $function$;
+CREATE OR REPLACE FUNCTION public.bd_admin_deletion_requests(p_code text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+declare rows jsonb;
+begin
+  if not public.bd_admin_ok(p_code) then return jsonb_build_object('ok', false, 'error', 'الكود غلط'); end if;
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', d.id, 'user_id', d.user_id, 'phone', d.phone, 'name', d.name,
+           'role', d.role, 'reason', d.reason, 'requested_at', d.requested_at,
+           'is_active', u.is_active) order by d.requested_at), '[]'::jsonb)
+    into rows
+    from public.bd_deletion_requests d join public.bd_users u on u.id = d.user_id
+   where d.resolved_at is null;
+  return jsonb_build_object('ok', true, 'requests', rows, 'total', jsonb_array_length(rows));
 end $function$;
 CREATE OR REPLACE FUNCTION public.bd_admin_donors(p_code text, p_q text DEFAULT NULL::text, p_limit integer DEFAULT 200, p_offset integer DEFAULT 0)
  RETURNS jsonb
@@ -1087,12 +1129,15 @@ CREATE OR REPLACE FUNCTION public.bd_me_json(p_token text)
  SECURITY DEFINER
  SET search_path TO 'public', 'extensions'
 AS $function$
-declare u public.bd_users;
+declare u public.bd_users; v_del boolean;
 begin
   u := public.bd_auth(p_token);
   if u.id is null then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
-  if u.role = 'donor' then return jsonb_build_object('ok', true, 'user', public.bd_donor_json(u)); end if;
-  return jsonb_build_object('ok', true, 'user', public.bd_hospital_json(u));
+  select exists(select 1 from public.bd_deletion_requests d where d.user_id = u.id and d.resolved_at is null) into v_del;
+  if u.role = 'donor' then
+    return jsonb_build_object('ok', true, 'user', public.bd_donor_json(u) || jsonb_build_object('deletion_pending', v_del));
+  end if;
+  return jsonb_build_object('ok', true, 'user', public.bd_hospital_json(u) || jsonb_build_object('deletion_pending', v_del));
 end $function$;
 CREATE OR REPLACE FUNCTION public.bd_my_pledges(p_token text, p_limit integer DEFAULT 100)
  RETURNS jsonb
@@ -1699,6 +1744,24 @@ begin
   return jsonb_build_object('ok', true, 'token', v_token, 'user', public.bd_hospital_json(u));
 end
 $function$;
+CREATE OR REPLACE FUNCTION public.bd_request_deletion(p_token text, p_reason text DEFAULT NULL::text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'extensions'
+AS $function$
+declare u public.bd_users; v_id uuid;
+begin
+  u := public.bd_auth(p_token);
+  if u.id is null then return jsonb_build_object('ok', false, 'error', 'الجلسة انتهت، ادخل تاني'); end if;
+  select id into v_id from public.bd_deletion_requests where user_id = u.id and resolved_at is null;
+  if v_id is not null then
+    return jsonb_build_object('ok', true, 'pending', true, 'message', 'طلبك مسجل عند الإدارة بالفعل');
+  end if;
+  insert into public.bd_deletion_requests(user_id, phone, name, role, reason)
+  values (u.id, u.phone, u.name, u.role, nullif(btrim(coalesce(p_reason, '')), ''));
+  return jsonb_build_object('ok', true, 'pending', true, 'message', 'طلبك اتسجل — الإدارة هتحذف حسابك وترد عليك');
+end $function$;
 CREATE OR REPLACE FUNCTION public.bd_request_json(r bd_requests, p_pledges bigint DEFAULT 0, p_full boolean DEFAULT true)
  RETURNS jsonb
  LANGUAGE sql

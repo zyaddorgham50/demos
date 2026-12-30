@@ -62,6 +62,7 @@
           '<button data-tab="hospitals" aria-pressed="true">المستشفيات</button>' +
           '<button data-tab="requests" aria-pressed="false">الطلبات</button>' +
           '<button data-tab="donors" aria-pressed="false">المتبرعين</button>' +
+          '<button data-tab="deletions" aria-pressed="false">حذف الحسابات</button>' +
         '</div>' +
         /* aria-label مش زينة: الـplaceholder بيختفي أول ما المستخدم يكتب، وقارئ الشاشة
            محتاج اسم ثابت للخانة (اتكشف بتست DOM في جولة ١٦٧) */
@@ -99,6 +100,7 @@
     var args = { p_code: code, p_q: q, p_limit: PAGE, p_offset: page * PAGE };
     if (tab === 'hospitals') bodyP = rpc('bd_admin_hospitals', args).then(renderHospitals);
     else if (tab === 'requests') bodyP = rpc('bd_admin_requests', args).then(renderRequests);
+    else if (tab === 'deletions') bodyP = rpc('bd_admin_deletion_requests', { p_code: code }).then(renderDeletions);
     else bodyP = rpc('bd_admin_donors', args).then(renderDonors);
     Promise.all([statsP, bodyP.catch(function (e) { body.innerHTML = L.errBox(e.message); })]).then(function () {
       if (!hadFocus) return;
@@ -109,6 +111,49 @@
       box.setAttribute('tabindex', '-1');
       try { box.focus({ preventScroll: true }); } catch (e) { try { box.focus(); } catch (e2) {} }
     });
+  }
+
+  /* جولة ٣٠٧: طلبات حذف الحساب اللي المستخدمين بيسجلوها من داخل التطبيق.
+     الأدمن بيراجعها وينفّذ الحذف بنفس دالة حذف الحساب الموجودة (بتمسح الرقم من
+     سجلات الاستعداد وتبلّغ المتبرعين المرتبطين بمستشفى). */
+  function renderDeletions(res) {
+    var body = document.getElementById('body');
+    if (!res || !res.ok) { body.innerHTML = L.errBox((res && res.error) || 'مش قادر أجيب الطلبات'); return; }
+    var list = res.requests || [];
+    if (!list.length) {
+      body.innerHTML = '<div class="card"><div class="small muted center" style="padding:18px 0">مفيش طلبات حذف حساب دلوقتي.</div></div>';
+      labelTable(body.querySelector('table'));
+      return;
+    }
+    var rows = list.map(function (d) {
+      return '<tr>' +
+        '<td>' + L.esc(d.name || '—') + '</td>' +
+        '<td>' + (d.role === 'hospital' ? 'مستشفى/بنك دم' : 'متبرع') + '</td>' +
+        '<td dir="ltr" style="text-align:right">' + L.esc(d.phone || '') + '</td>' +
+        '<td class="small">' + L.esc(d.reason || '—') + '</td>' +
+        '<td class="small">' + L.timeAgo(d.requested_at) + '</td>' +
+        '<td><button class="btn btn-sm" data-deluser="' + L.esc(d.user_id) + '">حذف الحساب</button></td>' +
+      '</tr>';
+    }).join('');
+    body.innerHTML = '<div class="card flush"><table class="table"><thead><tr>' +
+      '<th>الاسم</th><th>النوع</th><th>الموبايل</th><th>السبب</th><th>وقت الطلب</th><th>إجراء</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    Array.prototype.forEach.call(body.querySelectorAll('[data-deluser]'), function (b) {
+      b.addEventListener('click', function () {
+        askConfirm('حذف الحساب نهائيًا؟ هيتمسح الحساب، ورقم المستخدم يتشال من سجلات الاستعداد عند المستشفيات.', 'احذف')
+          .then(function (yes) {
+            if (!yes) return;
+            var done = L.busy(b, 'بيتحذف...');
+            rpc('bd_admin_delete_user', { p_code: code, p_id: b.getAttribute('data-deluser') })
+              .then(function (r) {
+                done();
+                if (!r || !r.ok) { alert((r && r.error) || 'مش قادر أحذف'); return; }
+                load();
+              }, function (e) { done(); alert(L.errText(e)); });
+          });
+      });
+    });
+    labelTable(body.querySelector('table'));
   }
 
   function labelTable(table) {
