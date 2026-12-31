@@ -1,0 +1,20 @@
+:root{
+  --violet:#7d1f1f;
+  --violet-d:#571313;
+  --lime:#f0b429;
+  --ink:#1c1310;
+  --ink2:#4f3b34;
+  --bg:#fdf8f1;
+  --bg2:#f7ecdc;
+  --sky:#fbe7cd;
+  --f1:'Tajawal',system-ui,sans-serif;
+  --f2:'Lalezar',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(160deg,#571313,#7d1f1f 60%,#571313)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero h1 em{color:#ffd77a!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero .scene-chip{color:#571313!important;background:#fff!important}.hero .hero-badges b{color:#fff}.hero .hero-badges span{color:rgba(255,255,255,.85)}.hero .scene{transform:rotate(-1.5deg)}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
