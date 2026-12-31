@@ -1,0 +1,20 @@
+:root{
+  --violet:#0f5c5c;
+  --violet-d:#0a4141;
+  --lime:#d9a441;
+  --ink:#12201f;
+  --ink2:#4e5f5e;
+  --bg:#f8f6f1;
+  --bg2:#eee9df;
+  --sky:#e6f0ef;
+  --f1:'El Messiri',system-ui,sans-serif;
+  --f2:'Amiri',system-ui,serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(150deg,#0a4141,#0f5c5c 55%,#0a4141)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero h1 em{color:#f2c879!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.24)!important}.hero .scene-chip{color:#0a4141!important;background:#fff!important}.hero .hero-badges b{color:#fff}.hero .hero-badges span{color:rgba(255,255,255,.76)}.hero .scene{transform:rotate(1.6deg)}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
