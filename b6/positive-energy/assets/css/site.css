@@ -193,3 +193,10 @@ footer{background:#080d17;color:#b9c3d6;padding:44px 0 22px;font-size:14px}
   .hd-act .btn-p{display:none}
   .brand i{display:none}
 }
+
+@media(max-width:620px){
+  .scene{height:320px}
+  .scene .card3d{width:82%;transform:none;animation:none;inset-inline-end:0;top:0}
+  .scene .card3d.b{width:56%;inset-inline-start:0;inset-inline-end:auto;bottom:0;top:auto}
+  .scene .chip{position:static;margin-top:10px;display:inline-block}
+}
