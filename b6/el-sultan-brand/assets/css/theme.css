@@ -1,0 +1,25 @@
+:root{
+  --violet:#1f3a5f;
+  --violet-d:#14273f;
+  --lime:#d98324;
+  --ink:#14110f;
+  --ink2:#5d554f;
+  --bg:#f8f5f0;
+  --bg2:#efe9e0;
+  --sky:#e9eef5;
+  --f1:'Almarai',system-ui,sans-serif;
+  --f2:'Reem Kufi',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(160deg,#14110f,#1f3a5f 70%)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero h1 em{color:#f0b25a!important}.hero .scene{transform:rotate(-2.2deg)}.hero .scene img{border-radius:6px}.stat b,.strip b{letter-spacing:.5px}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13.5px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
+.hero .strip b{color:#fff}
+.hero .strip small,.hero .strip span{color:rgba(255,255,255,.74)}
+.hero .scene-chip{color:var(--violet-d)!important;background:#fff!important;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.hero .hero-badges b{color:#fff}
+.hero .hero-badges span{color:rgba(255,255,255,.76)}
