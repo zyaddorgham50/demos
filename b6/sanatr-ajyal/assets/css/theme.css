@@ -1,0 +1,15 @@
+:root{
+  --violet:#0e6b5c;
+  --violet-d:#0a4d42;
+  --lime:#ffd166;
+  --ink:#0f221e;
+  --ink2:#3d4f49;
+  --bg:#fbfaf6;
+  --bg2:#eff3ec;
+  --sky:#e3f0ec;
+  --f1:'Tajawal',system-ui,sans-serif;
+  --f2:'Baloo Bhaijaan 2',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
