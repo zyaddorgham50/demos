@@ -1,0 +1,20 @@
+:root{
+  --violet:#274a44;
+  --violet-d:#17302c;
+  --lime:#c9a86a;
+  --ink:#16211f;
+  --ink2:#4e605d;
+  --bg:#f9f7f2;
+  --bg2:#ece7dd;
+  --sky:#e8f0ee;
+  --f1:'Rubik',system-ui,sans-serif;
+  --f2:'Cairo',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(160deg,#17302c,#274a44 62%,#17302c)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero h1 em{color:#e2c48d!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero .scene-chip{color:#17302c!important;background:#fff!important}.hero .hero-badges b{color:#fff}.hero .hero-badges span{color:rgba(255,255,255,.85)}.hero .scene{transform:rotate(-1.6deg)}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
