@@ -1,0 +1,20 @@
+:root{
+  --violet:#1f2a44;
+  --violet-d:#131c30;
+  --lime:#d98f3f;
+  --ink:#141b28;
+  --ink2:#4d5768;
+  --bg:#f8f9fb;
+  --bg2:#e9ecf2;
+  --sky:#e7ecf6;
+  --f1:'Alexandria',system-ui,sans-serif;
+  --f2:'Reem Kufi',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(150deg,#131c30,#1f2a44 62%,#131c30)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero h1 em{color:#f0b271!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero .scene-chip{color:#131c30!important;background:#fff!important}.hero .hero-badges b{color:#fff}.hero .hero-badges span{color:rgba(255,255,255,.85)}.hero .scene{transform:rotate(-1deg)}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
