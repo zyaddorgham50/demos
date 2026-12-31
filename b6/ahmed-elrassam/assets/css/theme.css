@@ -1,0 +1,21 @@
+:root{
+  --violet:#3b2a1d;
+  --violet-d:#28190f;
+  --lime:#c98b3f;
+  --ink:#1d1611;
+  --ink2:#5b4a3c;
+  --bg:#faf6f0;
+  --bg2:#efe4d6;
+  --sky:#f4e9da;
+  --f1:'Alexandria',system-ui,sans-serif;
+  --f2:'Aref Ruqaa',system-ui,serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(150deg,#28190f,#3b2a1d 60%,#28190f)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero h1 em{color:#e5b877!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero .scene-chip{color:#28190f!important;background:#fff!important}.hero .hero-badges b{color:#fff}.hero .hero-badges span{color:rgba(255,255,255,.85)}.hero .scene{transform:rotate(-1.1deg)}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
+.brand .mk{font-family:var(--f1);font-size:13px;letter-spacing:.5px}
