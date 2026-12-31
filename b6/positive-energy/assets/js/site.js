@@ -125,5 +125,49 @@
       waOpen(lines.join('\n'));
     });
   }
+
+  /* counters */
+  var cts=$$('[data-count]');
+  if(cts.length && 'IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target, to=parseFloat(el.getAttribute('data-count')), suf=el.getAttribute('data-suffix')||'';
+        var t0=performance.now(), dur=1200;
+        function step(t){
+          var k=Math.min(1,(t-t0)/dur), v=Math.round(to*(k<.5?2*k*k:-1+(4-2*k)*k));
+          el.textContent=v+suf;
+          if(k<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      });
+    },{threshold:.4});
+    cts.forEach(function(c){cio.observe(c);});
+  }
+
+  /* tilt (pointer only) */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    $$('.tilt').forEach(function(c){
+      c.addEventListener('mousemove',function(e){
+        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform='perspective(800px) rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg) translateY(-4px)';
+      });
+      c.addEventListener('mouseleave',function(){c.style.transform='';});
+    });
+  }
+
+  /* hero parallax */
+  var pl=$$('[data-par]');
+  if(pl.length && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    window.addEventListener('scroll',function(){
+      var y=window.scrollY;
+      pl.forEach(function(el){
+        var k=parseFloat(el.getAttribute('data-par'))||.08;
+        el.style.transform='translate3d(0,'+(y*k).toFixed(1)+'px,0)';
+      });
+    },{passive:true});
+  }
+
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
 })();
