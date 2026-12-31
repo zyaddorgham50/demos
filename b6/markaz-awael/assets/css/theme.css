@@ -1,0 +1,15 @@
+:root{
+  --violet:#1f2a63;
+  --violet-d:#151d47;
+  --lime:#f0a03c;
+  --ink:#101a33;
+  --ink2:#3c4a66;
+  --bg:#f5f7fb;
+  --bg2:#e9eef7;
+  --sky:#e6ecfa;
+  --f1:'Almarai',system-ui,sans-serif;
+  --f2:'Readex Pro',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
