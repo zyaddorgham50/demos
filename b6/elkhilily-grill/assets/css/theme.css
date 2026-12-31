@@ -1,0 +1,15 @@
+:root{
+  --violet:#b3241c;
+  --violet-d:#7d1712;
+  --lime:#f6c445;
+  --ink:#1b1310;
+  --ink2:#4a3a33;
+  --bg:#fdf8f2;
+  --bg2:#f6ece0;
+  --sky:#fbe7d9;
+  --f1:'Cairo',system-ui,sans-serif;
+  --f2:'Lalezar',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
