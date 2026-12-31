@@ -1,0 +1,20 @@
+:root{
+  --violet:#7a2f4a;
+  --violet-d:#5a2036;
+  --lime:#c98a6b;
+  --ink:#231a1d;
+  --ink2:#5c4c51;
+  --bg:#fdf8f7;
+  --bg2:#f5e9e6;
+  --sky:#f9ece9;
+  --f1:'Readex Pro',system-ui,sans-serif;
+  --f2:'Noto Kufi Arabic',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(165deg,#fdf8f7,#f5e9e6 60%,#fdf8f7)!important}.hero .scene{transform:rotate(-1.2deg)}.hero h1{letter-spacing:-.5px}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
