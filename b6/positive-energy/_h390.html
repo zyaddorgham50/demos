@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="subjects.html" style="width:390px;height:1200px;border:0"></iframe><pre id="d">measuring</pre>
+<script>
+var f=document.getElementById('f'),D=document.getElementById('d');
+f.addEventListener('load',function(){setTimeout(function(){
+  try{
+    var doc=f.contentDocument,W=f.contentWindow.innerWidth,SW=doc.documentElement.scrollWidth,out=[];
+    out.push('W='+W+' SW='+SW+' OVF='+(SW-W));
+    var all=doc.querySelectorAll('body *'),n=0;
+    for(var i=0;i<all.length&&n<6;i++){
+      var e=all[i],r=e.getBoundingClientRect();
+      if(r.width===0&&r.height===0)continue;
+      if(r.right>W+1||r.left<-1){
+        var cs=f.contentWindow.getComputedStyle(e);
+        out.push(e.tagName.toLowerCase()+'.'+((e.className||'')+'').split(' ')[0]+(e.id?'#'+e.id:'')+' L'+Math.round(r.left)+' R'+Math.round(r.right)+' '+cs.position+' '+(cs.transform||'').slice(0,14));
+        n++;
+      }
+    }
+    if(n===0)out.push('clean');
+    D.textContent=out.join(' | ');
+  }catch(err){D.textContent='ERR '+err}
+},1200)});
+</script></body></html>
