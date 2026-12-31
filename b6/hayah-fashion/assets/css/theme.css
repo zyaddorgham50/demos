@@ -1,0 +1,20 @@
+:root{
+  --violet:#2f4858;
+  --violet-d:#1d2f3a;
+  --lime:#e39a7a;
+  --ink:#1a2226;
+  --ink2:#52636c;
+  --bg:#fbf8f5;
+  --bg2:#f1e8e0;
+  --sky:#f6ece5;
+  --f1:'Baloo Bhaijaan 2',system-ui,sans-serif;
+  --f2:'Marhey',system-ui,sans-serif;
+}
+.brand .mk{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero h1 em{background:linear-gradient(100deg,var(--violet),var(--violet-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.teacher .av{background:linear-gradient(140deg,var(--violet),var(--violet-d))}
+.hero{background:linear-gradient(170deg,#2f4858,#1d2f3a 65%)!important;color:#fff}.hero h1,.hero p,.hero .kick{color:#fff!important}.hero h1 em{color:#f0b79b!important}.hero .kick{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important}.hero .scene-chip{color:#1d2f3a!important;background:#fff!important}.hero .hero-badges b{color:#fff}.hero .hero-badges span{color:rgba(255,255,255,.85)}.hero .scene{transform:rotate(1.8deg)}@media (max-width:640px){
+  .brand{gap:6px}
+  .brand b{font-family:var(--f1);font-size:13px;line-height:1.4;padding-inline-end:6px;white-space:nowrap}
+  .brand .mk{width:38px;height:38px;font-size:13px}
+}
