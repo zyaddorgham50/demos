@@ -1,5 +1,5 @@
 (function(){
-  var KEY='wa7wa7-tanta-cart', TKEY='wa7wa7-tanta-theme', WA='201205377770', NAME='جمبري وح وح', CTA='whatsapp';
+  var KEY='__SLUG__-cart', TKEY='__SLUG__-theme', WA='__WA__', NAME='__NAME__', CTA='__CTA__';
   var CART={};
   try{CART=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){CART={}}
 
@@ -141,4 +141,14 @@ window.addEventListener('load', function () {
   setTimeout(function () {
     document.querySelectorAll('.rv,.rv-x,.rv-s,.clip').forEach(function (el) { el.style.transition = 'none'; el.classList.add('in'); });
   }, 1400);
+});
+
+/* b9: if the counter observer never fires, land on the final numbers */
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    document.querySelectorAll('[data-to]').forEach(function (el) {
+      var v = el.getAttribute('data-to');
+      if (el.textContent.replace(/[^0-9]/g, '') !== v) el.textContent = v + (el.getAttribute('data-suffix') || '');
+    });
+  }, 1500);
 });
