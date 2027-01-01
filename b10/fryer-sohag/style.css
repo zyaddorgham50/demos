@@ -79,9 +79,12 @@ p{margin:0 0 1em}
 .hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .hero-bg img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--py,0)) scale(1.02)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(0deg,var(--paper) 1%,rgba(248,243,234,.86) 26%,rgba(20,16,13,.45) 66%,rgba(20,16,13,.55) 100%)}
+  background:linear-gradient(0deg,var(--paper) 0%,rgba(248,243,234,.97) 38%,rgba(16,12,10,.55) 72%,rgba(12,9,7,.62) 100%)}
 html[data-theme="dark"] .hero::after{background:linear-gradient(0deg,var(--paper) 1%,rgba(20,16,14,.9) 26%,rgba(6,5,4,.55) 66%,rgba(6,5,4,.6) 100%)}
-.hero-in{padding-block:7rem clamp(2rem,5vw,4rem)}
+.hero-in{position:relative;padding-block:clamp(3rem,9vw,7rem) clamp(2rem,5vw,4rem);
+  background:linear-gradient(0deg,var(--paper) 0%,rgba(248,243,234,.96) 52%,rgba(248,243,234,.55) 78%,rgba(248,243,234,0) 100%);
+  border-radius:26px 26px 0 0}
+.hero h1,.hero .lead,.hero .eyebrow{text-shadow:0 1px 0 rgba(248,243,234,.6)}
 .hero h1{max-width:22ch}
 .hero-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-block-start:1.6rem}
 .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-block-start:clamp(1.6rem,3vw,2.6rem);
