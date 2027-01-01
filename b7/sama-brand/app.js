@@ -1,5 +1,5 @@
 (function(){
-  var KEY='sama-brand-cart', TKEY='sama-brand-theme', WA='201037046603', NAME='Sama Brand's', CTA='whatsapp';
+  var KEY='sama-brand-cart', TKEY='sama-brand-theme', WA='201037046603', NAME='Sama Brand\'s', CTA='whatsapp';
   var CART={};
   try{CART=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){CART={}}
 
