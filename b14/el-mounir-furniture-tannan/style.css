@@ -81,13 +81,13 @@ p{margin:.5rem 0}
 .sec3d h2{color:#fff}
 .stxt p{color:#cbb9a6}
 .sgrid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.stage{perspective:1000px;display:grid;place-items:center;min-height:420px;padding:20px 0}
-.room{position:relative;width:220px;height:220px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-30deg);transition:transform .15s}
-.wall,.floor{position:absolute;overflow:hidden;border:3px solid #ffffff1f;box-shadow:0 20px 40px -30px #000}
-.wall img,.floor img{width:100%;height:100%;object-fit:cover}
-.back{inset:0;transform:translateZ(-110px)}
-.side{inset:0;transform:rotateY(90deg) translateZ(110px);transform-origin:right center}
-.floor{inset:0;transform:rotateX(90deg) translateZ(110px);transform-origin:bottom center}
+.stage{perspective:1400px;display:grid;place-items:center;min-height:470px;padding:10px 0}
+.room{position:relative;width:330px;height:330px;margin:0 auto;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(-32deg);transition:transform .12s}
+.wall,.floor{position:absolute;inset:0;overflow:hidden;transform-origin:center;border:2px solid #ffffff26;box-shadow:0 24px 50px -32px #000}
+.wall img,.floor img{width:100%;height:100%;object-fit:cover;display:block}
+.back{transform:translateZ(-165px)}
+.side{transform:rotateY(90deg) translateZ(-165px)}
+.floor{transform:rotateX(90deg) translateZ(-165px)}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rc{background:var(--card);border:1px solid var(--line);border-radius:4px 26px 4px 26px;overflow:hidden}
 .rc figure{margin:0;aspect-ratio:4/3;overflow:hidden}
