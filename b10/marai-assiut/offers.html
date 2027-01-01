@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العروض — مشويات محمود مرعي</title>
+<meta name="description" content="عروض تقديرية للوجبات حسب العدد.">
+<meta name="theme-color" content="#0b0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body data-shop="marai-assiut">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div id="prog"></div>
+<header class="bar">
+  <a class="brand" href="index.html"><span class="mk">مم</span><span class="n">مشويات محمود مرعي</span></a>
+  <span class="sp"></span>
+  <button class="ibtn" data-theme-toggle type="button" aria-label="تبديل الوضع الليلي">◐</button>
+  <button class="ibtn" data-open-cart type="button" aria-label="السلة">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.6 9H8z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg>
+    <span class="dot" data-count hidden>0</span>
+  </button>
+  <button class="ibtn burger" id="burger" type="button" aria-label="القائمة"><i></i><i></i><i></i></button>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <nav><ol><li><a href="index.html"><em>01</em>الرئيسية</a></li><li><a href="menu.html"><em>02</em>المنيو</a></li><li><a href="offers.html" aria-current="page"><em>03</em>العروض</a></li><li><a href="gallery.html"><em>04</em>صور</a></li><li><a href="video.html"><em>05</em>فيديو</a></li><li><a href="about.html"><em>06</em>المحل</a></li><li><a href="process.html"><em>07</em>إزاي تطلب</a></li><li><a href="places.html"><em>08</em>مكاننا</a></li><li><a href="reviews.html"><em>09</em>رأي الناس</a></li><li><a href="faq.html"><em>10</em>أسئلة</a></li><li><a href="contact.html"><em>11</em>اتصل بنا</a></li></ol></nav>
+  <div class="foot"><span>أسيوط</span><span>·</span><a href="tel:01006687625">01006687625</a><span>·</span><a href="https://wa.me/201006687625" rel="noopener">واتساب</a></div>
+</div><main id="main">
+<div class="wrap"><div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>العروض</span></div>
+<div class="pghead"><h1>العروض</h1><p>عروض بتتظبط على واتساب حسب عدد الأفراد. الأسعار تقديرية.</p></div></div>
+<section class="sec" style="padding-block-start:0"><div class="wrap"><div class="cards">
+  <div class="card rv"><span class="mono">للفرد</span><h3>وجبة فردية</h3><p>ربع فرخة أو كباب مع عيش وسلطة.</p><p style="margin-block-start:10px"><b>170 ج.م</b> <span class="tag">سعر تقديري</span></p>
+    <button class="btn b-ember" style="margin-block-start:12px" data-add="meal-1" data-name="وجبة فردية" data-price="170" type="button">أضف</button></div>
+  <div class="card rv d1"><span class="mono">لـ3 أفراد</span><h3>وجبة تلاتة</h3><p>نص كيلو مشكل + طاجن + مقبلات.</p><p style="margin-block-start:10px"><b>450 ج.م</b> <span class="tag">سعر تقديري</span></p>
+    <button class="btn b-ember" style="margin-block-start:12px" data-add="meal-3" data-name="وجبة تلاتة" data-price="450" type="button">أضف</button></div>
+  <div class="card rv d2"><span class="mono">لـ5 أفراد</span><h3>وجبة عيلة</h3><p>كيلو مشكل + طاجن + مقبلات + مشروبات.</p><p style="margin-block-start:10px"><b>720 ج.م</b> <span class="tag">سعر تقديري</span></p>
+    <button class="btn b-ember" style="margin-block-start:12px" data-add="meal-5" data-name="وجبة عيلة" data-price="720" type="button">أضف</button></div>
+</div>
+<p class="note" style="margin-block-start:20px">الأسعار تقديرية — الكمية والسعر النهائي بيتأكدوا على واتساب.</p></div></section></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <header><b>السلة</b><button class="ibtn" data-close-cart type="button" aria-label="إغلاق">✕</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer>
+    <div class="tot"><span>الإجمالي التقديري</span><span id="cartTotal">0 ج.م</span></div>
+    <p class="mono" style="letter-spacing:0;text-transform:none">الأسعار تقديرية — السعر النهائي بيتأكد على واتساب.</p>
+    <a class="btn b-ember" href="https://wa.me/201006687625" rel="noopener">أكد الطلب على واتساب</a>
+  </footer>
+</aside>
+<div class="toast" id="toast"></div>
+<a class="fab" href="https://wa.me/201006687625" rel="noopener" aria-label="واتساب">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.4-.2-2.8.8.8-2.7-.2-.4A8.2 8.2 0 0 1 12 3.8m-3.3 4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.2.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.4 0 1.3-.5 1.5-1.1.2-.6.2-1 .1-1.1l-.6-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1a6 6 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5.2-.4v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4z"/></svg>
+</a>
+<div id="peek"><img alt=""></div>
+<script src="app.js"></script>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>مشويات محمود مرعي</h4>
+        <p>مشويات وكباب في أسيوط. الطلب على واتساب، والأسعار المعروضة تقديرية وبتتأكد قبل التنفيذ.</p>
+        <p style="margin-block-start:10px"><a href="tel:01006687625">01006687625</a> · <a href="https://wa.me/201006687625" rel="noopener">واتساب</a></p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <p><a href="menu.html">المنيو</a></p>
+        <p><a href="offers.html">العروض</a></p>
+        <p><a href="gallery.html">صور</a></p>
+        <p><a href="order.html">اطلب</a></p>
+      </div>
+      <div>
+        <h4>معلومات</h4>
+        <p><a href="about.html">عن المحل</a></p>
+        <p><a href="faq.html">أسئلة متكررة</a></p>
+        <p><a href="contact.html">اتصل بنا</a></p>
+        <p><a href="privacy.html">الخصوصية</a></p>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>الصور توضيحية. آراء العملاء نماذج توضيحية.</span>
+      <span>الأسعار تقديرية — السعر النهائي على واتساب.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
