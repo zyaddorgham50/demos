@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>اطلب — لينزا</title>
+<meta name="description" content="أكد طلبك على واتساب مع السلة."><meta name="theme-color" content="#9a5b2a">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body data-shop="lenza-mansoura" class="hero-band menu-cards"><div class="progress" id="prog"></div>
+<header class="hdr" id="hdr"><div class="wrap hdr-in">
+  <a class="logo" href="index.html"><span class="logo-mark">لز</span>
+    <span>لينزا<small>مطعم مشويات · المنصورة</small></span></a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="about.html">عن المكان</a><a href="gallery.html">صور</a><a href="order.html" class="on">اطلب</a><a href="contact.html">تواصل</a></nav>
+  <div class="hdr-act">
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="تغيير الوضع">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></button>
+    <button class="icon-btn" data-open-cart type="button" aria-label="السلة">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h15l-1.6 9H8z"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+      <span class="dot" data-count hidden>0</span></button>
+    <a class="btn btn-accent btn-sm" href="https://wa.me/201050515253" rel="noopener">واتساب</a>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="القائمة">☰</button>
+  </div>
+</div></header>
+<div class="msheet" id="msheet"><a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="about.html">عن المكان</a><a href="gallery.html">صور</a><a href="order.html">اطلب</a><a href="contact.html">تواصل</a></div>
+<noscript><div class="ns-nav"><a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="about.html">عن المكان</a><a href="gallery.html">صور</a><a href="order.html">اطلب</a><a href="contact.html">تواصل</a></div></noscript><main><div class="wrap"><div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>اطلب</span></div>
+<div class="pghead"><h1>اطلب</h1><p>اكتب اسمك ومكانك، والسلة هتتبعت جاهزة على واتساب مع الإجمالي التقديري.</p></div></div>
+<section class="sec" style="padding-block-start:0"><div class="wrap split">
+<form id="orderForm" data-wa="201050515253" style="display:grid;gap:.9rem;border:1px solid var(--line);border-radius:18px;padding:1.2rem">
+  <label style="font-size:.82rem;color:var(--ink2)">الاسم<input name="name" required style="width:100%;margin-block-start:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:var(--paper)"></label>
+  <label style="font-size:.82rem;color:var(--ink2)">المكان / العنوان<input name="place" required style="width:100%;margin-block-start:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:var(--paper)"></label>
+  <button class="btn btn-accent" type="submit">أكد الطلب على واتساب</button>
+  <p style="font-size:.72rem;color:var(--ink2);margin:0">السلة بتتبعت في نص الرسالة، والسعر النهائي بيتأكد قبل التنفيذ.</p>
+</form>
+<div><img src="img/p4.webp" alt="لينزا" style="border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover">
+<p style="margin-block-start:1rem"><a class="btn btn-line" href="menu.html">رجوع للمنيو</a></p></div>
+</div></section></main><div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <header><b>السلة</b><button class="icon-btn" data-close-cart type="button" aria-label="إغلاق">✕</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer><div class="tot"><span>الإجمالي التقديري</span><span id="cartTotal">0 ج.م</span></div>
+  <p style="font-size:.72rem;color:var(--ink2);margin:0 0 .7rem">الأسعار تقديرية — السعر النهائي بيتأكد على واتساب.</p>
+  <a class="btn btn-accent" style="width:100%" href="https://wa.me/201050515253" rel="noopener">أكد الطلب على واتساب</a></footer>
+</aside>
+<div class="toast" id="toast"></div>
+<a class="fab" href="https://wa.me/201050515253" rel="noopener" aria-label="واتساب">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.4-.2-2.8.8.8-2.7-.2-.4A8.2 8.2 0 0 1 12 3.8"/></svg></a>
+<script src="app.js"></script><footer><div class="wrap">
+  <div class="c3">
+    <div><h4>لينزا</h4><p>مطعم مشويات في المنصورة. الطلب على واتساب، والأسعار تقديرية وبتتأكد قبل التنفيذ.</p>
+      <p><a href="tel:01050515253">01050515253</a> · <a href="https://wa.me/201050515253" rel="noopener">واتساب</a></p></div>
+    <div><h4>الموقع</h4><p><a href="menu.html">المنيو</a></p><p><a href="about.html">عن المكان</a></p><p><a href="gallery.html">صور</a></p></div>
+    <div><h4>معلومات</h4><p><a href="order.html">اطلب</a></p><p><a href="contact.html">تواصل</a></p></div>
+  </div>
+  <div class="bot"><span>الصور توضيحية · آراء العملاء نماذج توضيحية</span><span>الأسعار تقديرية — السعر النهائي على واتساب</span></div>
+</div></footer></body></html>
