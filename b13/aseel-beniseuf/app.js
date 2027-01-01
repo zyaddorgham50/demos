@@ -25,17 +25,18 @@
  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
  var items=load();
  function money(n){return n.toLocaleString('en-US')+' ج.م'}
+ function mh(n){return '<bdi dir="ltr">'+money(n)+'</bdi>'}
  function render(){
   var q=items.reduce(function(a,b){return a+b.q},0);
   if(cnt){cnt.textContent=q;cnt.classList.toggle('on',q>0)}
   var sum=items.reduce(function(a,b){return a+b.p*b.q},0);
-  if(tot)tot.textContent=money(sum);
+  if(tot)tot.innerHTML=mh(sum);
   if(!box)return;
   if(!items.length){box.innerHTML='<p class="cart-empty">السلة فاضية — ضيف اللي تحبه وهتلاقيه هنا.</p>';}
   else{
    box.innerHTML=items.map(function(it,i){
     return '<div class="ci"><b>'+it.n+'</b><div class="q"><button data-a="m" data-i="'+i+'">−</button><span>'+it.q+'</span><button data-a="p" data-i="'+i+'">+</button></div>'+
-    '<span class="p">'+money(it.p)+' × '+it.q+'</span><button class="rm" data-a="r" data-i="'+i+'">شيل من السلة</button></div>';
+    '<span class="p"><bdi dir="ltr">'+it.q+' × '+money(it.p)+'</bdi></span><button class="rm" data-a="r" data-i="'+i+'">شيل من السلة</button></div>';
    }).join('');
   }
   if(order){
