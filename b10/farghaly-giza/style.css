@@ -41,6 +41,8 @@ footer.site{border-block-start:1px solid var(--line);padding-block:2rem 1rem;fon
 .acc summary{cursor:pointer;font-family:var(--disp);font-weight:600;font-size:.96rem}
 .acc p{margin:.5rem 0 0;color:var(--ink2);font-size:.88rem}
 @media(max-width:900px){.burger{display:grid!important}}
+.mi>.btn,.row>.btn{width:max-content;justify-self:end;align-self:end}
+.hcard .btn,.acc-item .btn,.tcard .btn,.dish .btn{width:max-content}
 
 .hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-block-end:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-block:.8rem}
