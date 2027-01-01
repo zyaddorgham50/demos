@@ -236,3 +236,6 @@ body.night .msheet a:hover{background:#2b1a24}
 .ctoast{position:fixed;inset-inline:auto;inset-inline-start:50%;transform:translateX(-50%) translateY(20px);bottom:80px;background:#1b1b1b;color:#fff;font-size:.78rem;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:97;white-space:nowrap}
 .ctoast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:699px){.fab{display:none!important}.cart{width:min(92vw,340px)}.ctoast{bottom:74px}}
+
+/* fab off */
+.fab{display:none!important}

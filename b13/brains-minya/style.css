@@ -201,3 +201,6 @@ section{padding:clamp(32px,5vw,66px) 0}
 }
 
 @media(max-width:699px){.fab{display:none!important}}
+
+/* fab off */
+.fab{display:none!important}
