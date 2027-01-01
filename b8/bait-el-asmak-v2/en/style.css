@@ -120,3 +120,17 @@ html[data-lang="en"] h1,html[data-lang="en"] h2{font-weight:400;letter-spacing:-
 .ticks li::before{content:"";position:absolute;inset-inline-start:0;top:10px;width:9px;height:9px;border-radius:2px;background:var(--copper);transform:rotate(45deg)}
 .note{font-size:12.5px;color:var(--mut)}
 .band.ink .note{color:#9fb0a9}
+
+.dgroup{margin-bottom:clamp(30px,4vw,52px)}
+.dgh{font-size:clamp(21px,2.6vw,30px);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.dgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.dgrid{grid-template-columns:1fr}}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid}
+.dish .im{aspect-ratio:4/3;overflow:hidden}
+.dish .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dish:hover .im img{transform:scale(1.05)}
+.dish .bd{padding:14px 16px 16px;display:grid;gap:8px}
+.dish h3{font-size:17px;margin:0}
+.dish .pr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--copper);font-weight:600}
+.dish .mini{background:var(--sea);color:#fff;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:600}
