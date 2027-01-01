@@ -6,7 +6,7 @@
   /* ---------- theme ---------- */
   function setTheme(t){document.documentElement.setAttribute('data-theme',t);
     try{localStorage.setItem(TKEY,t)}catch(e){}
-    document.querySelectorAll('[data-theme-icon]').forEach(function(el){el.textContent=t==='dark'?'☀':'☾'})}
+    }
   var saved=null; try{saved=localStorage.getItem(TKEY)}catch(e){}
   if(saved)setTheme(saved);
   document.addEventListener('click',function(e){
