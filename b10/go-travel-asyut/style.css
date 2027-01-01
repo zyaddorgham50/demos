@@ -73,7 +73,7 @@ section{padding-block:clamp(2rem,5vw,3.6rem)}
 .pcard p{margin:0;font-size:.82rem;color:var(--ink2)}
 .pr{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;margin-block-start:auto}
 .pr b{font-family:var(--disp);color:var(--sand);font-size:1.05rem;white-space:nowrap}
-.pr em{font-style:normal;font-size:.66rem;color:var(--ink2)}
+.pr em{font-style:normal;font-size:.66rem;color:var(--ink2);display:block;width:100%}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
 .why svg{color:var(--sand);margin-block-end:.5rem}
