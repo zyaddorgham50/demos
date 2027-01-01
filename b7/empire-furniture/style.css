@@ -32,7 +32,7 @@ p{margin:0 0 1em}
   backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line2);transition:transform .4s var(--ease)}
 .hd.up{transform:translateY(-100%)}
 .hd .inner{display:flex;align-items:center;gap:14px;height:70px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-size:20px;font-weight:700;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--body);font-size:20px;font-weight:700;white-space:nowrap}
 .brand .mk{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:#fff;
   font-family:var(--disp);font-size:18px;box-shadow:0 8px 20px -10px var(--acc)}
 .nav{display:flex;gap:4px;margin-inline:auto}
@@ -433,3 +433,10 @@ html[dir="rtl"] .drawer{transform:translateX(-105%)}
 .themebtn .ico-sun{display:none}
 html[data-theme="dark"] .themebtn .ico-moon{display:none}
 html[data-theme="dark"] .themebtn .ico-sun{display:block}
+
+.mapcard{display:flex;align-items:center;justify-content:center;padding:26px 22px;background:linear-gradient(160deg,var(--acc) 0%,var(--acc2,var(--acc)) 100%);color:#fff}
+.mapcard .mcin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mapcard .mc-k{font-size:12px;letter-spacing:.24em;opacity:.85}
+.mapcard .mc-t{font-family:var(--disp);font-size:clamp(20px,3vw,28px);line-height:1.3}
+.mapcard .mc-a{margin:0;font-size:15px;line-height:1.8;max-width:30ch;opacity:.95}
+.mapcard .btn{margin-top:8px;background:#fff;color:#141414}
