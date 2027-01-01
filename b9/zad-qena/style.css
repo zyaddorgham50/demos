@@ -624,3 +624,7 @@ html.v3 .foot .brand,html.v3 .foot a{color:#fff}
  html.v3 .hero .htxt{border-inline-start:0;padding-inline-start:0}
  html.v2 .hero .himg{min-height:52vw}
 }
+.card .price{color:var(--acc)}
+.card .price:has(+ *){ }
+.cartline b{font-size:15px}
+.df .note{font-size:11.5px}
