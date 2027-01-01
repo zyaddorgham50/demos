@@ -1,5 +1,5 @@
 (function(){
-  var KEY='__SLUG__-cart', TKEY='__SLUG__-theme', WA='__WA__', NAME='__NAME__', CTA='__CTA__';
+  var KEY='marai-assiut-cart', TKEY='marai-assiut-theme', WA='201006687625', NAME='مشويات محمود مرعي', CTA='whatsapp';
   var CART={};
   try{CART=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){CART={}}
 
